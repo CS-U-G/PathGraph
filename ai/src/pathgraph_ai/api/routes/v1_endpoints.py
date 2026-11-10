@@ -2,27 +2,43 @@
 
 from __future__ import annotations
 
-from typing import Any
+import logging
 
 from fastapi import APIRouter, HTTPException, Request, status
 
+from pathgraph_ai.adapters.skill_extractor import SkillExtractor
 from pathgraph_ai.api.schemas import (
     HealthResponse,
     LearningPathRequest,
     LearningPathResponse,
     LearningPathStepResponse,
+    ResourceRecommendationRequest,
+    ResourceRecommendationResponse,
     SkillExtractionRequest,
     SkillExtractionResponse,
+    SkillItem,
     SkillGapRequest,
     SkillGapResponse,
     SkillMatchDetail,
+    SkillResource,
 )
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
 from pathgraph_ai.recommenders.path_generator import LearningPathGenerator, PrerequisiteGraph
+from pathgraph_ai.recommenders.resource_catalog import RESOURCES
 from pathgraph_ai.recommenders.skill_gap import SkillGapAnalyzer
-from pathgraph_ai.settings import settings
 
 router = APIRouter(prefix="/api/v1", tags=["API v1"])
+logger = logging.getLogger(__name__)
+
+
+def _known_skills(graph: CompetencyGraph, uris: list[str]) -> set[str]:
+    normalized = {uri.strip() for uri in uris}
+    if any(uri not in graph.skills for uri in normalized):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="Every skill URI must be present in the ESCO knowledge graph.",
+        )
+    return normalized
 
 
 @router.get(
@@ -45,15 +61,24 @@ async def v1_health_check(request: Request) -> HealthResponse:
 @router.post(
     "/skills/extract",
     response_model=SkillExtractionResponse,
-    summary="Extract skills from text (In Development)",
+    summary="Extract explicit ESCO skill mentions from text",
     tags=["Skills"],
 )
-async def extract_skills(payload: SkillExtractionRequest) -> SkillExtractionResponse:
-    """Endpoint stub for extracting skills from CVs or job descriptions."""
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="Skill extraction engine is currently in development.",
-    )
+def extract_skills(payload: SkillExtractionRequest, request: Request) -> SkillExtractionResponse:
+    """Links explicit mentions in decoded text to canonical ESCO skills."""
+    graph: CompetencyGraph = request.app.state.graph
+    extractor: SkillExtractor = request.app.state.skill_extractor
+    skills = []
+    for result in extractor.extract(payload.text):
+        if result.skill_uri is not None:
+            skill = graph.skills[result.skill_uri]
+            skills.append(SkillItem(
+                uri=result.skill_uri,
+                label=skill["preferredLabel"],
+                skill_type=skill.get("skillType"),
+            ))
+    logger.info("skills_extracted", extra={"skill_count": len(skills)})
+    return SkillExtractionResponse(extracted_skills=skills, total_extracted=len(skills))
 
 
 @router.post(
@@ -62,11 +87,11 @@ async def extract_skills(payload: SkillExtractionRequest) -> SkillExtractionResp
     summary="Analyze skill gap for target occupation",
     tags=["Skills"],
 )
-async def analyze_skill_gap(
+def analyze_skill_gap(
     payload: SkillGapRequest,
     request: Request,
 ) -> SkillGapResponse:
-    """Analyzes exact and semantic gap between user skills and target occupation requirements."""
+    """Compares canonical learner skills with the target's requirements."""
     graph: CompetencyGraph = request.app.state.graph
     occ_uri = payload.target_occupation_uri.strip()
 
@@ -90,11 +115,8 @@ async def analyze_skill_gap(
         for r in reqs
     ]
 
-    # Initialize analyzer
-    analyzer = SkillGapAnalyzer(
-        artifact_path=settings.skills_embeddings_path if settings.skills_embeddings_path.exists() else None
-    )
-    user_skill_set = set(payload.user_skill_uris)
+    analyzer = SkillGapAnalyzer()
+    user_skill_set = _known_skills(graph, payload.user_skill_uris)
 
     report = analyzer.analyze_gap_exact(
         occupation_uri=occ_uri,
@@ -153,7 +175,7 @@ async def analyze_skill_gap(
     summary="Generate personalized learning path",
     tags=["Learning Path"],
 )
-async def generate_learning_path(
+def generate_learning_path(
     payload: LearningPathRequest,
     request: Request,
 ) -> LearningPathResponse:
@@ -170,7 +192,13 @@ async def generate_learning_path(
     occ_info = graph.get_occupation(occ_uri) or {}
     occ_label = occ_info.get("preferredLabel", occ_uri)
 
-    # Build missing skills list with relation types
+    possessed = _known_skills(graph, payload.user_skill_uris)
+    requested = _known_skills(graph, payload.missing_skill_uris) - possessed
+    needed = set(requested)
+    for skill in requested:
+        needed.update(graph.get_unmet_prerequisites(skill, possessed))
+
+    # Build missing skills list with relation types.
     reqs_by_skill = {r.skill_uri: r.relation_type for r in graph.get_occupation_requirements(occ_uri)}
     missing_skills = [
         {
@@ -178,14 +206,14 @@ async def generate_learning_path(
             "skillLabel": (graph.get_skill(s_uri) or {}).get("preferredLabel", s_uri),
             "relationType": reqs_by_skill.get(s_uri, "optional"),
         }
-        for s_uri in payload.missing_skill_uris
+        for s_uri in sorted(needed)
     ]
 
     # Build DAG from competency graph's prerequisite edges
     prereq_graph = PrerequisiteGraph()
-    for s_uri in payload.missing_skill_uris:
+    for s_uri in needed:
         direct_prereqs = graph.get_prerequisites(s_uri, transitive=False)
-        for p in direct_prereqs:
+        for p in set(direct_prereqs) & needed:
             prereq_graph.add_prerequisite(p, s_uri)
 
     generator = LearningPathGenerator(prerequisite_graph=prereq_graph)
@@ -213,3 +241,26 @@ async def generate_learning_path(
         steps=steps_response,
         has_prerequisite_cycles=path.has_prerequisite_cycles,
     )
+
+
+@router.post(
+    "/resources/recommendations",
+    response_model=ResourceRecommendationResponse,
+    summary="Look up curated learning resources for path skills",
+    tags=["Learning Path"],
+)
+def recommend_resources(
+    payload: ResourceRecommendationRequest, request: Request
+) -> ResourceRecommendationResponse:
+    graph: CompetencyGraph = request.app.state.graph
+    _known_skills(graph, payload.skill_uris)
+    resources = []
+    uncovered = []
+    for uri in dict.fromkeys(uri.strip() for uri in payload.skill_uris):
+        entry = RESOURCES.get(uri)
+        if entry is None:
+            uncovered.append(uri)
+            continue
+        title, url, publisher = entry
+        resources.append(SkillResource(skill_uri=uri, title=title, url=url, publisher=publisher))
+    return ResourceRecommendationResponse(resources=resources, uncovered_skill_uris=uncovered)

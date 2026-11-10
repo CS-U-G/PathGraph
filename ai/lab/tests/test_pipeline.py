@@ -1,0 +1,138 @@
+from pathlib import Path
+
+import pytest
+
+from lab import pipeline
+from pathgraph_ai.api.schemas import (
+    LearnerProfile,
+    LearnerSkill,
+    RecommendationRequest,
+    RecommendationTarget,
+)
+from pathgraph_ai.recommenders.path_engine import PathEngine
+from pathgraph_ai.settings import settings
+
+
+@pytest.fixture(scope="module")
+def runtime() -> pipeline.Runtime:
+    if not (settings.processed_data_dir / "occupations.json").is_file():
+        pytest.skip("The checkout has no processed ESCO dataset")
+    return pipeline.load_runtime()
+
+
+def test_path_matches_the_service_engine(runtime: pipeline.Runtime) -> None:
+    target = next(uri for label, uri in pipeline.occupation_choices() if label == "web developer")
+    result = pipeline.run_pipeline(target, "Python|0.7\nPython|0.4\nthis input will not match")
+    assert result["error"] is None
+    python = runtime.resolver.resolve("Python")
+    assert result["learner"][0]["proficiency"] == 0.4
+    assert result["extraction"]["manual"][-1]["status"] == "UNRESOLVED"
+    request = RecommendationRequest(learner=LearnerProfile(
+        target=RecommendationTarget(occupation_id=target),
+        skills=[LearnerSkill(skill_id=python.skill_uri, label="Python", proficiency=0.4)],
+    ))
+    expected = PathEngine(runtime.graph, max_path_length=None).recommend(request)
+    assert expected.model_dump(mode="json")["learning_path"] == result["recommendation"]["learning_path"]
+    assert result["gaps"]
+    assert any(row["name"] == "Gap analysis" and row["status"] == "complete" for row in result["stages"])
+
+
+def test_ranked_candidates_respect_the_graph(runtime: pipeline.Runtime) -> None:
+    if not runtime.prerequisites_path.is_file():
+        pytest.skip("The checkout has no PathGraph prerequisite seed file")
+    target = next(uri for label, uri in pipeline.occupation_choices() if label == "web developer")
+    result = pipeline.run_pipeline(target, include_inferred=True)
+    assert result["error"] is None
+    assert result["configuration"]["prerequisite_edge_count"] > 0
+    assert result["path_metrics"]["prerequisite_checks"] > 0
+    assert result["candidates"] and result["candidates"][0]["selected"]
+    scheduled = {row["skill_id"] for row in result["recommendation"]["learning_path"]}
+    for candidate in result["candidates"]:
+        assert set(candidate["skill_ids"]) == scheduled
+        assert candidate["prerequisite_violations"] == []
+        assert set(candidate["scores"]) == {
+            "goal_alignment", "gap_reduction", "difficulty_smoothness",
+            "time_budget_fit", "category_continuity", "composite_score",
+        }
+    assert pipeline.run_pipeline(target, include_inferred=True)["candidates"] == result["candidates"]
+
+
+def test_cv_extracts_mentions_without_retaining_document(runtime: pipeline.Runtime) -> None:
+    result = pipeline.inspect_skills("Python|0.2", b"Skills: Python, Java\nContact: name@example.com")
+    assert result["error"] is None
+    assert {row["query"] for row in result["cv"]} == {"Python", "Java"}
+    assert "name@example.com" not in str(result)
+    target = pipeline.occupation_choices()[0][1]
+    run = pipeline.run_pipeline(target, "Python|0.2", b"Skills: Python, Java")
+    by_uri = {row["skill_id"]: row for row in run["learner"]}
+    assert by_uri[runtime.resolver.resolve("Python").skill_uri]["proficiency"] == 0.2
+
+
+@pytest.mark.parametrize("cv_bytes", [b"\xff\xfe\0", b"text\x00with\0nul", b"\n ", b"\xef\xbb\xbf"])
+def test_bad_cv_returns_structured_error(runtime: pipeline.Runtime, cv_bytes: bytes) -> None:
+    result = pipeline.inspect_skills(cv_bytes=cv_bytes)
+    assert result["error"]["code"] == "INVALID_CV"
+    assert result["cv"] == []
+
+
+def test_invalid_competency_returns_actionable_error(runtime: pipeline.Runtime) -> None:
+    result = pipeline.inspect_skills("private learner input|1.5")
+    assert result["error"]["code"] == "INVALID_COMPETENCIES"
+    assert "Line 1" in result["error"]["message"]
+    assert "private learner input" not in str(result)
+
+
+def test_missing_processed_files_returns_structured_error(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.setattr(settings, "processed_data_dir", tmp_path)
+    result = pipeline.run_pipeline("missing")
+    assert result["error"]["code"] == "DATASET_MISSING"
+    assert "occupations.json" in result["error"]["message"]
+
+
+@pytest.mark.parametrize("payload", [None, b"PK\x03\x04invalid archive"])
+def test_unusable_embedding_does_not_block_paths(
+    runtime: pipeline.Runtime, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, payload: bytes | None,
+) -> None:
+    path = tmp_path / "skills.npz"
+    if payload is not None:
+        path.write_bytes(payload)
+    monkeypatch.setattr(settings, "skills_embeddings_path", path)
+    result = pipeline.run_pipeline(pipeline.occupation_choices()[0][1], "Python", semantic_review=True)
+    assert result["error"] is None
+    assert result["semantic"]["status"] == "unavailable"
+    assert result["recommendation"] is not None
+
+
+def test_precomputed_similarity_is_measured_without_changing_path(runtime: pipeline.Runtime) -> None:
+    if not settings.skills_embeddings_path.is_file():
+        pytest.skip("The checkout has no precomputed skill embeddings")
+    target = next(uri for label, uri in pipeline.occupation_choices() if label == "web developer")
+    plain = pipeline.run_pipeline(target, "Python | 0.75\nJavaScript | 0.8", include_inferred=True)
+    reviewed = pipeline.run_pipeline(
+        target, "Python | 0.75\nJavaScript | 0.8", include_inferred=True,
+        semantic_review=True, similarity_threshold=0.4,
+    )
+    assert reviewed["error"] is None
+    assert reviewed["semantic"]["artifact"]["unit_normalized"] is True
+    assert reviewed["semantic"]["candidates"]
+    assert all(0.4 <= candidate["similarity_score"] <= 1 for candidate in reviewed["semantic"]["candidates"])
+    assert reviewed["recommendation"]["learning_path"] == plain["recommendation"]["learning_path"]
+
+
+def test_catalog_uses_exact_scheduled_skill_ids(runtime: pipeline.Runtime, monkeypatch: pytest.MonkeyPatch) -> None:
+    catalog = pytest.importorskip("pathgraph_ai.recommenders.resource_catalog").RESOURCES
+    target = next(uri for label, uri in pipeline.occupation_choices() if label == "artificial intelligence engineer")
+    result = pipeline.run_pipeline(target, include_inferred=True)
+    path = [step["skill_id"] for step in result["recommendation"]["learning_path"]]
+    resources = result["resources"]
+    assert resources["status"] == "complete"
+    assert resources["uncovered_skill_ids"] == [uri for uri in path if uri not in catalog]
+    assert resources["rows"] and resources["rows"] == [
+        {"skill_id": uri, "title": catalog[uri][0], "url": catalog[uri][1], "publisher": catalog[uri][2]}
+        for uri in path if uri in catalog
+    ]
+
+    monkeypatch.setattr(pipeline, "_RESOURCE_CATALOG", None)
+    without_catalog = pipeline.run_pipeline(target, include_inferred=True)
+    assert without_catalog["error"] is None
+    assert without_catalog["resources"]["status"] == "unavailable"

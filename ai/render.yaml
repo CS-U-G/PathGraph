@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: pathgraph-ai
+    runtime: docker
+    dockerfilePath: ./ai/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: PATHGRAPH_AI_ENVIRONMENT
+        value: production
+      - key: PATHGRAPH_AI_LOG_LEVEL
+        value: INFO

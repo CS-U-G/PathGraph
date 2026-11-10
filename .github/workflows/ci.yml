@@ -1,0 +1,92 @@
+name: PathGraph AI verification
+
+on:
+  pull_request:
+    paths:
+      - "ai/**"
+      - ".github/workflows/ci.yml"
+  push:
+    paths:
+      - "ai/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pathgraph-ai-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-tests:
+    name: Python, HTTP, and Gradio tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            ai/requirements.txt
+            ai/lab/requirements.txt
+      - name: Install pinned service and lab dependencies
+        run: >-
+          python -m pip install
+          -c ai/requirements.txt
+          -e "./ai[serve,dev]"
+          -r ai/lab/requirements.txt
+      - name: Build the real ESCO dataset
+        working-directory: ai
+        run: python scripts/build_dataset.py
+      - name: Unit and graph tests
+        working-directory: ai
+        run: python -m pytest tests/unit tests/graph -q
+      - name: Integration and FastAPI endpoint tests
+        working-directory: ai
+        run: python -m pytest tests/integration -q
+      - name: Gradio workbench tests
+        working-directory: ai
+        run: python -m pytest lab/tests -q
+      - name: Real localhost API and Gradio smoke tests
+        working-directory: ai
+        run: python scripts/smoke_services.py
+
+  docker-smoke:
+    name: Docker build and container HTTP smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production image
+        run: docker build --pull -f ai/Dockerfile -t pathgraph-ai:ci .
+      - name: Start container and verify health and recommendation routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          container_id=$(docker run -d --rm -p 127.0.0.1:10000:10000 -e PORT=10000 pathgraph-ai:ci)
+          cleanup() { docker stop "$container_id" >/dev/null 2>&1 || true; }
+          trap cleanup EXIT
+          ready=0
+          for attempt in $(seq 1 90); do
+            if curl --fail --silent http://127.0.0.1:10000/health >/tmp/pathgraph-health.json; then
+              ready=1
+              break
+            fi
+            if [ "$(docker inspect -f '{{.State.Running}}' "$container_id")" != "true" ]; then
+              docker logs "$container_id"
+              exit 1
+            fi
+            sleep 1
+          done
+          if [ "$ready" != 1 ]; then
+            docker logs "$container_id"
+            exit 1
+          fi
+          curl --fail --silent --show-error \
+            -H 'Content-Type: application/json' \
+            -d '{"learner":{"skills":[],"target":{"occupation_id":"http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1"}}}' \
+            http://127.0.0.1:10000/v1/recommendations >/tmp/pathgraph-recommendation.json
+          python -c "import json; h=json.load(open('/tmp/pathgraph-health.json')); r=json.load(open('/tmp/pathgraph-recommendation.json')); assert h['status']=='healthy'; assert r['learning_path']; print('Container health and recommendation checks passed')"

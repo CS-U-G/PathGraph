@@ -1,0 +1,982 @@
+{
+  "python": "3.13.7",
+  "platform": "Windows",
+  "warm_rounds": 5,
+  "fixture_sha256": {
+    "matching.json": "6959dd680634d2b2de2621ed4cbc113662092bb99a0a70fd9186842826a78111",
+    "extraction.json": "cd06d2b1d750afc99866144ee937fccd072aff226a611c1f175c353c4de1dc23"
+  },
+  "results": {
+    "local_baseline": {
+      "skill_count": 13939,
+      "matching": {
+        "cases": 32,
+        "true_positive": 17,
+        "false_positive": 4,
+        "false_negative": 7,
+        "micro_precision": 0.8095238095238095,
+        "micro_recall": 0.7083333333333334,
+        "micro_f1": 0.7555555555555556,
+        "precision_at_1_all_queries": 0.53125,
+        "recall_at_1_positive_queries": 0.7083333333333334,
+        "mrr_positive_queries": 0.7083333333333334,
+        "false_accepts_on_empty": 3,
+        "empty_ground_truth_cases": 8,
+        "deterministic_over_repetitions": true,
+        "p50_ms": 0.0093,
+        "p95_ms": 101.5694,
+        "serial_predictions_per_second": 32.402209927923714,
+        "peak_incremental_python_bytes": 2266,
+        "cases_detail": [
+          {
+            "id": "exact-python",
+            "expected": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+            ]
+          },
+          {
+            "id": "exact-java",
+            "expected": [
+              "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+            ]
+          },
+          {
+            "id": "exact-js",
+            "expected": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+            ]
+          },
+          {
+            "id": "exact-cpp",
+            "expected": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+            ]
+          },
+          {
+            "id": "exact-cs",
+            "expected": [
+              "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+            ]
+          },
+          {
+            "id": "exact-kali",
+            "expected": [
+              "http://data.europa.eu/esco/skill/625b57ee-29d4-425b-bf99-9fd54dd021fe"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/625b57ee-29d4-425b-bf99-9fd54dd021fe"
+            ]
+          },
+          {
+            "id": "exact-postgres",
+            "expected": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ]
+          },
+          {
+            "id": "exact-sql",
+            "expected": [
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ]
+          },
+          {
+            "id": "exact-css",
+            "expected": [
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ]
+          },
+          {
+            "id": "alias-python",
+            "expected": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+            ]
+          },
+          {
+            "id": "alias-java",
+            "expected": [
+              "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+            ]
+          },
+          {
+            "id": "alias-cs",
+            "expected": [
+              "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+            ]
+          },
+          {
+            "id": "alias-postgres",
+            "expected": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ]
+          },
+          {
+            "id": "alias-css",
+            "expected": [
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ],
+            "returned": []
+          },
+          {
+            "id": "alias-js",
+            "expected": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+            ]
+          },
+          {
+            "id": "alias-ml",
+            "expected": [
+              "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+            ]
+          },
+          {
+            "id": "case-sql",
+            "expected": [
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ]
+          },
+          {
+            "id": "unicode-cpp",
+            "expected": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+            ]
+          },
+          {
+            "id": "typo-postgres",
+            "expected": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ]
+          },
+          {
+            "id": "phrase-css",
+            "expected": [
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ],
+            "returned": []
+          },
+          {
+            "id": "phrase-python",
+            "expected": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+            ],
+            "returned": []
+          },
+          {
+            "id": "phrase-sql",
+            "expected": [
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ],
+            "returned": []
+          },
+          {
+            "id": "phrase-ml",
+            "expected": [
+              "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+            ],
+            "returned": []
+          },
+          {
+            "id": "phrase-tests",
+            "expected": [
+              "http://data.europa.eu/esco/skill/6a322874-e32f-4cd8-9683-badce67a7f73"
+            ],
+            "returned": []
+          },
+          {
+            "id": "no-c",
+            "expected": [],
+            "returned": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+            ]
+          },
+          {
+            "id": "no-dotnet",
+            "expected": [],
+            "returned": [
+              "http://data.europa.eu/esco/skill/13bdd41a-2a18-441f-96db-41252c519413"
+            ]
+          },
+          {
+            "id": "no-py",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-collision",
+            "expected": [],
+            "returned": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+            ]
+          },
+          {
+            "id": "no-skill",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-personal",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-docker",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-k8s",
+            "expected": [],
+            "returned": []
+          }
+        ]
+      },
+      "resource_route_present": false,
+      "extraction": {
+        "status": "unimplemented in baseline",
+        "cases": 14,
+        "ground_truth_mentions": 21
+      },
+      "resolver_source_sha256": "75e0d12fd0f003f582b9a11a242352e3f5d029243b5e95b93cee69b7e3b55ecf"
+    },
+    "upgraded": {
+      "skill_count": 13939,
+      "matching": {
+        "cases": 32,
+        "true_positive": 19,
+        "false_positive": 0,
+        "false_negative": 5,
+        "micro_precision": 1.0,
+        "micro_recall": 0.7916666666666666,
+        "micro_f1": 0.8837209302325582,
+        "precision_at_1_all_queries": 0.59375,
+        "recall_at_1_positive_queries": 0.7916666666666666,
+        "mrr_positive_queries": 0.7916666666666666,
+        "false_accepts_on_empty": 0,
+        "empty_ground_truth_cases": 8,
+        "deterministic_over_repetitions": true,
+        "p50_ms": 0.0072499999999999995,
+        "p95_ms": 14.0739,
+        "serial_predictions_per_second": 253.8273999063377,
+        "peak_incremental_python_bytes": 1906,
+        "cases_detail": [
+          {
+            "id": "exact-python",
+            "expected": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+            ]
+          },
+          {
+            "id": "exact-java",
+            "expected": [
+              "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+            ]
+          },
+          {
+            "id": "exact-js",
+            "expected": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+            ]
+          },
+          {
+            "id": "exact-cpp",
+            "expected": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+            ]
+          },
+          {
+            "id": "exact-cs",
+            "expected": [
+              "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+            ]
+          },
+          {
+            "id": "exact-kali",
+            "expected": [
+              "http://data.europa.eu/esco/skill/625b57ee-29d4-425b-bf99-9fd54dd021fe"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/625b57ee-29d4-425b-bf99-9fd54dd021fe"
+            ]
+          },
+          {
+            "id": "exact-postgres",
+            "expected": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ]
+          },
+          {
+            "id": "exact-sql",
+            "expected": [
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ]
+          },
+          {
+            "id": "exact-css",
+            "expected": [
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ]
+          },
+          {
+            "id": "alias-python",
+            "expected": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+            ]
+          },
+          {
+            "id": "alias-java",
+            "expected": [
+              "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+            ]
+          },
+          {
+            "id": "alias-cs",
+            "expected": [
+              "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+            ]
+          },
+          {
+            "id": "alias-postgres",
+            "expected": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ]
+          },
+          {
+            "id": "alias-css",
+            "expected": [
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ]
+          },
+          {
+            "id": "alias-js",
+            "expected": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+            ]
+          },
+          {
+            "id": "alias-ml",
+            "expected": [
+              "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+            ]
+          },
+          {
+            "id": "case-sql",
+            "expected": [
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ]
+          },
+          {
+            "id": "unicode-cpp",
+            "expected": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+            ]
+          },
+          {
+            "id": "typo-postgres",
+            "expected": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ]
+          },
+          {
+            "id": "phrase-css",
+            "expected": [
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ],
+            "returned": []
+          },
+          {
+            "id": "phrase-python",
+            "expected": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+            ],
+            "returned": []
+          },
+          {
+            "id": "phrase-sql",
+            "expected": [
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ],
+            "returned": []
+          },
+          {
+            "id": "phrase-ml",
+            "expected": [
+              "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+            ],
+            "returned": []
+          },
+          {
+            "id": "phrase-tests",
+            "expected": [
+              "http://data.europa.eu/esco/skill/6a322874-e32f-4cd8-9683-badce67a7f73"
+            ],
+            "returned": []
+          },
+          {
+            "id": "no-c",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-dotnet",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-py",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-collision",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-skill",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-personal",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-docker",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-k8s",
+            "expected": [],
+            "returned": []
+          }
+        ]
+      },
+      "resource_route_present": true,
+      "extraction": {
+        "cases": 14,
+        "true_positive": 21,
+        "false_positive": 0,
+        "false_negative": 0,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "micro_f1": 1.0,
+        "precision_at_1_all_queries": 0.7142857142857143,
+        "recall_at_1_positive_queries": 1,
+        "mrr_positive_queries": 1.0,
+        "false_accepts_on_empty": 0,
+        "empty_ground_truth_cases": 4,
+        "deterministic_over_repetitions": true,
+        "p50_ms": 0.09435,
+        "p95_ms": 0.175,
+        "serial_predictions_per_second": 9703.623610302477,
+        "peak_incremental_python_bytes": 4074,
+        "cases_detail": [
+          {
+            "id": "skill-list",
+            "expected": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ]
+          },
+          {
+            "id": "symbols",
+            "expected": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+              "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a",
+              "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+              "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a",
+              "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+            ]
+          },
+          {
+            "id": "mixed-typography",
+            "expected": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ]
+          },
+          {
+            "id": "web-stack",
+            "expected": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ]
+          },
+          {
+            "id": "duplicate",
+            "expected": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ]
+          },
+          {
+            "id": "experience",
+            "expected": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ]
+          },
+          {
+            "id": "security",
+            "expected": [
+              "http://data.europa.eu/esco/skill/625b57ee-29d4-425b-bf99-9fd54dd021fe"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/625b57ee-29d4-425b-bf99-9fd54dd021fe"
+            ]
+          },
+          {
+            "id": "ml-alias",
+            "expected": [
+              "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+            ]
+          },
+          {
+            "id": "negated",
+            "expected": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ]
+          },
+          {
+            "id": "no-c",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "not-a-skill",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "generic-java",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "email",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "substring",
+            "expected": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+              "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+              "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+            ]
+          }
+        ]
+      },
+      "matching_exact_only": {
+        "cases": 32,
+        "true_positive": 18,
+        "false_positive": 0,
+        "false_negative": 6,
+        "micro_precision": 1.0,
+        "micro_recall": 0.75,
+        "micro_f1": 0.8571428571428571,
+        "precision_at_1_all_queries": 0.5625,
+        "recall_at_1_positive_queries": 0.75,
+        "mrr_positive_queries": 0.75,
+        "false_accepts_on_empty": 0,
+        "empty_ground_truth_cases": 8,
+        "deterministic_over_repetitions": true,
+        "p50_ms": 0.00975,
+        "p95_ms": 0.0158,
+        "serial_predictions_per_second": 92453.4843406911,
+        "peak_incremental_python_bytes": 2098,
+        "cases_detail": [
+          {
+            "id": "exact-python",
+            "expected": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+            ]
+          },
+          {
+            "id": "exact-java",
+            "expected": [
+              "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+            ]
+          },
+          {
+            "id": "exact-js",
+            "expected": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+            ]
+          },
+          {
+            "id": "exact-cpp",
+            "expected": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+            ]
+          },
+          {
+            "id": "exact-cs",
+            "expected": [
+              "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+            ]
+          },
+          {
+            "id": "exact-kali",
+            "expected": [
+              "http://data.europa.eu/esco/skill/625b57ee-29d4-425b-bf99-9fd54dd021fe"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/625b57ee-29d4-425b-bf99-9fd54dd021fe"
+            ]
+          },
+          {
+            "id": "exact-postgres",
+            "expected": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ]
+          },
+          {
+            "id": "exact-sql",
+            "expected": [
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ]
+          },
+          {
+            "id": "exact-css",
+            "expected": [
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ]
+          },
+          {
+            "id": "alias-python",
+            "expected": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+            ]
+          },
+          {
+            "id": "alias-java",
+            "expected": [
+              "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+            ]
+          },
+          {
+            "id": "alias-cs",
+            "expected": [
+              "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+            ]
+          },
+          {
+            "id": "alias-postgres",
+            "expected": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ]
+          },
+          {
+            "id": "alias-css",
+            "expected": [
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ]
+          },
+          {
+            "id": "alias-js",
+            "expected": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+            ]
+          },
+          {
+            "id": "alias-ml",
+            "expected": [
+              "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+            ]
+          },
+          {
+            "id": "case-sql",
+            "expected": [
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ]
+          },
+          {
+            "id": "unicode-cpp",
+            "expected": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+            ],
+            "returned": [
+              "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+            ]
+          },
+          {
+            "id": "typo-postgres",
+            "expected": [
+              "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+            ],
+            "returned": []
+          },
+          {
+            "id": "phrase-css",
+            "expected": [
+              "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+            ],
+            "returned": []
+          },
+          {
+            "id": "phrase-python",
+            "expected": [
+              "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+            ],
+            "returned": []
+          },
+          {
+            "id": "phrase-sql",
+            "expected": [
+              "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+            ],
+            "returned": []
+          },
+          {
+            "id": "phrase-ml",
+            "expected": [
+              "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+            ],
+            "returned": []
+          },
+          {
+            "id": "phrase-tests",
+            "expected": [
+              "http://data.europa.eu/esco/skill/6a322874-e32f-4cd8-9683-badce67a7f73"
+            ],
+            "returned": []
+          },
+          {
+            "id": "no-c",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-dotnet",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-py",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-collision",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-skill",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-personal",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-docker",
+            "expected": [],
+            "returned": []
+          },
+          {
+            "id": "no-k8s",
+            "expected": [],
+            "returned": []
+          }
+        ]
+      },
+      "resolver_source_sha256": "178765d770249d39acacef552651dae39c29c4f4dd58ee79853647639cd25c58"
+    }
+  }
+}

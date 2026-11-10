@@ -1,0 +1,84 @@
+"""Regressions for extracting explicit canonical skills from unstructured text."""
+
+import pytest
+
+from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
+from pathgraph_ai.adapters.skill_extractor import SkillExtractor
+
+
+@pytest.fixture
+def extractor():
+    return SkillExtractor(
+        LexicalResolver(
+            {
+                "python": {"preferredLabel": "Python (computer programming)", "altLabels": ["Python"]},
+                "java": {"preferredLabel": "Java (computer programming)", "altLabels": "Java"},
+                "js": {"preferredLabel": "JavaScript"},
+                "cpp": {"preferredLabel": "C++"},
+                "csharp": {"preferredLabel": "C#", "altLabels": ["C Sharp"]},
+                "sql": {"preferredLabel": "SQL"},
+                "git": {"preferredLabel": "tools for software configuration management", "altLabels": "Git"},
+                "r": {"preferredLabel": "R"},
+                "ux": {"preferredLabel": "user experience"},
+                "search": {"preferredLabel": "search engine optimisation", "altLabels": "SEO"},
+                "programming": {"preferredLabel": "computer programming"},
+                "dialing": {"preferredLabel": "direct inward dialing", "altLabels": "DID"},
+                "one": {"preferredLabel": "mobile video", "altLabels": "media design"},
+                "two": {"preferredLabel": "digital media", "altLabels": "media design"},
+            }
+        )
+    )
+
+
+def test_extracts_explicit_distinct_mentions_in_order(extractor) -> None:
+    text = "Skills: Python, C++, C#, JavaScript, SQL, C Sharp, Git\n\nI improved user experience and SEO."
+    results = extractor.extract(text)
+    assert [result.skill_uri for result in results] == ["python", "cpp", "csharp", "js", "sql", "git", "ux", "search"]
+    assert all(result.confidence > 0 for result in results)
+
+
+def test_extracts_short_language_in_skills_list(extractor) -> None:
+    assert [result.skill_uri for result in extractor.extract("Programming languages: R, SQL")] == ["r", "sql"]
+
+
+def test_handles_inline_heading_and_geographic_name(extractor) -> None:
+    text = "Consulted in Java (Indonesia). Skills: R and SQL."
+    assert [result.skill_uri for result in extractor.extract(text)] == ["r", "sql"]
+
+
+def test_rejects_unsupported_tokens_and_unrelated_contexts(extractor) -> None:
+    text = "Met R. Smith and Pythons at JavaScripted. Contact Java@example.com or https://example.org/python."
+    assert extractor.extract(text) == []
+
+
+def test_rejects_ambiguous_negated_and_aspirational_mentions(extractor) -> None:
+    text = "No experience with Java or Python, but I use SQL. I want to learn C++. Media design."
+    assert [result.skill_uri for result in extractor.extract(text)] == ["sql"]
+
+
+def test_handles_parenthesized_catalog_names_and_local_negation(extractor) -> None:
+    text = "Skills: Python (computer programming), SQL (no production experience), C#."
+    assert [result.skill_uri for result in extractor.extract(text)] == ["python", "csharp"]
+
+
+def test_distinguishes_negative_claims_from_affirmative_prose(extractor) -> None:
+    text = "I don't know Python. I have never coded in C++. I did fine and have no trouble using SQL."
+    assert [result.skill_uri for result in extractor.extract(text)] == ["sql"]
+
+
+def test_skills_heading_does_not_turn_an_initial_into_a_language(extractor) -> None:
+    text = "Skills: SQL. I met R. Smith."
+    assert [result.skill_uri for result in extractor.extract(text)] == ["sql"]
+
+
+def test_does_not_assemble_phrases_across_boundaries(extractor) -> None:
+    assert extractor.extract("I interviewed a user.\nExperience in marketing.") == []
+
+
+@pytest.mark.parametrize(
+    "text", ["", "   ", "Python\x00", "x" * 100_001],
+    ids=["empty", "blank", "null-byte", "oversize"],
+)
+def test_rejects_empty_malformed_and_oversize_input(extractor, text: str) -> None:
+    with pytest.raises(ValueError):
+        extractor.extract(text)

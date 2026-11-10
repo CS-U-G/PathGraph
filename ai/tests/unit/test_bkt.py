@@ -66,6 +66,21 @@ def test_bkt_from_calibrated_file():
 
 
 @pytest.mark.unit
+def test_bkt_from_calibrated_file_fails_if_artifact_is_missing(tmp_path):
+    missing = tmp_path / "missing-calibration.json"
+    with pytest.raises(FileNotFoundError, match="BKT calibration artifact not found"):
+        BKTModel.from_calibrated_file(missing)
+
+
+@pytest.mark.unit
+def test_bkt_from_calibrated_file_rejects_incomplete_artifact(tmp_path):
+    incomplete = tmp_path / "incomplete-calibration.json"
+    incomplete.write_text('{"p_l0": 0.2462}', encoding="utf-8")
+    with pytest.raises(ValueError, match="missing parameters"):
+        BKTModel.from_calibrated_file(incomplete)
+
+
+@pytest.mark.unit
 def test_bkt_proficiency_updater_integration():
     updater = BKTProficiencyUpdater(p_transit=0.15, p_guess=0.20, p_slip=0.10)
     current = {"skill-1": 0.10}

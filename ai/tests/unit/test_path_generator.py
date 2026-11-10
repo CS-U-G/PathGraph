@@ -4,7 +4,7 @@ Verifies:
 1. Kahn's topological sort over verified Prerequisite DAGs.
 2. Essential vs. optional requirement prioritization during tie-breaking.
 3. Deterministic alphabetical label sorting when in-degree and essentiality tie.
-4. Cycle detection, cycle flagging, and preservation of cycle nodes.
+4. Cycle detection, cycle flagging, and omission of blocked nodes.
 5. Handling of external/already-possessed prerequisites.
 6. Edge cases: empty missing skills, single skill, independent skills.
 7. Integration contract with SkillGapReport and evaluation metrics.
@@ -137,9 +137,9 @@ class TestTopologicalSequencing:
 
 
 class TestCycleHandling:
-    """Verifies that cyclic prerequisite graphs are flagged and do not drop skills."""
+    """Verifies that cyclic prerequisite graphs only emit schedulable steps."""
 
-    def test_cyclic_prerequisites_flagged_and_preserved(self):
+    def test_cyclic_prerequisites_flagged_and_omitted(self):
         dag = PrerequisiteGraph()
         dag.add_prerequisite("uri:cycle_a", "uri:cycle_b")
         dag.add_prerequisite("uri:cycle_b", "uri:cycle_a")
@@ -154,12 +154,10 @@ class TestCycleHandling:
         path = generator.generate_path("occ:test", "Target", missing)
 
         assert path.has_prerequisite_cycles is True
-        assert path.total_steps == 3
+        assert path.total_steps == 1
         uris = [s.skill_uri for s in path.steps]
         assert "uri:independent" in uris
-        assert "uri:cycle_a" in uris
-        assert "uri:cycle_b" in uris
-        assert uris[0] == "uri:independent"
+        assert uris == ["uri:independent"]
 
 
 # -----------------------------------------------------------------------------

@@ -22,7 +22,6 @@ from typing import TYPE_CHECKING
 
 from pathgraph_ai.domain.knowledge_state import MasteryEstimator
 from pathgraph_ai.domain.learner import SkillMasteryState
-from pathgraph_ai.settings import settings
 
 
 @dataclass(frozen=True)
@@ -60,19 +59,24 @@ class BKTModel:
 
     @classmethod
     def from_calibrated_file(cls, path: str | Path | None = None) -> BKTModel:
-        """Instantiate BKTModel initialized with empirically calibrated parameters."""
-        file_path = Path(path) if path else (settings.processed_data_dir / "calibrated_bkt_params.json")
-        if file_path.exists():
-            with open(file_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            params = BKTParameters(
-                p_l0=float(data.get("p_l0", 0.10)),
-                p_t=float(data.get("p_t", 0.15)),
-                p_g=float(data.get("p_g", 0.20)),
-                p_s=float(data.get("p_s", 0.10)),
-            )
-            return cls(params=params)
-        return cls()
+        """Load calibrated parameters, failing clearly when the artifact is unavailable."""
+        # Keep the calibration artifact with the Python package so source and
+        # wheel installs behave identically. An explicit path always wins.
+        file_path = (
+            Path(path)
+            if path is not None
+            else Path(__file__).resolve().parents[1] / "data" / "calibrated_bkt_params.json"
+        )
+        if not file_path.is_file():
+            raise FileNotFoundError(f"BKT calibration artifact not found: {file_path}")
+        with file_path.open("r", encoding="utf-8") as f:
+            data = json.load(f)
+        required = {"p_l0", "p_t", "p_g", "p_s"}
+        missing = required.difference(data)
+        if missing:
+            raise ValueError(f"BKT calibration artifact {file_path} is missing parameters: {sorted(missing)}")
+        params = BKTParameters(**{key: float(data[key]) for key in required})
+        return cls(params=params)
 
     def get_params_for_skill(self, skill_id: str, category: str | None = None) -> BKTParameters:
         """Hierarchical parameter resolution: skill -> category -> global default."""

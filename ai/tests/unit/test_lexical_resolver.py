@@ -61,3 +61,47 @@ class TestLexicalResolver:
         assert res.status == "UNRESOLVED"
         assert res.skill_uri is None
         assert res.confidence == 0.0
+
+    @pytest.mark.parametrize("query", ["C#", "C Sharp", "Ｃ＃"])
+    def test_csharp_keeps_its_own_identity(self, resolver: LexicalResolver, query: str) -> None:
+        assert resolver.resolve(query).preferred_label == "C#"
+
+    def test_symbol_and_broad_alias_do_not_certify_other_languages(self, resolver: LexicalResolver) -> None:
+        assert resolver.resolve("C").skill_uri is None
+        assert resolver.resolve(".NET").skill_uri is None
+        assert resolver.resolve("C++").preferred_label == "C++"
+        assert resolver.resolve("VB.NET").preferred_label == "Visual Basic"
+
+    def test_css_full_name_resolves_to_specific_language(self, resolver: LexicalResolver) -> None:
+        assert resolver.resolve("Cascading Style Sheets").preferred_label == "CSS"
+
+    def test_accents_and_punctuation_normalization(self) -> None:
+        assert normalize_text("  RÉSUMÉ writing — C#, C++, .NET and Node.js.  ") == (
+            "resume writing c# c++ .net and node.js"
+        )
+
+    def test_competing_preferred_labels_are_ambiguous(self) -> None:
+        skills = {"b": {"preferredLabel": "résumé writing"}, "a": {"preferredLabel": "resume writing"}}
+        result = LexicalResolver(skills).resolve("Resume Writing")
+        assert result.status == "AMBIGUOUS"
+        assert result.skill_uri is None
+        assert [c[0] for c in result.candidates] == ["a", "b"]
+
+    def test_fuzzy_ambiguity_is_ranked_by_distinct_concepts(self) -> None:
+        skills = {
+            "network": {"preferredLabel": "network analysis", "altLabels": ["network analysix"]},
+            "other": {"preferredLabel": "network analysiz"},
+        }
+        result = LexicalResolver(skills).resolve("network analysi")
+        assert result.status == "AMBIGUOUS"
+        assert result.skill_uri is None
+        assert [c[0] for c in result.candidates] == ["network", "other"]
+
+    def test_fuzzy_ambiguity_with_a_single_shared_term(self) -> None:
+        skills = {
+            "a": {"preferredLabel": "network engineering", "altLabels": "network analysis"},
+            "b": {"preferredLabel": "statistical modelling", "altLabels": "network analysis"},
+        }
+        result = LexicalResolver(skills).resolve("network analysi")
+        assert result.status == "AMBIGUOUS"
+        assert [c[0] for c in result.candidates] == ["a", "b"]

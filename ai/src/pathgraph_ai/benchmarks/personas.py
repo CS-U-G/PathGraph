@@ -54,12 +54,12 @@ PERSONA_FRONTEND_TO_FULLSTACK = BenchmarkPersona(
         "http://data.europa.eu/esco/skill/72a74f69-5cf1-43c5-99b9-62a444578919",  # engineering processes
         "http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c",  # web services
         "http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1",  # debug software
-        "http://data.europa.eu/esco/skill/286f8742-16a7-47b8-8097-f584e03b4194",  # use software design patterns
+        "http://data.europa.eu/esco/skill/2b7a79e5-84d8-4880-be66-3d9bb05bea17",  # use software design patterns
     ],
     expected_optional_skills=[
         "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389",  # Java
-        "http://data.europa.eu/esco/skill/8fca240e-fb91-443e-a14a-1df812ca447b",  # Apache Maven
-        "http://data.europa.eu/esco/skill/44f80879-1ea2-47e0-94f3-b3c990b7a66b",  # Python
+        "http://data.europa.eu/esco/skill/0d168770-4d9c-4096-b048-a6577818d306",  # Apache Maven
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",  # Python
     ],
     expert_relevant_target_skills=[
         "http://data.europa.eu/esco/skill/209a5498-3449-4689-8ed9-bd08cab4fd78",
@@ -68,15 +68,15 @@ PERSONA_FRONTEND_TO_FULLSTACK = BenchmarkPersona(
         "http://data.europa.eu/esco/skill/72a74f69-5cf1-43c5-99b9-62a444578919",
         "http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c",
         "http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1",
-        "http://data.europa.eu/esco/skill/286f8742-16a7-47b8-8097-f584e03b4194",
+        "http://data.europa.eu/esco/skill/2b7a79e5-84d8-4880-be66-3d9bb05bea17",
         "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389",
-        "http://data.europa.eu/esco/skill/8fca240e-fb91-443e-a14a-1df812ca447b",
-        "http://data.europa.eu/esco/skill/44f80879-1ea2-47e0-94f3-b3c990b7a66b",
+        "http://data.europa.eu/esco/skill/0d168770-4d9c-4096-b048-a6577818d306",
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
     ],
     known_irrelevant_skills=[
         "http://data.europa.eu/esco/skill/00dd3271-077f-4a12-a958-e297fdd724ce",  # operate agricultural machinery
-        "http://data.europa.eu/esco/skill/c4e7ec9e-f0b4-4b55-a0bc-4342207b539c",  # nursing care
-        "http://data.europa.eu/esco/skill/50346fb6-cb65-4f7f-856f-2396e95c1064",  # livestock reproduction techniques
+        "http://data.europa.eu/esco/skill/0bb3792c-0a17-4e48-a8b3-5603bb12a660",  # provide nursing care in community settings
+        "http://data.europa.eu/esco/skill/08dede9c-570a-462a-931a-481aef87fd6d",  # livestock reproduction
     ],
     explicit_prerequisites=[
         (
@@ -136,9 +136,9 @@ PERSONA_MANUAL_QA_TO_SDET = BenchmarkPersona(
         "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
     ],
     known_irrelevant_skills=[
-        "http://data.europa.eu/esco/skill/8b211116-43b9-445a-939e-d52f97463f2d",  # bricklaying
-        "http://data.europa.eu/esco/skill/092cfbe1-0e1f-4966-9e12-424a66a12b4e",  # veterinary surgery
-        "http://data.europa.eu/esco/skill/20268593-6b32-4416-8367-759084c7ef3b",  # pastry baking
+        "http://data.europa.eu/esco/skill/04e08696-b62e-446c-9b53-3b48f9af0904",  # slaughter animals
+        "http://data.europa.eu/esco/skill/04e762ae-18a9-457f-9b2e-280cdddae1f0",  # take advantage of learning opportunities in veterinary science
+        "http://data.europa.eu/esco/skill/15d5041a-4ff3-4527-ba5c-2445a4fd044a",  # cook pastry products
     ],
     explicit_prerequisites=[
         (
@@ -189,7 +189,7 @@ PERSONA_DATA_ANALYST_TO_ML = BenchmarkPersona(
     ],
     expected_optional_skills=[
         "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",  # machine learning
-        "http://data.europa.eu/esco/skill/44f80879-1ea2-47e0-94f3-b3c990b7a66b",  # Python
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",  # Python
     ],
     expert_relevant_target_skills=[
         "http://data.europa.eu/esco/skill/0760bfac-9a03-427a-ad84-ccd33a2f2ae8",
@@ -198,9 +198,9 @@ PERSONA_DATA_ANALYST_TO_ML = BenchmarkPersona(
         "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
     ],
     known_irrelevant_skills=[
-        "http://data.europa.eu/esco/skill/2ba203dc-5645-420a-8bf8-028448ec6d5a",  # culinary menu planning
-        "http://data.europa.eu/esco/skill/372551ec-0520-410a-b286-9a295c5553e1",  # dental hygiene
-        "http://data.europa.eu/esco/skill/5176a9ff-521b-4395-950c-0728c773950b",  # automotive welding
+        "http://data.europa.eu/esco/skill/0551beb0-2e59-4e43-8883-d4a06400940f",  # prepare livestock for artificial insemination
+        "http://data.europa.eu/esco/skill/2f1168be-b456-4d47-ba56-f122d0b79085",  # decorate pastry for special events
+        "http://data.europa.eu/esco/skill/08b4e1c1-eddd-4495-94ea-510c310a5fe6",  # kosher slaughtering practices
     ],
     explicit_prerequisites=[
         (
@@ -250,9 +250,9 @@ PERSONA_SYSADMIN_TO_DEVOPS = BenchmarkPersona(
         "http://data.europa.eu/esco/skill/8efa6a7a-6556-4cb8-908d-59d3b5c58d2f",
     ],
     known_irrelevant_skills=[
-        "http://data.europa.eu/esco/skill/46128711-2e21-4f76-9c71-332e92c2122d",  # wildlife conservation
-        "http://data.europa.eu/esco/skill/fbb94315-7762-4217-91a5-829d665a3d02",  # heavy vehicle operation
-        "http://data.europa.eu/esco/skill/981a53b2-6564-42b7-a37a-973059695d73",  # commercial fishing techniques
+        "http://data.europa.eu/esco/skill/4ca83b9d-afa0-49f8-b7af-e4e6a42ad299",  # crop production principles
+        "http://data.europa.eu/esco/skill/63f73b81-8a9c-4331-a713-c9beb57dfbcf",  # prepare fishing equipment
+        "http://data.europa.eu/esco/skill/1154d74a-eaf1-4a86-bcaa-453dd4923d5c",  # operate fishing equipment machinery
     ],
     explicit_prerequisites=[
         (
@@ -304,9 +304,9 @@ PERSONA_HELPDESK_TO_SECURITY = BenchmarkPersona(
         "http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248",
     ],
     known_irrelevant_skills=[
-        "http://data.europa.eu/esco/skill/6c30f4a7-8979-450a-9d2c-806859546b2b",  # floral arrangement
-        "http://data.europa.eu/esco/skill/731057ec-0248-4395-9204-685b8827fa65",  # childhood education pedagogy
-        "http://data.europa.eu/esco/skill/81a2939b-7347-495b-b91c-3088b6348873",  # tractor maintenance
+        "http://data.europa.eu/esco/skill/07862bb1-835a-4f14-9245-17717dc550a8",  # technical equipment for crop production
+        "http://data.europa.eu/esco/skill/1048db56-0ef6-431a-a830-9686c07113f2",  # provide nursing care for hospitalised animals
+        "http://data.europa.eu/esco/skill/12da3e83-57a6-4011-8a4a-c72b47434f52",  # cope with challenging circumstances in the veterinary sector
     ],
     explicit_prerequisites=[
         (

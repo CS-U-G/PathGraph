@@ -15,10 +15,7 @@ try:
 except ImportError:
     np = None
 
-try:
-    from sentence_transformers import SentenceTransformer
-except ImportError:
-    SentenceTransformer = None
+SentenceTransformer: Any = None  # Imported only by load_model().
 
 
 def pure_cosine_similarity(vec_a: Sequence[float], vec_b: Sequence[float]) -> float:
@@ -171,8 +168,9 @@ class SkillEmbeddingModel:
     DEFAULT_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
     _validate_vector = staticmethod(_validate_vector)
 
-    def __init__(self, model_name: str | None = None) -> None:
+    def __init__(self, model_name: str | None = None, model_revision: str | None = None) -> None:
         self.model_name = model_name or self.DEFAULT_MODEL_NAME
+        self.model_revision = model_revision
         self._model = None
 
     @property
@@ -195,7 +193,10 @@ class SkillEmbeddingModel:
                 "sentence-transformers is not installed. "
                 "Install with 'pip install sentence-transformers'."
             )
-        self._model = SentenceTransformer(self.model_name)
+        if self.model_revision:
+            self._model = SentenceTransformer(self.model_name, revision=self.model_revision)
+        else:
+            self._model = SentenceTransformer(self.model_name)
 
     def encode(self, texts: str | list[str]) -> Any:
         """Encodes text or list of texts into dense embedding vectors.

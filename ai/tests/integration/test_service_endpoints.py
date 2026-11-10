@@ -151,12 +151,41 @@ class TestServiceEndpoints:
         assert data["esco_data_available"] is True
 
     def test_v1_skills_extract_endpoint(self, client: TestClient) -> None:
-        """POST /api/v1/skills/extract returns 501 Not Implemented in accordance with ESCO roadmap."""
+        """CV text returns canonical skill identifiers without duplicate hits."""
         payload = {
-            "text": "Expert in Python and SQL database queries.",
+            "text": "Technical skills: Python, SQL, Python",
         }
         resp = client.post("/api/v1/skills/extract", json=payload)
-        assert resp.status_code == 501
+        assert resp.status_code == 200
+        body = resp.json()
+        assert body["total_extracted"] == 2
+        assert [skill["uri"].split("/")[-1] for skill in body["extracted_skills"]] == [
+            "ccd0a1d9-afda-43d9-b901-96344886e14d",
+            "598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+        ]
+
+    @pytest.mark.parametrize(
+        "text", ["   \n", "Python\u0000SQL", "\ud800", "A" * 100_001, []],
+        ids=["blank", "null-byte", "surrogate", "over-limit", "non-text"],
+    )
+    def test_v1_skills_extract_rejects_invalid_text(self, client: TestClient, text: Any) -> None:
+        response = client.post(
+            "/api/v1/skills/extract",
+            content=json.dumps({"text": text}),
+            headers={"Content-Type": "application/json"},
+        )
+        assert response.status_code == 422
+        assert response.json()["code"] == "VALIDATION_ERROR"
+
+    @pytest.mark.parametrize("proficiency", [[], {}, True, "unknown"])
+    def test_recommendations_malformed_proficiency_is_validation_error(
+        self, client: TestClient, proficiency: Any
+    ) -> None:
+        payload = load_fixture("valid_request_full.json")
+        payload["learner"]["skills"][0]["proficiency"] = proficiency
+        response = client.post("/v1/recommendations", json=payload)
+        assert response.status_code == 422
+        assert response.json()["details"][0]["field"] == "learner.skills[0].proficiency"
 
     def test_v1_skill_gap_analysis_endpoint(self, client: TestClient) -> None:
         """POST /api/v1/skills/gap-analysis performs gap analysis for an occupation."""
@@ -187,4 +216,57 @@ class TestServiceEndpoints:
         data = resp.json()
         assert data["total_steps"] == 2
         assert len(data["steps"]) == 2
+
+    def test_v1_learning_path_rejects_unknown_skill(self, client: TestClient) -> None:
+        response = client.post("/api/v1/learning-path/generate", json={
+            "target_occupation_uri": "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+            "missing_skill_uris": ["unknown-skill"],
+        })
+        assert response.status_code == 422
+
+    def test_v1_learning_path_deduplicates_and_excludes_possessed(self, client: TestClient) -> None:
+        java = "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389"
+        sql = "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+        response = client.post("/api/v1/learning-path/generate", json={
+            "target_occupation_uri": "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+            "missing_skill_uris": [java, java, sql],
+            "user_skill_uris": [sql],
+        })
+        assert response.status_code == 200
+        assert [step["skill_uri"] for step in response.json()["steps"]] == [java]
+
+    def test_v1_resources_return_exact_catalog_entries_in_path_order(self, client: TestClient) -> None:
+        sql = "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+        python = "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+        uncovered = "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+        response = client.post("/api/v1/resources/recommendations", json={
+            "skill_uris": [sql, uncovered, python, sql],
+        })
+        assert response.status_code == 200
+        body = response.json()
+        assert [item["skill_uri"] for item in body["resources"]] == [sql, python]
+        assert all(item["url"].startswith("https://") for item in body["resources"])
+        assert body["uncovered_skill_uris"] == [uncovered]
+
+    def test_confirmed_cv_skill_flows_into_gap_and_recommendation(self, client: TestClient) -> None:
+        occupation = "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1"
+        extracted = client.post("/api/v1/skills/extract", json={"text": "Skills: computer programming"})
+        assert extracted.status_code == 200
+        skill, = extracted.json()["extracted_skills"]
+        uri = skill["uri"]
+        gaps = client.post("/api/v1/skills/gap-analysis", json={
+            "target_occupation_uri": occupation,
+            "user_skill_uris": [uri],
+        })
+        assert gaps.status_code == 200
+        assert [match["skill_uri"] for match in gaps.json()["matched_essential_skills"]] == [uri]
+
+        plan = client.post("/v1/recommendations", json={
+            "learner": {
+                "target": {"occupation_id": occupation},
+                "skills": [{"skill_id": uri, "label": skill["label"], "proficiency": 0.9}],
+            },
+        })
+        assert plan.status_code == 200
+        assert uri not in {step["skill_id"] for step in plan.json()["learning_path"]}
 
