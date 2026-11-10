@@ -16,9 +16,9 @@ Design and Modeling Assumptions:
 
 from __future__ import annotations
 
-from collections import defaultdict, deque
+from collections import defaultdict
 from dataclasses import dataclass, field
-from typing import Any
+from heapq import heapify, heappop, heappush
 
 
 @dataclass
@@ -101,32 +101,25 @@ class LearningPathGenerator:
                     subgraph_adj[prereq].append(uri)
                     in_degree[uri] += 1
 
-        # Kahn's algorithm for topological sorting, prioritizing essential skills
-        queue = deque(
-            sorted(
-                [u for u in all_uris if in_degree[u] == 0],
-                key=lambda u: (
-                    0 if skill_map[u].get("relationType") == "essential" else 1,
-                    skill_map[u].get("skillLabel", ""),
-                ),
-            )
-        )
+        def priority(uri: str) -> tuple[bool, str, str]:
+            skill = skill_map[uri]
+            return (skill.get("relationType") != "essential", skill.get("skillLabel", ""), uri)
 
+        # Choose the highest-priority skill from all nodes that are currently ready.
+        queue = [priority(u) for u in all_uris if in_degree[u] == 0]
+        heapify(queue)
         ordered_uris: list[str] = []
         while queue:
-            curr = queue.popleft()
+            _, _, curr = heappop(queue)
             ordered_uris.append(curr)
 
             for neighbor in subgraph_adj[curr]:
                 in_degree[neighbor] -= 1
                 if in_degree[neighbor] == 0:
-                    queue.append(neighbor)
+                    heappush(queue, priority(neighbor))
 
-        # Check for cycles
-        if len(ordered_uris) < len(all_uris):
-            path.has_prerequisite_cycles = True
-            remaining = [u for u in all_uris if u not in ordered_uris]
-            ordered_uris.extend(remaining)
+        # Leave nodes in or dependent on a cycle out of the usable path.
+        path.has_prerequisite_cycles = len(ordered_uris) < len(all_uris)
 
         # Assemble learning steps
         for step_idx, uri in enumerate(ordered_uris, start=1):
@@ -136,7 +129,7 @@ class LearningPathGenerator:
                 skill_uri=uri,
                 skill_label=s_info.get("skillLabel", ""),
                 relation_type=s_info.get("relationType", "optional"),
-                prerequisites=list(self.prereq_graph.get_prerequisites(uri).intersection(all_uris)),
+                prerequisites=sorted(self.prereq_graph.get_prerequisites(uri).intersection(all_uris)),
             )
             path.steps.append(step)
 

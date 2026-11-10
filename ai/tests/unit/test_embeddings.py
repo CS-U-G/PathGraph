@@ -219,6 +219,13 @@ class TestSkillEmbeddingModelInitialization:
             assert model._model is mock_st_instance
             mock_st_class.assert_called_once_with("custom-model")
 
+    def test_load_model_pins_requested_revision(self):
+        mock_st_class = MagicMock()
+        with patch.object(embeddings, "SentenceTransformer", mock_st_class):
+            model = SkillEmbeddingModel("custom-model", model_revision="immutable-commit")
+            model.load_model()
+            mock_st_class.assert_called_once_with("custom-model", revision="immutable-commit")
+
 
 # =============================================================================
 # 4. SkillEmbeddingModel Encode Input Validation

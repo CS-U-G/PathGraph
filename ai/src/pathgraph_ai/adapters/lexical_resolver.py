@@ -4,25 +4,47 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections.abc import Iterable
 from dataclasses import dataclass
+from itertools import chain
 from typing import Any
 
 from rapidfuzz import fuzz, process
 
 
+SKILL_TOKEN = re.compile(r"(?<!\w)\.[^\W_]+|[^\W_]+(?:\.[^\W_]+)*(?:[+#]+)?")
+_MAX_FUZZY_QUERY_LENGTH = 256
+
+# ESCO v1.2.1 includes aliases that denote related concepts. Visual Studio and
+# .NET are broader than Visual Basic. CSS is a particular style sheet language.
+_UNSAFE_ALIASES = {
+    "http://data.europa.eu/esco/skill/13bdd41a-2a18-441f-96db-41252c519413": {
+        ".net", "visual studio", "visual studio .net",
+    },
+    "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794": {
+        "cascading style sheets", "css",
+    },
+}
+
+
+def fold_unicode(text: str) -> str:
+    """Normalizes compatibility forms and accents while preserving case."""
+    if text.isascii():
+        return text
+    decomposed = unicodedata.normalize("NFKD", text)
+    return "".join(char for char in decomposed if not unicodedata.combining(char))
+
+
 def normalize_text(text: str) -> str:
-    """Normalizes text by NFKD decomposition, lowercasing, punctuation removal, and whitespace collapsing."""
-    if not text:
-        return ""
-    # Normalize unicode
-    text = unicodedata.normalize("NFKD", text)
-    # Lowercase
-    text = text.lower()
-    # Remove punctuation
-    text = re.sub(r"[^\w\s]", " ", text)
-    # Collapse multiple whitespaces
-    text = re.sub(r"\s+", " ", text).strip()
-    return text
+    """Normalizes skill labels while retaining symbols in technical names."""
+    return " ".join(SKILL_TOKEN.findall(fold_unicode(text or "").casefold()))
+
+
+def _token_sort_key(term: str) -> str:
+    if " " not in term:
+        return term
+    sorted_term = " ".join(sorted(term.split()))
+    return term if sorted_term == term else sorted_term
 
 
 @dataclass(frozen=True)
@@ -30,7 +52,7 @@ class ResolutionResult:
     """Result of resolving a skill label or identifier against ESCO."""
 
     query: str
-    status: str  # EXACT_ID | EXACT_LABEL | NORMALIZED_LABEL | NORMALIZED_ALIAS | FUZZY_MATCH | AMBIGUOUS | UNRESOLVED
+    status: str  # EXACT_ID | NORMALIZED_LABEL | NORMALIZED_ALIAS | FUZZY_MATCH | AMBIGUOUS | UNRESOLVED
     skill_uri: str | None
     preferred_label: str | None
     confidence: float
@@ -51,171 +73,99 @@ class LexicalResolver:
         self.fuzzy_threshold = fuzzy_threshold
         self.ambiguity_margin = ambiguity_margin
 
-        # Indexing for lookup
         self.uri_index = skills
-        self.exact_pref_index: dict[str, str] = {}
-        self.exact_alt_index: dict[str, set[str]] = {}
-        self.norm_pref_index: dict[str, str] = {}
+        self.norm_pref_index: dict[str, set[str]] = {}
         self.norm_alt_index: dict[str, set[str]] = {}
 
-        # Distinct terms for fuzzy search: term -> list of (uri, is_pref)
-        self.fuzzy_vocab: dict[str, list[tuple[str, bool]]] = {}
-
         for uri, skill in skills.items():
-            pref = skill.get("preferredLabel", "").strip()
+            pref = normalize_text(skill.get("preferredLabel", ""))
             if pref:
-                pref_lower = pref.lower()
-                self.exact_pref_index[pref_lower] = uri
-                norm_p = normalize_text(pref)
-                if norm_p:
-                    self.norm_pref_index[norm_p] = uri
-                    if norm_p not in self.fuzzy_vocab:
-                        self.fuzzy_vocab[norm_p] = []
-                    self.fuzzy_vocab[norm_p].append((uri, True))
+                self.norm_pref_index.setdefault(pref, set()).add(uri)
 
-            # altLabels
             alt_raw = skill.get("altLabels", "")
             if isinstance(alt_raw, list):
                 alt_list = alt_raw
             elif isinstance(alt_raw, str):
-                alt_list = [a.strip() for a in alt_raw.split("\n") if a.strip()]
+                alt_list = alt_raw.splitlines()
             else:
                 alt_list = []
 
             for alt in alt_list:
-                alt_lower = alt.lower()
-                if alt_lower not in self.exact_alt_index:
-                    self.exact_alt_index[alt_lower] = set()
-                self.exact_alt_index[alt_lower].add(uri)
+                term = normalize_text(alt) if isinstance(alt, str) else ""
+                if term and term not in _UNSAFE_ALIASES.get(uri, ()):
+                    self.norm_alt_index.setdefault(term, set()).add(uri)
 
-                norm_a = normalize_text(alt)
-                if norm_a:
-                    if norm_a not in self.norm_alt_index:
-                        self.norm_alt_index[norm_a] = set()
-                    self.norm_alt_index[norm_a].add(uri)
-                    if norm_a not in self.fuzzy_vocab:
-                        self.fuzzy_vocab[norm_a] = []
-                    self.fuzzy_vocab[norm_a].append((uri, False))
+        # token_sort_ratio is ratio applied to sorted tokens. Cache catalog
+        # sort keys once and retain original terms by matching choice index.
+        self._fuzzy_terms = [term for term in self.iter_exact_terms() if not any(char in term for char in ".+#")]
+        self._fuzzy_choices = [_token_sort_key(term) for term in self._fuzzy_terms]
 
-        self.fuzzy_keys = list(self.fuzzy_vocab.keys())
-
-    def resolve(self, query: str, skill_id: str | None = None) -> ResolutionResult:
-        """Resolves a skill input through the deterministic cascade."""
-        clean_q = query.strip() if query else ""
-
-        # Stage 1: Exact URI match
-        if skill_id:
-            skill_id_clean = skill_id.strip()
-            if skill_id_clean in self.uri_index:
-                pref = self.uri_index[skill_id_clean].get("preferredLabel", "")
-                return ResolutionResult(
-                    query=clean_q or skill_id_clean,
-                    status="EXACT_ID",
-                    skill_uri=skill_id_clean,
-                    preferred_label=pref,
-                    confidence=1.0,
-                    matched_term=skill_id_clean,
-                )
-
-        if not clean_q:
-            return ResolutionResult(
-                query="",
-                status="UNRESOLVED",
-                skill_uri=None,
-                preferred_label=None,
-                confidence=0.0,
-            )
-
-        # Stage 2: Normalized exact match on preferredLabel
-        norm_q = normalize_text(clean_q)
-        if norm_q in self.norm_pref_index:
-            target_uri = self.norm_pref_index[norm_q]
-            pref = self.uri_index[target_uri].get("preferredLabel", "")
-            return ResolutionResult(
-                query=clean_q,
-                status="NORMALIZED_LABEL",
-                skill_uri=target_uri,
-                preferred_label=pref,
-                confidence=0.98,
-                matched_term=norm_q,
-            )
-
-        # Stage 3: Normalized exact match on altLabels
-        if norm_q in self.norm_alt_index:
-            uris = list(self.norm_alt_index[norm_q])
-            if len(uris) == 1:
-                target_uri = uris[0]
-                pref = self.uri_index[target_uri].get("preferredLabel", "")
-                return ResolutionResult(
-                    query=clean_q,
-                    status="NORMALIZED_ALIAS",
-                    skill_uri=target_uri,
-                    preferred_label=pref,
-                    confidence=0.92,
-                    matched_term=norm_q,
-                )
-            else:
-                # Ambiguous alias shared by multiple ESCO concepts
-                cands = [(u, self.uri_index[u].get("preferredLabel", ""), 0.90) for u in uris]
-                return ResolutionResult(
-                    query=clean_q,
-                    status="AMBIGUOUS",
-                    skill_uri=None,
-                    preferred_label=None,
-                    confidence=0.0,
-                    candidates=cands,
-                )
-
-        # Stage 4: RapidFuzz token matching
-        top_matches = process.extract(
-            norm_q,
-            self.fuzzy_keys,
-            scorer=fuzz.token_sort_ratio,
-            limit=5,
+    def iter_exact_terms(self) -> Iterable[str]:
+        """Yields distinct normalized preferred labels and aliases."""
+        return chain(
+            self.norm_pref_index,
+            (term for term in self.norm_alt_index if term not in self.norm_pref_index),
         )
 
-        if top_matches:
-            best_term, best_score, _ = top_matches[0]
-            if best_score >= self.fuzzy_threshold:
-                # Check for ambiguity with second best match
-                if len(top_matches) > 1:
-                    second_term, second_score, _ = top_matches[1]
-                    # If within ambiguity margin and pointing to a different skill concept
-                    if (best_score - second_score) <= self.ambiguity_margin:
-                        best_uris = {u for u, _ in self.fuzzy_vocab[best_term]}
-                        second_uris = {u for u, _ in self.fuzzy_vocab[second_term]}
-                        if best_uris != second_uris:
-                            cands = [
-                                (u, self.uri_index[u].get("preferredLabel", ""), float(sc))
-                                for term, sc, _ in top_matches[:3]
-                                for u, _ in self.fuzzy_vocab[term]
-                            ]
-                            return ResolutionResult(
-                                query=clean_q,
-                                status="AMBIGUOUS",
-                                skill_uri=None,
-                                preferred_label=None,
-                                confidence=0.0,
-                                candidates=cands[:5],
-                            )
+    def _label(self, uri: str) -> str:
+        return self.uri_index[uri].get("preferredLabel", "")
 
-                # Confident unique fuzzy match
-                target_uri, _ = self.fuzzy_vocab[best_term][0]
-                pref = self.uri_index[target_uri].get("preferredLabel", "")
-                return ResolutionResult(
-                    query=clean_q,
-                    status="FUZZY_MATCH",
-                    skill_uri=target_uri,
-                    preferred_label=pref,
-                    confidence=round(best_score / 100.0, 4),
-                    matched_term=best_term,
-                )
+    def _exact_result(self, query: str, term: str, uris: set[str], preferred: bool) -> ResolutionResult:
+        confidence = 0.98 if preferred else 0.92
+        if len(uris) != 1:
+            candidates = [(uri, self._label(uri), confidence) for uri in sorted(uris)]
+            return ResolutionResult(query, "AMBIGUOUS", None, None, 0.0, candidates=candidates)
+        uri = next(iter(uris))
+        status = "NORMALIZED_LABEL" if preferred else "NORMALIZED_ALIAS"
+        return ResolutionResult(query, status, uri, self._label(uri), confidence, matched_term=term)
 
-        # Stage 5: Unresolved
-        return ResolutionResult(
-            query=clean_q,
-            status="UNRESOLVED",
-            skill_uri=None,
-            preferred_label=None,
-            confidence=0.0,
+    def _fuzzy_result(self, query: str, term: str) -> ResolutionResult:
+        if not (4 <= len(term) <= _MAX_FUZZY_QUERY_LENGTH) or any(char in term for char in ".+#"):
+            return ResolutionResult(query, "UNRESOLVED", None, None, 0.0)
+        matches = process.extract(
+            _token_sort_key(term),
+            self._fuzzy_choices,
+            scorer=fuzz.ratio,
+            score_cutoff=max(0.0, self.fuzzy_threshold - self.ambiguity_margin),
+            limit=None,
         )
+        if not matches or matches[0][1] < self.fuzzy_threshold:
+            return ResolutionResult(query, "UNRESOLVED", None, None, 0.0)
+
+        best_score = matches[0][1]
+        concept_scores: dict[str, float] = {}
+        best_term = self._fuzzy_terms[matches[0][2]]
+        for _, score, index in matches:
+            if best_score - score > self.ambiguity_margin:
+                break
+            matched_term = self._fuzzy_terms[index]
+            if score == best_score:
+                best_term = min(best_term, matched_term)
+            for uri in chain(self.norm_pref_index.get(matched_term, ()), self.norm_alt_index.get(matched_term, ())):
+                concept_scores.setdefault(uri, score)
+
+        if len(concept_scores) > 1:
+            ranked = sorted(concept_scores.items(), key=lambda item: (-item[1], item[0]))
+            candidates = [(uri, self._label(uri), score) for uri, score in ranked[:5]]
+            return ResolutionResult(query, "AMBIGUOUS", None, None, 0.0, candidates=candidates)
+
+        uri = next(iter(concept_scores))
+        return ResolutionResult(query, "FUZZY_MATCH", uri, self._label(uri), round(best_score / 100, 4), best_term)
+
+    def resolve(
+        self, query: str, skill_id: str | None = None, *, allow_fuzzy: bool = True
+    ) -> ResolutionResult:
+        """Resolves a claimed skill label or canonical identifier."""
+        query = (query or "").strip()
+        identifier = (skill_id or "").strip() or query
+        if identifier in self.uri_index:
+            return ResolutionResult(query or identifier, "EXACT_ID", identifier, self._label(identifier), 1.0, identifier)
+
+        term = normalize_text(query)
+        if term in self.norm_pref_index:
+            return self._exact_result(query, term, self.norm_pref_index[term], preferred=True)
+        if term in self.norm_alt_index:
+            return self._exact_result(query, term, self.norm_alt_index[term], preferred=False)
+        if allow_fuzzy:
+            return self._fuzzy_result(query, term)
+        return ResolutionResult(query, "UNRESOLVED", None, None, 0.0)

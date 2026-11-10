@@ -1,0 +1,406 @@
+Can Path-Based Explainable Recommendation Methods based on
+  Knowledge Graphs Generalize for Personalized Education?
+                      Neda Afreen                                               Giacomo Balloccu                                            Ludovico Boratto
+        Department of Mathematics and                                   Department of Mathematics and                               Department of Mathematics and
+              Computer Science                                                Computer Science                                            Computer Science
+             University of Cagliari                                         University of Cagliari                                      University of Cagliari
+                Cagliari, Italy                                                 Cagliari, Italy                                             Cagliari, Italy
+           afreenneda1@gmail.com                                             gballoccu@acm.org                                        ludovico.boratto@acm.org
+
+                      Gianni Fenu                                      Francesca Maridina Malloci                                              Mirko Marras
+        Department of Mathematics and                                   Department of Mathematics and                               Department of Mathematics and
+              Computer Science                                                Computer Science                                            Computer Science
+            University of Cagliari                                           University of Cagliari                                     University of Cagliari
+                Cagliari, Italy                                                 Cagliari, Italy                                             Cagliari, Italy
+               fenu@unica.it                                             francescam.malloci@unica.it                                   mirko.marras@acm.org
+
+                                                                          Andrea Giovanni Martis
+                                                                        Department of Mathematics and
+                                                                              Computer Science
+                                                                            University of Cagliari
+                                                                                Cagliari, Italy
+                                                                         a.martis12@studenti.unica.it
+Abstract                                                                                              ACM Reference Format:
+Knowledge graphs enable transparent reasoning in recommender                                          Neda Afreen, Giacomo Balloccu, Ludovico Boratto, Gianni Fenu, Francesca
+                                                                                                      Maridina Malloci, Mirko Marras, and Andrea Giovanni Martis. 2025. Can
+systems. While widely studied in other domains, the generalizability
+                                                                                                      Path-Based Explainable Recommendation Methods based on Knowledge
+of reasoning methods over knowledge graphs to education remains                                       Graphs Generalize for Personalized Education?. In 33rd ACM Conference
+underexplored due to data and evaluation inconsistencies. In this                                     on User Modeling, Adaptation and Personalization (UMAP ’25), June 16–19,
+paper, we investigate three classes of explainable reasoning methods                                  2025, New York City, NY, USA. ACM, New York, NY, USA, 6 pages. https:
+for course recommendation. Comparing them with state-of-the-                                          //doi.org/10.1145/3699682.3728323
+art baselines, we assess utility, beyond-utility, and explainability
+metrics. Our results show that methods from the generative class                                      1    Introduction
+perform well in utility, coverage, and explanation diversity, while                                   Context. Digital advances have expanded educational access, of-
+baselines are still competitive in some beyond-utility metrics under                                  fering learners a variety of courses via platforms like Coursera,
+sparsity. With lower sparsity, the gap among methods decreases.                                       edX, and Udemy [30]. These resources empower individuals to sup-
+Code: https://bit.ly/kg-reasoning-for-pers-course-recsys.                                             plement formal education, pursue professional development, or
+                                                                                                      engage in lifelong learning. However, the abundance of choices can
+CCS Concepts                                                                                          be overwhelming, making it challenging to select courses that best
+• Applied computing → Education; • Computing methodolo-                                               match their goals [25]. Recommender systems are thus essential to
+gies → Knowledge representation and reasoning; • Informa-                                             guide learners toward more informed choices [16, 17, 26].
+tion systems → Recommender systems.                                                                   State of the Art. As recommender systems grow in complexity,
+                                                                                                      transparency becomes as crucial as effectiveness, making explana-
+Keywords                                                                                              tions a core part of modern systems [27]. This dual requirement
+Knowledge Graph, Course Recommendation, Explainability.                                               has positioned knowledge graphs (KGs) as the preferred represen-
+                                                                                                      tation of entities, along with their relationships, to learn preference
+Permission to make digital or hard copies of all or part of this work for personal or
+classroom use is granted without fee provided that copies are not made or distributed                 patterns [13, 14]. Recommendation models trained over KGs can
+for profit or commercial advantage and that copies bear this notice and the full citation             generate paths having user and item entities at their endpoints
+on the first page. Copyrights for components of this work owned by others than the                    [3, 11, 31, 32]. While the item at the endpoint is the one being
+author(s) must be honored. Abstracting with credit is permitted. To copy otherwise, or
+republish, to post on servers or to redistribute to lists, requires prior specific permission         recommended, intermediate elements serve to construct a textual
+and/or a fee. Request permissions from permissions@acm.org.                                           explanation, through template- or generation-based techniques1 .
+UMAP ’25, New York City, NY, USA
+                                                                                                      1 As an example, the generated path “𝑢𝑠𝑒𝑟 _𝑤 enrolled_in 𝑐𝑜𝑢𝑟𝑠𝑒 _𝑥 covers 𝑐𝑜𝑛𝑐𝑒𝑝𝑡 _𝑦
+© 2025 Copyright held by the owner/author(s). Publication rights licensed to ACM.
+ACM ISBN 979-8-4007-1313-2/25/06                                                                      prerequisite_for 𝑐𝑜𝑢𝑟𝑠𝑒 _𝑧 ” might yield the explanation “𝑐𝑜𝑢𝑟𝑠𝑒 _𝑧 is recommended
+https://doi.org/10.1145/3699682.3728323                                                               to you because it builds on 𝑐𝑜𝑛𝑐𝑒𝑝𝑡 _𝑦 , which you covered in 𝑐𝑜𝑢𝑟𝑠𝑒 _𝑥 ”.
+
+
+
+
+                                                                                                273
+UMAP ’25, June 16–19, 2025, New York City, NY, USA                                                                                               Neda Afreen et al.
+
+
+                                                 Table 1: Main statistics of the considered datasets.
+                                         Collaborative Components                                 Knowledge Components
+                                                    COCO   MOOPer MOOCube                                     COCO    MOOPer         MOOCube
+                                Users (Core) 24,036 (10) 13,885 (6) 6,486 (10)         Entities (Types)  11,246 (7)  6,072 (7)      25,110 (6)
+                              Courses (Core)   8,196 (10)   266 (6)   549 (10)        Relations (Types) 104,983 (6) 21,020 (3)     142,416 (3)
+                                Interactions     378,469   145,850     96,579         Avg. Degree (All)      28.07      25.05           27.43
+                                    Density        0.002     0.040      0.030    Avg. Degree (Courses)       64.86      17.53           52.31
+
+
+   To generate informative paths over KGs, three main reasoning                         while in sparse settings, traditional collaborative filtering and re-
+approaches have emerged so far. Reinforcement learning-based                            inforcement learning methods perform competitively on beyond-
+reasoning, such as PGPR [31], optimizes agents to discover paths                        utility metrics other than coverage. Our work lays the ground-
+within KGs that connect users to relevant, previously unseen items.                     work for progress in the educational recommendation field, often
+Neuro-symbolic reasoning, such as CAFE [32], combines symbolic                          overlooked in broader recommendation research, and advances
+logic with neural networks to capture relationships in the KG, un-                      opportunities for future work focused on incorporating additional
+covering paths aligned with high-level semantic patterns. Mean-                         evaluation perspectives and more elaborated generative methods.
+while, generative-based reasoning, such as PLM [11] and PEARLM [3],
+leverages the structural similarity between KG paths and natural                        2     Research Methodology
+language to generate sequences that alternate between entities and                      We followed four steps: selecting educational datasets, converting
+relationships within the KG, beginning with a user entity.                              them to KGs (1), preprocessing for recommendation (2), optimizing
+Research Gap. While these methods show promise, their evalua-                           reasoning models (3), and evaluating them against baselines (4).
+tion has largely focused on domains outside of education, such as
+entertainment (e.g., Movielens and LastFM in [4, 5]), e-commerce                        2.1      Knowledge Graphs Construction
+(e.g., Amazon in [31, 32]), and news media (e.g., MIND in [33]), even in                Course recommendation research is hindered by private datasets
+recent reproducibility research concerning KG reasoning [4]. Unlike                     and the lack of structured KGs in public ones. To address this, we
+these domains, education has unique characteristics, such as long                       turned three public educational datasets —COCO [9], MOOPer [22],
+intervals between course enrollments, and educational decision-                         and MOOCube [35]—into KGs tailored for course recommendation.
+making involve distinctive rationales, such as course prerequisites,                    They were selected for their user-course coverage, feature richness,
+typically absent in other domains [23]. These factors introduce                         and diverse contexts (Table 1). COCO has the highest number of
+uncertainty as to whether such methods generalize to education.                         users, courses, and interactions but also the lowest density. MOOPer
+   Research on the above reasoning methods under course recom-                          and MOOCube exhibit higher densities. MOOCube stands out with
+mendation remains in its infancy. Reinforcement learning variants                       the largest number of entities and relations.
+have included only minor changes, such as alternative training                             Each dataset was structured into a KG by using the LOXER ontol-
+path sampling policies or hierarchical learning [10, 18–21]. Evi-                       ogy [1], relying on its key entities such as Learner, Course, Learning
+dence for neuro-symbolic reasoning is limited to studies focused                        Resource, Subject, Institution, and Instructor, with relationships like
+solely on utility [2]. Generative modeling remains fully unexplored.                    interacted, pre_requisite, and covers. To standardize data, all text
+Moreover, evaluations in the above studies are based on limited                         fields were translated into English2 and mechanically mapped to
+datasets (often just one), heterogeneous baselines (primarily tra-                      the ontology, linking learners, courses, instructors, institutions, and
+ditional collaborative filtering methods or the original method to                      resources to corresponding entities, without NLP-based transforma-
+which the adaptations were applied), and mere utility-based metrics.                    tions. To enrich the KGs, we further applied knowledge extraction
+This fragmentation leaves it unclear which methods, and in which                        techniques [31, 32]. In this regard, Subject entities were extracted
+conditions, are best suited for course recommendation.                                  via Wikifier3 and linked via the covers relation to the Course, while
+Our Contributions. To mitigate these limitations, in this work,                         Wikipedia’s hierarchy was used to instantiate the is_parent_of rela-
+we study the generalizability of KG reasoning methods for course                        tionships. In COCO, occupational groups were extracted from course
+recommendation. We first convert three educational datasets (COCO                       metadata using ESCO4 and linked via a zero-shot classifier [34].
+[9], MOOPer [22], MOOCube [35]) into KG structures aligned with the                        Our methodology follows established KG construction practices
+same ontology for consistent reasoning. We then run four path rea-                      for recommendation. While a comprehensive KG is beyond our
+soning methods: reinforcement learning-based (PGPR [31]), neuro                         scope, this work provides a foundation for future improvements.
+symbolic-based (CAFE [32]), and generative-based (PLM [11] and                          To ensure reproducibility, the KGs are shared in our repository.
+PEARLM [3]), using source code from previous research. On the three
+KGs, we benchmark the reproduced path reasoning methods against                         2.2      Knowledge Graphs Preprocessing
+non-explainable and traditional collaborative filtering methods un-                     We prepared the KGs for training by refining, splitting interactions,
+der a unified evaluation protocol covering utility, beyond-utility                      extracting embeddings, and coding meta-paths. Specifically, follow-
+(serendipity, diversity, novelty, coverage), and path-based explain-                    ing prior studies [4, 5], we filtered out low-engagement learners and
+ability (e.g., interaction recency, explanation diversity) metrics.                     courses to balance personalization with data sparsity, while ensur-
+   Experiments show that generative-based methods deliver supe-                         ing meaningful KG structures. Entities with no connections were
+rior utility, catalog coverage, and path type diversity across datasets,
+                                                                                        2 (https://pypi.org/project/googletrans/
+                                                                                        3 https://www.wikifier.org/info.html
+                                                                                        4 https://esco.ec.europa.eu/en/
+
+
+
+
+                                                                                 274
+Path-Based Explainable Recommendation Methods over Knowledge Graphs in Education                            UMAP ’25, June 16–19, 2025, New York City, NY, USA
+
+
+removed, and the final descriptive statistics are reported in Table 1.                 To assess recommendation utility, we included four metrics. Nor-
+Learner-course interactions were split into training, validation, and              malized Discounted Cumulative Gain (NDCG) [29] measures ranking
+test sets using a time-based approach. Leveraging timestamps, we                   quality using binary relevance and logarithmic decay. Mean Recip-
+allocated 60% of each learner’s earliest interactions to training, 20%             rocal Rank (MRR) [8] focuses on the rank of the first relevant item.
+to validation, and 20% to testing, preserving sequential consistency               Precision (PREC) and Recall (REC) [6] evaluate the proportion of
+in KG reasoning. Since KG reasoning methods such as PGPR and                       relevant recommended items and the fraction of all relevant items
+CAFE require graph embeddings, we trained TransE [7] on the train-                 retrieved, respectively. Beyond-utility metrics capture aspects that
+ing set, categorizing entities and relationships by type. Lastly, we               contribute to user satisfaction [15]. Catalog coverage (COV) quan-
+coded meta-paths —predefined sequences of entities and relation-                   tifies the proportion of the catalog included in recommendations.
+ships within the KG — to drive recommendation explainability. Each                 Diversity (DIV) measures the percentage of distinct categories in
+path starts with a learner and ends with a course, passing through                 the recommended lists. Serendipity (SER) assesses the element of
+relevant entities. Specifically, we used twelve three-hop meta-paths               surprise by comparing recommendations with those from a non-
+validated in [1]. These paths were used to guide the agent behavior                personalized popular model. Novelty (NOV) evaluates the system’s
+in reinforcement learning, structured inference in neuro-symbolic                  ability to suggest less popular items. Finally, to analyze explana-
+models, and path sequence generation in generative approaches.                     tions, we assessed path reasoning metrics [5]. Recency of linked
+                                                                                   interactions (LIR) measures how recent the user’s past interactions
+2.3    Path Reasoning Models Optimization                                          are in the generated paths. Linking interaction diversity (LID) cap-
+                                                                                   tures the variety of past interactions present in paths. Shared entity
+After preprocessing the KGs, we trained four reasoning methods,
+                                                                                   popularity (SEP) is given by node degree in the KG, assuming more
+each representing a distinct paradigm. PGPR [31] was selected for
+                                                                                   popular entities are likely familiar to users. Shared entity diversity
+reinforcement learning, CAFE [32] for neural-symbolic reasoning,
+                                                                                   (SED) assesses the distinct entities in paths. Path type diversity (ETD)
+and PLM [11] for generative reasoning, enabling natural language
+                                                                                   evaluates how well paths cover different meta-path types.
+explanations derived from KGs. To mitigate PLM’s susceptibility to
+hallucination, we also included PEARLM [3], designed for more faith-
+ful path generation. For comparison, we incorporated non-path-                     3     Experimental Results
+based knowledge-aware methods CKE [36] and KGAT [28], alongside                    We assessed the reproduced path reasoning methods on recommen-
+traditional collaborative filtering baselines, NMF [12] and BPRMF [24],            dation utility (RQ1), beyond-utility objectives (RQ2), and effective-
+and non-personalized baselines, Random and MostPop. We detail                      ness in providing informative paths for explanation (RQ3).
+only KG reasoning methods here; further information on the other
+methods is provided in our source code repository.
+   First, PGPR [31] (source code: https://bit.ly/RL-PGPR) trains an                3.1    RQ1: Generalizability of Utility
+agent via reinforcement learning to navigate the KG, starting from                 In a first analysis, we evaluated the recommendation utility of
+a learner entity and reaching relevant items. The agent optimizes a                various methods, assessing performance on three datasets using
+policy by maximizing cumulative rewards, using a multi-hop scor-                   four utility metrics (Table 2). This analysis aimed to provide insights
+ing function based on TransE embeddings. In inference, a beam                      on the generalizability of each reasoning method.
+search guides path generation. Models were evaluated on Amazon.                       The results indicate that PEARLM consistently outperforms all
+Second, CAFE [32] (source code: https://bit.ly/NSR-CAFE) follows a                 other methods across all datasets, achieving the highest scores in
+coarse-to-fine reasoning approach. It constructs a personalized user               each metric. In COCO and MOOCube, PEARLM demonstrates a clear
+profile based on past interactions, informing a reasoning process                  advantage over traditional collaborative filtering models and non-
+with neural-symbolic modules. A layout tree organizes these mod-                   explainable knowledge-aware methods, with performance gains
+ules, guiding multi-step path generation. Models were evaluated on                 of approximately 310% in NDCG and 317% in MRR over the highest-
+Amazon. Third, PLM [11] (source code: https://bit.ly/GM-PLM) uses                  scoring traditional method, BPRFM. Meanwhile, other explainable
+a transformer-based decoder to generate paths by training an auto-                 path reasoning methods (PGPR, CAFE, and PLM) trail behind, with
+regressive model on KG-derived multi-hop paths. A random walk                      PEARLM achieving around 585% higher NDCG and 550% higher MRR
+extracts paths, which are tokenized and embedded. The decoder em-                  compared to PGPR. In the MOOPer dataset, generative models like
+ploys self-attention to generate sequences unrestricted by KG con-                 PEARLM and PLM lead, with PEARLM showing an 88% improvement
+straints. Models were evaluated on Movielens and LastFM. Fourth,                   in NDCG and a 13% improvement in MRR over PLM. Traditional col-
+PEARLM [3] (source code: https://bit.ly/GM-PEARLM) builds on PLM                   laborative filtering methods follow, while baseline methods, non-
+to prevent hallucinated paths by adding category embeddings and                    explainable, and other path reasoning methods rank lower, high-
+KG-constrained causal masking, ensuring generated paths remain                     lighting PEARLM’s strong adaptability. This pattern aligns with prior
+valid. Models were evaluated on Movielens and LastFM.                              works, such as [4], where traditional methods showed higher utility.
+   We optimized model hyperparameters (see our repository) via
+                                                                                   Findings RQ1. Path reasoning methods show varied generalizabil-
+grid search. Model selection maximized NDCG on validation set.
+                                                                                   ity for educational recommendations. PEARLM consistently achieves
+                                                                                   strong performance, regardless of data characteristics. Generative
+2.4    Path Reasoning Models Evaluation                                            methods, including PLM, generally perform well in less sparse datasets.
+We evaluated methods with our preprocessed data and metrics                        Conversely, PGPR and CAFE have limited adaptability, indicating that
+computation code on top-10 lists in the test set.                                  their effectiveness may be constrained to certain data patterns.
+
+
+
+
+                                                                           275
+UMAP ’25, June 16–19, 2025, New York City, NY, USA                                                                                             Neda Afreen et al.
+
+
+                                                     Table 2: [RQ1] Generalizability of utility.
+                  Family    Method                      COCO                               MOOPer                        MOOCube
+                                        NDCG ↑ MRR ↑ PREC ↑ REC ↑ NDCG ↑ MRR ↑ PREC ↑ REC ↑ NDCG ↑ MRR ↑ PREC ↑ REC ↑
+                  NP        Random        0.006 0.0005 0.0002 0.001           0.02      0.01    0.004 0.04   0.007 0.005 0.002         0.01
+                            MostPop       0.03      0.02     0.006    0.06    0.08      0.05    0.01  0.17    0.08    0.06    0.002    0.14
+                  TCF       NFM           0.08      0.06     0.02     0.02    0.36      0.30    0.08  0.08    0.15    0.11    0.03     0.03
+                            BPRFM         0.10      0.08     0.02     0.02    0.42      0.35    0.09  0.09    0.16    0.12    0.03     0.03
+                  NE-KG KGAT              0.08      0.06     0.01     0.01    0.38      0.31    0.08  0.08    0.15    0.11    0.03     0.03
+                            CKE           0.08      0.06     0.01     0.01    0.41      0.34    0.08  0.08    0.15    0.11    0.03     0.03
+                  E-KG      PGPR          0.05      0.03     0.01     0.01    0.20      0.12    0.06  0.06    0.10    0.06    0.03     0.03
+                            CAFE          0.04      0.03     0.01     0.01    0.31      0.26    0.07  0.07    0.13    0.10    0.03     0.03
+                            PLM           0.06      0.04     0.01     0.01    0.53      0.46    0.12  0.15    0.10    0.08    0.02     0.02
+                            PEARLM        0.41      0.38     0.10     0.10    0.60      0.52    0.15  0.16    0.39   0.33     0.10     0.10
+                  Families: Non-Personalized (NP); Tradit. Collaborative Filtering (TCF); Non-Explainable KG (NE-KG); Explainable KG (E-KG).
+                  Metrics: Norm. Disc. Cum. Gain (NDCG); Mean Recip. Rank (MRR); Precision (PREC); Recall (REC).
+                  For each dataset: best result in bold, second-best result underlined.
+
+                                          Table 3: [RQ2] Generalizability of beyond-utility objectives.
+                        Family    Method                    COCO                            MOOPer                     MOOCube
+                                              SER ↑ DIV ↑ NOV ↑ COV ↑ SER ↑ DIV ↑ NOV ↑ COV ↑ SER ↑ DIV ↑ NOV ↑                    COV ↑
+                        TCF       NFM          0.88     0.26     0.99   0.65     0.73    0.84    0.85 0.60   0.55    0.97   0.83    0.21
+                                  BPRFM        0.85     0.24     0.99   0.41     0.87    0.79    0.85 0.96   0.54    0.98   0.80    0.63
+                        NE-KG KGAT             0.84     0.24     0.98   0.64     0.75    0.80    0.84 0.97   0.59    0.98   0.82    0.60
+                                  CKE          0.82     0.28     0.98   0.38     0.84    0.79    0.81 0.83   0.57    0.98   0.79    0.62
+                        E-KG      PGPR         0.73     0.30     0.99   0.24     0.56    0.85    0.84 0.80   0.52    0.99   0.73    0.37
+                                  CAFE         0.29     0.23     0.99   0.02     0.66    0.80    0.84 0.60   0.27    0.95   0.76    0.16
+                                  PLM          0.54     0.13     0.62   0.34     0.83    0.86    0.85 0.99   0.54    0.74   0.63    0.58
+                                  PEARLM       0.58     0.17     0.62   0.80     0.84    0.84    0.83 0.99   0.61    0.74   0.66   0.99
+                        Families: Tradit. Collaborative Filtering (TCF); Non-Explainable KG (NE-KG); Explainable KG (E-KG).
+                        Metrics: Serendipity (SER); Diversity (DIV); Novelty (NOV); Coverage (COV).
+                        For each dataset: best result in bold, second-best result underlined.
+
+
+3.2     RQ2: Beyond-Utility Generalizability                                       coverage suggests that PEARLM is particularly effective in presenting
+We then examined the extent to which reasoning methods enhance                     users with a comprehensive selection from the catalog, ensuring
+the user experience beyond utility-focused metrics. Specifically,                  that a wide portion of available content is accessible through rec-
+we assessed each method’s ability to provide diverse, novel, and                   ommendations. Other path reasoning methods, like CAFE and PLM,
+serendipitous content, as well as their catalog coverage (Table 3).                achieve lower coverage scores. PLM, for example, performs better
+    The results reveal that traditional collaborative filtering mod-               in diversity but not in catalog coverage as PEARLM.
+els excel in both serendipity and novelty across all datasets. For                 Findings RQ2. Path reasoning methods show mixed adaptability to
+instance, in COCO, NFM achieves the highest scores in serendipity                  beyond-utility goals in the educational domain. PEARLM excels in cat-
+(0.88) and novelty (0.99), followed closely by BPRFM. This trend                   alog coverage, while PGPR performs well in diversity. However, other
+continues in MOOPer and MOOCube, where traditional collaborative                   path reasoning methods, such as CAFE and PLM, show moderate scores
+filtering methods maintain strong performance in these areas. In                   across beyond-utility metrics, indicating limited generalizability to-
+contrast, generative path reasoning methods like PLM and PEARLM                    wards these important dimensions.
+lag in serendipity and novelty, suggesting that while these meth-
+ods can capture structured relationships in the data, they may not                 3.3     RQ3: Generalizability of Explainability
+introduce as much surprise or novelty. This contrasts with findings                In our third and final analysis, we evaluated path reasoning methods
+from past studies in movie and music domains [4].                                  on key metrics related to the quality and diversity of the generated
+    In terms of diversity, among path reasoning methods, PGPR shows                paths (Table 4). This dimension is essential as it provides a view of
+notable strengths. It achieves the highest diversity scores in COCO                each method’s suitability for explainable educational recommenda-
+(0.30) and MOOPer (0.85), reflecting its capability to recommend a                 tions. Please note that PLM was excluded from this analysis because
+wide range of courses across different categories. Other path rea-                 preliminary results showed that approx. 98% of its generated paths
+soning methods, such as CAFE, PLM, and PEARLM, exhibit moderate                    included non-existent connections in the KG.
+diversity scores, not covering as diverse a selection of content as                   Results show that PGPR consistently excels in the recency (LIR)
+PGPR. This could be due to their focus on specific entity relation-                and diversity (LID) of linked interactions, as well as shared en-
+ships rather than exploring a broad set of categories. In this case,               tity diversity (SED), particularly in sparser datasets like COCO and
+patterns align with findings in the movie and music domains [4].                   MOOCube. For example, in COCO, PGPR achieves a 27% higher LID and
+    Finally, PEARLM shows the highest performance in coverage,                     a 35% higher SED than the next best method. Emphasizing paths
+achieving top scores in COCO (0.80) and MOOCube (0.99). This strong                that reflect the learner’s recent actions helps them easily recall
+
+
+
+
+                                                                            276
+Path-Based Explainable Recommendation Methods over Knowledge Graphs in Education                                      UMAP ’25, June 16–19, 2025, New York City, NY, USA
+
+
+                                         Table 4: [RQ3] Generalizability of path-based explainability.
+                 Method                       COCO                                     MOOPer                                   MOOCube
+                            LIR ↑ LID ↑ SEP ↑ SED ↑ ETD ↑ LIR ↑ LID ↑ SEP ↑ SED ↑ ETD ↑ LIR ↑                           LID ↑    SEP ↑ SED ↑    ETD ↑
+                 PGPR       0.49     0.59      0.26    0.96    0.32    0.35    0.18     0.46  0.25     0.36   0.45      0.55      0.30  0.94     0.51
+                 CAFE        0.43    0.16     0.91     0.31    0.45    0.41    0.18     0.81  0.51     0.71    0.40      0.13     0.98  0.39     0.68
+                 PEARLM      0.37    0.42      0.78    0.45   0.55     0.23    0.37     0.61  0.67     0.75    0.31      0.37     0.77  0.40    0.75
+                 Metrics (1): Linking interaction recency (LIR) and diversity (LID).
+                 Metrics (2): Shared entity popularity (SEP) and diversity (SED); Explan. type diversity (ETD).
+                 For each dataset: best result in bold, second-best result underlined.
+
+
+
+
+                      (a) COCO                                             (b) MOOPer                                              (c) MOOCube
+Figure 1: [RQ3] Distribution of path types categorized by the relationship between the shared entity and the recommended
+course in the path. PGPR follows paths based on actions taken by other learners. CAFE and PEARLM offer higher diversity.
+
+which of their past interactions influenced the recommendation.                       balances familiarity in explanations by focusing on popular enti-
+Meanwhile, CAFE performs strongly in shared entity popularity,                        ties, whereas PEARLM emerges with its diverse explanation types.
+and PEARLM leads in explanation type diversity.                                       Overall, KG reasoning methods not only enhance explainability but
+    For shared entity popularity (SEP), CAFE performs well across                     also serve as effective alternatives.
+datasets, indicating a preference for incorporating well-known en-                       However, this study has limitations that offer directions for fu-
+tities in reasoning paths. While this can enhance user familiarity                    ture work. First, the constructed KGs may be incomplete, potentially
+with recommendations, it may limit exposure to less-known but po-                     affecting reasoning accuracy, and expanding them could improve
+tentially relevant entities. Meanwhile, PEARLM leads in explanation                   effectiveness. Additionally, the models analyzed, while represen-
+type diversity (ETD), with scores approximately 15% higher than                       tative, may not capture the diversity of approaches within each
+others. This suggests that PEARLM provides broader explanations                       reasoning paradigm. Another limitation lies in our explanation
+by integrating diverse path types, such as those based on course                      evaluation, which was restricted to offline metrics; assessing ex-
+subjects, institutions, or instructors (Fig. 1), thereby enhancing the                planations with user studies could yield deeper insights into their
+interpretability and educational relevance of the explanations.                       educational relevance. Finally, while experimenting with explain-
+                                                                                      able recommendation methods, we focused on its generalization
+Findings RQ3. Methods show varied strengths in explainability
+                                                                                      for course recommendation. Future studies could build upon our
+within the educational domain. PGPR excels in linking recommenda-
+                                                                                      findings to develop methods that address the gaps observed.
+tions to recent, memorable learner actions and offers diverse shared
+entities that support exploration. CAFE emphasizes popular entities,                 Acknowledgments. Neda Afreen gratefully acknowledges finan-
+which enhances familiarity but may limit entity exposure. PEARLM                     cial support under the National Recovery and Resilience Plan (NRRP),
+leads in explanation type diversity, providing broader, educationally                Mission 4 Component 1 Investment 4.1 by the Italian Ministry of
+relevant explanations through a variety of path types.                               University and Research (MUR) funded by the European Union –
+                                                                                     Next Generation EU. CUP F22B22000420007 – Scholarship Title "Ar-
+4    Conclusion and Future Work                                                      tificial Intelligence Tools for Life Long Learning and Competence
+In this paper, we assessed th generalizability of path reasoning rec-                Development in Public Administration".
+ommendation within the educational domain, by reproducing four                           We also acknowledge financial support under the National Re-
+state-of-the-art methods — PGPR (reinforcement learning), CAFE                       covery and Resilience Plan (NRRP), Miss. 4 Comp. 2 Inv. 1.5 - Call
+(neuro-symbolic), PLM, and PEARLM (generative) — on three educa-                     for tender N. 3277 published on Dec 30, 2021 by the Italian Ministry
+tional datasets (COCO, MOOPer, MOOCube) within a unified KG on-                      of University and Research (MUR) funded by the European Union
+tology. Our findings reveal that different methods excel based on                    – NextGenerationEU. Prj. Code ECS0000038 eINS Ecosystem of
+specific goals and data characteristics. Generative methods offer                    Innovation for Next Generation Sardinia, CUP F53C22000430001,
+strong utility and catalog coverage, while PGPR is valuable for di-                  Grant Assignment Decree N. 1056, Jun 23, 2022 by the MUR.
+versity and serendipity. For explainability-focused contexts, CAFE
+
+
+
+
+                                                                              277
+UMAP ’25, June 16–19, 2025, New York City, NY, USA                                                                                                             Neda Afreen et al.
+
+
+References                                                                                       networks in MOOCs. Appl. Soft Comput. 148 (2023), 110905.
+ [1] Neda Afreen, Giacomo Balloccu, Ludovico Boratto, Gianni Fenu, Francesca Marid-         [20] Yuanguo Lin, Fan Lin, Wenhua Zeng, Jianbing Xiahou, Li Li, Pengcheng Wu,
+     ina Malloci, Mirko Marras, and Andrea Giovanni Martis. 2024. Learner-centered               Yong Liu, and Chunyan Miao. 2022. Hierarchical reinforcement learning with
+     Ontology for Explainable Educational Recommendation. In Prco. of the ACM                    dynamic recurrent mechanism for course recommendation. Knowl. Based Syst.
+     Conference on User Modeling, Adaptation and Personalization (UMAP).                         244 (2022), 108546.
+ [2] Neda Afreen, Giacomo Balloccu, Ludovico Boratto, Gianni Fenu, and Mirko                [21] Yuanguo Lin, Wei Zhang, Fan Lin, Wenhua Zeng, Xiuze Zhou, and Pengcheng Wu.
+     Marras. 2023. Towards Explainable Educational Recommendation through Path                   2024. Knowledge-aware reasoning with self-supervised reinforcement learning
+     Reasoning Methods. In Proc. of the Italian Information Retrieval Workshop (IIR),            for explainable recommendation in MOOCs. Neural Comput. Appl. 36, 8 (2024),
+     Vol. 3448. CEUR-WS.org, 131–136.                                                            4115–4132.
+ [3] Giacomo Balloccu, Ludovico Boratto, Christian Cancedda, Gianni Fenu, and               [22] Kunjia Liu, Xiang Zhao, Jiuyang Tang, Weixin Zeng, Jinzhi Liao, Feng Tian,
+     Mirko Marras. 2023. Faithful Path Language Modelling for Explainable Recom-                 Qinghua Zheng, Jingquan Huang, and Ao Dai. 2021. MOOPer: A Large-Scale
+     mendation over Knowledge Graph. CoRR abs/2310.16452 (2023). arXiv:2310.16452                Dataset of Practice-Oriented Online Learning. In Proc. of the China Conference
+ [4] Giacomo Balloccu, Ludovico Boratto, Christian Cancedda, Gianni Fenu, and                    on Knowledge Graph and Semantic Computing: Knowledge Graph Empowers New
+     Mirko Marras. 2023. Knowledge is Power, Understanding is Impact: Utility and                Infrastructure Construction (CCKS 2021) (Communications in Computer and Infor-
+     Beyond Goals, Explanation Quality, and Fairness in Path Reasoning Recom-                    mation Science, Vol. 1466). Springer, 281–287.
+     mendation. In Prco. of the European Conference on Information Retrieval, (ECIR),       [23] Mirko Marras and Gianni Fenu. 2021. Characterizing Learner’s Comments and
+     Vol. 13982. 3–19.                                                                           Rating Behavior in Online Course Platforms at Scale. In Advances in Software
+ [5] Giacomo Balloccu, Ludovico Boratto, Gianni Fenu, and Mirko Marras. 2022.                    Engineering, Education, and e-Learning: Proc. from FECS’20, FCS’20, SERP’20, and
+     Post Processing Recommender Systems with Knowledge Graphs for Recency,                      EEE’20. 781–791.
+     Popularity, and Diversity of Explanations. In Proc. of the International ACM SIGIR     [24] Steffen Rendle, Christoph Freudenthaler, Zeno Gantner, and Lars Schmidt-Thieme.
+     Conference on Research and Development in Information Retrieval (SIGIR), Enrique            2009. BPR: Bayesian Personalized Ranking from Implicit Feedback. In Proc. of
+     Amigó, Pablo Castells, Julio Gonzalo, Ben Carterette, J. Shane Culpepper, and               the Conference on Uncertainty in Artificial Intelligence (UAI), Jeff A. Bilmes and
+     Gabriella Kazai (Eds.). 646–656.                                                            Andrew Y. Ng (Eds.). 452–461.
+ [6] Alejandro Bellogín, Pablo Castells, and Iván Cantador. 2011. Precision-oriented        [25] Atikah Shemshack and Jonathan Michael Spector. 2020. A systematic literature
+     evaluation of recommender systems: an algorithmic comparison. In Proc. of the               review of personalized learning terms. Smart Learn. Environ. 7, 1 (2020), 33.
+     ACM Conference on Recommender Systems (RecSys), Bamshad Mobasher, Robin D.             [26] María Cora Urdaneta-Ponte, Amaia Mendez-Zorrilla, and Ibon Oleagordia-Ruiz.
+     Burke, Dietmar Jannach, and Gediminas Adomavicius (Eds.). 333–336.                          2021. Recommendation systems for education: Systematic review. Electronics 10,
+ [7] Antoine Bordes, Nicolas Usunier, Alberto García-Durán, Jason Weston, and Ok-                14 (2021), 1611.
+     sana Yakhnenko. 2013. Translating Embeddings for Modeling Multi-relational             [27] Shoujin Wang, Xiuzhen Zhang, Yan Wang, and Francesco Ricci. 2024. Trustworthy
+     Data. In Proc. of the Annual Conference on Neural Information Processing Systems            Recommender Systems. ACM Trans. Intell. Syst. Technol. 15, 4 (2024), 84:1–84:20.
+     (NIPS). 2787–2795.                                                                     [28] Xiang Wang, Xiangnan He, Yixin Cao, Meng Liu, and Tat-Seng Chua. 2019. Kgat:
+ [8] Nick Craswell. 2018. Mean Reciprocal Rank. In Encyclopedia of Database Systems,             Knowledge graph attention network for recommendation. In Proc. of the ACM
+     Second Edition, Ling Liu and M. Tamer Özsu (Eds.). Springer.                                SIGKDD International Conference on Knowledge Discovery & Data Mining (KDD).
+ [9] Danilo Dessì, Gianni Fenu, Mirko Marras, and Diego Reforgiato Recupero. 2018.               950–958.
+     COCO: Semantic-Enriched Collection of Online Courses at Scale with Experi-             [29] Yining Wang, Liwei Wang, Yuanzhi Li, Di He, and Tie-Yan Liu. 2013. A Theoretical
+     mental Use Cases. In Proc. of the World Conference on Information Systems and               Analysis of NDCG Type Ranking Measures. In Proc. of the Annual Conference on
+     Technologies (WorldCIST), Vol. 746. 1386–1396.                                              Learning Theory (COLT), Shai Shalev-Shwartz and Ingo Steinwart (Eds.), Vol. 30.
+[10] Jibril Frej, Neel Shah, Marta Knezevic, Tanya Nazaretsky, and Tanja Käser. 2024.            25–54.
+     Finding Paths for Explainable MOOC Recommendation: A Learner Perspective.              [30] Bing Wu and Yufang Wang. 2022. Formation mechanism of popular courses on
+     In Proc. of the 14th Learning Analytics and Knowledge Conference (LAK). 426–437.            MOOC platforms: A configurational approach. Comput. Educ. 191 (2022), 104629.
+[11] Shijie Geng, Zuohui Fu, Juntao Tan, Yingqiang Ge, Gerard de Melo, and Yongfeng         [31] Yikun Xian, Zuohui Fu, S. Muthukrishnan, Gerard de Melo, and Yongfeng Zhang.
+     Zhang. 2022. Path Language Modeling over Knowledge Graphs for Explain-                      2019. Reinforcement Knowledge Graph Reasoning for Explainable Recommenda-
+     able Recommendation. In Proc. of the ACM Web Conference (WWW), Frédérique                   tion. In Proc. of the International ACM SIGIR Conference on Research and Develop-
+     Laforest, Raphaël Troncy, Elena Simperl, Deepak Agarwal, Aristides Gionis, Ivan             ment in Information Retrieval (SIGIR). 285–294.
+     Herman, and Lionel Médini (Eds.). 946–955.                                             [32] Yikun Xian, Zuohui Fu, Handong Zhao, Yingqiang Ge, Xu Chen, Qiaoying Huang,
+[12] Naiyang Guan, Dacheng Tao, Zhigang Luo, and Bo Yuan. 2012. Online Nonnega-                  Shijie Geng, Zhou Qin, Gerard de Melo, S. Muthukrishnan, and Yongfeng Zhang.
+     tive Matrix Factorization With Robust Stochastic Approximation. IEEE Trans.                 2020. CAFE: Coarse-to-Fine Neural Symbolic Reasoning for Explainable Rec-
+     Neural Networks Learn. Syst. 23, 7 (2012), 1087–1099.                                       ommendation. In Proc. of the ACM International Conference on Information and
+[13] Qingyu Guo, Fuzhen Zhuang, Chuan Qin, Hengshu Zhu, Xing Xie, Hui Xiong,                     Knowledge Management (CIKM). 1645–1654.
+     and Qing He. 2022. A Survey on Knowledge Graph-Based Recommender Systems.              [33] Yuhao Yang, Chao Huang, Lianghao Xia, and Chenliang Li. 2022. Knowledge
+     IEEE Trans. Knowl. Data Eng. 34, 8 (2022), 3549–3568.                                       Graph Contrastive Learning for Recommendation. In Proc. of the International
+[14] Shaoxiong Ji, Shirui Pan, Erik Cambria, Pekka Marttinen, and Philip S. Yu. 2022.            ACM SIGIR Conference on Research and Development in Information Retrieval
+     A Survey on Knowledge Graphs: Representation, Acquisition, and Applications.                (SIGIR). 1434–1443.
+     IEEE Trans. Neural Networks Learn. Syst. 33, 2 (2022), 494–514.                        [34] Wenpeng Yin, Jamaal Hay, and Dan Roth. 2019. Benchmarking Zero-shot Text
+[15] Marius Kaminskas and Derek Bridge. 2017. Diversity, Serendipity, Novelty, and               Classification: Datasets, Evaluation and Entailment Approach. In Proc. of the
+     Coverage: A Survey and Empirical Analysis of Beyond-Accuracy Objectives in                  Conference on Empirical Methods in Natural Language Processing and the 9th
+     Recommender Systems. ACM Trans. Interact. Intell. Syst. 7, 1 (2017), 2:1–2:42.              International Joint Conference on Natural Language Processing (EMNLP-IJCNLP).
+[16] Shristi Shakya Khanal, P. W. C. Prasad, Abeer Alsadoon, and Angelika Maag.                  3912–3921.
+     2020. A systematic review: machine learning based recommendation systems for           [35] Jifan Yu, Gan Luo, Tong Xiao, Qingyang Zhong, Yuquan Wang, Wenzheng Feng,
+     e-learning. Educ. Inf. Technol. 25, 4 (2020), 2635–2664.                                    Junyi Luo, Chenyu Wang, Lei Hou, Juanzi Li, Zhiyuan Liu, and Jie Tang. 2020.
+[17] Hyeyoung Ko, Suyeon Lee, Yoonseo Park, and Anna Choi. 2022. A survey of                     MOOCCube: A Large-scale Data Repository for NLP Applications in MOOCs. In
+     recommendation systems: recommendation models, techniques, and application                  Proc. of the Annual Meeting of the Association for Computational Linguistics (ACL
+     fields. Electronics 11, 1 (2022), 141.                                                      2020). 3135–3142.
+[18] Zibo Liang, Lan Mu, Jie Chen, and Qing Xie. 2023. Graph path fusion and                [36] Fuzheng Zhang, Nicholas Jing Yuan, Defu Lian, Xing Xie, and Wei-Ying Ma. 2016.
+     reinforcement reasoning for recommendation in MOOCs. Educ. Inf. Technol. 28,                Collaborative knowledge base embedding for recommender systems. In Proc.
+     1 (2023), 525–545.                                                                          of the ACM SIGKDD International Conference on Knowledge Discovery and Data
+[19] Yuanguo Lin, Shibo Feng, Fan Lin, Jianbing Xiahou, and Wenhua Zeng. 2023.                   Mining (KDD). 353–362.
+     Multi-scale reinforced profile for personalized recommendation with deep neural
+
+
+
+
+                                                                                      278
+

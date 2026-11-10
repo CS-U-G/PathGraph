@@ -79,14 +79,16 @@ class TestEndToEndIntegration:
     """End-to-end integration tests using real ESCO data and artifacts."""
 
     @pytest.fixture(scope="class")
-    def esco_kg(self):
+    @classmethod
+    def esco_kg(cls):
         """Constructs the ESCO Knowledge Graph from the actual raw dataset."""
         loader = ESCODataLoader()
         kg = ESCOKnowledgeGraph.from_loader(loader=loader)
         return kg
 
     @pytest.fixture(scope="class")
-    def analyzer(self, esco_kg):
+    @classmethod
+    def analyzer(cls, esco_kg):
         """Initializes SkillGapAnalyzer with real KG and precomputed embeddings."""
         return SkillGapAnalyzer(knowledge_graph=esco_kg)
 
@@ -268,7 +270,7 @@ class TestEndToEndIntegration:
         assert violation_report["total_prerequisites_checked"] == 4.0
 
     def test_learning_path_generation_with_prerequisite_cycles(self, analyzer):
-        """Verifies that prerequisite cycles are detected, flagged, and evaluated as invalid DAGs."""
+        """Verifies cyclic skills are flagged and excluded from the usable sequence."""
         report = analyzer.analyze_gap(
             occupation_uri=REAL_OCCUPATION_URI,
             user_skill_uris=SYNTHETIC_LEARNER_PROFILE,
@@ -294,20 +296,12 @@ class TestEndToEndIntegration:
         )
 
         assert path.has_prerequisite_cycles is True
-        assert path.total_steps == 105
-
-        step_uris = [s.skill_uri for s in path.steps]
-        cycle_pairs = [
-            (URI_ANALYSE_SPECS, URI_DEFINE_REQS),
-            (URI_DEFINE_REQS, URI_DESIGN_PATTERNS),
-            (URI_DESIGN_PATTERNS, URI_PROTOTYPE),
-            (URI_PROTOTYPE, URI_DEBUG_SOFTWARE),
-            (URI_DEBUG_SOFTWARE, URI_ANALYSE_SPECS),
-        ]
-        violation_report = evaluate_prerequisite_violations(step_uris, cycle_pairs)
-        assert violation_report["is_valid_dag"] is False
-        assert violation_report["violations_count"] > 0
-        assert violation_report["violation_rate"] > 0.0
+        cyclic_skills = {
+            URI_ANALYSE_SPECS, URI_DEFINE_REQS, URI_DESIGN_PATTERNS, URI_PROTOTYPE, URI_DEBUG_SOFTWARE
+        }
+        expected = {skill["skillUri"] for skill in missing_skills} - cyclic_skills
+        assert {step.skill_uri for step in path.steps} == expected
+        assert path.total_steps == len(expected)
 
     def test_ranking_evaluation_metrics(self):
         """Verifies calculation of precision@k, recall@k, and MRR."""

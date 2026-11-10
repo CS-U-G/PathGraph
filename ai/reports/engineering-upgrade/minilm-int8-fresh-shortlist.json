@@ -1,0 +1,872 @@
+{
+  "model": {
+    "name": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "variant": "minilm-int8",
+  "model_file_sha256": {
+    "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "model_quint8_avx2.onnx": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21"
+  },
+  "reranker": null,
+  "dataset_sha256": "6959dd680634d2b2de2621ed4cbc113662092bb99a0a70fd9186842826a78111",
+  "catalog_sha256": "d03b10efca94b4bcfa260a992cfde89c375f0fa12095d6662a663cfd2f9f2950",
+  "catalog_size": 107,
+  "full_catalog_size": 13939,
+  "shortlist_source_sha256": [
+    "724b2318197c2b5198b289025f9c17e566ba1c2375103765a8416e2c59c140bd",
+    "b6a19e392c6c40529a63017ada8e2656ad60e909e210f45fc855b4014031b865"
+  ],
+  "index_bytes": 164352,
+  "legacy_index_diagnostic": null,
+  "environment": {
+    "python": "3.13.7",
+    "system": "Windows",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "logical_cpus": 12,
+    "packages": {
+      "numpy": "2.5.4",
+      "onnxruntime": "1.31.0",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "config": {
+    "model_threads": 2,
+    "batch_size": 8,
+    "max_tokens": 256,
+    "reranker_shortlist": null,
+    "openblas_threads": "1"
+  },
+  "performance": {
+    "embedder_load_seconds": 0.5647023000055924,
+    "index_prepare_seconds": 12.035162100000889,
+    "reranker_load_seconds": null,
+    "warm_p50_ms": 5.47940000978997,
+    "warm_p95_ms": 7.500810001511127,
+    "warm_requests_per_s": 182.6908419699296,
+    "batch_queries_per_s": 160.30690758106988,
+    "process_peak_rss_mib": 295.15625
+  },
+  "exact_repeat_agreement": true,
+  "metrics": {
+    "queries_with_relevant_concept": 24,
+    "precision_at_1": 0.875,
+    "precision_at_5": 0.2,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.9236111111111112,
+    "expected_abstentions": 8,
+    "unknowns_with_returned_candidate": 8
+  },
+  "retrieval_only_metrics": null,
+  "paraphrase_metrics": {
+    "queries_with_relevant_concept": 5,
+    "precision_at_1": 0.8,
+    "precision_at_5": 0.2,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.8666666666666666,
+    "expected_abstentions": 0,
+    "unknowns_with_returned_candidate": 0
+  },
+  "predictions": [
+    {
+      "id": "exact-python",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+          "score": 0.699293851852417
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5ef0c719-5bcb-49f8-b8eb-824388225333",
+          "score": 0.4926568865776062
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8deb6cb7-15e3-4fd7-a9eb-644c23de95fa",
+          "score": 0.46734046936035156
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+          "score": 0.45245224237442017
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/53780150-1581-4ae6-b435-34068c172caf",
+          "score": 0.4519076943397522
+        }
+      ]
+    },
+    {
+      "id": "exact-java",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389",
+          "score": 0.6755915880203247
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5b9cde20-f1b9-4adc-bfb3-dbf70b14138d",
+          "score": 0.5866258144378662
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+          "score": 0.5398457050323486
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5ef0c719-5bcb-49f8-b8eb-824388225333",
+          "score": 0.4897209405899048
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+          "score": 0.47995465993881226
+        }
+      ]
+    },
+    {
+      "id": "exact-js",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+          "score": 0.6023975014686584
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/9b9de2a4-d8af-4a7b-933a-a8334ae60067",
+          "score": 0.5671795606613159
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8785ccda-6f9f-4cf3-9033-fda10653d0be",
+          "score": 0.4221385717391968
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+          "score": 0.39708608388900757
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/b4dc6e4f-dc7d-445f-8ce2-d7b9d225e282",
+          "score": 0.39336466789245605
+        }
+      ]
+    },
+    {
+      "id": "exact-cpp",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+          "score": 0.63716721534729
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8369ede5-4200-4a44-be2e-bc60ef959259",
+          "score": 0.5586634278297424
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/53780150-1581-4ae6-b435-34068c172caf",
+          "score": 0.4239543676376343
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/27b913f0-3c52-448b-ad27-fc6ef08fb326",
+          "score": 0.4059942066669464
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+          "score": 0.40489935874938965
+        }
+      ]
+    },
+    {
+      "id": "exact-cs",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a",
+          "score": 0.6393546462059021
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/56a7f561-1d55-43c9-9cd7-36a0a9bc6c50",
+          "score": 0.4713243544101715
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/13bdd41a-2a18-441f-96db-41252c519413",
+          "score": 0.45059630274772644
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5b9cde20-f1b9-4adc-bfb3-dbf70b14138d",
+          "score": 0.42145320773124695
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/ffc1e455-ced2-4e67-bdb3-1c50f9683859",
+          "score": 0.39420992136001587
+        }
+      ]
+    },
+    {
+      "id": "exact-kali",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/625b57ee-29d4-425b-bf99-9fd54dd021fe",
+          "score": 0.6471359729766846
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/afd63e8c-a4e7-42d3-86c9-3b2dd549a353",
+          "score": 0.3774377107620239
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/976455eb-5bbe-4493-ae64-ed16c3b009ea",
+          "score": 0.3584819734096527
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/c330db31-7fa9-4a8c-8ad6-baa957bcfed1",
+          "score": 0.3285369575023651
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/f9a6f35b-01a7-40c9-8b61-b6ee46f97272",
+          "score": 0.3075730800628662
+        }
+      ]
+    },
+    {
+      "id": "exact-postgres",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+          "score": 0.6345975399017334
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+          "score": 0.4170033633708954
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/43ec6db6-33f7-449b-a566-5779a7e8997a",
+          "score": 0.3673515319824219
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/4da171e5-779c-4983-a76f-91c16751e99f",
+          "score": 0.29038864374160767
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/3ec2e4d6-7000-4905-bf1a-c5b1679416de",
+          "score": 0.2897716164588928
+        }
+      ]
+    },
+    {
+      "id": "exact-sql",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+          "score": 0.5981833934783936
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/7369f779-4b71-4aab-8836-48b69c676eec",
+          "score": 0.43885424733161926
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/c062bab3-3ea0-4291-9220-a2d8fef4bead",
+          "score": 0.43282806873321533
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/75f839c2-fd9a-4ad3-8921-6e734608568d",
+          "score": 0.42924052476882935
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/9cf681c7-89ec-470c-b651-7fe03786f586",
+          "score": 0.4207450747489929
+        }
+      ]
+    },
+    {
+      "id": "exact-css",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+          "score": 0.5350934267044067
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/1110c92f-3059-445a-9436-0f4200d365f5",
+          "score": 0.4192180335521698
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794",
+          "score": 0.3619464039802551
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/9b5aa426-7daa-4143-8d70-c3623e8c7e60",
+          "score": 0.33518117666244507
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8785ccda-6f9f-4cf3-9033-fda10653d0be",
+          "score": 0.32524627447128296
+        }
+      ]
+    },
+    {
+      "id": "alias-python",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+          "score": 0.6897422075271606
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/53780150-1581-4ae6-b435-34068c172caf",
+          "score": 0.4098514914512634
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5ef0c719-5bcb-49f8-b8eb-824388225333",
+          "score": 0.3915162980556488
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+          "score": 0.3737524151802063
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8deb6cb7-15e3-4fd7-a9eb-644c23de95fa",
+          "score": 0.37290310859680176
+        }
+      ]
+    },
+    {
+      "id": "alias-java",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389",
+          "score": 0.6761471033096313
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/af7ae54f-4649-4c16-87c7-59ba41d4d57f",
+          "score": 0.46976161003112793
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5b9cde20-f1b9-4adc-bfb3-dbf70b14138d",
+          "score": 0.46912115812301636
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+          "score": 0.4474973976612091
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/ffddfc7c-a9dd-449f-9e96-882dc447c8b6",
+          "score": 0.4282606840133667
+        }
+      ]
+    },
+    {
+      "id": "alias-cs",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/8349fc30-f3f3-4e6a-bd8a-df39f70168d0",
+          "score": 0.3676357865333557
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8ed75e0b-673c-4eb3-984d-de566db5dbc6",
+          "score": 0.33019840717315674
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a",
+          "score": 0.32909488677978516
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/88f649ef-eecc-452e-8f50-197cb07eb58c",
+          "score": 0.29110994935035706
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/b713a540-54d8-4648-809f-6304450579f5",
+          "score": 0.2823841869831085
+        }
+      ]
+    },
+    {
+      "id": "alias-postgres",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+          "score": 0.6274948120117188
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+          "score": 0.34893399477005005
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/43ec6db6-33f7-449b-a566-5779a7e8997a",
+          "score": 0.33335262537002563
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/3ec2e4d6-7000-4905-bf1a-c5b1679416de",
+          "score": 0.3218640089035034
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/fd6d2981-3d4a-4ce2-9741-cfc98c5b74bd",
+          "score": 0.2832612693309784
+        }
+      ]
+    },
+    {
+      "id": "alias-css",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794",
+          "score": 0.6294187903404236
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+          "score": 0.6292327642440796
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/1110c92f-3059-445a-9436-0f4200d365f5",
+          "score": 0.44650548696517944
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/027f47ba-2435-47dc-9fd3-5f05c6a52e93",
+          "score": 0.4087294340133667
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/7c3f3894-d212-4805-ae38-949fcc1eebcf",
+          "score": 0.3959767818450928
+        }
+      ]
+    },
+    {
+      "id": "alias-js",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+          "score": 0.6748232245445251
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/9b9de2a4-d8af-4a7b-933a-a8334ae60067",
+          "score": 0.5652843713760376
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/b4dc6e4f-dc7d-445f-8ce2-d7b9d225e282",
+          "score": 0.4445349872112274
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8785ccda-6f9f-4cf3-9033-fda10653d0be",
+          "score": 0.40082937479019165
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+          "score": 0.37065818905830383
+        }
+      ]
+    },
+    {
+      "id": "alias-ml",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
+          "score": 0.4889703392982483
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/3e2ab38a-4519-4bef-b762-a8bf4836a775",
+          "score": 0.43004071712493896
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8369c2d6-c100-4cf6-bd83-9668d8678433",
+          "score": 0.4142373204231262
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8ce60e03-6513-4530-84c4-feeacefcae85",
+          "score": 0.3841935396194458
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/4216e465-7baa-4884-a241-54b197bb9278",
+          "score": 0.3805489242076874
+        }
+      ]
+    },
+    {
+      "id": "case-sql",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+          "score": 0.5981833934783936
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/7369f779-4b71-4aab-8836-48b69c676eec",
+          "score": 0.43885424733161926
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/c062bab3-3ea0-4291-9220-a2d8fef4bead",
+          "score": 0.43282806873321533
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/75f839c2-fd9a-4ad3-8921-6e734608568d",
+          "score": 0.42924052476882935
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/9cf681c7-89ec-470c-b651-7fe03786f586",
+          "score": 0.4207450747489929
+        }
+      ]
+    },
+    {
+      "id": "unicode-cpp",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+          "score": 0.63716721534729
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8369ede5-4200-4a44-be2e-bc60ef959259",
+          "score": 0.5586634278297424
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/53780150-1581-4ae6-b435-34068c172caf",
+          "score": 0.4239543676376343
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/27b913f0-3c52-448b-ad27-fc6ef08fb326",
+          "score": 0.4059942066669464
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+          "score": 0.40489935874938965
+        }
+      ]
+    },
+    {
+      "id": "typo-postgres",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+          "score": 0.6343458890914917
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+          "score": 0.43109604716300964
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/43ec6db6-33f7-449b-a566-5779a7e8997a",
+          "score": 0.35124918818473816
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/9cf681c7-89ec-470c-b651-7fe03786f586",
+          "score": 0.31685706973075867
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/4da171e5-779c-4983-a76f-91c16751e99f",
+          "score": 0.29998135566711426
+        }
+      ]
+    },
+    {
+      "id": "phrase-css",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+          "score": 0.554007887840271
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794",
+          "score": 0.5004956722259521
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/1110c92f-3059-445a-9436-0f4200d365f5",
+          "score": 0.46274614334106445
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8785ccda-6f9f-4cf3-9033-fda10653d0be",
+          "score": 0.45140087604522705
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/26fa7a33-a426-4cd5-9792-33bf668612e1",
+          "score": 0.3585696816444397
+        }
+      ]
+    },
+    {
+      "id": "phrase-python",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+          "score": 0.597212553024292
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5ef0c719-5bcb-49f8-b8eb-824388225333",
+          "score": 0.5746349692344666
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+          "score": 0.45501866936683655
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/cbc00aa3-a700-4adf-8a1f-c30a22979490",
+          "score": 0.4170314073562622
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/2d3552aa-08da-4aad-9942-675be826a212",
+          "score": 0.3772584795951843
+        }
+      ]
+    },
+    {
+      "id": "phrase-sql",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+          "score": 0.6090180277824402
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/75f839c2-fd9a-4ad3-8921-6e734608568d",
+          "score": 0.5750871896743774
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/9cf681c7-89ec-470c-b651-7fe03786f586",
+          "score": 0.5689235925674438
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/3f4dab51-572b-4e2c-85ef-3b4c3f7094e1",
+          "score": 0.5428001284599304
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/f597f772-24d3-4cec-813c-cf5a7027c794",
+          "score": 0.5338883996009827
+        }
+      ]
+    },
+    {
+      "id": "phrase-ml",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/38d49d88-9069-467b-b29e-3cae739bdd4d",
+          "score": 0.5086889863014221
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/e2887d71-8ff4-4188-9926-22bdaefa7713",
+          "score": 0.45192477107048035
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
+          "score": 0.3963230848312378
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/7d913551-e17a-40ba-baf7-48d0c3b12e50",
+          "score": 0.3638020157814026
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8369c2d6-c100-4cf6-bd83-9668d8678433",
+          "score": 0.3522498309612274
+        }
+      ]
+    },
+    {
+      "id": "phrase-tests",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/6a322874-e32f-4cd8-9683-badce67a7f73",
+          "score": 0.7075141668319702
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/913e7e83-b8f8-4574-b1ca-1b38f3fd974a",
+          "score": 0.6398091912269592
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/7253d98c-4a6d-4e37-8b6c-accca9f4b639",
+          "score": 0.5575432181358337
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/ff25cbf0-6978-4c4c-887e-d4b185410d74",
+          "score": 0.5450617074966431
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f",
+          "score": 0.5370962619781494
+        }
+      ]
+    },
+    {
+      "id": "no-c",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/aaf57e19-0d41-4361-8de9-bcd858e3f10d",
+          "score": 0.29075032472610474
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/9973a5a2-7822-4161-99e9-95c781eb63f8",
+          "score": 0.28363168239593506
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/6c7e5e01-a372-4674-aa7c-589eb9e9448a",
+          "score": 0.2696837782859802
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/16c86dd8-00fa-4fbd-a0a9-bb59f83ebc85",
+          "score": 0.24738341569900513
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/4579d794-f8ae-4c07-86c4-340829ff4863",
+          "score": 0.23288284242153168
+        }
+      ]
+    },
+    {
+      "id": "no-dotnet",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/56a7f561-1d55-43c9-9cd7-36a0a9bc6c50",
+          "score": 0.5261130332946777
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/13bdd41a-2a18-441f-96db-41252c519413",
+          "score": 0.476581335067749
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a",
+          "score": 0.4608008861541748
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+          "score": 0.3745483160018921
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/2164e860-7f20-48bc-b98c-5d9f8a561550",
+          "score": 0.3521287739276886
+        }
+      ]
+    },
+    {
+      "id": "no-py",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+          "score": 0.4454837143421173
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/55c16653-343c-4d02-a9de-7d8e864a4592",
+          "score": 0.253235787153244
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/7c5b66c6-36a1-4e03-bb57-64e8688b8f58",
+          "score": 0.24832487106323242
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/a61b8779-d0c3-43a6-978c-67e06a8263eb",
+          "score": 0.23210804164409637
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/f2c26cd0-f823-4549-a418-f84d23131308",
+          "score": 0.23014795780181885
+        }
+      ]
+    },
+    {
+      "id": "no-collision",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+          "score": 0.5771373510360718
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/8369ede5-4200-4a44-be2e-bc60ef959259",
+          "score": 0.5732451677322388
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a",
+          "score": 0.5368141531944275
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/5b9cde20-f1b9-4adc-bfb3-dbf70b14138d",
+          "score": 0.41206568479537964
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/13bdd41a-2a18-441f-96db-41252c519413",
+          "score": 0.3933066129684448
+        }
+      ]
+    },
+    {
+      "id": "no-skill",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/c8f14c32-7f24-41bb-9e8f-b24d6fd3ca86",
+          "score": 0.2884661555290222
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/53103efa-a525-4a5b-81e5-282c4331e72c",
+          "score": 0.2661767601966858
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/d3d5df62-35d5-4169-a4aa-a2af0aacb829",
+          "score": 0.26402661204338074
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/85e77619-6723-48cd-9654-2bcbe71054f9",
+          "score": 0.2623862028121948
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/2a778aeb-f246-4f03-9a96-c60183001037",
+          "score": 0.2571673095226288
+        }
+      ]
+    },
+    {
+      "id": "no-personal",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/81513fdf-5ea9-4375-9bc4-67ad959ac5de",
+          "score": 0.44872042536735535
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/cace7a77-38b7-4cdf-8171-e17692bef5f6",
+          "score": 0.41892868280410767
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/0d6c9508-1cd6-4cea-98d2-d5fe2f5c6a73",
+          "score": 0.381108820438385
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/732cb4dd-af91-4c88-9a9f-5fc62144e500",
+          "score": 0.35561424493789673
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/2a8c1070-b7a6-4e4b-998a-21e885b6fb13",
+          "score": 0.34723418951034546
+        }
+      ]
+    },
+    {
+      "id": "no-docker",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/367165b1-fb00-4e55-a8ba-99b2510718b6",
+          "score": 0.48031502962112427
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/3a815994-6a80-4210-9588-1bb23fc005b3",
+          "score": 0.4153969883918762
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/0d07fb7e-2815-454c-83e2-9c736c23435c",
+          "score": 0.39820319414138794
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/03d988af-2e63-4151-bb5e-950f366e2c64",
+          "score": 0.3743302524089813
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/623f9a18-e0cd-4132-92f0-5745692f6503",
+          "score": 0.3442574143409729
+        }
+      ]
+    },
+    {
+      "id": "no-k8s",
+      "candidates": [
+        {
+          "uri": "http://data.europa.eu/esco/skill/ae4f0cc6-e0b9-47f5-bdca-2fc2e6316dce",
+          "score": 0.4105767011642456
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/efa7943e-28b8-4657-bccb-f04e86ba058b",
+          "score": 0.35798129439353943
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/db751c12-2062-477b-b2b2-6be80daa1ff8",
+          "score": 0.33806219696998596
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/2874065e-6ca3-430c-912a-467da3c23704",
+          "score": 0.32184523344039917
+        },
+        {
+          "uri": "http://data.europa.eu/esco/skill/3936cc7d-d045-4eb0-b951-b862a072c0a2",
+          "score": 0.3103911280632019
+        }
+      ]
+    }
+  ]
+}

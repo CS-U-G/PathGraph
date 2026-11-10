@@ -1,0 +1,743 @@
+left14189400left4156400Hadhramout University
+College of Computers & Information Technology
+Department of Computer Science
+
+
+
+PathGraph
+
+A graduation project report submitted to the Department of Computer Science as partial fulfilment of the Requirements for the Degree of Bachelor of Science in Computer Science
+
+
+
+By:
+
+Abdullah Hesham Awadh Bahamish
+Bandar Majed Omar Badhdoh
+Mohammed Abdulrahim Mohammed Bamkhramah
+Mohammed Ali Osman Al-Amoudi
+Mohammed Jamal Mohammed Mousher
+
+
+
+
+
+
+
+
+
+
+
+Supervised by
+
+Dr. Wafa Zubair AL-Dyani
+
+September, 2026
+Abstract
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Dedication
+To our parents and families, whose love, sacrifice, and steadfast support have sustained us throughout this journey.
+For every mentor whose wisdom has broadened our understanding and guided our pursuit of knowledge.
+And for those whose presence, encouragement, and quiet contributions have helped bring this work to completion.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Acknowledgments
+Above all, we praise and thank Allah Almighty, whose grace has accompanied us throughout this journey.
+We thank all our teachers, from our earliest years through university, for the knowledge and standards they instilled in us. We also thank the deans and faculty of the College of Computers and Information Technology at Hadhramout University for the academic foundation on which this work is built, and our supervisor, Dr. Wafa Al-Diny, for her careful guidance and constructive feedback throughout this project.
+We are deeply grateful to our families for their patience, sacrifice, and constant encouragement, and to everyone who supported us along the way. To all who contributed to this journey, seen or unseen, our heartfelt thanks.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Table of Contents
+
+Abstract .................................................................................................. i
+Dedication .............................................................................................. ii
+Acknowledgments ................................................................................. iii
+Table of Contents .................................................................................. iv
+List of Tables ......................................................................................... v
+List of Figures ....................................................................................... vii
+List of Abbreviations ............................................................................ ix
+
+Chapter 1 Introduction
+1.1.    Overview ........................................................................................ 2
+1.2.    Problem Statement ....................................................................... 2
+1.3.    Project Objectives.......................................................................... 3
+1.4.    Project Scope.................................................................................. 3
+1.5.    Project Methodology .................................................................... 4
+1.6.    Tools and Programming Languages ........................................... 5
+1.7.    Organization of the project .......................................................... 5
+
+Chapter 2 Background and Related Works
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+List of Tables
+
+No..
+Table
+Page Number
+
+
+
+1
+Table 1.1: Tools and programming languages used in the development of PathGraph.
+
+8
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+List of Figures
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+List of Abbreviations 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Chapter 1: Introduction 
+
+
+
+
+
+
+
+
+
+
+
+
+1.1 Overview
+Computing learners face a major challenge in determining their career path, yet most lack the guidance needed to identify the right skills to reach their goals. This graduation project, PathGraph, addresses this problem by proposing a knowledge-representation solution that facilitates personalised learning paths for learners, saving them considerable time and effort and contributing to a more capable, well-guided generation of computing professionals.
+
+1.2 Problem Statement
+The computing field has expanded into a large and highly interconnected set of disciplines, yet learners are often expected to choose a career direction and build the required competencies without a clear map of what they need to learn or in what order. Tenenberg and Chinn [1] show that students’ conceptions of computer science are shaped by the epistemic practices they encounter and can influence which areas they pursue and whether they persist. This indicates that when the relationships among computing areas remain implicit, learners may struggle to form a coherent understanding of the field and may make poorly informed decisions about their learning. This difficulty associated with the breadth of the field is reflected in a survey of more than 18,032 learners across 173 countries, which found that 37.65% of respondents identified the sheer vastness of the computing field as an overwhelming challenge [2].
+This difficulty is intensified by changing labour-market demands and by wide variation in learners’ prior knowledge, competencies, and educational circumstances. Most institutions still rely on generalised curricula rather than personalised pathways, and this limitation is often more severe in regions with constrained educational resources. The scale of the problem is documented: a study of 3,672 first-year computer science students at a European university reported a 60% average dropout rate within the Faculty of Informatics, approximately double the general university average, with student preparedness and study skills identified as relevant factors [3]. Taken together, these findings indicate that learners must navigate a heterogeneous discipline while their starting points and needs differ considerably.
+Existing learning-path approaches address this problem only partially. They commonly provide predefined or broadly generalised routes and do not adequately adapt to an individual learner’s existing competencies, prerequisite gaps, or target career. What is missing is a representation that can capture skills, topics, courses, careers, learning resources, and the prerequisite dependencies among them, together with a computational mechanism that can derive a personalised and logically sequenced path from a learner’s current state to a career objective. This project addresses that gap by formalising a directed, prerequisite-aware knowledge graph and a reproducible method for generating similarity-ranked, prerequisite-compliant learning pathways. Accordingly, the research question is: Can a directed knowledge graph model a personalised, prerequisite-aware learning pathway from a learner’s current competencies towards a target career, with traceable prerequisite relationships and reproducible, similarity-ranked reachability from the learner’s starting state to their goal?
+
+1.3 Project Objectives
+This project has both main and sub-objectives as follows:
+
+1.3.1 Main Objective
+The primary objective is to translate the knowledge-graph model into a working platform one that takes a learner's competencies and target career as input and produces the corresponding learning path as output.
+
+1.3.2 Sub-Objectives
+To achieve the main objective, the project pursues the following five sub-objectives:
+To design a prerequisite-aware knowledge graph and supporting data architecture that represents skills, topics, courses, careers, and learning resources, together with the prerequisite dependencies among them.
+
+To develop a backend and web-based interface that allow learners to manage profiles, declare competencies, select career objectives, and inspect generated learning paths.
+
+To produce a logically sequenced learning progression by implementing competency gap analysis and applying topological ordering on the relevant prerequisite subgraph.
+
+To identify the learner’s current competency state and rank candidate learning paths using graph-based pathfinding and embedding-based similarity.
+
+To recommend suitable learning resources to learners for the competencies required by each generated path.
+1.4 Project Scope
+Building on the objective set out in Section 1.3, this section defines the boundaries within which PathGraph operates: which users, domains, and functions are covered, and which are not.
+
+1.4.1 Intended Users
+The primary users of PathGraph are individuals pursuing a computing-related career who require structured guidance in identifying their competency gaps and sequencing their learning, including university students, self-directed learners, working professionals seeking upskilling, and individuals pursuing a career change. Educational institutions and organisations are a secondary stakeholder group, served through the aggregated, cohort-level competency insight the application produces. The application is not a general-purpose social or content-sharing service; its scope is confined to learners and institutions engaged in structured, career-oriented technical education.
+
+1.4.2 Domain Boundaries
+The application concentrates on technical computing disciplines including software development, cybersecurity, artificial intelligence, web and backend engineering, and database systems without attempting to model every possible specialisation exhaustively. Disciplines and career tracks are prioritised by learner demand, with the underlying architecture designed to accommodate future extension.
+
+1.4.3 Inclusions
+The application's functionality is fully defined by Objectives. Its responsibility ends at the point of generating and presenting a learning path and its associated resources: it does not extend into delivering instructional content itself, assessing whether a learner has actually mastered a given competency, or monitoring learner behaviour beyond the inputs explicitly provided.
+
+1.4.4 Exclusions
+The following are explicitly outside the scope of this project:
+Direct instructional delivery. PathGraph is a planning and orientation tool, not a learning-content platform. It does not provide exercises, assessments, or original instructional material; it directs learners toward external resources rather than substituting for them.
+Competency verification. The application does not assess or certify whether a learner has actually mastered a given skill upon completing a stage of their path.
+Guaranteed employment outcomes. Generating a path toward a career objective does not constitute, and must not be interpreted as, a guarantee of employment or professional outcome.
+Replacement of academic or career advising. PathGraph is a supplementary decision-support tool, not a replacement for formal academic advising, institutional curricula, or professional career counselling.
+
+ Guaranteed path optimality. The application does not guarantee that    any generated path is the objectively optimal route to a given career, particularly where learner-provided data is incomplete or ambiguous.
+ Continuous behavioural monitoring. The application does not track or infer learner behaviour beyond the competency and preference data explicitly supplied.
+
+1.5 Project Methodology
+The Scrumban methodology has been adopted for this project, combining iterative planning with Kanban-based workflow management. Development is organised into short iterations in which engineering tasks are planned, implemented, integrated, tested, and reviewed incrementally. A visual workflow with work-in-progress limits enables team members to work in parallel while reducing unnecessary task dependencies and bottlenecks. Exploratory work related to the knowledge graph and artificial-intelligence components is handled through bounded research tasks, allowing alternative approaches to be evaluated and refined without disrupting ongoing development. Each iteration produces a verifiable and integrated software increment, supported by continuous testing and aligned with the project’s academic milestones.
+
+1.6 Tools and Programming Languages 
+The development of PathGraph draws on a set of languages, frameworks, and supporting tools selected to match the requirements of each architectural layer: the interactive frontend, the API layer, the AI-driven personalisation component, and the underlying data model. Table 1.1 summarises these choices and the rationale behind each.
+
+Table 1.1: Tools and programming languages used in the development of PathGraph.
+
+Category
+Technology
+Justification
+Frontend
+React (JavaScript / TypeScript)
+Component-based architecture suited to rendering an interactive, graph-based learning-path interface; large ecosystem for data visualisation (e.g., D3.js, React Flow) to display the knowledge graph.
+Backend / API
+ASP.NET Core Web API (C#)
+Strongly typed, high-performance framework for exposing RESTful endpoints; strong support for structured data models, authentication, and integration with relational databases.
+AI / Modelling Layer
+Python (scikit-learn / PyTorch/ sentence-transformers/ NetworkX)
+Standard language and ecosystem for machine-learning and NLP tooling; used for competency matching, embedding generation, and path-recommendation logic. NetworkX supports graph traversal, cycle detection, and topological sequencing over the competency graph. The component is exposed to the backend via an API or microservice.
+Database
+PostgreSQL (with pgvector extension)
+Relational database well suited to representing structured entities (skills, courses, careers) and their relationships; pgvector enables embedding-based similarity search within the same database, avoiding a separate vector-store dependency.
+Version Control
+Git & GitHub
+Industry-standard distributed version control; GitHub additionally provides issue tracking, pull-request review, and CI/CD integration.
+Project Management
+GitHub Projects 
+Used for task tracking, sprint and milestone planning, and coordinating work across the team throughout the development lifecycle.
+UI / UX Design
+Figma
+Used for wireframing and prototyping the interface prior to implementation, ensuring design decisions are validated before development begins.
+API Development & Testing
+Postman / Swagger (OpenAPI)
+Used for testing, documenting, and validating the ASP.NET API endpoints throughout the development process.
+Development Environment
+Visual Studio / Visual Studio Code 
+Primary IDEs used across the .NET, React, and Python components of the system, respectively.
+
+1.7. Organisation of the Project
+The project is organised into five chapters. 
+
+Chapter 1: Introduction
+This chapter provides an overview of the project and the problem it addresses, together with the research question, the main and sub-objectives, and the project scope, including the intended users, domain boundaries, inclusions, exclusions, assumptions, and constraints. It also outlines the methodology followed to build the knowledge graph and the personalisation pipeline, covering data acquisition, graph construction, personalisation, system integration, and evaluation, and it lists the tools and programming languages used to develop PathGraph.
+
+Chapter 2: Background and Related Work
+This chapter establishes the theoretical and technical foundations of the project. It introduces the concepts underlying career-oriented learning pathways, competency modelling, knowledge graphs, prerequisite relationships, graph-based pathfinding, embeddings, and personalised learning. It then reviews existing approaches and applications related to career guidance, skill-gap analysis, learning-path generation, and competency-based recommendation. Finally, the chapter compares relevant existing solutions with PathGraph and identifies the limitations and gaps that motivate the proposed approach.
+
+Chapter 3: Analysis and Design
+This chapter presents the analysis and design of PathGraph. It begins by defining the functional and non-functional requirements, system users, and principal use cases. It then describes the proposed architecture and the interaction between the frontend, backend API, personalisation component, and data layer. The chapter further presents the design of the knowledge graph, including its entities and prerequisite relationships, together with the database structure and the mechanisms used for competency-gap analysis, path generation, and resource recommendation.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Chapter 2: Background & Related Works
+2.1 Overview
+This chapter presents the background and related work for PathGraph. It first explains the main ideas and technologies behind the project: career-oriented learning pathways, competency modelling, competency gap analysis, knowledge graphs, prerequisite relationships, graph traversal, topological ordering, pathfinding, embeddings, similarity ranking, personalised learning, learning resource recommendation, and CV analysis.
+The chapter then reviews five existing platforms that help computing learners choose a direction and follow a learning path: roadmap.sh, Learn Anything, Mochivia, DevRoadmaps, and DeveloperPaths. For each platform, the chapter describes its main features, advantages, and limitations, and refers to screenshots of its interface.
+After that, the chapter discusses the common strengths and weaknesses of these platforms. It compares them with PathGraph using a set of capabilities, including visual roadmaps, declaration of existing skills, concept-level assessment, individual paths for each user, external learning resources, progress tracking, prerequisite-aware sequencing, competency gap analysis, graph-based pathfinding, embedding-based similarity ranking, CV analysis, and reproducible path generation.
+Finally, the chapter identifies the research gap that motivates PathGraph. It explains how PathGraph differs from existing solutions by using a directed, prerequisite-aware knowledge graph and by analysing the learner’s CV to extract competencies automatically.
+
+2.2 Background
+PathGraph treats a career-oriented learning path as an ordered set of competencies, not as a list of courses. The path depends on three inputs: the learner's current competencies, the competencies the target career requires, and the prerequisite relationships that fix a suitable order for the missing ones. This section reviews the concepts behind that design: career-oriented learning, skill-gap analysis, knowledge graphs, prerequisites, topological ordering, semantic embeddings, and personalised recommendation. It then positions the design against existing learning-path research.
+A competency is a unit of knowledge or skill, represented as a node in the PathGraph knowledge graph. The interface calls competencies skills, and the assessment tests concepts; each concept maps to one competency node. Statements about what PathGraph does describe its design, and citations mark claims about prior work.
+
+2.2.1 Career-Oriented Learning
+Career-oriented learning organises study around the competencies a target role requires. It starts from the role and works backwards, instead of letting learners pick topics independently. This suits computing, where roles such as software development, cybersecurity, and artificial intelligence share foundations but each needs role-specific competencies; courses chosen without a target career can lead to redundant study or missing prerequisites.
+Existing career recommenders mostly predict a job. One model recommends information technology jobs to college students using educational data mining data and hierarchically related concepts, and was validated through focus group discussions [4]. CareerBERT matches resumes to ESCO jobs in a shared embedding space [5]. Both return a job, not an ordered set of competencies still to be acquired. PathGraph reverses the direction: the learner selects the career, that career's competency requirements define the destination, and the output is a structured route toward them, not a prediction of employment outcomes.
+
+2.2.2 Competency and Skill-Gap Analysis
+A competency is the knowledge and skill an individual has, or is expected to develop, in order to perform a task or role. In a learning-path system it is a better unit than a course, because one competency can be developed through several courses or resources.
+Skill-gap analysis identifies the difference between a learner's current competencies and those a target requires. PathGraph is designed to establish the learner's current state from the skills the learner declares and from a concept-level assessment, and to compare that state with the requirements of the selected career. The competencies that are missing or insufficiently covered form the gap, and the gap determines which graph nodes the generated path must cover.
+Related AI work applies the same idea to workers. Career-gAIde analyses a worker's resume with neural networks and natural language processing to recommend a new job and a rapid re-education path toward it [6].
+
+2.2.3 Knowledge Graphs
+A knowledge graph represents knowledge as entities connected through explicit relationships, allowing information to be captured through links between concepts rather than as isolated records. Ji et al. survey knowledge graph representation, acquisition, completion, temporal extensions, and knowledge-aware applications [7].
+PathGraph represents relationships between careers, competencies, and learning resources. A career requires certain competencies, one competency may depend on another, and an external resource, such as a course, may teach a competency. PathGraph does not host learning content itself. These relationships can be represented as follows:
+Career → requires → Competency
+Competency A → prerequisite of → Competency B
+Learning Resource → teaches → Competency
+These relationships allow PathGraph to go beyond keyword matching by identifying dependencies among required competencies and determining how they constrain the learning sequence. Knowledge graph research also explores embeddings of entities and relationships for tasks such as link prediction [7], [8]. In PathGraph, explicit prerequisite relationships determine competency ordering, whereas text embeddings support semantic matching between learner-declared skills, competency descriptions, and learning resources.
+
+2.2.4 Prerequisite Relationships and Learning Sequence
+A prerequisite relationship indicates that one competency should normally be understood before another can be learned effectively. Many computing topics depend on prior knowledge; for example, machine-learning algorithms may require foundations in programming, mathematics, and data handling.
+Without explicit prerequisite relationships, a system may identify the required competencies but recommend them in an unsuitable order. PathGraph therefore represents prerequisites as directed edges: if competency A is required before competency B, the graph contains A → B. This representation makes the basis of the generated sequence traceable to explicit dependencies, although the quality of the resulting path depends on the accuracy and completeness of these relationships.
+Learning-path research has similarly used concept graphs to represent educational dependencies. Zhang et al. construct a multidimensional knowledge graph of computing courses to support learning-path recommendation [9]. KnowLP incorporates prerequisite and similarity relationships into concept graphs and identifies the cost of obtaining prerequisite relationships through expert annotation as a challenge [10].
+
+2.2.5 Graph-Based Pathfinding and Topological Ordering
+PathGraph generates a learning path through three operations. Gap analysis compares the learner's declared and assessed competencies with those required by the selected career. Prerequisite closure traverses prerequisite edges backwards from each missing competency, collecting unmet prerequisites while stopping at competencies the learner already possesses. Topological ordering then arranges the collected competencies so that each prerequisite precedes the competency that depends on it.
+A topological ordering exists only when the prerequisite graph is a directed acyclic graph (DAG). The graph must therefore be checked for cycles before ordering. For a DAG, depth-first search computes a topological ordering in (O(V + E)) time, where (V) denotes the number of vertices and (E) the number of edges [11].
+Consider the dependencies Programming Fundamentals → Python → Machine Learning → Deep Learning, with Mathematics as an additional prerequisite for Machine Learning. Because Mathematics is independent of the first two competencies, it may appear before Programming Fundamentals or after Python, provided it precedes Machine Learning. Both sequences satisfy the prerequisite constraints. Topological ordering therefore guarantees prerequisite compliance, not optimality. PathGraph uses a fixed tie-breaking rule to produce a reproducible sequence for the same input, without claiming that the resulting path is optimal for every learner.
+
+2.2.6 Embeddings and Semantic Similarity
+Keyword matching can fail when expressions convey similar meanings but use different terminology. This can occur when a learner describes a skill differently from the terminology used in career or competency definitions. Text embeddings address this limitation by representing text as numerical vectors, allowing semantic similarity to be measured using techniques such as cosine similarity.
+Sentence-BERT (SBERT) generates sentence embeddings that can be compared efficiently using cosine similarity [12]. CareerBERT applies embedding-based matching to career data by matching resumes to ESCO occupations within a shared embedding space [5].
+PathGraph uses text embeddings to compare learner-declared skills with competency definitions and retrieve candidate external learning resources for particular competencies. However, semantic similarity alone does not establish that a resource teaches a competency or that one competency is a prerequisite for another. Accordingly, embeddings support semantic matching, while explicit prerequisite relationships determine the ordering of competencies in the generated learning path.
+
+2.2.7 Personalised Learning and Knowledge-Graph-Based Recommendation
+Personalised learning adapts learning experiences to a learner's existing knowledge, needs, interests, and goals. Unlike approaches that present similar content to all learners, personalised systems seek to select resources and learning sequences appropriate to individual learners [13]. A systematic review of personalised learning recommendation examines how learners and learning objects are modelled and how recommendation algorithms match them [14]. A systematic mapping review of MOOC recommender systems also identifies challenges associated with selecting suitable learning materials from large collections of educational resources [15].
+Recent learning-path approaches illustrate how knowledge graphs can support personalised recommendation. Zhang et al. construct a multidimensional knowledge graph of computing courses and apply a graph convolutional network to support learning-path recommendation [9]. LIGHT combines explicit prerequisite relationships with implicit collaborative relationships derived from learner interactions and uses sequence modelling to optimise learning paths [16]. KnowLP incorporates similarity relationships alongside prerequisite relationships and uses reinforcement learning to address difficulties encountered during path generation [10].
+The reviewed abstracts describe approaches based on educational concepts, courses, resources, learner interactions, or relationships between concepts. However, they do not explicitly establish whether the recommended paths are derived from the competency requirements of a learner-selected career. This distinction motivates an examination of how career requirements can be combined with learner competency assessment, prerequisite-constrained ordering, and semantic matching of external resources. These individual techniques have precedents in existing research; whether their integration offers a meaningful contribution must be established through comparative analysis and evaluation.
+PathGraph personalises learning paths according to the learner's current competency state and selected career. Consequently, two learners pursuing the same career may receive different paths because their starting competencies differ. A learner who already possesses a prerequisite competency may not need to acquire it again, whereas a learner who lacks it may need to address that gap before progressing to dependent competencies. External learning resources are associated with competency steps to support the acquisition of the required knowledge and skills. The resulting path is therefore organised around competencies, with resources serving as supporting learning materials.
+
+2.3 Related Works
+roadmap.sh is a community-driven, open-source platform that offers visual learning roadmaps and guides for developers [17]. It provides 31 role-based roadmaps (e.g., Frontend, Backend, DevOps, Machine Learning) and 59 skill-based roadmaps (e.g., Python, Docker, SQL), each presenting the topics and technologies for a role or skill in a suggested learning order [4]. The platform also provides an AI Tutor that generates learning content on demand [4].
+2.3.1 Roadmap.sh
+roadmap.sh is a community-driven, open-source platform that offers visual learning roadmaps and guides for developers [17]. It provides 31 role-based roadmaps (e.g., Frontend, Backend, DevOps, Machine Learning) and 59 skill-based roadmaps (e.g., Python, Docker, SQL), each presenting the topics and technologies for a role or skill in a suggested learning order [17]. The platform also provides an AI Tutor that generates learning content for a topic on demand [17]. The roadmaps are regularly updated, and the platform's change log records additions through September 2026 [17].
+
+Main Advantages:
+
+Regularly updated content. The platform's public change log records frequent additions of new roadmaps, lesson packs and features, extending its coverage to newer technologies such as AI agents and AI-assisted coding tools [7].
+
+Reduced effort in locating resources. Learners can open a roadmap topic and obtain learning resources for it, so they need not search for them separately [22].
+
+Support for self-directed learning. The platform offers progress tracking as learners follow a roadmap [22], project ideas and lesson packs [17], and AI-assisted features that generate courses, guides, roadmaps, quizzes, and career guidance [23].
+
+Main Limitations:
+
+Limited tailoring of roadmap scope. Each curated roadmap presents foundational topics alongside specialised technologies and tools, and its legend (personal recommendation, alternative option, order not strict) is fixed for all learners [24]. The scope does not adjust to an individual learner's existing competencies or intended role. AI features can generate material matched to a learner's skill level, but they sit outside the curated roadmaps and are available without limits only on the paid plan [23].
+
+Risk of overwhelming early-stage learners. The breadth of the roadmaps may make it difficult for early-stage learners to judge which topics are most relevant to their immediate goals. This is consistent with survey evidence that learners can find the vastness of computing a challenge [2]; it is an inference from that evidence, not a finding measured among roadmap.sh users. A beginner-friendly version of at least some roadmaps is offered [24], which partly mitigates this risk.
+
+Gated AI features and content licence. The free plan provides only one-time AI allowances (for example, two courses and two quizzes) [23], and the content may be used personally but not redistributed [22].
+
+
+
+Figure 2.1 roadmap.sh home page, showing role-based roadmap categories and the AI-assisted "Learn with AI" entry point. Source: [17].
+
+
+Figure 2.2 Example roadmap (Frontend Developer) on roadmap.sh, with its legend (personal recommendation, alternative option, order not strict) and a link to a beginner-friendly version.
+2.3.2 Learn Anything
+is an open-source, community-driven platform designed to structure and map human knowledge through interactive, hierarchical mind maps. [18]
+
+Main Advantages:
+
+Breadth of coverage. The platform is not restricted to computing, and its stated scope is any subject [18].
+
+Non-linear exploration. The topic-map structure allows learners to navigate between related topics rather than following a single predetermined sequence. 
+
+Main Limitations:
+
+Dependence on community curation. The currency of each topic map depends on contributors continuing to maintain it, so links and content may become outdated if a topic is no longer reviewed. This is a general risk of community-maintained resources and has not been measured on this platform.
+
+No documented learning outcomes. The platform's public pages do not state learning outcomes, prerequisite relations, or a target career for a given topic [18]. Learners must therefore decide for themselves which resources to use and in what order.
+
+Figure 2.3 Learn Anything home page, showing a network of topic labels and a search prompt.
+ 
+
+Figure 2.4 Example topic page (Databases) on Learn Anything, listing learning resources and offering learning-status options.
+
+2.3.3 Mochivia
+Mochivia is a commercial, AI-driven learning platform in which the learner states a goal and the system generates a personal curriculum [19]. It offers 35 structured roadmaps across a wide range of subjects, including programming, machine learning, and cybersecurity, and delivers short daily lessons of about 15 minutes [19]. Its retention features include spaced repetition, daily check-ins, progress tracking, and streaks that are earned by completing lessons [19]. A roadmap graph updates as the learner masters concepts [19]. Figure 2.5 shows the platform's home screen after sign-in, and Figure 2.6 shows the course-creation screen, where the learner selects a lesson format and a starter topic.
+
+Main Advantages:
+
+Structured, goal-based learning paths. The platform builds a personal curriculum from the learner's stated goal and presents it as a step-by-step learning path [19]. 
+
+Support for sustained study. Short daily lessons, spaced repetition, and streaks that are earned by completing lessons are designed to make self-paced study a daily habit [19].
+
+Main Disadvantages:
+
+Unverifiable automated curriculum structuring. Because curricula are generated automatically and the platform does not document how, learners cannot inspect or verify the sequencing the way they could with a human-designed syllabus [19]. This is a limitation of transparency. It does not claim that the generated curricula contain errors, which has not been measured.
+
+Limited fit for in-depth technical study. Lessons are short by design (about 15 minutes a day) [19], which suits regular practice but may not suit extended or complex technical material. This is an inference from the lesson format, not a documented finding.
+
+Figure 2.5 Mochivia home screen, showing the streak tracker, goals, and learning path.
+
+ 
+Figure 2.6 Mochivia course-creation screen, with lesson format and topic selection.
+2.3.4 DevRoadmaps
+DevRoadmaps is a free, open-source web application that offers 20 developer roadmaps covering more than 900 topics, each linked to free external resources [20]. Learners can mark topics as complete, and the platform adds a skill radar summarising progress, curated paths combining topics from several roadmaps, certification tracking, interview preparation, and bookmarks [20]. Figure 2.7 shows the platform's home page, and Figure 2.8 shows an example roadmap.
+
+Main Advantages:
+
+No account and no tracking. The platform requires no sign-up, and its page states that progress data stays in the browser and that no cookies or analytics are used [20].
+
+Offline use. Once loaded, the roadmap viewer and progress tracking work offline [20].
+
+Broad learning support. Roadmaps are combined with resources, progress tracking, project ideas, daily challenges, and interview preparation in one free application [20].
+Main Disadvantages:
+
+Browser-bound progress. Progress is stored in the browser's local storage, so it is lost if browser data is cleared and is not documented as synchronising across devices. The platform provides data export and import for manual transfer [20].
+
+Predefined, static roadmaps. Roadmaps are fixed and the platform documents no adaptation to a learner's existing competencies or target career. Progress is recorded as completed topics and is not used to compute a path [20].
+
+
+
+Figure 2.7 DevRoadmaps home page, showing the roadmap catalogue with difficulty filters.
+
+
+
+Figure 2.8 DevRoadmaps example roadmap (Frontend Developer), with topic list and linked resources.
+
+2.3.5 DeveloperPaths
+DeveloperPaths is a free, community-driven learning platform that combines more than 80 role-based and skill-based roadmaps with more than 1,000 quiz questions, over 50 project ideas, and best-practice checklists [21]. Its Career Compass feature asks five short questions and returns a personalised roadmap recommendation; the page states that it takes about 60 seconds and needs no sign-up [21]. Figure 2.9 shows the platform's home page, and Figure 2.10 shows the Career Compass questionnaire.
+
+Main Advantages:
+
+Integrated learning support. Roadmaps, quizzes, project ideas, and checklists are available in one platform, so learners can study, test their knowledge, and apply it in the same place [21].
+
+Entry point for undecided learners. Career Compass gives learners who do not know where to start a roadmap recommendation without registration [21].
+
+Free access. The platform states that it is free and requires no sign-up to learn [21].
+
+Main Disadvantages:
+
+Interest-based placement. Although Career Compass is quick and accessible, it appears to rely on a short, fixed questionnaire of five questions about interests and goals [21], so it provides a preliminary recommendation and not a diagnostic evaluation of a learner's technical competencies. Because the platform does not document how responses are scored, the recommendation cannot be considered an accurate academic or professional placement.
+
+
+
+Figure 2.9 DeveloperPaths home page, with roadmap, quiz, project, and Career Compass entries.
+
+ 
+
+Figure 2.10 DeveloperPaths Career Compass questionnaire.
+
+2.4 Comparison of Related Works
+Capability
+Learn Anything
+DivRoadmaps
+roadmap.sh
+DeveloperPaths
+Mochivia
+PathGraph
+Visualise RoadMap
+✗
+✓
+✓
+✓
+✓
+✓
+Roadmaps Based on User’s Skill
+✗
+✗
+✗
+✗
+✗
+✓
+Roadmaps Based on User’s Rule 
+
+
+
+
+
+
+Concept-level assessment
+✗
+✗
+✗
+✗
+✗
+✓
+Questions Based Roadmaps
+
+
+
+
+
+
+Generate and Store Path for each User
+✗
+✗
+✗
+✗
+✓
+✓
+Courses / Lessons Built into Platform
+✗
+✗
+✗
+✗
+✓
+✗
+Suggests External Learning Resources
+✓
+✓
+✓
+✓
+✓
+✓
+Support Learning Progress Tracking
+✓
+✓
+✓
+✓
+✓
+✓
+Support AI Tutor
+✗
+✗
+✓
+✗
+✓
+✗
+Table 2.1: Comparison of the Proposed and Related Work Applications
+
+
+2.5   Research Gap
+Despite the availability of various learning path recommendation platforms (such as roadmap.sh, Learn Anything, Mochivia, DevRoadmaps, and DeveloperPaths), a critical gap remains in the level of personalization they offer. The comparative analysis reveals that these existing systems predominantly provide static, predefined roadmaps based on the chosen career role (e.g., Backend Developer). They assume a "one-size-fits-all" approach, offering the exact same sequence of topics to every learner regardless of their prior knowledge.
+This generalized approach creates inefficiency. Learners who already possess certain skills within the roadmap must manually identify and skip redundant topics, leading to a waste of time and potential confusion. The core limitation across all five reviewed platforms is the absence of an automated mechanism to dynamically tailor the learning sequence based on an individual's current competency state.
+PathGraph addresses this specific methodological gap. Unlike existing solutions that supply a static map, PathGraph dynamically generates a personalized roadmap by first identifying what the user already knows (through skill declaration, concept-level assessment, and CV analysis). It then calculates the precise "Competency Gap" and constructs a logically sequenced, prerequisite-aware path that includes only the skills the learner actually needs to acquire to reach their target career.
+
+
+
+
+
+
+References
+[1] J. Tenenberg and D. Chinn, “Epistemic practices in conceptions of computer science,” Comput. Sci. Educ., vol. 35, no. 1, pp. 190–211, 2025, doi: 10.1080/08993408.2024.2381398.
+[2] K. Dzialets, A. Makeeva, I. Vlasov, A. Potriasaeva, A. Rostovskii, Y. Golubev, and A. Birillo, “Everything you need to know about CS education: Open results from a survey of more than 18,000 participants,” in Proc. ACM Global Comput. Educ. Conf. (CompEd ’25), Gaborone, Botswana, 2025, pp. 50–56, doi: 10.1145/3736181.3747133.
+[3] R. Takács, J. T. Kárász, S. Takács, Z. Horváth, and A. Oláh, “Successful steps in higher education to stop computer science students from attrition,” Interchange, vol. 53, no. 3, pp. 637–652, 2022, doi: 10.1007/s10780-022-09476-2.
+[4] P. C. Siswipraptini, H. L. H. S. Warnars, A. Ramadhan, and W. Budiharto, “Personalized career-path recommendation model for information technology students in Indonesia,” IEEE Access, vol. 12, pp. 49092–49105, 2024, doi: 10.1109/ACCESS.2024.3381032.
+[5] J. Rosenberger, L. Wolfrum, S. Weinzierl, M. Kraus, and P. Zschech, “CareerBERT: Matching resumes to ESCO jobs in a shared embedding space for generic job recommendations,” Expert Syst. Appl., vol. 275, Art. no. 127043, 2025, doi: 10.1016/j.eswa.2025.127043.
+[6] S. Ashrafi, B. Majidi, E. Akhtarkavan, and S. H. Razavi Hajiagha, “Efficient resume-based re-education for career recommendation in rapidly evolving job markets,” IEEE Access, vol. 11, pp. 124350–124367, 2023, doi: 10.1109/ACCESS.2023.3329576.
+[7] S. Ji, S. Pan, E. Cambria, P. Marttinen, and P. S. Yu, “A survey on knowledge graphs: Representation, acquisition, and applications,” IEEE Trans. Neural Netw. Learn. Syst., vol. 33, no. 2, pp. 494–514, Feb. 2022, doi: 10.1109/TNNLS.2021.3070843.
+[8] J. Cao, J. Fang, Z. Meng, and S. Liang, “Knowledge graph embedding: A survey from the perspective of representation spaces,” ACM Comput. Surv., vol. 56, no. 6, pp. 1–42, Jun. 2024, doi: 10.1145/3643806.
+[9] X. Zhang, S. Liu, and H. Wang, “Personalized learning path recommendation for e-learning based on knowledge graph and graph convolutional network,” Int. J. Softw. Eng. Knowl. Eng., vol. 33, no. 1, pp. 109–131, 2023, doi: 10.1142/S0218194022500681.
+[10] X. Cheng, Z. Zhang, J. Wang, L. Fang, C. He, Q. Guan, S. Pan, and W. Luo, “GraphRAG-induced dual knowledge structure graphs for personalized learning path recommendation,” in Proc. AAAI Conf. Artif. Intell., vol. 40, no. 17, 2026, pp. 14610–14620, doi: 10.1609/aaai.v40i17.38479.
+[11] T. H. Cormen, C. E. Leiserson, R. L. Rivest, and C. Stein, Introduction to Algorithms, 4th ed. Cambridge, MA, USA: MIT Press, 2022, ch. 20, “Elementary graph algorithms,” sec. 20.4, pp. 573–576.
+[12] N. Reimers and I. Gurevych, “Sentence-BERT: Sentence embeddings using Siamese BERT-networks,” in Proc. Conf. Empirical Methods Natural Lang. Process. and 9th Int. Joint Conf. Natural Lang. Process. (EMNLP-IJCNLP), Hong Kong, China, 2019, pp. 3982–3992, doi: 10.18653/v1/D19-1410.
+[13] M. Murtaza, Y. Ahmed, J. A. Shamsi, F. Sherwani, and M. Usman, “AI-based personalized e-learning systems: Issues, challenges, and solutions,” IEEE Access, vol. 10, pp. 81323–81342, 2022, doi: 10.1109/ACCESS.2022.3193938.
+[14] B. Qiu, M. F. Zuhairi, and J. Morcos, “A comprehensive study on personalized learning recommendation in e-learning system,” IEEE Access, vol. 12, pp. 100446–100482, 2024, doi: 10.1109/ACCESS.2024.3428419.
+[15] G. M. Dhananjaya, R. H. Goudar, A. A. Kulkarni, and V. N. Rathod, “A digital recommendation system for personalized learning to enhance online education: A review,” IEEE Access, vol. 12, pp. 34019–34041, 2024, doi: 10.1109/ACCESS.2024.3369901.
+[16] X. Yu, S. Yang, Z. Wang, S. Song, H. Ma, Z. Cao, and X. Zhang, “LIGHT: Enhancing learning path recommendation via knowledge topology-aware sequence optimization,” in Proc. 48th Int. ACM SIGIR Conf. Res. Develop. Inf. Retrieval (SIGIR ’25), Padua, Italy, 2025, pp. 306–315, doi: 10.1145/3726302.3730022.
+[17] roadmap.sh, “Developer Roadmaps,” [Online]. Available: https://roadmap.sh/. [Accessed: Oct. 6, 2026].
+[18] Learn Anything, “Learn Anything,” [Online]. Available: https://learn-anything.xyz/. [Accessed: Oct. 6, 2026].
+[19] Mochivia, “Learn Anything, Actually Follow Through,” [Online]. Available: https://mochivia.com/. [Accessed: Oct. 6, 2026].
+[20] DevRoadmaps, “Free Developer Roadmaps with 920+ Topics,” [Online]. Available: https://rudra496.github.io/devroadmaps/. [Accessed: Oct. 6, 2026].
+[21] Developer Paths, “The Ultimate Developer Roadmap & Quiz Platform,” [Online]. Available: https://developerpaths.dev/. [Accessed: Oct. 6, 2026].
+[22] roadmap.sh, “About roadmap.sh,” [Online]. Available: https://roadmap.sh/about. [Accessed: Oct. 6, 2026].
+[23] roadmap.sh, “Premium Features – AI-Powered Learning,” [Online]. Available: https://roadmap.sh/premium. [Accessed: Oct. 6, 2026].
+[24] roadmap.sh, “Frontend Developer Roadmap: What is Frontend Development?,” [Online]. Available: https://roadmap.sh/frontend. [Accessed: Oct. 6, 2026].
+
+
+

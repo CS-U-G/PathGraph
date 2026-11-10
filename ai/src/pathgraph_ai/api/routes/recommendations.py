@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 from fastapi import APIRouter, Request, status
 
 from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
@@ -13,8 +15,10 @@ from pathgraph_ai.api.schemas import (
 )
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
 from pathgraph_ai.recommenders.path_engine import PathEngine
+from pathgraph_ai.settings import settings
 
 router = APIRouter(tags=["Recommendations"])
+logger = logging.getLogger(__name__)
 
 
 @router.post(
@@ -28,7 +32,7 @@ router = APIRouter(tags=["Recommendations"])
         "computes skill gaps, and returns a prioritized, multi-criteria-ranked learning path."
     ),
 )
-async def generate_recommendations(
+def generate_recommendations(
     payload: RecommendationRequest,
     request: Request,
 ) -> RecommendationResponse:
@@ -38,6 +42,7 @@ async def generate_recommendations(
     path_engine: PathEngine = request.app.state.path_engine
 
     unresolved_skills: list[str] = []
+    seen_unresolved: set[str] = set()
     resolved_skills: list[LearnerSkill] = []
 
     for s in payload.learner.skills:
@@ -56,7 +61,9 @@ async def generate_recommendations(
             continue
 
         # Case 2: Resolve via LexicalResolver cascade
-        res = resolver.resolve(query=clean_label, skill_id=skill_uri)
+        res = resolver.resolve(
+            query=clean_label, skill_id=skill_uri, allow_fuzzy=settings.allow_fuzzy_matching
+        )
         if res.skill_uri and res.skill_uri in graph.skills:
             resolved_skills.append(
                 LearnerSkill(
@@ -67,7 +74,8 @@ async def generate_recommendations(
             )
         else:
             # Unresolved skill: record in meta.unresolved_skills
-            if clean_label and clean_label not in unresolved_skills:
+            if clean_label and clean_label not in seen_unresolved:
+                seen_unresolved.add(clean_label)
                 unresolved_skills.append(clean_label)
 
     # Form resolved recommendation request for the path engine
@@ -78,7 +86,14 @@ async def generate_recommendations(
         )
     )
 
-    return path_engine.recommend(
+    response = path_engine.recommend(
         request=resolved_request,
         unresolved_skills=unresolved_skills,
     )
+    logger.info(
+        "recommendation_generated",
+        extra={"submitted_skill_count": len(payload.learner.skills),
+               "unresolved_skill_count": len(unresolved_skills),
+               "step_count": len(response.learning_path)},
+    )
+    return response

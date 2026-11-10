@@ -227,6 +227,19 @@ class TestSaveAndLoadArtifact:
         with pytest.raises(ValueError, match="missing 'embeddings' array"):
             load_embeddings_artifact(corrupt_file)
 
+    def test_load_rejects_content_changed_after_save(self, temp_dir):
+        target = temp_dir / "checksum.npz"
+        vectors = make_deterministic_embeddings(2, 8)
+        save_embeddings_artifact(target, vectors, ["esco:1", "esco:2"], {})
+        with np.load(target, allow_pickle=False) as artifact:
+            payload = {name: artifact[name] for name in artifact.files}
+        payload["embeddings"] = payload["embeddings"].copy()
+        payload["embeddings"][0, 0] += 0.25
+        np.savez_compressed(target, **payload)
+
+        with pytest.raises(ValueError, match="content checksum mismatch"):
+            load_embeddings_artifact(target)
+
 
 # -----------------------------------------------------------------------------
 # Precomputer Pipeline and Batching Tests
@@ -364,8 +377,9 @@ class TestOfflineEmbeddingPrecomputer:
         assert artifact.metadata["embedding_dimension"] == 128
         assert artifact.metadata["entity_count"] == 3
         assert artifact.metadata["batch_size"] == 2
-        assert artifact.metadata["format_version"] == "1.0"
+        assert artifact.metadata["format_version"] == "2.0"
         assert artifact.metadata["source_file"] == "synthetic_skills.csv"
+        assert len(artifact.metadata["source_content_sha256"]) == 64
 
         # Check exact URI-to-vector correspondence
         v1 = artifact.get_embedding("http://esco/skill/s1")
@@ -409,6 +423,84 @@ class TestOfflineEmbeddingPrecomputer:
             "http://esco/occupation/o1",
             "http://esco/occupation/o2",
         ]
+
+    def test_pinned_artifact_is_reused_without_model_load(self, temp_dir):
+        record = [{"conceptUri": "esco:1", "preferredLabel": "Python"}]
+        first_model = MockEmbeddingModel(dim=8)
+        first_model.model_revision = "a" * 40
+        first = OfflineEmbeddingPrecomputer(
+            model=first_model, model_revision="a" * 40, output_dir=temp_dir,
+        )
+        original = first.precompute(record, "skill", reuse_existing=True)
+        assert first.cache_misses == 1
+        assert first_model.load_count == 1
+
+        second_model = MockEmbeddingModel(dim=8)
+        second_model.model_revision = "a" * 40
+        second = OfflineEmbeddingPrecomputer(
+            model=second_model, model_revision="a" * 40, output_dir=temp_dir,
+        )
+        reused = second.precompute(record, "skill", reuse_existing=True)
+
+        assert second.cache_hits == 1
+        assert second.cache_misses == 0
+        assert second_model.load_count == 0
+        np.testing.assert_array_equal(reused.embeddings, original.embeddings)
+        assert reused.metadata["cache_key"] == original.metadata["cache_key"]
+
+    def test_cache_key_changes_when_source_or_model_revision_changes(self, temp_dir):
+        model = MockEmbeddingModel(dim=8)
+        model.model_revision = "a" * 40
+        precomputer = OfflineEmbeddingPrecomputer(
+            model=model, model_revision="a" * 40, output_dir=temp_dir,
+        )
+        record = [{"conceptUri": "esco:1", "preferredLabel": "Python"}]
+        original = precomputer.precompute(record, "skill", reuse_existing=True)
+        changed = precomputer.precompute(
+            [{"conceptUri": "esco:1", "preferredLabel": "Python programming"}],
+            "skill", reuse_existing=True,
+        )
+        assert original.metadata["cache_key"] != changed.metadata["cache_key"]
+        assert precomputer.cache_misses == 2
+
+        model_b = MockEmbeddingModel(dim=8)
+        model_b.model_revision = "b" * 40
+        revision_b = OfflineEmbeddingPrecomputer(
+            model=model_b, model_revision="b" * 40, output_dir=temp_dir,
+        )
+        updated = revision_b.precompute(record, "skill", reuse_existing=True)
+        assert updated.metadata["cache_key"] != original.metadata["cache_key"]
+        assert revision_b.cache_misses == 1
+
+    def test_reuse_requires_a_pinned_revision(self, temp_dir):
+        precomputer = OfflineEmbeddingPrecomputer(model=MockEmbeddingModel(dim=8), output_dir=temp_dir)
+        with pytest.raises(ValueError, match="immutable --model-revision"):
+            precomputer.precompute(
+                [{"conceptUri": "esco:1", "preferredLabel": "Python"}],
+                "skill", reuse_existing=True,
+            )
+
+    def test_corrupt_cached_archive_is_rebuilt(self, temp_dir):
+        record = [{"conceptUri": "esco:1", "preferredLabel": "Python"}]
+        model = MockEmbeddingModel(dim=8)
+        model.model_revision = "a" * 40
+        precomputer = OfflineEmbeddingPrecomputer(
+            model=model, model_revision="a" * 40, output_dir=temp_dir,
+        )
+        precomputer.precompute(record, "skill", reuse_existing=True)
+        artifact_path = temp_dir / "skills_embeddings.npz"
+        artifact_path.write_bytes(b"not a NumPy archive")
+
+        replacement_model = MockEmbeddingModel(dim=8)
+        replacement_model.model_revision = "a" * 40
+        replacement = OfflineEmbeddingPrecomputer(
+            model=replacement_model, model_revision="a" * 40, output_dir=temp_dir,
+        )
+        rebuilt = replacement.precompute(record, "skill", reuse_existing=True)
+
+        assert replacement.cache_misses == 1
+        assert replacement_model.load_count == 1
+        assert load_embeddings_artifact(artifact_path).metadata["cache_key"] == rebuilt.metadata["cache_key"]
 
     def test_precompute_rejects_empty_dataset(self, temp_dir):
         mock_model = MockEmbeddingModel()

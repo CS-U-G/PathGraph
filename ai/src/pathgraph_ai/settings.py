@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     request_timeout_seconds: float = 5.0
     max_skills_per_request: int = 50
+    max_cv_chars: int = Field(default=100_000, ge=1, le=100_000)
 
     # Data & Artifact Paths
     raw_data_dir: Path = AI_DIR / "data" / "raw" / "esco_v1.2.1_en_csv"
@@ -44,6 +45,7 @@ class Settings(BaseSettings):
     esco_version: str = "v1.2.1"
     filter_rule_version: str = "1.0.0"
     graph_version: str = "1.0.0"
+    include_inferred_prerequisites: bool = False
 
     # Gap Analyser & Competency Target Thresholds (Configurable Project Conventions)
     # Target proficiencies on the contract's [0.0, 1.0] scale:
@@ -63,35 +65,59 @@ class Settings(BaseSettings):
     # Requirement Weights (r)
     essential_requirement_weight: float = Field(
         default=1.0,
+        ge=0.0,
+        le=1.0,
         description="Requirement weight multiplier r for essential skills.",
     )
     optional_requirement_weight: float = Field(
         default=0.4,
+        ge=0.0,
+        le=1.0,
         description="Requirement weight multiplier r for optional skills.",
+    )
+
+    # Curriculum Budgeting Settings
+    max_optional_skills: int = Field(
+        default=3,
+        ge=0,
+        description="Maximum optional specialization skills to budget into recommended learning path.",
+    )
+    essential_first: bool = Field(
+        default=True,
+        description="Whether to schedule all essential competencies and their prerequisites before optional competencies.",
     )
 
     # Evidence Confidence (q) by source
     assumed_evidence_confidence: float = Field(
         default=0.3,
+        ge=0.0,
+        le=1.0,
         description="Evidence confidence q for unassessed/assumed default proficiencies (e.g. validator 0.5 default).",
     )
     self_reported_evidence_confidence: float = Field(
         default=0.5,
+        ge=0.0,
+        le=1.0,
         description="Evidence confidence q for self-reported proficiencies without external verification.",
     )
     project_evidence_confidence: float = Field(
         default=0.8,
+        ge=0.0,
+        le=1.0,
         description="Evidence confidence q for project-backed competencies.",
     )
     assessed_evidence_confidence: float = Field(
         default=1.0,
+        ge=0.0,
+        le=1.0,
         description="Evidence confidence q for verified assessment test scores.",
     )
 
     # Embedding & Resolver Settings
+    allow_fuzzy_matching: bool = True
     use_embeddings: bool = Field(
         default=False,
-        description="Enable neural embedding retrieval in the resolver cascade. If False, falls back to lexical.",
+        description="Reserved for experimental embedding retrieval. Serving resolves skills lexically.",
     )
     embeddings_lazy: bool = Field(
         default=True,

@@ -3,19 +3,21 @@
 from __future__ import annotations
 
 import json
+import logging
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import networkx as nx
 
 from pathgraph_ai.domain.prerequisites import (
-    PrerequisiteEdge,
-    compute_prerequisite_closure,
+    PrerequisiteValidationError,
     load_prerequisites_csv,
 )
 from pathgraph_ai.settings import settings
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -67,8 +69,14 @@ class CompetencyGraph:
         cls,
         processed_dir: Path,
         prerequisites_csv_path: Path,
+        *,
+        include_inferred_prerequisites: bool = True,
     ) -> CompetencyGraph:
-        """Constructs and populates all 4 graph layers from processed JSON artifacts."""
+        """Build the four graph layers and enforce only admitted strict prerequisite edges.
+
+        Serving explicitly disables inferred edges by default. The loader retains the
+        legacy inferred mode for offline analyses that use the candidate seed graph.
+        """
         graph = cls()
         current_idx = 0
 
@@ -202,6 +210,11 @@ class CompetencyGraph:
             valid_skill_uris = set(graph.skills.keys())
             prereq_edges = load_prerequisites_csv(prerequisites_csv_path, valid_skill_uris)
             for e in prereq_edges:
+                provenance = e.provenance.casefold()
+                reviewed = provenance in {"manual", "validated"} and e.reviewer and e.evidence_source
+                inferred_allowed = include_inferred_prerequisites and provenance == "inferred"
+                if e.relation_type != "strict" or not (reviewed or inferred_allowed):
+                    continue
                 graph.prerequisite_graph.add_edge(
                     e.prerequisite_skill_uri,
                     e.target_skill_uri,
@@ -209,8 +222,21 @@ class CompetencyGraph:
                     provenance=e.provenance,
                     confidence=e.confidence,
                     evidence_source=e.evidence_source,
+                    reviewer=e.reviewer,
                     notes=e.notes,
                 )
+            admitted = graph.prerequisite_graph.number_of_edges()
+            logger.info(
+                "prerequisite_edges_loaded",
+                extra={
+                    "admitted_count": admitted,
+                    "excluded_count": len(prereq_edges) - admitted,
+                    "include_inferred_prerequisites": include_inferred_prerequisites,
+                },
+            )
+            is_acyclic, cycles = graph.check_prerequisite_acyclicity()
+            if not is_acyclic:
+                raise PrerequisiteValidationError(f"Strict prerequisite cycle detected: {cycles}")
 
         # 7. Identify skills with unknown prerequisite status
         active_prereq_nodes = {
@@ -226,7 +252,7 @@ class CompetencyGraph:
                 graph.prerequisite_graph.nodes[s_uri]["prerequisites_unknown"] = False
 
         # 8. Precompute depths in prerequisite DAG
-        if nx.is_directed_acyclic_graph(graph.prerequisite_graph) and active_prereq_nodes:
+        if active_prereq_nodes:
             sub = graph.prerequisite_graph.subgraph(active_prereq_nodes)
             for n in nx.topological_sort(sub):
                 preds = list(sub.predecessors(n))
@@ -241,13 +267,7 @@ class CompetencyGraph:
         #    O(N²) in the worst case over the prerequisite graph, but N ≈ 125 curated
         #    prerequisite edges, making this negligible compared to graph load time.
         for s_uri in graph.skills:
-            if s_uri in graph.prerequisite_graph:
-                desc = nx.descendants(graph.prerequisite_graph, s_uri)
-                # Restrict to skill nodes only
-                desc_skills = desc & graph.skills.keys()
-                count = len(desc_skills)
-            else:
-                count = 0
+            count = len(nx.descendants(graph.prerequisite_graph, s_uri)) if s_uri in active_prereq_nodes else 0
             graph.transitive_descendant_counts[s_uri] = count
             graph.unblocking_impact[s_uri] = round(1.0 + math.log(1.0 + count), 4)
 
@@ -286,6 +306,20 @@ class CompetencyGraph:
             return nx.ancestors(self.prerequisite_graph, skill_uri)
         return set(self.prerequisite_graph.predecessors(skill_uri))
 
+    def get_unmet_prerequisites(self, skill_uri: str, satisfied_skill_uris: set[str]) -> set[str]:
+        """Collect required ancestors, stopping at each already satisfied prerequisite."""
+        unmet: set[str] = set()
+        pending = list(self.get_prerequisites(skill_uri))
+        while pending:
+            uri = pending.pop()
+            if uri in satisfied_skill_uris or uri in unmet:
+                continue
+            if uri not in self.skills:
+                raise PrerequisiteValidationError(f"Unknown prerequisite skill '{uri}' for '{skill_uri}'")
+            unmet.add(uri)
+            pending.extend(self.get_prerequisites(uri))
+        return unmet
+
     def get_dependents(self, skill_uri: str, transitive: bool = False) -> set[str]:
         """Returns direct or transitive descendants (dependents) unlocked by a skill."""
         if skill_uri not in self.prerequisite_graph:
@@ -316,13 +350,12 @@ class CompetencyGraph:
         return self.get_unblocking_impact(skill_uri)
 
     def get_taxonomy_cluster(self, skill_uri: str) -> list[str]:
-        """Returns taxonomy ancestors up to level 0 (SkillGroups) for clustering."""
+        """Return broader taxonomy nodes, nearest first with deterministic URI ties."""
         if skill_uri not in self.taxonomy_graph:
             return []
-        try:
-            return list(nx.descendants(self.taxonomy_graph, skill_uri))
-        except Exception:
-            return []
+        distances = nx.single_source_shortest_path_length(self.taxonomy_graph, skill_uri)
+        del distances[skill_uri]
+        return sorted(distances, key=lambda uri: (distances[uri], uri))
 
     def get_taxonomy_siblings(self, skill_uri: str) -> set[str]:
         """Returns skills sharing immediate broader parents in the taxonomy."""
@@ -356,16 +389,16 @@ class CompetencyGraph:
     def check_prerequisite_acyclicity(self) -> tuple[bool, list[list[str]]]:
         """Verifies that the prerequisite layer is a DAG.
 
-        On failure, returns False and the list of strongly connected components
-        with size > 1. Never silently deletes edges.
+        On failure, returns False and the cyclic strongly connected components,
+        including any self-loops.
         """
         is_dag = nx.is_directed_acyclic_graph(self.prerequisite_graph)
         if is_dag:
             return True, []
 
-        sccs = [
-            list(c)
+        sccs = sorted(
+            sorted(c)
             for c in nx.strongly_connected_components(self.prerequisite_graph)
-            if len(c) > 1
-        ]
+            if len(c) > 1 or any(self.prerequisite_graph.has_edge(uri, uri) for uri in c)
+        )
         return False, sccs

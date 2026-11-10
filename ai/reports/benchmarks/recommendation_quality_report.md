@@ -1,8 +1,8 @@
 # PathGraph Recommendation Quality Benchmark Report
 
 **Benchmark Version:** 1.0.0  
-**Execution Date:** 2026-10-22T14:48:13.693224+00:00  
-**Environment:** Python 3.13.7 on Windows-11-10.0.26200-SP0  
+**Execution Date:** 2026-11-10T16:24:02.774867+00:00  
+**Environment:** Python 3.13.7 on Windows-11-10.0.26300-SP0  
 **Graph Scale:** 96 occupations, 13,939 skills, 125 curated prerequisite edges  
 
 ---
@@ -11,16 +11,16 @@
 
 | Evaluation Metric | Aggregate Mean | Target / Ideal | Status |
 | :--- | :---: | :---: | :---: |
-| **Precision@5** | `0.0000` | > 0.7000 | INSPECT |
-| **Precision@10** | `0.0600` | > 0.6000 | INSPECT |
-| **Recall@5** | `0.0000` | > 0.5000 | INSPECT |
-| **Recall@10** | `0.0800` | > 0.7000 | INSPECT |
-| **NDCG@5** | `0.0000` | > 0.7500 | INSPECT |
-| **NDCG@10** | `0.0573` | > 0.7000 | INSPECT |
-| **Mean Average Precision (MAP)** | `0.1219` | > 0.6000 | INSPECT |
-| **Essential Curriculum Coverage** | `90.5%` | 100.0% | PASS |
+| **Precision@5** | `0.2000` | > 0.7000 | INSPECT |
+| **Precision@10** | `0.1600` | > 0.6000 | INSPECT |
+| **Recall@5** | `0.1886` | > 0.5000 | INSPECT |
+| **Recall@10** | `0.3238` | > 0.7000 | INSPECT |
+| **NDCG@5** | `0.2000` | > 0.7500 | INSPECT |
+| **NDCG@10** | `0.2220` | > 0.7000 | INSPECT |
+| **Mean Average Precision (MAP)** | `0.2416` | > 0.6000 | INSPECT |
+| **Essential Curriculum Coverage** | `93.3%` | 100.0% | PASS |
 | **Prerequisite Violation Rate** | `0.0%` | 0.0% | PASS |
-| **Curriculum Bloat Ratio** | `11.80x` | 1.0x - 2.5x | BLOAT |
+| **Curriculum Bloat Ratio** | `9.38x` | 1.0x - 2.5x | BLOAT |
 | **Negative Control Leakage Rate** | `0.0%` | 0.0% | PASS |
 
 ---
@@ -29,11 +29,11 @@
 
 | Persona ID | Target Occupation | P@5 | R@5 | NDCG@5 | MAP | Coverage | Prereq Violations | Bloat Ratio | Leakage |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `persona_frontend_to_fullstack` | software developer | `0.00` | `0.00` | `0.00` | `0.10` | `86%` | `0/1` (`0.0%`) | `7.14x` | `0.0%` |
-| `persona_manual_qa_to_sdet` | software tester | `0.00` | `0.00` | `0.00` | `0.32` | `100%` | `0/2` (`0.0%`) | `10.00x` | `0.0%` |
+| `persona_frontend_to_fullstack` | software developer | `0.20` | `0.14` | `0.34` | `0.27` | `100%` | `0/1` (`0.0%`) | `4.71x` | `0.0%` |
+| `persona_manual_qa_to_sdet` | software tester | `0.80` | `0.80` | `0.66` | `0.65` | `100%` | `0/2` (`0.0%`) | `2.60x` | `0.0%` |
 | `persona_data_analyst_to_ml` | data scientist | `0.00` | `0.00` | `0.00` | `0.02` | `67%` | `0/0` (`0.0%`) | `16.67x` | `0.0%` |
-| `persona_sysadmin_to_devops` | cloud DevOps engineer | `0.00` | `0.00` | `0.00` | `0.08` | `100%` | `0/0` (`0.0%`) | `12.67x` | `0.0%` |
-| `persona_helpdesk_to_security` | ICT security technician | `0.00` | `0.00` | `0.00` | `0.10` | `100%` | `0/2` (`0.0%`) | `12.50x` | `0.0%` |
+| `persona_sysadmin_to_devops` | cloud DevOps engineer | `0.00` | `0.00` | `0.00` | `0.12` | `100%` | `0/0` (`0.0%`) | `11.67x` | `0.0%` |
+| `persona_helpdesk_to_security` | ICT security technician | `0.00` | `0.00` | `0.00` | `0.15` | `100%` | `0/2` (`0.0%`) | `11.25x` | `0.0%` |
 
 ---
 
@@ -62,7 +62,7 @@
 ## 4. Observed Weaknesses & Architectural Next Actions
 
 ### Measured Weaknesses:
-- Curriculum bloat ratio is elevated (mean 11.80x). Generated learning paths schedule an average of several times more skills than the core essential gap, diluting learner focus.
+- Curriculum bloat ratio is elevated (mean 9.38x). Generated learning paths schedule an average of several times more skills than the core essential gap, diluting learner focus.
 - Prerequisite violation rate is 0.0% across all evaluated instructional pairs, confirming DAG ordering integrity where prerequisite data exists.
 - Zero cross-domain negative control leakage observed (0.0% leakage rate across all personas).
 

@@ -14,6 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
+from pathgraph_ai.adapters.skill_extractor import SkillExtractor
 from pathgraph_ai.api.routes.health import router as health_router
 from pathgraph_ai.api.routes.recommendations import router as recommendations_router
 from pathgraph_ai.api.routes.v1_endpoints import router as v1_router
@@ -53,28 +54,34 @@ def _format_error_loc(loc: tuple[Any, ...]) -> str:
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     """Manages service lifespan: loads knowledge graph and caches into memory at boot."""
-    logger.info("Initializing PathGraph Competency Graph from %s", settings.processed_data_dir)
+    logger.info(
+        "graph_loading",
+        extra={"processed_data_dir": str(settings.processed_data_dir),
+               "include_inferred_prerequisites": settings.include_inferred_prerequisites},
+    )
     prereqs_path = settings.seeds_dir / "prerequisites.csv"
 
     # Load 4-layer competency graph
     graph = CompetencyGraph.from_processed_data(
         processed_dir=settings.processed_data_dir,
         prerequisites_csv_path=prereqs_path,
+        include_inferred_prerequisites=settings.include_inferred_prerequisites,
     )
 
     # Initialize lexical resolver and path recommendation engine
     resolver = LexicalResolver(skills=graph.skills)
-    path_engine = PathEngine(graph=graph)
+    path_engine = PathEngine(graph=graph, max_path_length=None)
 
     # Attach to application state for zero-cost per-request access
     app.state.graph = graph
     app.state.resolver = resolver
+    app.state.skill_extractor = SkillExtractor(resolver, max_text_length=settings.max_cv_chars)
     app.state.path_engine = path_engine
 
     logger.info(
-        "PathGraph AI Service successfully booted (Occupations: %d, Skills: %d)",
-        len(graph.occupations),
-        len(graph.skills),
+        "graph_ready",
+        extra={"occupation_count": len(graph.occupations), "skill_count": len(graph.skills),
+               "strict_edge_count": graph.prerequisite_graph.number_of_edges()},
     )
     yield
     logger.info("Shutting down PathGraph AI Service")
@@ -181,10 +188,14 @@ def create_app() -> FastAPI:
     async def generic_exception_handler(
         request: Request, exc: Exception
     ) -> JSONResponse:
-        logger.exception("Unexpected error in PathGraph AI service: %s", exc)
+        logger.error(
+            "request_failed",
+            extra={"route": request.scope.get("route").path if request.scope.get("route") else None,
+                   "error_type": type(exc).__name__},
+        )
         err_payload = ErrorResponse(
             code="INTERNAL_SERVER_ERROR",
-            message=f"An unexpected internal error occurred: {exc}",
+            message="An unexpected internal error occurred.",
             details=None,
             timestamp=_utc_now(),
         )

@@ -302,11 +302,10 @@ def load_prerequisites_csv(
     csv_path: Path,
     valid_skill_uris: set[str],
 ) -> list[PrerequisiteEdge]:
-    """Loads and strictly validates candidate prerequisite edges from CSV.
+    """Loads and structurally validates prerequisite edges from CSV.
 
     Enforces:
     - Non-empty provenance
-    - Never manual or validated for candidate seeds
     - Valid float confidence in [0.0, 1.0]
     - Relation type must be strict or recommended (or PREREQUISITE_OF)
     - Both endpoint URIs must exist in valid_skill_uris
@@ -318,7 +317,7 @@ def load_prerequisites_csv(
     edges: list[PrerequisiteEdge] = []
     seen_pairs: set[tuple[str, str]] = set()
 
-    with open(csv_path, "r", encoding="utf-8", newline="") as f:
+    with open(csv_path, "r", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
         expected_cols = {
             "prerequisite_skill_uri",
@@ -334,6 +333,8 @@ def load_prerequisites_csv(
             )
 
         for line_no, row in enumerate(reader, start=2):
+            if None in row or any(value is None for value in row.values()):
+                raise PrerequisiteValidationError(f"Line {line_no}: Incorrect number of CSV columns")
             p_uri = row.get("prerequisite_skill_uri", "").strip()
             t_uri = row.get("target_skill_uri", "").strip()
             rel_type = row.get("relation_type", "").strip()

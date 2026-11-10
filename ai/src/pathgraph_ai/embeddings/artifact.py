@@ -7,7 +7,10 @@ using compressed NumPy archives (.npz).
 from __future__ import annotations
 
 import json
+import hashlib
 import logging
+import os
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Sequence
@@ -18,6 +21,30 @@ except ImportError:
     np = None
 
 logger = logging.getLogger(__name__)
+
+
+def _content_digest(embeddings: Any, uris: Sequence[str]) -> str:
+    """Return a stable digest for the row order, identifiers, and float32 vectors."""
+    matrix = np.ascontiguousarray(embeddings, dtype="<f4")
+    digest = hashlib.sha256()
+    digest.update(json.dumps(list(uris), ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    digest.update(matrix.tobytes(order="C"))
+    return digest.hexdigest()
+
+
+def _atomic_write(path: Path, write) -> None:
+    """Write beside the destination, then atomically publish the complete file."""
+    fd, temp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    temp_path = Path(temp_name)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            write(stream)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temp_path, path)
+    except BaseException:
+        temp_path.unlink(missing_ok=True)
+        raise
 
 
 @dataclass
@@ -147,21 +174,25 @@ def save_embeddings_artifact(
 
     # Serialize metadata to JSON string
     meta_json_str = json.dumps(metadata, indent=2)
+    content_sha256 = _content_digest(embeddings.astype(np.float32, copy=False), uris)
 
-    # Save compressed .npz with embeddings, uris, and metadata
-    np.savez_compressed(
+    # Publish complete archives only; readers never observe a partially written file.
+    _atomic_write(
         out_file,
-        embeddings=embeddings.astype(np.float32, copy=False),
-        uris=np.array(uris, dtype=str),
-        metadata=np.array(meta_json_str),
+        lambda stream: np.savez_compressed(
+            stream,
+            embeddings=embeddings.astype(np.float32, copy=False),
+            uris=np.array(uris, dtype=str),
+            metadata=np.array(meta_json_str),
+            content_sha256=np.array(content_sha256),
+        ),
     )
     logger.info("Saved compressed embedding artifact (%dx%d) to %s", num_rows, dim, out_file)
 
     # Optionally save companion .json file for inspection
     if save_metadata_json:
         companion_json = out_file.with_name(f"{out_file.stem}_metadata.json")
-        with open(companion_json, mode="w", encoding="utf-8") as f:
-            f.write(meta_json_str)
+        _atomic_write(companion_json, lambda stream: stream.write(meta_json_str.encode("utf-8")))
         logger.info("Saved companion metadata to %s", companion_json)
 
     return out_file
@@ -198,6 +229,7 @@ def load_embeddings_artifact(artifact_path: str | Path) -> EmbeddingArtifact:
 
         embeddings = data["embeddings"].astype(np.float32, copy=False)
         uris = [str(u) for u in data["uris"]]
+        expected_digest = str(data["content_sha256"]) if "content_sha256" in data else None
 
         metadata: dict[str, Any] = {}
         if "metadata" in data:
@@ -217,5 +249,8 @@ def load_embeddings_artifact(artifact_path: str | Path) -> EmbeddingArtifact:
             f"Corrupted artifact '{target}': embeddings rows ({embeddings.shape[0]}) "
             f"!= URIs length ({len(uris)})."
         )
+
+    if expected_digest is not None and _content_digest(embeddings, uris) != expected_digest:
+        raise ValueError(f"Corrupted artifact '{target}': content checksum mismatch.")
 
     return EmbeddingArtifact(embeddings=embeddings, uris=uris, metadata=metadata)

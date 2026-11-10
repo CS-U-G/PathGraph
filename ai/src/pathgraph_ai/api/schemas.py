@@ -11,6 +11,9 @@ from typing import Annotated, Any, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from pathgraph_ai.adapters.skill_extractor import validate_extraction_text
+from pathgraph_ai.settings import settings
+
 
 class ReasonCode(str, Enum):
     """Enumerated machine-readable explanation tags describing why a skill is recommended."""
@@ -68,11 +71,13 @@ class LearnerSkill(BaseModel):
 
     @field_validator("proficiency", mode="before")
     @classmethod
-    def default_proficiency_if_none(cls, v: Any) -> float:
+    def default_proficiency_if_none(cls, v: Any) -> Any:
         """Explicit decision: omitted or null proficiency defaults to 0.5 baseline."""
         if v is None:
             return 0.5
-        return float(v)
+        if isinstance(v, bool):
+            raise ValueError("Proficiency must be a number.")
+        return v
 
 
 class RecommendationTarget(BaseModel):
@@ -317,7 +322,15 @@ class SkillItem(BaseModel):
 class SkillExtractionRequest(BaseModel):
     """Request payload for extracting skills from free-form text."""
 
-    text: str = Field(..., min_length=1, description="Raw CV or job description text")
+    text: str = Field(
+        ..., min_length=1, max_length=settings.max_cv_chars,
+        description="Decoded plain text from a CV or job description",
+    )
+
+    @field_validator("text")
+    @classmethod
+    def valid_text(cls, value: str) -> str:
+        return validate_extraction_text(value, settings.max_cv_chars)
 
 
 class SkillExtractionResponse(BaseModel):
@@ -361,6 +374,9 @@ class LearningPathRequest(BaseModel):
 
     target_occupation_uri: str = Field(..., description="ESCO URI of target occupation")
     missing_skill_uris: list[str] = Field(..., min_length=1, description="Skill URIs requiring sequencing")
+    user_skill_uris: list[str] = Field(
+        default_factory=list, description="Canonical skill URIs already possessed by the learner"
+    )
 
 
 class LearningPathStepResponse(BaseModel):
@@ -381,4 +397,20 @@ class LearningPathResponse(BaseModel):
     total_steps: int
     steps: list[LearningPathStepResponse] = Field(default_factory=list)
     has_prerequisite_cycles: bool = False
+
+
+class ResourceRecommendationRequest(BaseModel):
+    skill_uris: list[str] = Field(max_length=256, description="Canonical skill URIs in path order")
+
+
+class SkillResource(BaseModel):
+    skill_uri: str
+    title: str
+    url: str
+    publisher: str
+
+
+class ResourceRecommendationResponse(BaseModel):
+    resources: list[SkillResource]
+    uncovered_skill_uris: list[str]
 
