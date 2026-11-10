@@ -2,15 +2,33 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-# Base directories
+# Resolve data from the source checkout when present. A non-editable wheel has no
+# repository tree, so use the working directory as the conventional data root;
+# deployments can set PATHGRAPH_AI_HOME or the individual directory settings.
 PACKAGE_DIR = Path(__file__).resolve().parent
-AI_DIR = PACKAGE_DIR.parent.parent
+def _default_ai_dir() -> Path:
+    configured = os.environ.get("PATHGRAPH_AI_HOME")
+    if configured:
+        return Path(configured).expanduser().resolve()
+    for candidate in PACKAGE_DIR.parents:
+        if (candidate / "pyproject.toml").is_file() and (candidate / "data").is_dir():
+            return candidate
+    working_dir = Path.cwd().resolve()
+    if (working_dir / "pyproject.toml").is_file():
+        return working_dir
+    if (working_dir / "ai" / "pyproject.toml").is_file():
+        return working_dir / "ai"
+    return working_dir
+
+
+AI_DIR = _default_ai_dir()
 REPO_ROOT = AI_DIR.parent
 
 

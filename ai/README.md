@@ -73,6 +73,7 @@ The lab and service share the production resolver, graph and path engine. Neural
 | Setting | Default | Effect |
 | --- | --- | --- |
 | `PATHGRAPH_AI_PROCESSED_DATA_DIR` | `ai/data/processed` | Load the processed English ESCO release. |
+| `PATHGRAPH_AI_HOME` | Source checkout root, or current working directory for an installed package | Set the AI data root explicitly when running an installed wheel outside the checkout. Individual raw/processed directory settings can still override it. |
 | `PATHGRAPH_AI_SEEDS_DIR` | `knowledge/seeds` | Read `prerequisites.csv` when present. |
 | `PATHGRAPH_AI_INCLUDE_INFERRED_PREREQUISITES` | `false` | Opt in to enforcing inferred strict edges for experiments. The default requires a reviewer and evidence source on strict manual or validated edges. |
 | `PATHGRAPH_AI_MAX_OPTIONAL_SKILLS` | `3` | Budget for optional target skills. Prerequisites for selected skills may add steps. |
@@ -123,6 +124,8 @@ docker run --rm -p 10000:10000 -e PORT=10000 pathgraph-ai
 ```
 
 The service uses the deterministic lexical resolver and CPU graph planner. Embedding review is optional and requires the corresponding precomputed artifact; it is not part of the request path. Runtime-generated files are disposable. Render's Free web service has 512 MB RAM, 0.1 CPU, spins down after inactivity, and has an ephemeral filesystem, so verify peak process memory on the target plan before using it for sustained traffic. The Free plan is intended for evaluation rather than production.
+
+The raw ESCO directory is resolved from the source checkout root during development. Installed packages should set `PATHGRAPH_AI_HOME` (or `PATHGRAPH_AI_RAW_DATA_DIR` and `PATHGRAPH_AI_PROCESSED_DATA_DIR`) to their data location; package installation directories are never used as data roots. The BKT calibration JSON is included as package data for both source and wheel installs. Calling `BKTModel.from_calibrated_file(path)` with an explicit path fails clearly if that file is missing or incomplete; it never substitutes default parameters.
 
 ### Full verification
 
