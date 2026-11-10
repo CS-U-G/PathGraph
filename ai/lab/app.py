@@ -311,9 +311,12 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                             label="Learner competencies", lines=5, placeholder="Python | 0.7\nSQL | 0.6",
                             info="Enter one skill per line; add `| 0.0–1.0` to set proficiency (otherwise 0.5 is used).",
                         )
+                        gr.Markdown(
+                            "Optional CV uploads accept UTF-8 `.txt` files. The workbench extracts explicit "
+                            "English ESCO mentions; uploaded text is processed for this run and not retained."
+                        )
                         cv_upload = gr.File(
                             label="Optional CV · UTF-8 .txt", file_types=[".txt"], type="filepath",
-                            info="Extracts explicit English ESCO mentions. Uploaded text is processed for this run and not retained.",
                         )
                         with gr.Accordion("Pipeline settings", open=False):
                             strategy = gr.Dropdown(
@@ -352,6 +355,10 @@ def create_app(upload_dir: Path) -> gr.Blocks:
 
             with gr.Tab("Competency Extraction"):
                 gr.Markdown("### Skill linking\nInspect manual labels and explicit English competency mentions from a UTF-8 text CV.")
+                gr.Markdown(
+                    "Optional CV uploads accept UTF-8 `.txt` files. Only explicit English ESCO mentions are "
+                    "linked; proficiency is not inferred."
+                )
                 with gr.Row():
                     inspect_text = gr.Textbox(
                         label="Manual skills", lines=3, placeholder="Python\nSQL",
@@ -359,7 +366,6 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                     )
                     inspect_upload = gr.File(
                         label="Optional CV · UTF-8 .txt", file_types=[".txt"], type="filepath",
-                        info="Links explicit English ESCO mentions from plain text; it does not infer proficiency.",
                     )
                 with gr.Row():
                     inspect_fuzzy = gr.Checkbox(

@@ -47,6 +47,13 @@ def test_gradio_builds_all_workspaces(tmp_path: Path) -> None:
     assert config["title"] == "PathGraph AI Lab"
     labels = [component["props"]["label"] for component in config["components"] if component["type"] == "tabitem"]
     assert labels == ["Pipeline Playground", "Competency Extraction", "Knowledge Graph", "Learning Paths", "Evaluation & Diagnostics"]
+    markdown = [
+        component["props"].get("value", "")
+        for component in config["components"]
+        if component["type"] == "markdown"
+    ]
+    assert any("processed for this run and not retained" in text for text in markdown)
+    assert any("proficiency is not inferred" in text for text in markdown)
     endpoints = {dependency.get("api_name") for dependency in config["dependencies"]}
     assert {"run_recommendation", "inspect_competencies", "run_evaluation"} <= endpoints
 
