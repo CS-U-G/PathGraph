@@ -1,0 +1,15 @@
+{
+  "verified_on": "2026-11-26",
+  "projects": 4,
+  "archives_preserved": 4,
+  "extracted_files": 583,
+  "windows_normalized_filenames": 10,
+  "all_extracted_file_hashes_match_archive_members": true,
+  "all_archive_hashes_preserved": true,
+  "local_documentation_links_checked": 77,
+  "original_agents_instructions_preserved": true,
+  "unrelated_preexisting_file_checksum_check": "Passed during migration before final documentation-link validation",
+  "project_code_or_notebooks_executed": false,
+  "dependencies_installed": false,
+  "algorithm_integration_performed": false
+}

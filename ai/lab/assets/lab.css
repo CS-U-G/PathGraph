@@ -3,37 +3,10 @@
     padding: 24px clamp(14px, 3vw, 40px) 32px !important;
 }
 
-.lab-header {
-    border-radius: 18px;
-    padding: clamp(24px, 4vw, 44px);
-    background: radial-gradient(ellipse at 88% 12%, #185d65 0, transparent 47%), #142b3a;
-    color: #f7fbff;
-    margin-bottom: 12px;
-}
-
-.lab-header h1 {
-    color: inherit;
-    font-size: clamp(28px, 5vw, 46px);
-    line-height: 1.08;
-    letter-spacing: -.045em;
-    margin: 12px 0 8px;
-}
-
-.lab-header p {
-    color: #d3e8ec;
-    max-width: 68ch;
-    margin: 0;
-}
-
-.lab-kicker {
-    color: #a5f2db;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .15em;
-    text-transform: uppercase;
-}
-
-.lab-panel { padding: 16px; border-radius: 14px; }
+.lab-title h1 { font-size: 1.5rem; margin: 0; }
+.gradio-container th { white-space: nowrap; word-break: normal; }
+.lab-sequence { padding-inline-start: 2rem; list-style: decimal; }
+.lab-sequence li { display: list-item; margin-block: .6rem; }
 .lab-result { margin: 4px 0; }
 .lab-result h3 { margin: 2px 0 8px; }
 .lab-result p { margin: 5px 0; }

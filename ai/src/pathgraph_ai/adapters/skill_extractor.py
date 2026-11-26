@@ -26,16 +26,18 @@ _PARENTHESES = re.compile(r"\([^()]*\)")
 _NO_EXPERIENCE = r"no\s+(?:[a-z]+\s+)?(?:experience|knowledge|exposure)"
 _NEGATIVE_CUE = re.compile(
     r"^\s*(?:[•*-]\s*)?no\b(?!\s+(?:less|fewer|more)\b)|"
+    r"^\s*(?:currently\s+)?learning\s*:|"
     rf"\b(?:{_NO_EXPERIENCE}|without|never\s+(?:used|worked|studied|learned|coded|programmed)|"
     r"lack(?:s|ing)?\s+(?:of\s+)?(?:knowledge|experience)|unfamiliar\s+with|"
     r"(?:do|does|did|have|has|had)(?:\s+not|n['’]t)\s+(?:use[ds]?|know|work(?:ed)?\s+with)|"
     r"not\s+(?:familiar\s+with|experienced\s+with|used|proficient\s+in)|"
     r"want(?:s)?\s+to\s+learn|hope(?:s)?\s+to\s+learn|interested\s+in\s+learning|"
-    r"currently\s+learning)\b",
+    r"plan(?:s|ning)?\s+to\s+learn|currently\s+learning|"
+    r"(?:am|is|are|i['’]m|we['’]re|they['’]re)\s+(?:still\s+)?learning)\b",
     re.IGNORECASE,
 )
 _NEGATIVE_SUFFIX = re.compile(
-    rf"\s*\(\s*(?:{_NO_EXPERIENCE}|unfamiliar|never\s+used|currently\s+learning)\b",
+    rf"\s*\(\s*(?:{_NO_EXPERIENCE}|unfamiliar|never\s+used|(?:currently|still)\s+learning)\b",
     re.IGNORECASE,
 )
 _JAVA_LOCATION_PREFIX = re.compile(

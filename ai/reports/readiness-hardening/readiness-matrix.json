@@ -1,0 +1,47 @@
+{
+  "as_of": "2026-11-23",
+  "starting_head": "df7a7e70cc2d0eff03e5b12ddd631af6b8d76097",
+  "production_ready": false,
+  "gates": [
+    {
+      "id": "A",
+      "name": "Functional integrity",
+      "status": "FAIL",
+      "evidence": "All five authored persona paths matched through ASGI with synchronous worker dispatch. Missing seed, unknown proficiency and unresolved ID cases have regression coverage.",
+      "blocker": "The checked-in OpenAPI default is stale and the conventional client journey is incomplete.",
+      "next_action": "Apply the OpenAPI patch from the repository root and exercise the deployed client-to-service journey."
+    },
+    {
+      "id": "B",
+      "name": "Recommendation integrity",
+      "status": "FAIL",
+      "evidence": "Unknown proficiency stays unknown. Served P@5 equals 0.28 and nDCG@5 equals 0.2581. The benchmark checked five authored prerequisite pairs and zero active graph constraints under default policy.",
+      "blocker": "Reviewed strict prerequisite coverage is zero and the served planner has no authenticated assessment evidence.",
+      "next_action": "Independently review pilot prerequisite chains and integrate approved assessment items with durable learner state."
+    },
+    {
+      "id": "C",
+      "name": "Scientific credibility",
+      "status": "BLOCKED",
+      "evidence": "The benchmark provides five authored cases, data hashes, measured ranking metrics and matched configuration comparisons.",
+      "blocker": "Independent CV, relevance, calibration and educational outcome data are unavailable.",
+      "next_action": "Collect independent labels with documented agreement and frozen learner-wise and skill-family-wise evaluation splits."
+    },
+    {
+      "id": "D",
+      "name": "Operational integrity",
+      "status": "BLOCKED",
+      "evidence": "451 socket-independent tests passed. Localhost smoke encountered WinError 10013 and Docker Desktop denied engine access.",
+      "blocker": "Standard HTTP and Gradio checks, reproducible container build, hosted operation, security controls and resource budgets are unverified.",
+      "next_action": "Run full CI and smoke checks on a Docker-capable host and measure the exact deployment under an agreed workload."
+    },
+    {
+      "id": "E",
+      "name": "Usability and resources",
+      "status": "FAIL",
+      "evidence": "The lab explains unknown proficiency and empty-plan cases. Catalogue matches increased from 1/160 to 14/160 scheduled steps.",
+      "blocker": "146 pilot steps still lack a link. Learner comprehension and level suitability are untested.",
+      "next_action": "Add and independently review level-appropriate pilot resources and observe the end-to-end learner workflow."
+    }
+  ]
+}

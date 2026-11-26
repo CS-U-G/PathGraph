@@ -7,13 +7,14 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from enum import Enum
 from functools import cache
-from typing import Any
+from typing import Any, Self
 
 import networkx as nx
 
 from pathgraph_ai.api.schemas import (
     PathSkillRecommendation,
     RecommendationMetadata,
+    RecommendationPlan,
     RecommendationRequest,
     RecommendationResponse,
     TargetType,
@@ -21,6 +22,8 @@ from pathgraph_ai.api.schemas import (
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
 from pathgraph_ai.explain.reasoning import generate_skill_explanation
 from pathgraph_ai.recommenders.gap_analyser import GapAnalyser, LearnerCompetency
+from pathgraph_ai.recommenders.hybrid_rank import load_career_similarity
+from pathgraph_ai.recommenders.next_steps import PROGRESSION_SIGNALS, RankingSignals, rank_next_steps
 from pathgraph_ai.settings import settings
 
 
@@ -79,6 +82,8 @@ class PathEngine:
         enable_soft_fallback: bool = False,
         max_optional_skills: int | None = None,
         essential_first: bool | None = None,
+        next_step_policy: str = "serving-v1",
+        ranking_signals: RankingSignals | None = None,
     ) -> None:
         self.graph = graph
         self.gap_analyser = gap_analyser or GapAnalyser(graph)
@@ -88,6 +93,14 @@ class PathEngine:
         self.max_path_length = max_path_length
         self.max_depth = max_depth
         self.enable_soft_fallback = enable_soft_fallback
+        self.next_step_policy = next_step_policy
+        if next_step_policy == "hybrid-rrf-v1":
+            similarity = load_career_similarity(settings.skills_embeddings_path, settings.occupations_embeddings_path)
+            if self.graph.occupations.keys() - similarity.occupations.keys():
+                raise ValueError("Hybrid ranking requires embeddings for all served occupations.")
+        self.ranking_signals = ranking_signals or (
+            PROGRESSION_SIGNALS if next_step_policy == "progression-v1" else RankingSignals()
+        )
         self.max_optional_skills = (
             max_optional_skills if max_optional_skills is not None else settings.max_optional_skills
         )
@@ -95,12 +108,43 @@ class PathEngine:
             essential_first if essential_first is not None else settings.essential_first
         )
 
+    @classmethod
+    def for_serving(
+        cls,
+        graph: CompetencyGraph,
+        *,
+        gap_analyser: GapAnalyser | None = None,
+        max_optional_skills: int | None = None,
+        max_path_length: int | None = None,
+    ) -> Self:
+        """Use service defaults, with explicit limits for workbench experiments."""
+        return cls(
+            graph,
+            gap_analyser=gap_analyser,
+            max_optional_skills=max_optional_skills,
+            max_path_length=max_path_length,
+            next_step_policy=settings.next_step_policy,
+        )
+
     def recommend(
         self,
         request: RecommendationRequest,
         unresolved_skills: list[str] | None = None,
         strategy: OrderingStrategy | None = None,
+        learner_competencies_override: dict[str, LearnerCompetency] | None = None,
     ) -> RecommendationResponse:
+        """Return the existing curriculum-only response."""
+        return self.recommend_plan(
+            request, unresolved_skills, strategy, learner_competencies_override,
+        ).curriculum
+
+    def recommend_plan(
+        self,
+        request: RecommendationRequest,
+        unresolved_skills: list[str] | None = None,
+        strategy: OrderingStrategy | None = None,
+        learner_competencies_override: dict[str, LearnerCompetency] | None = None,
+    ) -> RecommendationPlan:
         """Executes the deterministic path generation pipeline."""
         target = request.learner.target
 
@@ -121,26 +165,40 @@ class PathEngine:
 
         # 2. Parse Learner Competencies
         learner_competencies: dict[str, LearnerCompetency] = {}
+        if learner_competencies_override is not None:
+            for uri, competency in learner_competencies_override.items():
+                if uri not in self.graph.skills or uri != competency.skill_uri:
+                    raise ValueError(f"Invalid competency override skill ID: {uri}")
+            learner_competencies.update(learner_competencies_override)
 
         for s in request.learner.skills:
             uri = (s.skill_id or "").strip()
             # If skill not in graph, add to unresolved
             if uri not in self.graph.skills:
-                if s.label.strip():
-                    unresolved.add(s.label.strip())
+                unresolved_skill = s.label.strip() or uri
+                if unresolved_skill:
+                    unresolved.add(unresolved_skill)
                 continue
 
-            prof = s.proficiency  # defaulted to 0.5 by schema if omitted
+            prof = s.proficiency
             previous = learner_competencies.get(uri)
-            # Conflicting reports use the lower proficiency. The same merged value
-            # governs both target gaps and whether prerequisite evidence is sufficient.
+            if previous is not None and prof is None:
+                continue
+            # If an assessed or higher-confidence competency already exists, preserve it
+            # or merge with the lower proficiency if multiple self-reports conflict.
             if previous is not None and previous.proficiency is not None:
+                if previous.evidence_source == "assessment":
+                    # Assessed evidence has verified provenance and is not overridden by self-reports
+                    continue
                 prof = min(prof, previous.proficiency) if prof is not None else previous.proficiency
             learner_competencies[uri] = LearnerCompetency(
                 skill_uri=uri,
                 proficiency=prof,
-                evidence_source="self_reported",
-                evidence_confidence=settings.self_reported_evidence_confidence,
+                evidence_source="assumed" if prof is None else "self_reported",
+                evidence_confidence=(
+                    settings.assumed_evidence_confidence if prof is None
+                    else settings.self_reported_evidence_confidence
+                ),
             )
         satisfied_skill_uris = {
             uri
@@ -300,6 +358,8 @@ class PathEngine:
         # 7. Build Output PathSkillRecommendation list
         recommendation_items: list[PathSkillRecommendation] = []
         already_scheduled: set[str] = set(satisfied_skill_uris)
+        prerequisites: dict[str, set[str]] = {}
+        blocked_by: dict[str, list[str]] = {}
 
         for priority_idx, s_uri in enumerate(scheduled_sequence, start=1):
             skill_info = self.graph.get_skill(s_uri) or {}
@@ -310,8 +370,8 @@ class PathEngine:
             gap_rec = gaps_by_uri.get(s_uri)
             is_direct = gap_rec is not None and gap_rec.is_unmet
             competency = learner_competencies.get(s_uri)
-            proficiency = (competency.proficiency or 0.0) if competency is not None else 0.0
-            prereq_gap = max(0.0, self.prereq_satisfaction_threshold - proficiency)
+            proficiency = competency.proficiency if competency is not None else None
+            prereq_gap = max(0.0, self.prereq_satisfaction_threshold - (proficiency or 0.0))
 
             if is_direct and gap_rec:
                 gap_val = max(gap_rec.gap, prereq_gap) if s_uri in direct_to_prereq_map else gap_rec.gap
@@ -332,6 +392,10 @@ class PathEngine:
 
             # Prerequisite satisfaction check
             direct_prereqs = self.graph.get_prerequisites(s_uri, transitive=False)
+            prerequisites[s_uri] = direct_prereqs
+            missing = direct_prereqs - satisfied_skill_uris
+            if missing:
+                blocked_by[s_uri] = sorted(missing)
             prereqs_satisfied = direct_prereqs.issubset(already_scheduled)
             already_scheduled.add(s_uri)
 
@@ -347,6 +411,8 @@ class PathEngine:
                 reuse_level=reuse,
                 relevance=rel_val,
                 versatility=vers,
+                proficiency=proficiency,
+                evidence_source=competency.evidence_source if competency is not None else None,
             )
 
             item = PathSkillRecommendation(
@@ -369,9 +435,15 @@ class PathEngine:
             generated_at=datetime.now(timezone.utc),
         )
 
-        return RecommendationResponse(
-            learning_path=recommendation_items,
-            meta=meta,
+        return RecommendationPlan(
+            policy=self.next_step_policy,
+            curriculum=RecommendationResponse(learning_path=recommendation_items, meta=meta),
+            next_steps=rank_next_steps(
+                self.graph, occ_uri, recommendation_items, prerequisites, blocked_by,
+                essential_needed, learner_competencies, self.next_step_policy, self.ranking_signals,
+            ),
+            blocked_by=blocked_by,
+            prerequisite_edges_checked=sum(map(len, prerequisites.values())),
         )
 
     def _get_primary_cluster(self, skill_uri: str) -> str:

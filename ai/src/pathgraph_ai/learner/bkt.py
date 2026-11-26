@@ -20,6 +20,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from pathgraph_ai.domain.knowledge_state import assessment_score
+
 from pathgraph_ai.domain.knowledge_state import MasteryEstimator
 from pathgraph_ai.domain.learner import SkillMasteryState
 
@@ -110,10 +112,7 @@ class BKTModel:
         p_g = active_params.p_g
         p_t = active_params.p_t
 
-        if isinstance(evidence, bool):
-            score = 1.0 if evidence else 0.0
-        else:
-            score = max(0.0, min(1.0, float(evidence)))
+        score = assessment_score(evidence)
 
         # Posterior for observation = 1 (correct)
         p_obs_given_known = 1.0 - p_s
@@ -163,7 +162,7 @@ class BKTModel:
         if difficulty is not None:
             new_history.append(difficulty)
 
-        is_correct = (evidence is True) if isinstance(evidence, bool) else (float(evidence) >= 0.5)
+        is_correct = float(evidence) >= 0.5
         new_successes = state.success_count + (1 if is_correct else 0)
         new_failures = state.failure_count + (0 if is_correct else 1)
 

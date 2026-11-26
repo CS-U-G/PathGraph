@@ -139,6 +139,7 @@ class ESCODatasetBuilder:
                     queue.append(parent)
 
         hierarchy_path = processed_dir / "skill_hierarchy.json"
+        retained_broader_edges.sort(key=lambda edge: (edge["conceptUri"], edge["broaderUri"]))
         hierarchy_path.write_text(json.dumps(retained_broader_edges, indent=2), encoding="utf-8")
 
         # 3e. Skill Associations (Actual relation types: essential, optional)

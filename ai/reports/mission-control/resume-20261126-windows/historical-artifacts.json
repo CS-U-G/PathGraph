@@ -1,0 +1,90 @@
+{
+  "phase2_frozen_hashes_verified": 48,
+  "external_view_byte_content_equivalent": true,
+  "cross_partition_groups": 9,
+  "external_archive_sha256": "289cae27675e979114e69b84400d073b95faed3bed9b692096a7b5940794a768",
+  "phase1_live_checkout_verifier": "historical source drift at ai/README.md",
+  "phase1_snapshot_drift_at_resume_start": [
+    {
+      "path": "ai/README.md",
+      "at_resume_start": "92a6d85696b37ce84dbdbb7f80735d4146bb55addb8e2b2c72abfb47a7724d52"
+    },
+    {
+      "path": "ai/lab/pipeline.py",
+      "at_resume_start": "f456e352e1ec033fc8d180e76d8aa0c874b10f64d2d4449fa8bd5bf629c70a66"
+    },
+    {
+      "path": "ai/lab/tests/test_pipeline.py",
+      "at_resume_start": "0c1acf0562eb9079133ab644c3cb93f014ca5a0e8cf3a98a0b764642ad9c1c92"
+    },
+    {
+      "path": "ai/src/pathgraph_ai/adapters/skill_extractor.py",
+      "at_resume_start": "e0cc1a161e704fd64da86a8796c1edb15deb0b349841f678835fdcedf382f77e"
+    },
+    {
+      "path": "ai/src/pathgraph_ai/api/routes/recommendations.py",
+      "at_resume_start": "d24dd9bfbc5ec0605297becee256487b3e7ba3d9d6550ba22e55c98c22ca7fac"
+    },
+    {
+      "path": "ai/src/pathgraph_ai/domain/competency_graph.py",
+      "at_resume_start": "4ca15a9a58ed221afccab50e1e6a0ba378ff7700acc2f8f6618a3bd1f94a2236"
+    },
+    {
+      "path": "ai/src/pathgraph_ai/domain/knowledge_state.py",
+      "at_resume_start": "24d0b56ab7283e2b44a50bd875a896fba33dfb8f35b028cbe850221441f13f8a"
+    },
+    {
+      "path": "ai/src/pathgraph_ai/domain/prerequisites.py",
+      "at_resume_start": "2d98d2c5756482d3efdc5e248ca94dc044ecdc8a24fd45ef14da090f5feb1bbc"
+    },
+    {
+      "path": "ai/src/pathgraph_ai/domain/validation.py",
+      "at_resume_start": "6202d361a6eb4e5dddb2aa524b0e4584980a7bb4c2ee84372710daf694e1c589"
+    },
+    {
+      "path": "ai/src/pathgraph_ai/explain/reasoning.py",
+      "at_resume_start": "1e093fe5222b088b6c8789ad1ffa33fce7f9b36e1a1f19087062594ae1cbe17c"
+    },
+    {
+      "path": "ai/src/pathgraph_ai/learner/bkt.py",
+      "at_resume_start": "57ef7d1b25c5148d075518ba85daeaa75386f09e3a8c5bd89c71ccad7cc606f7"
+    },
+    {
+      "path": "ai/src/pathgraph_ai/learner/mastery_service.py",
+      "at_resume_start": "b97cc76cd9c4d466937e74e261af829dad4c235fd4de7b193c68e9ddcff3d25c"
+    },
+    {
+      "path": "ai/src/pathgraph_ai/learner/pfa.py",
+      "at_resume_start": "69f8f84ef44eeea11a038de90da7a6152d3eeb9f1982a4db6093929b2caecd1e"
+    },
+    {
+      "path": "ai/src/pathgraph_ai/recommenders/gap_analyser.py",
+      "at_resume_start": "326aab5362e54b7db5d9b26bf20555fceeec494978b08ae13e842a64c49e0ddb"
+    },
+    {
+      "path": "ai/tests/graph/test_graph_validation.py",
+      "at_resume_start": "97e18d916e77910c5333e0834ffdb893144c78b60ddc1a26cb220311c3a74cd4"
+    },
+    {
+      "path": "ai/tests/integration/test_service_endpoints.py",
+      "at_resume_start": "e54486463ff7cd1986219fff201d011a5da3770feba06e99cef5f07b5c2131d1"
+    },
+    {
+      "path": "ai/tests/unit/test_bkt.py",
+      "at_resume_start": "cc0a085992e43f45498df1c4a4bbdc3b9b3d3e60b5a442ae079e934383a411a5"
+    },
+    {
+      "path": "ai/tests/unit/test_path_safety.py",
+      "at_resume_start": "052c2256d1da59c5792c7bc4ca2d31ac3beb4394ff6bd69a5e6ea9ea56bc668e"
+    },
+    {
+      "path": "ai/tests/unit/test_skill_extractor.py",
+      "at_resume_start": "5dd4e9919845d8436e02aa98c35cfa74942af905b355851f4bbc1d2cafc9c6e5"
+    }
+  ],
+  "phase1_paths_outside_resume_snapshot_scope": [
+    ".github/workflows/ci.yml",
+    "knowledge/schema/.gitkeep"
+  ],
+  "phase2_full_verifier_exit": "Expected historical Phase 1 source bytes. First difference: ai/README.md."
+}

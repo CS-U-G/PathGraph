@@ -82,3 +82,14 @@ def test_does_not_assemble_phrases_across_boundaries(extractor) -> None:
 def test_rejects_empty_malformed_and_oversize_input(extractor, text: str) -> None:
     with pytest.raises(ValueError):
         extractor.extract(text)
+
+
+@pytest.mark.parametrize("text", [
+    "I am learning Python but use SQL.",
+    "I'm still learning Python; I use SQL.",
+    "I plan to learn Python but use SQL.",
+    "Skills: Python (still learning), SQL.",
+    "Learning: Python. Skills: SQL.",
+])
+def test_ongoing_or_planned_study_does_not_supply_skill_evidence(extractor, text):
+    assert [result.skill_uri for result in extractor.extract(text)] == ["sql"]

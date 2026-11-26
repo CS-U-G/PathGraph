@@ -5,12 +5,16 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any
+from unittest.mock import Mock
 
 import pytest
 from starlette.testclient import TestClient
 
-from pathgraph_ai.api.schemas import ErrorResponse, RecommendationResponse
+from pathgraph_ai.api.schemas import ErrorResponse, RecommendationPlan, RecommendationResponse
 from pathgraph_ai.api.service import create_app
+from pathgraph_ai.benchmarks.personas import PERSONA_FRONTEND_TO_FULLSTACK
+from pathgraph_ai.benchmarks.runner import BenchmarkRunner
+from pathgraph_ai.settings import Settings, settings
 
 FIXTURES_DIR = Path(__file__).resolve().parent.parent.parent.parent / "contracts" / "fixtures"
 
@@ -28,8 +32,173 @@ def client() -> TestClient:
         yield test_client
 
 
+@pytest.fixture
+def recommendation_claims(client: TestClient) -> list[dict[str, Any]]:
+    """Use distinct canonical claims so lexical or claim validation cannot mask a limit failure."""
+    skills = client.app.state.graph.skills
+    return [
+        {"skill_id": uri, "label": skills[uri]["preferredLabel"], "proficiency": 0.5}
+        for uri in sorted(skills)[:200]
+    ]
+
+
+@pytest.mark.parametrize("path", ("/v1/recommendations", "/v1/recommendation-plan"))
+@pytest.mark.parametrize("configured_maximum", (None, 3), ids=("default", "environment"))
+def test_recommendation_claim_limit(
+    client: TestClient, path: str, configured_maximum: int | None,
+    recommendation_claims: list[dict[str, Any]], monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    if configured_maximum is None:
+        monkeypatch.delenv("PATHGRAPH_AI_MAX_SKILLS_PER_REQUEST", raising=False)
+    else:
+        monkeypatch.setenv("PATHGRAPH_AI_MAX_SKILLS_PER_REQUEST", str(configured_maximum))
+    maximum = Settings(_env_file=None).max_skills_per_request
+    assert maximum == (50 if configured_maximum is None else configured_maximum)
+    monkeypatch.setattr(settings, "max_skills_per_request", maximum)
+    engine = client.app.state.path_engine
+    recommend = Mock(wraps=engine.recommend_plan)
+    monkeypatch.setattr(engine, "recommend_plan", recommend)
+    payload = {"learner": {"target": {"occupation_id": PERSONA_FRONTEND_TO_FULLSTACK.target_occupation_uri}}}
+
+    for count in (maximum - 1, maximum):
+        payload["learner"]["skills"] = recommendation_claims[:count]
+        assert client.post(path, json=payload).status_code == 200
+    assert recommend.call_count == 2
+
+    for count in (maximum + 1, 200):
+        payload["learner"]["skills"] = recommendation_claims[:count]
+        response = client.post(path, json=payload)
+        assert response.status_code == 422, f"{path} accepted {count} claims with maximum {maximum}"
+        error = ErrorResponse.model_validate(response.json())
+        assert error.code == "VALIDATION_ERROR"
+        assert error.details is not None
+        assert [(detail.field, detail.issue) for detail in error.details] == [
+            ("learner.skills", f"Submit at most {maximum} skill claims.")
+        ]
+    assert recommend.call_count == 2
+
+
+def test_recommendation_claim_limit_counts_duplicate_and_unresolved_entries(
+    client: TestClient, recommendation_claims: list[dict[str, Any]], monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(settings, "max_skills_per_request", 3)
+    known = recommendation_claims[0]
+    unknown = {"skill_id": "http://data.europa.eu/esco/skill/unknown", "label": "   "}
+    skills = [known, known, unknown]
+    payload = {
+        "learner": {
+            "skills": skills,
+            "target": {"occupation_id": PERSONA_FRONTEND_TO_FULLSTACK.target_occupation_uri},
+        },
+    }
+
+    response = client.post("/v1/recommendations", json=payload)
+    assert response.status_code == 200
+    assert response.json()["meta"]["unresolved_skills"] == [unknown["skill_id"]]
+
+    for extra in (known, unknown):
+        skills.append(extra)
+        response = client.post("/v1/recommendations", json=payload)
+        skills.pop()
+        assert response.status_code == 422
+        assert response.json()["details"][0]["field"] == "learner.skills"
+
+
+@pytest.mark.parametrize("path", ("/v1/recommendations", "/v1/recommendation-plan"))
+def test_recommendation_claim_limit_preserves_item_validation(
+    client: TestClient, path: str, recommendation_claims: list[dict[str, Any]], monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(settings, "max_skills_per_request", 1)
+    known = recommendation_claims[0]
+    payload = {
+        "learner": {
+            "skills": [known, {**known, "label": ""}],
+            "target": {"occupation_id": PERSONA_FRONTEND_TO_FULLSTACK.target_occupation_uri},
+        },
+    }
+
+    response = client.post(path, json=payload)
+    assert response.status_code == 422
+    error = ErrorResponse.model_validate(response.json())
+    assert error.code == "VALIDATION_ERROR"
+    assert error.details is not None
+    assert [detail.field for detail in error.details] == ["learner.skills[1].label"]
+
+
+def test_experimental_plan_route_keeps_curriculum_contract_and_filters_blocked_steps(monkeypatch):
+    monkeypatch.setattr(settings, "next_step_policy", "occupation-gap-v1")
+    monkeypatch.setattr(settings, "include_inferred_prerequisites", True)
+    request = BenchmarkRunner.request_for_persona(PERSONA_FRONTEND_TO_FULLSTACK)
+    payload = request.model_dump(mode="json")
+    with TestClient(create_app()) as client:
+        legacy = client.post("/v1/recommendations", json=payload)
+        response = client.post("/v1/recommendation-plan", json=payload)
+        assert legacy.status_code == response.status_code == 200
+        assert set(legacy.json()) == {"learning_path", "meta"}
+        plan = RecommendationPlan.model_validate(response.json())
+        assert plan.policy == "occupation-gap-v1"
+        assert plan.prerequisite_edges_checked > 0
+        assert plan.curriculum.model_dump(mode="json")["learning_path"] == legacy.json()["learning_path"]
+        assert plan.blocked_by and plan.next_steps
+        assert all(step.skill_id not in plan.blocked_by for step in plan.next_steps)
+        graph = client.app.state.graph
+        scheduled = {step.skill_id for step in plan.curriculum.learning_path}
+        assert set(plan.blocked_by) <= scheduled
+        assert all(set(prerequisites) <= scheduled for prerequisites in plan.blocked_by.values())
+        assert all(step.prerequisite_satisfied for step in plan.curriculum.learning_path)
+        analyser = client.app.state.path_engine.gap_analyser
+        essentials = {req.skill_uri for req in graph.get_occupation_requirements(
+            PERSONA_FRONTEND_TO_FULLSTACK.target_occupation_uri
+        ) if req.relation_type == "essential"}
+        already_mastered = {skill.skill_id for skill in request.learner.skills
+                            if skill.proficiency >= analyser.essential_target}
+        assert essentials - already_mastered <= scheduled
+
+        # Unknown claims and conflicting reports cannot unlock a prerequisite.
+        dependent, prerequisites = next(iter(plan.blocked_by.items()))
+        uri = prerequisites[0]
+        claims = [{"skill_id": uri, "label": graph.skills[uri]["preferredLabel"], "proficiency": level}
+                  for level in (None, 0.95, 0.10)]
+        payload["learner"]["skills"].extend(claims)
+        conflicting = client.post("/v1/recommendation-plan", json=payload).json()
+        assert uri in conflicting["blocked_by"][dependent]
+        payload["learner"]["skills"][-3:] = claims[:2]
+        known = client.post("/v1/recommendation-plan", json=payload).json()
+        assert uri not in known["blocked_by"].get(dependent, [])
+
+
 class TestServiceEndpoints:
     """Verifies HTTP endpoints against OpenAPI 3.1 contract specifications."""
+
+    def test_wildcard_cors_is_for_anonymous_requests(self, client: TestClient) -> None:
+        response = client.options("/v1/recommendations", headers={
+            "Origin": "https://example.org",
+            "Access-Control-Request-Method": "POST",
+        })
+        assert response.status_code == 200
+        assert response.headers["access-control-allow-origin"] == "*"
+        assert "access-control-allow-credentials" not in response.headers
+
+    def test_serving_benchmark_matches_api_for_each_persona(self, client: TestClient, tmp_path) -> None:
+        runner = BenchmarkRunner(output_dir=tmp_path)
+        assert client.get("/health").json()["graph_input_sha256"] == runner.graph.input_sha256
+        for persona in runner.personas:
+            request = runner.request_for_persona(persona)
+            benchmark = runner.path_engine.recommend(request)
+            response = client.post("/v1/recommendations", json=request.model_dump(mode="json"))
+            assert response.status_code == 200, persona.persona_id
+            assert response.json()["learning_path"] == benchmark.model_dump(mode="json")["learning_path"], persona.persona_id
+
+    def test_reports_unresolved_id_when_label_is_whitespace(self, client: TestClient) -> None:
+        skill_id = "http://data.europa.eu/esco/skill/unknown"
+        payload = load_fixture("valid_request_minimal.json")
+        payload["learner"]["target"]["occupation_id"] = "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d"
+        payload["learner"]["skills"] = [{"skill_id": skill_id, "label": "   "}]
+
+        response = client.post("/v1/recommendations", json=payload)
+
+        assert response.status_code == 200
+        assert response.json()["meta"]["unresolved_skills"] == [skill_id]
 
     def test_health_endpoint(self, client: TestClient) -> None:
         """GET /health must return 200 with service health and graph metadata."""

@@ -1,0 +1,132 @@
+ai/reports/benchmarks/recommendation_quality_report.md:4: trailing whitespace.
+[32m+[m[32m**Execution Date:** 2026-11-10T16:24:02.774867+00:00[m[41m  [m
+ai/reports/benchmarks/recommendation_quality_report.md:5: trailing whitespace.
+[32m+[m[32m**Environment:** Python 3.13.7 on Windows-11-10.0.26300-SP0[m[41m  [m
+ai/reports/engineering-upgrade/local-baseline.patch:126: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/engineering-upgrade/local-baseline.patch:132: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/engineering-upgrade/local-baseline.patch:142: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/engineering-upgrade/local-baseline.patch:149: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/engineering-upgrade/local-baseline.patch:186: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/engineering-upgrade/local-baseline.patch:196: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/engineering-upgrade/local-baseline.patch:224: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/engineering-upgrade/local-baseline.patch:248: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/engineering-upgrade/local-baseline.patch:250: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/engineering-upgrade/local-baseline.patch:258: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/engineering-upgrade/local-baseline.patch:279: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/engineering-upgrade/local-baseline.patch:288: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/engineering-upgrade/local-baseline.patch:295: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/engineering-upgrade/local-baseline.patch:295: new blank line at EOF.
+ai/reports/engineering-upgrade/socket-validation.md:3: trailing whitespace.
+[32m+[m[32mDate: 10 November 2026[m[41m  [m
+ai/reports/model-audit-2026-11-06/project-document.txt:275: trailing whitespace.
+[32m+[m[32mList of Abbreviations[m[41m [m
+ai/reports/model-audit-2026-11-06/project-document.txt:337: trailing whitespace.
+[32m+[m[32mChapter 1: Introduction[m[41m [m
+ai/reports/model-audit-2026-11-06/project-document.txt:400: trailing whitespace.
+[32m+[m[32m1.6 Tools and Programming Languages[m[41m [m
+ai/reports/model-audit-2026-11-06/project-document.txt:424: trailing whitespace.
+[32m+[m[32mGitHub Projects[m[41m [m
+ai/reports/model-audit-2026-11-06/project-document.txt:433: trailing whitespace.
+[32m+[m[32mVisual Studio / Visual Studio Code[m[41m [m
+ai/reports/model-audit-2026-11-06/project-document.txt:437: trailing whitespace.
+[32m+[m[32mThe project is organised into five chapters.[m[41m [m
+ai/reports/model-audit-2026-11-06/project-document.txt:546: trailing whitespace.
+[32m+[m[32mNon-linear exploration. The topic-map structure allows learners to navigate between related topics rather than following a single predetermined sequence.[m[41m [m
+ai/reports/model-audit-2026-11-06/project-document.txt:555: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/model-audit-2026-11-06/project-document.txt:564: trailing whitespace.
+[32m+[m[32mStructured, goal-based learning paths. The platform builds a personal curriculum from the learner's stated goal and presents it as a step-by-step learning path [19].[m[41m [m
+ai/reports/model-audit-2026-11-06/project-document.txt:576: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/model-audit-2026-11-06/project-document.txt:621: trailing whitespace.
+[32m+[m[41m [m
+ai/reports/model-audit-2026-11-06/project-document.txt:647: trailing whitespace.
+[32m+[m[32mRoadmaps Based on User’s Rule[m[41m [m
+ai/reports/model-audit-2026-11-06/project-document.txt:741: new blank line at EOF.
+ai/reports/validation/controlled_baseline_comparison.md:3: trailing whitespace.
+[32m+[m[32m**Evaluation Date:** 2026-10-30[m[41m  [m
+ai/reports/validation/controlled_baseline_comparison.md:4: trailing whitespace.
+[32m+[m[32m**Environment:** Python 3.13.7 on Windows 11 (AMD64)[m[41m  [m
+ai/reports/validation/controlled_baseline_comparison.md:5: trailing whitespace.
+[32m+[m[32m**Evaluator:** PathGraph AI Core Engineering Team[m[41m  [m
+ai/reports/validation/controlled_baseline_comparison.md:6: trailing whitespace.
+[32m+[m[32m**Evaluation Scope:** Strictly within `/ai`[m[41m  [m
+ai/reports/validation/controlled_baseline_comparison.md:7: trailing whitespace.
+[32m+[m[32m**Execution Script:** `ai/scripts/run_controlled_baseline.py`[m[41m  [m
+ai/reports/validation/controlled_baseline_comparison.md:8: trailing whitespace.
+[32m+[m[32m**Artifact Data:** `ai/reports/benchmarks/controlled_baseline_comparison.json`[m[41m  [m
+ai/reports/validation/curriculum_bloat_decomposition.md:3: trailing whitespace.
+[32m+[m[32m**Evaluation Date:** 2026-10-30[m[41m  [m
+ai/reports/validation/curriculum_bloat_decomposition.md:4: trailing whitespace.
+[32m+[m[32m**Target Engine:** Current Production `PathEngine`[m[41m  [m
+ai/reports/validation/curriculum_bloat_decomposition.md:5: trailing whitespace.
+[32m+[m[32m**Decomposition Script:** `ai/scripts/generate_validation_data.py`[m[41m  [m
+ai/reports/validation/curriculum_bloat_decomposition.md:6: trailing whitespace.
+[32m+[m[32m**Data Source Artifact:** `ai/reports/validation/validation_data_payload.json` (`bloat_decomposition`)[m[41m  [m
+ai/reports/validation/curriculum_bloat_decomposition.md:61: trailing whitespace.
+[32m+[m[32m**Yes.**[m[41m [m
+ai/reports/validation/final_validation_report.md:3: trailing whitespace.
+[32m+[m[32m**Report Date:** 2026-10-30[m[41m  [m
+ai/reports/validation/final_validation_report.md:4: trailing whitespace.
+[32m+[m[32m**Project:** PathGraph AI Core Recommendation Engine[m[41m  [m
+ai/reports/validation/final_validation_report.md:5: trailing whitespace.
+[32m+[m[32m**Workspace Scope:** Strictly restricted to `/ai`[m[41m  [m
+ai/reports/validation/final_validation_report.md:6: trailing whitespace.
+[32m+[m[32m**Git Commit Hash:** `cae664de0ad559e603145b061a8062e9be36f204`[m[41m  [m
+ai/reports/validation/final_validation_report.md:7: trailing whitespace.
+[32m+[m[32m**Test Suite Status:** 386 / 386 Passed (0 failures, 0 warnings, 36.49s execution)[m[41m  [m
+ai/reports/validation/final_validation_report.md:8: trailing whitespace.
+[32m+[m[32m**Evaluator:** DeepMind Pair Programming Assistant[m[41m  [m
+ai/reports/validation/ground_truth_audit.md:3: trailing whitespace.
+[32m+[m[32m**Audit Date:** 2026-10-30[m[41m  [m
+ai/reports/validation/ground_truth_audit.md:4: trailing whitespace.
+[32m+[m[32m**Audit Target:** `pathgraph_ai/benchmarks/personas.py`[m[41m  [m
+ai/reports/validation/ground_truth_audit.md:5: trailing whitespace.
+[32m+[m[32m**Reference Datasets:**[m[41m  [m
+ai/reports/validation/ground_truth_audit.md:6: trailing whitespace.
+[32m+[m[32m- Raw ESCO v1.2.1 CSVs: `ai/data/raw/esco_v1.2.1_en_csv/`[m[41m  [m
+ai/reports/validation/ground_truth_audit.md:7: trailing whitespace.
+[32m+[m[32m- Processed ESCO Artifacts: `ai/data/processed/` (`skills.json`, `occupations.json`, `occupation_skill_edges.json`)[m[41m  [m
+ai/reports/validation/ground_truth_audit.md:8: trailing whitespace.
+[32m+[m[32m**Data Extraction Script:** `ai/scripts/generate_validation_data.py`[m[41m  [m
+ai/reports/validation/ground_truth_audit.md:9: trailing whitespace.
+[32m+[m[32m**Data Source Artifact:** `ai/reports/validation/validation_data_payload.json` (`ground_truth_audit`)[m[41m  [m
+ai/reports/validation/pareto_96_scenarios.md:3: trailing whitespace.
+[32m+[m[32m**Evaluation Date:** 2026-10-30[m[41m  [m
+ai/reports/validation/pareto_96_scenarios.md:4: trailing whitespace.
+[32m+[m[32m**Environment:** Python 3.13.7 on Windows 11 (AMD64)[m[41m  [m
+ai/reports/validation/pareto_96_scenarios.md:5: trailing whitespace.
+[32m+[m[32m**Execution Script:** `ai/scripts/generate_validation_data.py`[m[41m  [m
+ai/reports/validation/pareto_96_scenarios.md:6: trailing whitespace.
+[32m+[m[32m**Consolidated Data:** `ai/reports/validation/validation_data_payload.json` (section `pareto_96_scenarios`)[m[41m  [m
+ai/reports/validation/pareto_96_scenarios.md:46: trailing whitespace.
+[32m+[m[32m**Yes.** Across all 8 target occupations, Precision@5 increased from a baseline mean of 0.7583 to 0.9021. In no single occupation did Pareto underperform the production engine on top-5 ranking metrics.[m[41m [m
+ai/reports/validation/prerequisite_integrity.md:3: trailing whitespace.
+[32m+[m[32m**Evaluation Date:** 2026-10-30[m[41m  [m
+ai/reports/validation/prerequisite_integrity.md:4: trailing whitespace.
+[32m+[m[32m**Verification Target:** Competency Graph Layer 4 (`prerequisite_graph`) & Path Generation (`PathEngine`)[m[41m  [m
+ai/reports/validation/prerequisite_integrity.md:5: trailing whitespace.
+[32m+[m[32m**Evaluation Script:** `ai/scripts/generate_validation_data.py`[m[41m  [m
+ai/reports/validation/prerequisite_integrity.md:6: trailing whitespace.
+[32m+[m[32m**Data Source Artifact:** `ai/reports/validation/validation_data_payload.json` (`prerequisite_integrity`)[m[41m  [m
+ai/reports/validation/recommendation_ranking_audit.md:3: trailing whitespace.
+[32m+[m[32m**Evaluation Date:** 2026-10-30[m[41m  [m
+ai/reports/validation/recommendation_ranking_audit.md:4: trailing whitespace.
+[32m+[m[32m**Target Engine:** Current Production `PathEngine`[m[41m  [m
+ai/reports/validation/recommendation_ranking_audit.md:5: trailing whitespace.
+[32m+[m[32m**Audit Script:** `ai/scripts/generate_validation_data.py`[m[41m  [m
+ai/reports/validation/recommendation_ranking_audit.md:6: trailing whitespace.
+[32m+[m[32m**Data Source Artifact:** `ai/reports/validation/validation_data_payload.json` (`ranking_audit`)[m[41m  [m

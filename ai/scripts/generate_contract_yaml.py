@@ -96,8 +96,8 @@ components:
             - "null"
           minimum: 0.0
           maximum: 1.0
-          default: 0.5
-          description: Learner proficiency from 0.0 to 1.0. Optional; if omitted or null, defaults to 0.5 (representing baseline working competence).
+          default: null
+          description: Learner-reported proficiency from 0.0 to 1.0. Omitted or null indicates unknown proficiency.
           example: 0.7
 
     RecommendationTarget:

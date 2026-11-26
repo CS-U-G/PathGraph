@@ -1,0 +1,253 @@
+{
+  "protocol": "96 empty learner profiles and five repository personas. Relevance is ESCO gap alignment, with gain 1.0 for essential and 0.4 for optional direct gaps, zero for other skills. This proxy penalizes legitimate stepping stones. Prerequisite checks use the admitted graph for each arm. A null violation rate means no edges were evaluated. Memory is incremental traced Python allocations, excluding loaded graph and native memory.",
+  "python": "3.13.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hash_seeds": [
+    "1",
+    "113"
+  ],
+  "processed_artifacts_sha256": {
+    "occupations.json": "af38fc44aa72cea2e64ce529a9d2060dfbe72ae12dd9ae96e4152c0d9f1b8759",
+    "skills.json": "d91ec75d8f6d34e5821c7d2e6614e6f42847d368047c40c3bebdcad93e27cc4d",
+    "occupation_skill_edges.json": "fecdc04c68de78983a81b4971f13e824a49fb8f138a6597a20771dcbe8dbdf12",
+    "skill_hierarchy.json": "11901c85b58a7e3c0bda9c2cc448c99837dc8474a9ea0484c888c2fd87cd5d4f",
+    "skill_associations.json": "1472b1b2dda23f186f516244864a195453b9ddc693d72cbe807d7cfe22cc8e1e"
+  },
+  "prerequisite_csv_sha256": "e2b453b8a98616e43409c4bbb4f38ecf7440efd7300bb02f60f1ebc907b38b58",
+  "source_sha256": {
+    "baseline": null,
+    "upgrade": "c4a8ae2725dcd41f7a3601259074b9c5fcc2468ee606c31141f6b3caf3d79831"
+  },
+  "variants": {
+    "upgrade_inferred_cap50": {
+      "scenario_sha256": "e4a51249e3da0d5c1716041aa6a8bc39224c933324a74dfb6f5a2305a20245c6",
+      "steps_sha256": "5f368363c8a45b2c58953e86edc7364ae1b8eb5bd1593611360913a6235b1aa5",
+      "admitted_prerequisite_edges": 125,
+      "quality": {
+        "empty_profiles": {
+          "scenarios": 96,
+          "mean_essential_coverage": 0.9951,
+          "essential_coverage_below_one": {
+            "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30": 0.7778,
+            "http://data.europa.eu/esco/occupation/276ba420-ef09-4a0e-b215-2c2e2f80ad28": 0.9362,
+            "http://data.europa.eu/esco/occupation/349ee6f6-c295-4c38-9b98-48765b55280e": 0.9394,
+            "http://data.europa.eu/esco/occupation/6e5ceba0-df96-465f-adb4-2e06ae715d43": 0.9412,
+            "http://data.europa.eu/esco/occupation/6e92d4b5-3167-4166-802f-da7753951a31": 0.9592,
+            "http://data.europa.eu/esco/occupation/e3229e40-f571-4b26-baca-29edc8fe313e": 0.9778
+          },
+          "mean_essential_recall_at_10": 0.3604,
+          "mean_taxonomy_precision_at_10": 0.7135,
+          "mean_taxonomy_ndcg_at_10": 0.6705,
+          "prerequisite_edges_checked": 1496,
+          "prerequisite_violations": 0,
+          "prerequisite_violation_rate": 0.0,
+          "prerequisite_flag_mismatches": 0,
+          "unknown_skills": 0,
+          "duplicate_steps": 0,
+          "mean_path_length": 32.58,
+          "max_path_length": 50,
+          "catalogued_steps": 149,
+          "total_steps": 3128,
+          "resource_step_coverage": 0.047634271099744246
+        },
+        "personas": {
+          "scenarios": 5,
+          "mean_essential_coverage": 0.9633,
+          "essential_coverage_below_one": {
+            "persona_data_analyst_to_ml": 0.8167
+          },
+          "mean_essential_recall_at_10": 0.3997,
+          "mean_taxonomy_precision_at_10": 0.8,
+          "mean_taxonomy_ndcg_at_10": 0.7509,
+          "prerequisite_edges_checked": 79,
+          "prerequisite_violations": 0,
+          "prerequisite_violation_rate": 0.0,
+          "prerequisite_flag_mismatches": 0,
+          "unknown_skills": 0,
+          "duplicate_steps": 0,
+          "mean_path_length": 35.2,
+          "max_path_length": 50,
+          "catalogued_steps": 20,
+          "total_steps": 176,
+          "resource_step_coverage": 0.11363636363636363
+        }
+      },
+      "performance": {
+        "calls": 505,
+        "p50_ms": 1.46,
+        "p95_ms": 3.627,
+        "serial_calls_per_second": 591.6,
+        "python_peak_kib_above_loaded_graph": 168.7
+      },
+      "alternate_steps_sha256": "5f368363c8a45b2c58953e86edc7364ae1b8eb5bd1593611360913a6235b1aa5",
+      "reproducible_across_hash_seeds": true
+    },
+    "upgrade_inferred_uncapped": {
+      "scenario_sha256": "e4a51249e3da0d5c1716041aa6a8bc39224c933324a74dfb6f5a2305a20245c6",
+      "steps_sha256": "bb9297929da7c671baecb68b1e19741fc59b5f0f644ab1719fd8b7b7e8472864",
+      "admitted_prerequisite_edges": 125,
+      "quality": {
+        "empty_profiles": {
+          "scenarios": 96,
+          "mean_essential_coverage": 1.0,
+          "essential_coverage_below_one": {},
+          "mean_essential_recall_at_10": 0.3604,
+          "mean_taxonomy_precision_at_10": 0.7135,
+          "mean_taxonomy_ndcg_at_10": 0.6705,
+          "prerequisite_edges_checked": 1568,
+          "prerequisite_violations": 0,
+          "prerequisite_violation_rate": 0.0,
+          "prerequisite_flag_mismatches": 0,
+          "unknown_skills": 0,
+          "duplicate_steps": 0,
+          "mean_path_length": 33.39,
+          "max_path_length": 71,
+          "catalogued_steps": 152,
+          "total_steps": 3205,
+          "resource_step_coverage": 0.04742589703588144
+        },
+        "personas": {
+          "scenarios": 5,
+          "mean_essential_coverage": 1.0,
+          "essential_coverage_below_one": {},
+          "mean_essential_recall_at_10": 0.3997,
+          "mean_taxonomy_precision_at_10": 0.8,
+          "mean_taxonomy_ndcg_at_10": 0.7509,
+          "prerequisite_edges_checked": 91,
+          "prerequisite_violations": 0,
+          "prerequisite_violation_rate": 0.0,
+          "prerequisite_flag_mismatches": 0,
+          "unknown_skills": 0,
+          "duplicate_steps": 0,
+          "mean_path_length": 38.8,
+          "max_path_length": 68,
+          "catalogued_steps": 21,
+          "total_steps": 194,
+          "resource_step_coverage": 0.10824742268041238
+        }
+      },
+      "performance": {
+        "calls": 505,
+        "p50_ms": 1.348,
+        "p95_ms": 2.412,
+        "serial_calls_per_second": 728.7,
+        "python_peak_kib_above_loaded_graph": 200.4
+      },
+      "alternate_steps_sha256": "bb9297929da7c671baecb68b1e19741fc59b5f0f644ab1719fd8b7b7e8472864",
+      "reproducible_across_hash_seeds": true
+    },
+    "upgrade_reviewed_cap50": {
+      "scenario_sha256": "e4a51249e3da0d5c1716041aa6a8bc39224c933324a74dfb6f5a2305a20245c6",
+      "steps_sha256": "b07eb85c2e9b3d061079d82b224c18bd096ae1f1563cd4dd3dd6f68c5dbb87e8",
+      "admitted_prerequisite_edges": 0,
+      "quality": {
+        "empty_profiles": {
+          "scenarios": 96,
+          "mean_essential_coverage": 0.9976,
+          "essential_coverage_below_one": {
+            "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30": 0.7937,
+            "http://data.europa.eu/esco/occupation/6e5ceba0-df96-465f-adb4-2e06ae715d43": 0.9804
+          },
+          "mean_essential_recall_at_10": 0.4961,
+          "mean_taxonomy_precision_at_10": 0.999,
+          "mean_taxonomy_ndcg_at_10": 0.9997,
+          "prerequisite_edges_checked": 0,
+          "prerequisite_violations": 0,
+          "prerequisite_violation_rate": null,
+          "prerequisite_flag_mismatches": 0,
+          "unknown_skills": 0,
+          "duplicate_steps": 0,
+          "mean_path_length": 25.95,
+          "max_path_length": 50,
+          "catalogued_steps": 152,
+          "total_steps": 2491,
+          "resource_step_coverage": 0.061019670814933764
+        },
+        "personas": {
+          "scenarios": 5,
+          "mean_essential_coverage": 0.9667,
+          "essential_coverage_below_one": {
+            "persona_data_analyst_to_ml": 0.8333
+          },
+          "mean_essential_recall_at_10": 0.4757,
+          "mean_taxonomy_precision_at_10": 1.0,
+          "mean_taxonomy_ndcg_at_10": 1.0,
+          "prerequisite_edges_checked": 0,
+          "prerequisite_violations": 0,
+          "prerequisite_violation_rate": null,
+          "prerequisite_flag_mismatches": 0,
+          "unknown_skills": 0,
+          "duplicate_steps": 0,
+          "mean_path_length": 29.4,
+          "max_path_length": 50,
+          "catalogued_steps": 20,
+          "total_steps": 147,
+          "resource_step_coverage": 0.1360544217687075
+        }
+      },
+      "performance": {
+        "calls": 505,
+        "p50_ms": 1.073,
+        "p95_ms": 2.319,
+        "serial_calls_per_second": 863.9,
+        "python_peak_kib_above_loaded_graph": 162.8
+      },
+      "alternate_steps_sha256": "b07eb85c2e9b3d061079d82b224c18bd096ae1f1563cd4dd3dd6f68c5dbb87e8",
+      "reproducible_across_hash_seeds": true
+    },
+    "upgrade_reviewed_uncapped": {
+      "scenario_sha256": "e4a51249e3da0d5c1716041aa6a8bc39224c933324a74dfb6f5a2305a20245c6",
+      "steps_sha256": "61e466189fb8321029453bf39282fe57766bacdfe4bd9d0c94be5cdfe3c8e40b",
+      "admitted_prerequisite_edges": 0,
+      "quality": {
+        "empty_profiles": {
+          "scenarios": 96,
+          "mean_essential_coverage": 1.0,
+          "essential_coverage_below_one": {},
+          "mean_essential_recall_at_10": 0.4961,
+          "mean_taxonomy_precision_at_10": 0.999,
+          "mean_taxonomy_ndcg_at_10": 0.9997,
+          "prerequisite_edges_checked": 0,
+          "prerequisite_violations": 0,
+          "prerequisite_violation_rate": null,
+          "prerequisite_flag_mismatches": 0,
+          "unknown_skills": 0,
+          "duplicate_steps": 0,
+          "mean_path_length": 26.18,
+          "max_path_length": 66,
+          "catalogued_steps": 153,
+          "total_steps": 2513,
+          "resource_step_coverage": 0.060883406287306006
+        },
+        "personas": {
+          "scenarios": 5,
+          "mean_essential_coverage": 1.0,
+          "essential_coverage_below_one": {},
+          "mean_essential_recall_at_10": 0.4757,
+          "mean_taxonomy_precision_at_10": 1.0,
+          "mean_taxonomy_ndcg_at_10": 1.0,
+          "prerequisite_edges_checked": 0,
+          "prerequisite_violations": 0,
+          "prerequisite_violation_rate": null,
+          "prerequisite_flag_mismatches": 0,
+          "unknown_skills": 0,
+          "duplicate_steps": 0,
+          "mean_path_length": 32,
+          "max_path_length": 63,
+          "catalogued_steps": 21,
+          "total_steps": 160,
+          "resource_step_coverage": 0.13125
+        }
+      },
+      "performance": {
+        "calls": 505,
+        "p50_ms": 1.001,
+        "p95_ms": 1.683,
+        "serial_calls_per_second": 973.0,
+        "python_peak_kib_above_loaded_graph": 184.2
+      },
+      "alternate_steps_sha256": "61e466189fb8321029453bf39282fe57766bacdfe4bd9d0c94be5cdfe3c8e40b",
+      "reproducible_across_hash_seeds": true
+    }
+  }
+}

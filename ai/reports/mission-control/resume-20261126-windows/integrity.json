@@ -1,0 +1,30 @@
+{
+  "files_compared": 518,
+  "phase_files_compared": 144,
+  "input_digest_sha256": "62ad89a85dac1b4038750cb743c529fe12258337c9bacf185f797a15a76b04d6",
+  "identity_preserved": true,
+  "other_status_preserved": true,
+  "unexpected": [],
+  "intentional": {
+    "ai/docs/HANDOFF.md": {
+      "before": "9a1369f967c9fa74bb5d7e3c8e9cc659e44dc9171816244925f4c7bee14dc0ac",
+      "after": "1224c4048dd78c0ef01e46464a6eb13d832bbc670b27dd6eb232ec55be2bb6c1"
+    },
+    "ai/reports/mission-control/LEDGER.md": {
+      "before": null,
+      "after": "7440897abf58aaed4a83410740b572a732bc72fa5f1ae3476c4729967d31ebe3"
+    },
+    "ai/src/pathgraph_ai/domain/competency_graph.py": {
+      "before": "4ca15a9a58ed221afccab50e1e6a0ba378ff7700acc2f8f6618a3bd1f94a2236",
+      "after": "879d10b5b740e3ca02bdcc9229c18991c995293a14362e11105159d49469e3b4"
+    },
+    "ai/tests/integration/test_source_backed_curriculum.py": {
+      "before": "b95d503eec61d0c16cdc9cc4aa4580b61c91b01f73a3f5017afa3d86e0c1435d",
+      "after": "3f6a3d3eed96ccedce2cb3d9b60978aca17fa81d59c84f9d09436f764996e94f"
+    },
+    "ai/tests/unit/test_path_safety.py": {
+      "before": "052c2256d1da59c5792c7bc4ca2d31ac3beb4394ff6bd69a5e6ea9ea56bc668e",
+      "after": "c4f3779ac6f4a115fcbed009093c06baf387125422c264c02f5f5c0f26446272"
+    }
+  }
+}

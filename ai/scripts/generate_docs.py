@@ -127,17 +127,9 @@ All 4xx and 5xx responses conform to a unified `ErrorResponse` model:
 
 ## 3. Explicit Design Decisions
 
-### 3.1 Proficiency Semantics (Optional Default = `0.5`)
+### 3.1 Proficiency semantics
 
-- **Decision**: `proficiency` is an optional float (`0.0 <= proficiency <= 1.0`). If omitted or provided as `null`, it strictly defaults to `0.5` ("baseline working competence").
-- **Rationale**:
-  1. **Semantic Intent**: When a learner lists a skill without qualifying strength, they assert working familiarity with it (intermediate-beginner / level 2-3 on a 5-point scale).
-  2. **Avoiding Over-Estimation (Binary 1.0)**: Defaulting to 1.0 would falsely assume mastery, removing even advanced target skills from the learning path.
-  3. **Avoiding Under-Estimation (0.0)**: Defaulting to 0.0 would render listing the skill pointless (treating it identically to having no knowledge).
-  4. **Mathematical Alignment**: In gap computation `gap = max(0.0, required_proficiency - learner_proficiency)`:
-     - If the target requires advanced proficiency `0.8`, assuming `0.5` yields a reasonable `0.3` learning gap.
-     - If the target requires introductory familiarity `0.4`, assuming `0.5` satisfies the requirement (`gap = 0.0`).
-- **Enforcement**: Documented in `ai.openapi.yaml` (`default: 0.5`), enforced in Pydantic schema validator (`@field_validator`), and verified via contract tests.
+`proficiency` accepts an optional score from 0 to 1. An omitted score or `null` leaves proficiency unknown. The planner keeps unassessed requirements eligible for assessment or learning and uses supplied scores to calculate `max(0.0, required_proficiency - learner_proficiency)`.
 
 ### 3.2 Unresolved Skill Handling (Fail-Soft)
 

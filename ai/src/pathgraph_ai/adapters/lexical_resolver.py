@@ -59,6 +59,11 @@ class ResolutionResult:
     matched_term: str | None = None
     candidates: list[tuple[str, str, float]] | None = None  # (uri, label, score)
 
+    @property
+    def can_carry_proficiency(self) -> bool:
+        """A score can be assigned to a canonical or exact-taxonomy match."""
+        return self.status in {"EXACT_ID", "NORMALIZED_LABEL", "NORMALIZED_ALIAS"} and self.skill_uri is not None
+
 
 class LexicalResolver:
     """Deterministic lexical resolver cascade with exact, normalized, and fuzzy matching."""

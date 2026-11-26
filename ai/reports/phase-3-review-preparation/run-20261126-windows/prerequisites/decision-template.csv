@@ -1,0 +1,10 @@
+id,source_check,scope_fit,prerequisite_mapping,dependent_mapping,direction,classification,decision,uncertainty,confirmed_scope,rationale,further_evidence_needed
+WEB-01,,,,,,,,,,,
+WEB-02,,,,,,,,,,,
+WEB-03,,,,,,,,,,,
+DATA-01,,,,,,,,,,,
+DATA-02,,,,,,,,,,,
+DATA-03,,,,,,,,,,,
+CLOUD-01,,,,,,,,,,,
+CLOUD-02,,,,,,,,,,,
+CLOUD-03,,,,,,,,,,,

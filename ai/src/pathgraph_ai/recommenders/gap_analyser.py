@@ -18,6 +18,12 @@ class LearnerCompetency:
     evidence_source: str = "self_reported"  # 'assessment' | 'project' | 'self_reported' | 'assumed'
     evidence_confidence: float = 0.5
 
+    def __post_init__(self) -> None:
+        if self.proficiency is not None and (isinstance(self.proficiency, bool) or not 0.0 <= self.proficiency <= 1.0):
+            raise ValueError("Competency proficiency must be a number in [0, 1] or None")
+        if isinstance(self.evidence_confidence, bool) or not 0.0 <= self.evidence_confidence <= 1.0:
+            raise ValueError("Competency evidence confidence must be a number in [0, 1]")
+
 
 @dataclass(frozen=True)
 class SkillGap:

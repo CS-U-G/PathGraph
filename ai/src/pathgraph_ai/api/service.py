@@ -66,11 +66,14 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
         processed_dir=settings.processed_data_dir,
         prerequisites_csv_path=prereqs_path,
         include_inferred_prerequisites=settings.include_inferred_prerequisites,
+        include_curriculum_prerequisites=settings.include_curriculum_prerequisites,
     )
+    if not graph.occupations or not graph.skills:
+        raise ValueError("The processed ESCO dataset must contain occupations and skills.")
 
     # Initialize lexical resolver and path recommendation engine
     resolver = LexicalResolver(skills=graph.skills)
-    path_engine = PathEngine(graph=graph, max_path_length=None)
+    path_engine = PathEngine.for_serving(graph)
 
     # Attach to application state for zero-cost per-request access
     app.state.graph = graph
@@ -81,6 +84,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     logger.info(
         "graph_ready",
         extra={"occupation_count": len(graph.occupations), "skill_count": len(graph.skills),
+               "next_step_policy": path_engine.next_step_policy,
                "strict_edge_count": graph.prerequisite_graph.number_of_edges()},
     )
     yield
@@ -103,11 +107,11 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
-    # CORS configuration
+    # This API accepts anonymous requests and does not use browser credentials.
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],
-        allow_credentials=True,
+        allow_credentials=False,
         allow_methods=["*"],
         allow_headers=["*"],
     )

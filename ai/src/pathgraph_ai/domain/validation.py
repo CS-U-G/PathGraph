@@ -112,7 +112,7 @@ class GraphValidator:
         )
 
     def validate_v1_no_dangling_edges(self) -> CheckResult:
-        """V1: No dangling edges across all 4 graph layers."""
+        """V1: Check registered endpoints across all relation layers."""
         dangling_req: list[dict[str, str]] = []
         for u, v in self.graph.requirement_graph.edges():
             if u not in self.graph.occupations:
@@ -130,7 +130,26 @@ class GraphValidator:
             if u not in self.graph.skills or v not in self.graph.skills:
                 dangling_prereq.append({"source": u, "target": v, "layer": "prerequisite", "reason": "Endpoint not in skills"})
 
-        total_dangling = len(dangling_req) + len(dangling_assoc) + len(dangling_prereq)
+        dangling_taxonomy = []
+        for u, v, data in self.graph.taxonomy_graph.edges(data=True):
+            endpoints = ((u, data.get("concept_type")), (v, data.get("broader_type")))
+            if any(
+                uri not in self.graph.uri_to_int
+                or uri in self.graph.occupations
+                or (kind == "KnowledgeSkillCompetence" and uri not in self.graph.skills)
+                for uri, kind in endpoints
+            ):
+                dangling_taxonomy.append({
+                    "source": u, "target": v, "layer": "taxonomy",
+                    "reason": "Endpoint not registered for its taxonomy type",
+                })
+
+        dangling_advisory = [
+            {"source": u, "target": v, "layer": "advisory_prerequisite", "reason": "Endpoint not in skills"}
+            for u, v in self.graph.advisory_prerequisites.edges()
+            if u not in self.graph.skills or v not in self.graph.skills
+        ]
+        total_dangling = sum(map(len, (dangling_req, dangling_assoc, dangling_prereq, dangling_taxonomy, dangling_advisory)))
         return CheckResult(
             check_id="V1",
             name="No dangling edges",
@@ -141,6 +160,8 @@ class GraphValidator:
                 "dangling_requirement_edges": dangling_req,
                 "dangling_association_edges": dangling_assoc,
                 "dangling_prerequisite_edges": dangling_prereq,
+                "dangling_taxonomy_edges": dangling_taxonomy,
+                "dangling_advisory_prerequisite_edges": dangling_advisory,
             },
         )
 

@@ -1,0 +1,250 @@
+--- a/ai/src/pathgraph_ai/api/schemas.py
++++ b/ai/src/pathgraph_ai/api/schemas.py
+@@ -72,7 +72,7 @@
+         """Explicit decision: omitted or null proficiency defaults to 0.5 baseline."""
+         if v is None:
+             return 0.5
+-        return float(v)
++        return v  # Let Pydantic validate types and produce a field-level 422.
+ 
+ 
+ class RecommendationTarget(BaseModel):
+--- a/ai/src/pathgraph_ai/api/service.py
++++ b/ai/src/pathgraph_ai/api/service.py
+@@ -167,7 +167,7 @@
+     ) -> JSONResponse:
+         err_payload = ErrorResponse(
+             code="PREREQUISITE_CYCLE_DETECTED",
+-            message=str(exc),
++            message="The prerequisite graph is invalid; contact the service operator.",
+             details=None,
+             timestamp=_utc_now(),
+         )
+@@ -184,7 +184,7 @@
+         logger.exception("Unexpected error in PathGraph AI service: %s", exc)
+         err_payload = ErrorResponse(
+             code="INTERNAL_SERVER_ERROR",
+-            message=f"An unexpected internal error occurred: {exc}",
++            message="An unexpected internal error occurred.",
+             details=None,
+             timestamp=_utc_now(),
+         )
+--- a/ai/src/pathgraph_ai/api/routes/recommendations.py
++++ b/ai/src/pathgraph_ai/api/routes/recommendations.py
+@@ -28,7 +28,7 @@
+         "computes skill gaps, and returns a prioritized, multi-criteria-ranked learning path."
+     ),
+ )
+-async def generate_recommendations(
++def generate_recommendations(
+     payload: RecommendationRequest,
+     request: Request,
+ ) -> RecommendationResponse:
+--- a/ai/src/pathgraph_ai/api/routes/v1_endpoints.py
++++ b/ai/src/pathgraph_ai/api/routes/v1_endpoints.py
+@@ -3,6 +3,8 @@
+ from __future__ import annotations
+ 
+ from typing import Any
++
++import networkx as nx
+ 
+ from fastapi import APIRouter, HTTPException, Request, status
+ 
+@@ -20,6 +22,7 @@
+ from pathgraph_ai.domain.competency_graph import CompetencyGraph
+ from pathgraph_ai.recommenders.path_generator import LearningPathGenerator, PrerequisiteGraph
+ from pathgraph_ai.recommenders.skill_gap import SkillGapAnalyzer
++from pathgraph_ai.recommenders.path_engine import PrerequisiteCycleError
+ from pathgraph_ai.settings import settings
+ 
+ router = APIRouter(prefix="/api/v1", tags=["API v1"])
+@@ -62,7 +65,7 @@
+     summary="Analyze skill gap for target occupation",
+     tags=["Skills"],
+ )
+-async def analyze_skill_gap(
++def analyze_skill_gap(
+     payload: SkillGapRequest,
+     request: Request,
+ ) -> SkillGapResponse:
+@@ -153,7 +156,7 @@
+     summary="Generate personalized learning path",
+     tags=["Learning Path"],
+ )
+-async def generate_learning_path(
++def generate_learning_path(
+     payload: LearningPathRequest,
+     request: Request,
+ ) -> LearningPathResponse:
+@@ -169,6 +172,18 @@
+ 
+     occ_info = graph.get_occupation(occ_uri) or {}
+     occ_label = occ_info.get("preferredLabel", occ_uri)
++
++    # This API has no mastered-skill input: all prerequisite ancestors must
++    # therefore be included, rather than silently assumed mastered.
++    requested = set(payload.missing_skill_uris)
++    unknown = requested - graph.skills.keys()
++    if unknown:
++        raise HTTPException(status_code=422, detail="One or more skill URIs are unknown.")
++    needed = set(requested)
++    for uri in requested:
++        needed.update(graph.get_prerequisites(uri, transitive=True))
++    if not nx.is_directed_acyclic_graph(graph.prerequisite_graph.subgraph(needed)):
++        raise PrerequisiteCycleError("Requested prerequisite closure contains a cycle.")
+ 
+     # Build missing skills list with relation types
+     reqs_by_skill = {r.skill_uri: r.relation_type for r in graph.get_occupation_requirements(occ_uri)}
+@@ -178,12 +193,12 @@
+             "skillLabel": (graph.get_skill(s_uri) or {}).get("preferredLabel", s_uri),
+             "relationType": reqs_by_skill.get(s_uri, "optional"),
+         }
+-        for s_uri in payload.missing_skill_uris
++        for s_uri in sorted(needed)
+     ]
+ 
+     # Build DAG from competency graph's prerequisite edges
+     prereq_graph = PrerequisiteGraph()
+-    for s_uri in payload.missing_skill_uris:
++    for s_uri in sorted(needed):
+         direct_prereqs = graph.get_prerequisites(s_uri, transitive=False)
+         for p in direct_prereqs:
+             prereq_graph.add_prerequisite(p, s_uri)
+--- a/ai/src/pathgraph_ai/recommenders/path_engine.py
++++ b/ai/src/pathgraph_ai/recommenders/path_engine.py
+@@ -133,14 +133,22 @@
+                 continue
+ 
+             prof = s.proficiency  # defaulted to 0.5 by schema if omitted
++            # Multiple aliases can resolve to one URI. Use the least claimed
++            # proficiency consistently rather than mixing first/last wins.
++            previous = learner_competencies.get(uri)
++            if previous is not None:
++                prof = min(prof, previous.proficiency)
+             learner_competencies[uri] = LearnerCompetency(
+                 skill_uri=uri,
+                 proficiency=prof,
+                 evidence_source="self_reported",
+                 evidence_confidence=settings.self_reported_evidence_confidence,
+             )
+-            if prof is not None and prof >= self.prereq_satisfaction_threshold:
+-                satisfied_skill_uris.add(uri)
++        satisfied_skill_uris = {
++            uri for uri, competency in learner_competencies.items()
++            if competency.proficiency is not None
++            and competency.proficiency >= self.prereq_satisfaction_threshold
++        }
+ 
+         # 3. Gap Analysis
+         gaps = self.gap_analyser.analyse_target(occ_uri, learner_competencies)
+--- a/ai/src/pathgraph_ai/adapters/lexical_resolver.py
++++ b/ai/src/pathgraph_ai/adapters/lexical_resolver.py
+@@ -55,7 +55,7 @@
+         self.uri_index = skills
+         self.exact_pref_index: dict[str, str] = {}
+         self.exact_alt_index: dict[str, set[str]] = {}
+-        self.norm_pref_index: dict[str, str] = {}
++        self.norm_pref_index: dict[str, set[str]] = {}
+         self.norm_alt_index: dict[str, set[str]] = {}
+ 
+         # Distinct terms for fuzzy search: term -> list of (uri, is_pref)
+@@ -68,7 +68,7 @@
+                 self.exact_pref_index[pref_lower] = uri
+                 norm_p = normalize_text(pref)
+                 if norm_p:
+-                    self.norm_pref_index[norm_p] = uri
++                    self.norm_pref_index.setdefault(norm_p, set()).add(uri)
+                     if norm_p not in self.fuzzy_vocab:
+                         self.fuzzy_vocab[norm_p] = []
+                     self.fuzzy_vocab[norm_p].append((uri, True))
+@@ -126,10 +126,27 @@
+                 confidence=0.0,
+             )
+ 
++        # Prefer the original spelling before destructive punctuation normalization.
++        exact_uri = self.exact_pref_index.get(clean_q.lower())
++        if exact_uri is not None:
++            return ResolutionResult(
++                query=clean_q, status="NORMALIZED_LABEL", skill_uri=exact_uri,
++                preferred_label=self.uri_index[exact_uri].get("preferredLabel", ""),
++                confidence=1.0, matched_term=clean_q,
++            )
++
+         # Stage 2: Normalized exact match on preferredLabel
+         norm_q = normalize_text(clean_q)
+         if norm_q in self.norm_pref_index:
+-            target_uri = self.norm_pref_index[norm_q]
++            uris = self.norm_pref_index[norm_q]
++            if len(uris) != 1:
++                return ResolutionResult(
++                    query=clean_q, status="AMBIGUOUS", skill_uri=None,
++                    preferred_label=None, confidence=0.0,
++                    candidates=[(u, self.uri_index[u].get("preferredLabel", ""), 0.98)
++                                for u in sorted(uris)],
++                )
++            target_uri = next(iter(uris))
+             pref = self.uri_index[target_uri].get("preferredLabel", "")
+             return ResolutionResult(
+                 query=clean_q,
+@@ -199,8 +216,16 @@
+                                 candidates=cands[:5],
+                             )
+ 
++                best_uris = {u for u, _ in self.fuzzy_vocab[best_term]}
++                if len(best_uris) != 1:
++                    return ResolutionResult(
++                        query=clean_q, status="AMBIGUOUS", skill_uri=None,
++                        preferred_label=None, confidence=0.0,
++                        candidates=[(u, self.uri_index[u].get("preferredLabel", ""),
++                                     best_score / 100.0) for u in sorted(best_uris)],
++                    )
+                 # Confident unique fuzzy match
+-                target_uri, _ = self.fuzzy_vocab[best_term][0]
++                target_uri = next(iter(best_uris))
+                 pref = self.uri_index[target_uri].get("preferredLabel", "")
+                 return ResolutionResult(
+                     query=clean_q,
+--- a/ai/src/pathgraph_ai/domain/graph_metrics.py
++++ b/ai/src/pathgraph_ai/domain/graph_metrics.py
+@@ -79,12 +79,15 @@
+         return len(desc)
+ 
+ 
+-_METRICS_CACHE: dict[int, PrerequisiteGraphMetrics] = {}
++def get_graph_metrics(graph: nx.DiGraph) -> PrerequisiteGraphMetrics:
++    """Cache on the graph itself, allowing graph and metrics to be collected.
+ 
+-
+-def get_graph_metrics(graph: nx.DiGraph) -> PrerequisiteGraphMetrics:
+-    """Retrieve or compute PrerequisiteGraphMetrics for a graph."""
+-    key = id(graph)
+-    if key not in _METRICS_CACHE:
+-        _METRICS_CACHE[key] = PrerequisiteGraphMetrics(graph)
+-    return _METRICS_CACHE[key]
++    Recompute after topology changes. Node and edge attributes do not affect
++    these structural metrics.
++    """
++    signature = (frozenset(graph.nodes), frozenset(graph.edges))
++    cached = getattr(graph, "_pathgraph_metrics", None)
++    if cached is None or cached[0] != signature:
++        cached = (signature, PrerequisiteGraphMetrics(graph))
++        graph._pathgraph_metrics = cached
++    return cached[1]
+--- a/ai/tests/integration/test_service_endpoints.py
++++ b/ai/tests/integration/test_service_endpoints.py
+@@ -185,6 +185,12 @@
+         resp = client.post("/api/v1/learning-path/generate", json=payload)
+         assert resp.status_code == 200
+         data = resp.json()
+-        assert data["total_steps"] == 2
+-        assert len(data["steps"]) == 2
++        # The two requested skills require three additional foundations.
++        assert data["total_steps"] == 5
++        positions = {step["skill_uri"]: i for i, step in enumerate(data["steps"])}
++        assert set(payload["missing_skill_uris"]).issubset(positions)
++        for step in data["steps"]:
++            for prerequisite in step["prerequisites"]:
++                assert positions[prerequisite] < positions[step["skill_uri"]]
++        assert len(data["steps"]) == data["total_steps"]
+ 

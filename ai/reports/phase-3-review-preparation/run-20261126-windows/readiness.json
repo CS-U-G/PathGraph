@@ -1,0 +1,62 @@
+{
+  "version": "phase3-evaluation-readiness-v1",
+  "gate": "pending",
+  "ranking_experiment_authorized": false,
+  "graph_admission_authorized": false,
+  "actual": {
+    "real_fresh_cases_received": 0,
+    "reserved_cases": 0,
+    "independent_study_now_judgments": 0,
+    "independent_prerequisite_decisions": 0,
+    "prerequisite_pairs_in_packet": 9,
+    "synthetic_calibration_cases": 24,
+    "synthetic_options_per_view": 336,
+    "reviewer_forms": 2,
+    "distinct_study_now_calibration_pools": 1,
+    "external_benchmark_previously_exposed": true
+  },
+  "criteria": [
+    {
+      "id": "appointments",
+      "status": "pending",
+      "evidence": "ROLES.md"
+    },
+    {
+      "id": "independently_judged_development",
+      "status": "pending",
+      "evidence": "intake-status.json"
+    },
+    {
+      "id": "reserved_custodian_test",
+      "status": "pending",
+      "evidence": "COLLECTION.md"
+    },
+    {
+      "id": "sampling_and_exposure_documentation",
+      "status": "satisfied",
+      "scope": "preparation; realized counts pending",
+      "evidence": "COLLECTION.md"
+    },
+    {
+      "id": "adjudication_procedure",
+      "status": "satisfied",
+      "evidence": "JUDGMENT_INGESTION.md"
+    },
+    {
+      "id": "reproducibility",
+      "status": "satisfied",
+      "scope": "preparation; live frozen benchmark pending",
+      "evidence": "REPRODUCE.md"
+    },
+    {
+      "id": "separate_graph_admission_decision",
+      "status": "pending",
+      "evidence": "prerequisites/REVIEW.md"
+    },
+    {
+      "id": "ranking_experiment",
+      "status": "blocked",
+      "evidence": "EVALUATION_READINESS.md"
+    }
+  ]
+}

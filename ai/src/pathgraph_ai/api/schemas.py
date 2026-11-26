@@ -59,22 +59,20 @@ class LearnerSkill(BaseModel):
         json_schema_extra={"example": "Python (programming language)"},
     )
     proficiency: Optional[float] = Field(
-        default=0.5,
+        default=None,
         ge=0.0,
         le=1.0,
         description=(
-            "Learner proficiency from 0.0 to 1.0. Optional; if omitted or null, "
-            "defaults to 0.5 (representing baseline working competence)."
+            "Learner-reported proficiency from 0.0 to 1.0. Omitted or null "
+            "indicates that proficiency is unknown."
         ),
         json_schema_extra={"example": 0.7},
     )
 
     @field_validator("proficiency", mode="before")
     @classmethod
-    def default_proficiency_if_none(cls, v: Any) -> Any:
-        """Explicit decision: omitted or null proficiency defaults to 0.5 baseline."""
-        if v is None:
-            return 0.5
+    def reject_boolean_proficiency(cls, v: Any) -> Any:
+        """Prevent booleans from being converted to proficiency scores."""
         if isinstance(v, bool):
             raise ValueError("Proficiency must be a number.")
         return v
@@ -413,4 +411,27 @@ class SkillResource(BaseModel):
 class ResourceRecommendationResponse(BaseModel):
     resources: list[SkillResource]
     uncovered_skill_uris: list[str]
+
+
+class NextStudyStep(BaseModel):
+    skill_id: str
+    label: str
+    curriculum_priority: int
+    reason: str
+    evidence_source: str | None
+    prerequisite_edges_checked: int
+    unlocks_skill_ids: list[str]
+    resource: SkillResource | None
+
+
+class RecommendationPlan(BaseModel):
+    """Immediate options and the full ordered curriculum for the same learner."""
+
+    policy: str
+    curriculum: RecommendationResponse
+    next_steps: list[NextStudyStep]
+    blocked_by: dict[str, list[str]] = Field(
+        description="Scheduled skill IDs mapped to currently unmet direct prerequisite IDs."
+    )
+    prerequisite_edges_checked: int
 

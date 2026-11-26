@@ -1,0 +1,173 @@
+[
+  {
+    "id": "WEB-01",
+    "occupation": "web developer",
+    "prerequisite_label": "use markup languages",
+    "dependent_label": "JavaScript",
+    "evidence": {
+      "publisher": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting#prerequisites",
+      "location": "Prerequisites paragraph 1",
+      "passage": "You should at least know HTML and the basic fundamentals of CSS.",
+      "access_date": "2026-11-26"
+    },
+    "course_scope": "MDN browser scripting module",
+    "classification": "hard_prerequisite",
+    "evidence_strength": "explicit_scoped",
+    "mapping_rationale": "HTML is included in ESCO markup. The course requires basic HTML before browser scripting, while general JavaScript also covers non-browser environments.",
+    "disposition": "new_candidate",
+    "open_question": "Does the pilot deliver this MDN browser module or a JavaScript activity that teaches HTML in place?"
+  },
+  {
+    "id": "WEB-02",
+    "occupation": "user interface developer",
+    "prerequisite_label": "style sheet languages",
+    "dependent_label": "JavaScript",
+    "evidence": {
+      "publisher": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting#prerequisites",
+      "location": "Prerequisites paragraph 1",
+      "passage": "You should at least know HTML and the basic fundamentals of CSS.",
+      "access_date": "2026-11-26"
+    },
+    "course_scope": "MDN browser scripting module",
+    "classification": "hard_prerequisite",
+    "evidence_strength": "explicit_scoped",
+    "mapping_rationale": "CSS basics map to a narrow part of style sheet languages. The stated course entry requirement does not establish CSS as mandatory for other JavaScript or DOM exercises.",
+    "disposition": "new_candidate",
+    "open_question": "What minimum CSS competency is required for this particular lab and could the lab supply it?"
+  },
+  {
+    "id": "WEB-03",
+    "occupation": "web developer",
+    "prerequisite_label": "JavaScript",
+    "dependent_label": "web services",
+    "evidence": {
+      "publisher": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs#prerequisites",
+      "location": "Prerequisites paragraph 1",
+      "passage": "You should really have learned the fundamentals of JavaScript",
+      "access_date": "2026-11-26"
+    },
+    "course_scope": "MDN client-side Web APIs track",
+    "classification": "uncertain",
+    "evidence_strength": "explicit_source_weak_mapping",
+    "mapping_rationale": "Client-side browser APIs use JavaScript. ESCO web services covers XML-based exchanges between applications, a broader/different instructional target. No transferable hard relation is established.",
+    "disposition": "new_candidate",
+    "open_question": "Find a closer canonical target or independently verify a narrower task fit. Keep the current mapping uncertain."
+  },
+  {
+    "id": "DATA-01",
+    "occupation": "data scientist",
+    "prerequisite_label": "statistics",
+    "dependent_label": "statistical modeling techniques",
+    "evidence": {
+      "publisher": "Penn State STAT ONLINE",
+      "url": "https://online.stat.psu.edu/statprogram/stat501",
+      "location": "STAT 501 → Prerequisites",
+      "passage": "STAT 500, Matrix Algebra (see Review)",
+      "access_date": "2026-11-26"
+    },
+    "course_scope": "Penn State STAT 501 applied regression",
+    "classification": "hard_prerequisite",
+    "evidence_strength": "explicit_scoped",
+    "mapping_rationale": "STAT 500 covers applied probability, statistics and data analysis. STAT 501 regression fits the modelling skill, but scope is the applied regression course and matrix algebra is a separate prerequisite.",
+    "disposition": "corroborate_existing",
+    "open_question": "Should the portfolio task isolate the specific statistical foundations? Record unmatched matrix algebra separately."
+  },
+  {
+    "id": "DATA-02",
+    "occupation": "data scientist",
+    "prerequisite_label": "Python (computer programming)",
+    "dependent_label": "utilise machine learning",
+    "evidence": {
+      "publisher": "Google for Developers",
+      "url": "https://developers.google.com/machine-learning/crash-course/prereqs-and-prework#prerequisites",
+      "location": "Prerequisites → second bullet",
+      "passage": "Ideally, you should have some experience programming in Python",
+      "access_date": "2026-11-26"
+    },
+    "course_scope": "Google ML Crash Course Python exercises",
+    "classification": "advisory_relation",
+    "evidence_strength": "recommended_scoped",
+    "mapping_rationale": "Practical Python exercises instantiate applied ML. The publisher permits experienced programmers without Python experience, and other workflows can use alternatives.",
+    "disposition": "new_candidate",
+    "open_question": "Differentiate basic coding readiness from Python-specific familiarity."
+  },
+  {
+    "id": "DATA-03",
+    "occupation": "data scientist",
+    "prerequisite_label": "statistics",
+    "dependent_label": "machine learning",
+    "evidence": {
+      "publisher": "Google for Developers",
+      "url": "https://developers.google.com/machine-learning/crash-course/prereqs-and-prework#prerequisites",
+      "location": "Prerequisites → Statistics bullet list",
+      "passage": "mean, median, outliers, and standard deviation",
+      "access_date": "2026-11-26"
+    },
+    "course_scope": "Google ML Crash Course introductory modules",
+    "classification": "advisory_relation",
+    "evidence_strength": "recommended_scoped",
+    "mapping_rationale": "Publisher lists a subset of descriptive statistics as background. The broad ESCO statistics competency includes substantial additional material.",
+    "disposition": "corroborate_existing",
+    "open_question": "Is the intended activity truly introductory, or should it name a narrower stats requirement?"
+  },
+  {
+    "id": "CLOUD-01",
+    "occupation": "cloud DevOps engineer",
+    "prerequisite_label": "manage ICT virtualisation environments",
+    "dependent_label": "cloud monitoring and reporting",
+    "evidence": {
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-azure-vm-using-diagnostic-data/#prerequisites",
+      "location": "Prerequisites → second bullet",
+      "passage": "Familiarity with virtualization and Azure VMs",
+      "access_date": "2026-11-26"
+    },
+    "course_scope": "Azure Monitor for existing Azure VMs",
+    "classification": "uncertain",
+    "evidence_strength": "explicit_source_weak_mapping",
+    "mapping_rationale": "Virtualization familiarity helps Azure monitoring, but ESCO virtualization management includes operational responsibilities well beyond familiarity. Monitoring also includes non-VM services.",
+    "disposition": "new_candidate",
+    "open_question": "Look for a narrower Azure VM competency. Contributor access is a separate environmental requirement."
+  },
+  {
+    "id": "CLOUD-02",
+    "occupation": "cloud engineer",
+    "prerequisite_label": "cloud technologies",
+    "dependent_label": "deploy cloud resource",
+    "evidence": {
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/training/paths/deploy-manage-resource-manager-templates/#prerequisites",
+      "location": "Prerequisites → Azure Resource Manager bullet",
+      "passage": "Familiarity with Azure Resource Manager and Azure resource groups is recommended, but not required",
+      "access_date": "2026-11-26"
+    },
+    "course_scope": "Microsoft Learn Azure JSON ARM templates",
+    "classification": "advisory_relation",
+    "evidence_strength": "recommended_scoped",
+    "mapping_rationale": "ARM and resource groups are a small part of the general cloud foundations skill. This evidence explicitly permits entry without prior familiarity.",
+    "disposition": "corroborate_existing",
+    "open_question": "Keep guidance scoped to this deployment lesson and provider."
+  },
+  {
+    "id": "CLOUD-03",
+    "occupation": "cloud DevOps engineer",
+    "prerequisite_label": "cloud technologies",
+    "dependent_label": "cloud security and compliance",
+    "evidence": {
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/training/modules/intro-to-azure-policy/#prerequisites",
+      "location": "Prerequisites → second bullet",
+      "passage": "Basic knowledge of Azure resources",
+      "access_date": "2026-11-26"
+    },
+    "course_scope": "Microsoft Learn Intro to Azure Policy",
+    "classification": "advisory_relation",
+    "evidence_strength": "explicit_source_narrow_mapping",
+    "mapping_rationale": "The basic Azure resources prerequisite does not require general cloud proficiency. Azure Policy covers a limited part of the broad ESCO compliance skill.",
+    "disposition": "new_candidate",
+    "open_question": "Check whether a tighter provider-specific concept and lesson scope can be represented."
+  }
+]

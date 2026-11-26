@@ -6,6 +6,7 @@ import json
 import logging
 import math
 from dataclasses import dataclass
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
@@ -13,9 +14,9 @@ import networkx as nx
 
 from pathgraph_ai.domain.prerequisites import (
     PrerequisiteValidationError,
-    load_prerequisites_csv,
+    parse_prerequisites_csv,
 )
-from pathgraph_ai.settings import settings
+from pathgraph_ai.settings import PACKAGE_DIR, settings
 
 logger = logging.getLogger(__name__)
 
@@ -52,6 +53,7 @@ class CompetencyGraph:
         self.taxonomy_graph = nx.DiGraph()  # Skill hierarchy DAG: narrower_uri -> broader_uri
         self.association_graph = nx.Graph()  # Associative relations: skill_uri <-> skill_uri
         self.prerequisite_graph = nx.DiGraph()  # Strict prerequisite DAG: prereq_uri -> target_uri
+        self.advisory_prerequisites = nx.DiGraph()
 
         # Prerequisite unknown tracking & precomputed depths
         self.unknown_prerequisite_skills: set[str] = set()
@@ -63,6 +65,8 @@ class CompetencyGraph:
         self.unblocking_impact: dict[str, float] = {}
 
         self._is_frozen: bool = False
+        self.include_inferred_prerequisites: bool | None = None
+        self.input_sha256: dict[str, str] = {}
 
     @classmethod
     def from_processed_data(
@@ -71,172 +75,226 @@ class CompetencyGraph:
         prerequisites_csv_path: Path,
         *,
         include_inferred_prerequisites: bool = True,
+        include_curriculum_prerequisites: bool = False,
     ) -> CompetencyGraph:
         """Build the four graph layers and enforce only admitted strict prerequisite edges.
 
         Serving explicitly disables inferred edges by default. The loader retains the
         legacy inferred mode for offline analyses that use the candidate seed graph.
         """
+        if not prerequisites_csv_path.is_file():
+            raise FileNotFoundError(f"Prerequisite seed file not found: {prerequisites_csv_path}")
         graph = cls()
+        graph.include_inferred_prerequisites = include_inferred_prerequisites
         current_idx = 0
+
+        def read_json(path: Path) -> Any:
+            contents = path.read_bytes()
+            graph.input_sha256[path.name] = sha256(contents).hexdigest()
+            return json.loads(contents.decode("utf-8"))
+
+        def register_entity(row: dict[str, Any], kind: str) -> str:
+            nonlocal current_idx
+            uri = row.get("conceptUri")
+            if not isinstance(uri, str) or not uri.strip() or uri != uri.strip():
+                raise ValueError(f"Invalid canonical identifier for {kind}: {uri!r}")
+            if uri in graph.uri_to_int:
+                raise ValueError(f"Duplicate canonical identifier for {kind}: {uri}")
+            graph.uri_to_int[uri] = current_idx
+            graph.int_to_uri[current_idx] = uri
+            current_idx += 1
+            return uri
 
         # 1. Load 96 Tier 1 Occupations
         occs_file = processed_dir / "occupations.json"
-        with open(occs_file, "r", encoding="utf-8") as f:
-            for occ in json.load(f):
-                uri = occ["conceptUri"]
-                graph.occupations[uri] = occ
-                if uri not in graph.uri_to_int:
-                    graph.uri_to_int[uri] = current_idx
-                    graph.int_to_uri[current_idx] = uri
-                    current_idx += 1
+        for occ in read_json(occs_file):
+            uri = register_entity(occ, "occupation")
+            graph.occupations[uri] = occ
 
-                graph.requirement_graph.add_node(
-                    uri,
-                    node_id=graph.uri_to_int[uri],
-                    node_type="occupation",
-                    preferredLabel=occ.get("preferredLabel", ""),
-                    iscoGroup=occ.get("iscoGroup", ""),
-                )
+            graph.requirement_graph.add_node(
+                uri,
+                node_id=graph.uri_to_int[uri],
+                node_type="occupation",
+                preferredLabel=occ.get("preferredLabel", ""),
+                iscoGroup=occ.get("iscoGroup", ""),
+            )
 
         # 2. Load 13,939 Unique Skills
         skills_file = processed_dir / "skills.json"
-        with open(skills_file, "r", encoding="utf-8") as f:
-            for skill in json.load(f):
-                uri = skill["conceptUri"]
-                graph.skills[uri] = skill
-                if uri not in graph.uri_to_int:
-                    graph.uri_to_int[uri] = current_idx
-                    graph.int_to_uri[current_idx] = uri
-                    current_idx += 1
+        for skill in read_json(skills_file):
+            uri = register_entity(skill, "skill")
+            graph.skills[uri] = skill
 
-                idx = graph.uri_to_int[uri]
-                versatility = float(skill.get("skill_versatility", 0.0))
-                lbl = skill.get("preferredLabel", "")
+            idx = graph.uri_to_int[uri]
+            versatility = float(skill.get("skill_versatility", 0.0))
+            lbl = skill.get("preferredLabel", "")
 
-                graph.requirement_graph.add_node(
-                    uri,
-                    node_id=idx,
-                    node_type="skill",
-                    preferredLabel=lbl,
-                    skill_versatility=versatility,
-                )
-                graph.taxonomy_graph.add_node(
-                    uri,
-                    node_id=idx,
-                    node_type="skill",
-                    preferredLabel=lbl,
-                )
-                graph.association_graph.add_node(
-                    uri,
-                    node_id=idx,
-                    node_type="skill",
-                    preferredLabel=lbl,
-                )
-                graph.prerequisite_graph.add_node(
-                    uri,
-                    node_id=idx,
-                    node_type="skill",
-                    preferredLabel=lbl,
-                    skill_versatility=versatility,
-                )
+            graph.requirement_graph.add_node(
+                uri,
+                node_id=idx,
+                node_type="skill",
+                preferredLabel=lbl,
+                skill_versatility=versatility,
+            )
+            graph.taxonomy_graph.add_node(
+                uri,
+                node_id=idx,
+                node_type="skill",
+                preferredLabel=lbl,
+            )
+            graph.association_graph.add_node(
+                uri,
+                node_id=idx,
+                node_type="skill",
+                preferredLabel=lbl,
+            )
+            graph.prerequisite_graph.add_node(
+                uri,
+                node_id=idx,
+                node_type="skill",
+                preferredLabel=lbl,
+                skill_versatility=versatility,
+            )
 
         # 3. Layer 1: Occupation-Skill Requirements (G_req)
         req_file = processed_dir / "occupation_skill_edges.json"
-        with open(req_file, "r", encoding="utf-8") as f:
-            for edge in json.load(f):
-                occ_uri = edge["occupationUri"]
-                skill_uri = edge["skillUri"]
-                rel_type = edge.get("relationType", "optional").strip().lower()
+        for edge in read_json(req_file):
+            occ_uri = edge["occupationUri"]
+            skill_uri = edge["skillUri"]
+            rel_type = edge.get("relationType", "optional").strip().lower()
+            if occ_uri not in graph.occupations or skill_uri not in graph.skills:
+                raise ValueError(f"Unknown requirement endpoint: {occ_uri} -> {skill_uri}")
+            if rel_type not in {"essential", "optional"}:
+                raise ValueError(f"Invalid requirement relation {rel_type!r}: {occ_uri} -> {skill_uri}")
+            previous = graph.requirement_graph.get_edge_data(occ_uri, skill_uri)
+            if previous is not None:
+                if previous["relation_type"] != rel_type:
+                    raise ValueError(f"Conflicting requirement relations: {occ_uri} -> {skill_uri}")
+                raise ValueError(f"Duplicate requirement relation: {occ_uri} -> {skill_uri}")
 
-                target_p = (
-                    settings.essential_target_proficiency
-                    if rel_type == "essential"
-                    else settings.optional_target_proficiency
-                )
-                weight = (
-                    settings.essential_requirement_weight
-                    if rel_type == "essential"
-                    else settings.optional_requirement_weight
-                )
+            target_p = (
+                settings.essential_target_proficiency
+                if rel_type == "essential"
+                else settings.optional_target_proficiency
+            )
+            weight = (
+                settings.essential_requirement_weight
+                if rel_type == "essential"
+                else settings.optional_requirement_weight
+            )
 
-                if occ_uri in graph.occupations and skill_uri in graph.skills:
-                    graph.requirement_graph.add_edge(
-                        occ_uri,
-                        skill_uri,
-                        relation_type=rel_type,
-                        target_proficiency=target_p,
-                        requirement_weight=weight,
-                    )
+            graph.requirement_graph.add_edge(
+                occ_uri,
+                skill_uri,
+                relation_type=rel_type,
+                target_proficiency=target_p,
+                requirement_weight=weight,
+            )
 
         # 4. Layer 2: Taxonomy Hierarchy (G_tax)
         tax_file = processed_dir / "skill_hierarchy.json"
         if tax_file.exists():
-            with open(tax_file, "r", encoding="utf-8") as f:
-                for edge in json.load(f):
-                    concept_uri = edge["conceptUri"]
-                    broader_uri = edge["broaderUri"]
-                    if broader_uri not in graph.uri_to_int:
-                        graph.uri_to_int[broader_uri] = current_idx
-                        graph.int_to_uri[current_idx] = broader_uri
-                        current_idx += 1
+            taxonomy_edges = read_json(tax_file)
+            for edge in taxonomy_edges:
+                concept_uri = edge["conceptUri"]
+                broader_uri = edge["broaderUri"]
+                for uri, kind in ((concept_uri, edge.get("conceptType")), (broader_uri, edge.get("broaderType"))):
+                    if not isinstance(uri, str) or not uri.strip() or uri != uri.strip():
+                        raise ValueError(f"Invalid canonical identifier for taxonomy: {uri!r}")
+                    if uri in graph.occupations:
+                        raise ValueError(f"Occupation used as taxonomy endpoint: {uri}")
+                    if kind == "KnowledgeSkillCompetence" and uri not in graph.skills:
+                        raise ValueError(f"Unknown taxonomy skill: {uri}")
+                if graph.taxonomy_graph.has_edge(concept_uri, broader_uri):
+                    raise ValueError(f"Duplicate taxonomy relation: {concept_uri} -> {broader_uri}")
+                if broader_uri not in graph.uri_to_int:
+                    graph.uri_to_int[broader_uri] = current_idx
+                    graph.int_to_uri[current_idx] = broader_uri
+                    current_idx += 1
 
-                    graph.taxonomy_graph.add_node(
-                        broader_uri,
-                        node_id=graph.uri_to_int[broader_uri],
-                        node_type=edge.get("broaderType", "SkillGroup"),
-                        preferredLabel=edge.get("broaderLabel", ""),
-                    )
-                    graph.taxonomy_graph.add_edge(
-                        concept_uri,
-                        broader_uri,
-                        concept_type=edge.get("conceptType", ""),
-                        broader_type=edge.get("broaderType", ""),
-                    )
+                graph.taxonomy_graph.add_node(
+                    broader_uri,
+                    node_id=graph.uri_to_int[broader_uri],
+                    node_type=edge.get("broaderType", "SkillGroup"),
+                    preferredLabel=edge.get("broaderLabel", ""),
+                )
+                graph.taxonomy_graph.add_edge(
+                    concept_uri,
+                    broader_uri,
+                    concept_type=edge.get("conceptType", ""),
+                    broader_type=edge.get("broaderType", ""),
+                )
+            for uri in graph.taxonomy_graph:
+                if uri not in graph.uri_to_int:
+                    raise ValueError(f"Unregistered taxonomy endpoint: {uri}")
 
         # 5. Layer 3: Skill Associations (G_assoc)
         assoc_file = processed_dir / "skill_associations.json"
         if assoc_file.exists():
-            with open(assoc_file, "r", encoding="utf-8") as f:
-                for edge in json.load(f):
-                    u = edge["originalSkillUri"]
-                    v = edge["relatedSkillUri"]
-                    rel_type = edge.get("relationType", "optional")
-                    if u in graph.skills and v in graph.skills:
-                        graph.association_graph.add_edge(u, v, relation_type=rel_type)
+            for edge in read_json(assoc_file):
+                u = edge["originalSkillUri"]
+                v = edge["relatedSkillUri"]
+                rel_type = edge.get("relationType", "optional")
+                if u not in graph.skills or v not in graph.skills:
+                    raise ValueError(f"Unknown association endpoint: {u} <-> {v}")
+                if graph.association_graph.has_edge(u, v):
+                    raise ValueError(f"Duplicate association relation: {u} <-> {v}")
+                graph.association_graph.add_edge(u, v, relation_type=rel_type)
 
         # 6. Layer 4: Prerequisite Dependencies (G_prereq)
-        if prerequisites_csv_path.exists():
-            valid_skill_uris = set(graph.skills.keys())
-            prereq_edges = load_prerequisites_csv(prerequisites_csv_path, valid_skill_uris)
-            for e in prereq_edges:
-                provenance = e.provenance.casefold()
-                reviewed = provenance in {"manual", "validated"} and e.reviewer and e.evidence_source
-                inferred_allowed = include_inferred_prerequisites and provenance == "inferred"
-                if e.relation_type != "strict" or not (reviewed or inferred_allowed):
-                    continue
-                graph.prerequisite_graph.add_edge(
-                    e.prerequisite_skill_uri,
-                    e.target_skill_uri,
-                    relation_type=e.relation_type,
-                    provenance=e.provenance,
-                    confidence=e.confidence,
-                    evidence_source=e.evidence_source,
-                    reviewer=e.reviewer,
-                    notes=e.notes,
+        seed_contents = prerequisites_csv_path.read_bytes()
+        prereq_edges = parse_prerequisites_csv(seed_contents, set(graph.skills), prerequisites_csv_path)
+        if not prereq_edges:
+            raise PrerequisiteValidationError(f"Seed file contains no prerequisite rows: {prerequisites_csv_path}")
+        graph.input_sha256["prerequisites.csv"] = sha256(seed_contents).hexdigest()
+        edges = {(e.prerequisite_skill_uri, e.target_skill_uri): e for e in prereq_edges}
+        if include_curriculum_prerequisites:
+            curriculum_path = PACKAGE_DIR / "data" / "curriculum_prerequisites.csv"
+            curriculum_contents = curriculum_path.read_bytes()
+            graph.input_sha256[curriculum_path.name] = sha256(curriculum_contents).hexdigest()
+            for edge in parse_prerequisites_csv(curriculum_contents, set(graph.skills), curriculum_path):
+                pair = (edge.prerequisite_skill_uri, edge.target_skill_uri)
+                previous = edges.get(pair)
+                if previous is None or previous.provenance.casefold() == "inferred":
+                    reverse = edges.get(pair[::-1])
+                    if reverse and (include_inferred_prerequisites or reverse.provenance.casefold() != "inferred"):
+                        raise PrerequisiteValidationError(f"Conflicting seed and curriculum directions for {pair}")
+                    edges[pair] = edge
+        for e in edges.values():
+            provenance = e.provenance.casefold()
+            reviewed = provenance in {"manual", "validated"} and e.reviewer and e.evidence_source
+            inferred_allowed = include_inferred_prerequisites and provenance == "inferred"
+            if e.relation_type == "recommended":
+                graph.advisory_prerequisites.add_edge(
+                    e.prerequisite_skill_uri, e.target_skill_uri,
+                    confidence=e.confidence, provenance=e.provenance, evidence_source=e.evidence_source,
+                    reviewer=e.reviewer, notes=e.notes,
                 )
-            admitted = graph.prerequisite_graph.number_of_edges()
-            logger.info(
-                "prerequisite_edges_loaded",
-                extra={
-                    "admitted_count": admitted,
-                    "excluded_count": len(prereq_edges) - admitted,
-                    "include_inferred_prerequisites": include_inferred_prerequisites,
-                },
+                continue
+            if not (reviewed or inferred_allowed):
+                continue
+            graph.prerequisite_graph.add_edge(
+                e.prerequisite_skill_uri,
+                e.target_skill_uri,
+                relation_type=e.relation_type,
+                provenance=e.provenance,
+                confidence=e.confidence,
+                evidence_source=e.evidence_source,
+                reviewer=e.reviewer,
+                notes=e.notes,
             )
-            is_acyclic, cycles = graph.check_prerequisite_acyclicity()
-            if not is_acyclic:
-                raise PrerequisiteValidationError(f"Strict prerequisite cycle detected: {cycles}")
+        admitted = graph.prerequisite_graph.number_of_edges()
+        logger.info(
+            "prerequisite_edges_loaded",
+            extra={
+                "admitted_count": admitted,
+                "excluded_count": len(edges) - admitted,
+                "include_inferred_prerequisites": include_inferred_prerequisites,
+            },
+        )
+        is_acyclic, cycles = graph.check_prerequisite_acyclicity()
+        if not is_acyclic:
+            raise PrerequisiteValidationError(f"Strict prerequisite cycle detected: {cycles}")
 
         # 7. Identify skills with unknown prerequisite status
         active_prereq_nodes = {

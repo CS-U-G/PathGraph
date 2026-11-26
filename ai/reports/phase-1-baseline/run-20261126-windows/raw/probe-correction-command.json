@@ -1,0 +1,13 @@
+{
+  "id": "api-split-probe-corrected",
+  "argv": [
+    "D:\\Center\\Github_Profile\\PathGraph\\ai\\.venv\\Scripts\\python.exe",
+    "-B",
+    "reports/phase-1-baseline/run-20261126-windows/probe.py",
+    "reports/phase-1-baseline/run-20261126-windows/raw/api-split-probe-corrected.json"
+  ],
+  "cwd": "D:\\Center\\Github_Profile\\PathGraph\\ai",
+  "exit_code": 0,
+  "wall_seconds": 5.1030399,
+  "log": "raw/api-split-probe-corrected.log"
+}

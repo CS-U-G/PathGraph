@@ -1,0 +1,10 @@
+{
+  "packet_version": "study-now-dry-run-v1",
+  "cases": 24,
+  "options_per_view": 336,
+  "same_case_and_option_content": true,
+  "different_case_order": true,
+  "reordered_cases": 24,
+  "packet_a_sha256": "c51b597e5cfcaa6ce7ccf488609366c28f2174ca75f63336d3e5e8630d39d675",
+  "packet_b_sha256": "36659894430c845cdc38907947e585416465018a3be783409216802949c49c08"
+}

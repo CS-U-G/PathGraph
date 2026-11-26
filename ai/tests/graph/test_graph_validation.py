@@ -23,6 +23,11 @@ PROCESSED_DIR = AI_DIR / "data" / "processed"
 SEEDS_DIR = REPO_ROOT / "knowledge" / "seeds"
 
 
+def test_missing_prerequisite_seed_fails_graph_initialization(tmp_path):
+    with pytest.raises(FileNotFoundError, match="Prerequisite seed file not found"):
+        CompetencyGraph.from_processed_data(PROCESSED_DIR, tmp_path / "prerequisites.csv")
+
+
 @pytest.fixture(scope="session")
 def active_graph() -> CompetencyGraph:
     """Loads the active 4-layer competency graph."""
@@ -172,3 +177,31 @@ class TestPrerequisiteLoaderValidation:
 
         with pytest.raises(PrerequisiteValidationError, match="Contradictory mutual prerequisite"):
             load_prerequisites_csv(fake_csv, valid_uris)
+
+
+def test_v1_checks_taxonomy_and_advisory_endpoints():
+    graph = CompetencyGraph()
+    graph.skills["registered"] = {}
+    graph.uri_to_int.update({"registered": 0, "group": 1, "unloaded-skill": 2})
+    graph.taxonomy_graph.add_edge("registered", "group", broader_type="SkillGroup")
+    graph.taxonomy_graph.add_edge("unloaded-skill", "group", concept_type="KnowledgeSkillCompetence")
+    graph.taxonomy_graph.add_edge("registered", "undeclared")
+    graph.advisory_prerequisites.add_edge("registered", "dangling")
+
+    result = GraphValidator(graph).validate_v1_no_dangling_edges()
+
+    assert not result.passed
+    assert result.violations_count == 3
+    assert len(result.details["dangling_taxonomy_edges"]) == 2
+    assert result.details["dangling_advisory_prerequisite_edges"][0]["target"] == "dangling"
+
+
+def test_prerequisite_csv_rejects_duplicate_endpoint_header(tmp_path):
+    path = tmp_path / "prerequisites.csv"
+    path.write_text(
+        "prerequisite_skill_uri,target_skill_uri,target_skill_uri,relation_type,provenance,confidence,evidence_source,reviewer\n"
+        "a,b,c,strict,manual,0.9,course,reviewer\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(PrerequisiteValidationError, match="Duplicate CSV columns"):
+        load_prerequisites_csv(path, {"a", "b", "c"})

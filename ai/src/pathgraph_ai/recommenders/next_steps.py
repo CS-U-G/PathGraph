@@ -1,0 +1,272 @@
+"""Deterministic ranking of curriculum skills eligible at the learner's current level."""
+
+from __future__ import annotations
+
+import math
+import re
+from dataclasses import dataclass, replace
+from functools import lru_cache
+
+from pathgraph_ai.api.schemas import NextStudyStep, PathSkillRecommendation, SkillResource
+from pathgraph_ai.domain.competency_graph import CompetencyGraph
+from pathgraph_ai.recommenders.gap_analyser import LearnerCompetency
+from pathgraph_ai.recommenders.hybrid_rank import bm25_scores, load_career_similarity, reciprocal_rank_scores
+from pathgraph_ai.recommenders.resource_catalog import RESOURCES
+from pathgraph_ai.settings import settings
+
+
+@dataclass(frozen=True)
+class RankingSignals:
+    """Fixed coefficients. The offline evaluator can zero each for ablation."""
+
+    text: float = 0.60
+    specificity: float = 0.20
+    gap: float = 0.15
+    unlock: float = 0.05
+    progression: float = 0.15
+    diversity: float = 0.10
+
+
+# Selected on the development partition, where the raw gap favoured unassessed skills
+# over the smaller gaps of learners already making progress.
+PROGRESSION_SIGNALS = RankingSignals(gap=0.0)
+HYBRID_POLICIES = frozenset({"hybrid-rrf-v1", "hybrid-lexical-only", "hybrid-semantic-only", "hybrid-without-readiness"})
+
+
+_REUSE = {"occupation-specific": 1.0, "sector-specific": 0.8, "cross-sector": 0.5, "transversal": 0.0}
+_FILLER = frozenset(
+    "about also based being can develop development ensure includes into manage more provide "
+    "related should skills such support than that their them these they this those through used "
+    "using use various what when which where will with work".split()
+)
+
+
+@lru_cache(maxsize=4096)
+def _terms(text: str) -> frozenset[str]:
+    # Normalise simple English inflections in the ESCO English release.
+    return frozenset(
+        re.sub(r"(?:ing|ers?|s)$", "", token) if len(token) > 5 else token.rstrip("s")
+        for token in re.findall(r"[a-z]{4,}", text.casefold())
+    )
+
+
+@lru_cache(maxsize=8192)
+def content_terms(text: str) -> frozenset[str]:
+    """Keep short technical terms such as SQL, CSS and API."""
+    return frozenset(
+        term for term in (
+            re.sub(r"(?:ing|ers?|s)$", "", token) if len(token) > 5 else token
+            for token in re.findall(r"[a-z][a-z0-9]+", text.casefold())
+            if token not in _FILLER
+        ) if len(term) > 2
+    )
+
+
+def _partial_mastery(evidence: LearnerCompetency | None) -> float:
+    if evidence is None or evidence.proficiency is None:
+        return 0.0
+    return 4 * evidence.proficiency * (1 - evidence.proficiency) * evidence.evidence_confidence
+
+
+def _rank_hybrid(
+    graph: CompetencyGraph,
+    occupation: str,
+    ready: list[PathSkillRecommendation],
+    blocked_by: dict[str, list[str]],
+    essential: set[str],
+    learner: dict[str, LearnerCompetency],
+    policy: str,
+) -> tuple[list[PathSkillRecommendation], dict[str, str]]:
+    role = graph.occupations[occupation]
+    downstream: dict[str, float] = {}
+    for dependent, missing in blocked_by.items():
+        if dependent in essential:
+            for uri in missing:
+                downstream[uri] = downstream.get(uri, 0.0) + 1 / len(missing)
+
+    semantic = (
+        load_career_similarity(settings.skills_embeddings_path, settings.occupations_embeddings_path)
+        if policy != "hybrid-lexical-only" else None
+    )
+    ranked = []
+    reasons = {}
+    for is_essential in (True, False):
+        tier = [step for step in ready if (step.skill_id in essential) == is_essential]
+        if not tier:
+            continue
+        ids = [step.skill_id for step in tier]
+        lexical = bm25_scores(
+            role.get("preferredLabel") or "", role.get("description") or "",
+            {step.skill_id: (step.label, graph.skills[step.skill_id].get("description") or "") for step in tier},
+        ) if policy != "hybrid-semantic-only" else {}
+        dense = semantic.scores(occupation, ids) if semantic else {}
+        progress = {
+            uri: _partial_mastery(learner.get(uri)) + min(1.0, downstream.get(uri, 0.0))
+            for uri in ids
+        } if policy == "hybrid-rrf-v1" else {}
+        sources = [
+            ({uri: value for uri, value in lexical.items() if value > 0}, 1.0),
+            (dense, 1.0),
+            ({uri: value for uri, value in progress.items() if value > 0}, 0.25),
+        ]
+        scores = reciprocal_rank_scores(sources)
+        for uri in scores:
+            reasons[uri] = "its combined role relevance and readiness ranking is high"
+        ranked.extend(sorted(tier, key=lambda step: (-scores.get(step.skill_id, 0.0), step.priority, step.skill_id)))
+    return ranked, reasons
+
+
+def _rank_progression(
+    graph: CompetencyGraph,
+    occupation: str,
+    ready: list[PathSkillRecommendation],
+    blocked_by: dict[str, list[str]],
+    essential: set[str],
+    learner: dict[str, LearnerCompetency],
+    signals: RankingSignals,
+) -> tuple[list[PathSkillRecommendation], dict[str, str]]:
+    role = graph.occupations[occupation]
+    title = content_terms(role.get("preferredLabel") or "")
+    context = content_terms(role.get("description") or "") | title
+    downstream: dict[str, float] = {}
+    for dependent, missing in blocked_by.items():
+        if dependent in essential:
+            for uri in missing:
+                downstream[uri] = downstream.get(uri, 0.0) + 1 / len(missing)
+
+    words = {}
+    scores = {}
+    reasons = {}
+    for step in ready:
+        uri = step.skill_id
+        label = words[uri] = content_terms(step.label)
+        details = content_terms(graph.skills[uri].get("description") or "")
+        title_match = len(label & title) / math.sqrt(max(1, len(label) * len(title)))
+        label_match = len(label & context) / max(1, len(label))
+        description_match = len(details & context) / math.sqrt(max(1, len(details) * len(context)))
+        career = 0.50 * title_match + 0.30 * label_match + 0.20 * description_match
+        progress = _partial_mastery(learner.get(uri))
+        advisory = graph.advisory_prerequisites
+        preparation = max(
+            (edge["confidence"] for _, dependent, edge in advisory.out_edges(uri, data=True)
+             if dependent in essential),
+            default=0.0,
+        ) if uri in advisory else 0.0
+        contributions = (
+            (signals.text * career, "the skill matches the target occupation's ESCO description"),
+            (signals.gap * step.gap, "it addresses an estimated proficiency gap"),
+            (signals.progression * progress, "it builds on existing proficiency evidence"),
+            (signals.unlock * (min(1.0, downstream.get(uri, 0.0)) + 0.5 * preparation),
+             "it prepares you for other skills in the curriculum"),
+        )
+        scores[uri] = sum(weight for weight, _ in contributions)
+        strongest, reason = max(contributions, key=lambda part: part[0])
+        if strongest > 0:
+            reasons[uri] = reason
+
+    selected: list[PathSkillRecommendation] = []
+
+    def priority(step: PathSkillRecommendation) -> tuple[bool, float, str]:
+        uri = step.skill_id
+        terms = words[uri]
+        redundancy = max(
+            (len(terms & words[item.skill_id]) / max(1, len(terms | words[item.skill_id]))
+             for item in selected),
+            default=0.0,
+        )
+        return uri not in essential, -round(scores[uri] - signals.diversity * redundancy, 8), uri
+
+    while ready and len(selected) < 5:
+        best = min(ready, key=priority)
+        ready.remove(best)
+        selected.append(best)
+    return selected, reasons
+
+
+def rank_next_steps(
+    graph: CompetencyGraph,
+    occupation: str,
+    path: list[PathSkillRecommendation],
+    prerequisites: dict[str, set[str]],
+    blocked_by: dict[str, list[str]],
+    essential: set[str],
+    learner: dict[str, LearnerCompetency],
+    policy: str,
+    signals: RankingSignals,
+) -> list[NextStudyStep]:
+    ready = [step for step in path if step.skill_id not in blocked_by]
+    unlocks: dict[str, list[str]] = {}
+    for dependent, missing in blocked_by.items():
+        if len(missing) == 1:
+            unlocks.setdefault(missing[0], []).append(dependent)
+
+    reasons: dict[str, str] = {}
+    if policy == "alphabetical-v1":
+        ready.sort(key=lambda step: (step.skill_id not in essential, step.label.casefold(), step.skill_id))
+    elif policy == "gap-only":
+        ready.sort(key=lambda step: (step.skill_id not in essential, -step.gap, step.skill_id))
+    elif policy == "progression-v1":
+        ready, reasons = _rank_progression(graph, occupation, ready, blocked_by, essential, learner, signals)
+    elif policy in HYBRID_POLICIES:
+        ready, reasons = _rank_hybrid(graph, occupation, ready, blocked_by, essential, learner, policy)
+    elif policy in {"occupation-gap-v1", "occupation-text-gap-v1"}:
+        if policy == "occupation-text-gap-v1":
+            signals = replace(signals, specificity=0.0)
+        role = graph.occupations[occupation]
+        role_terms = _terms(f"{role.get('preferredLabel') or ''} {role.get('description') or ''}")
+        title_terms = _terms(role.get("preferredLabel") or "")
+        max_frequency = math.log1p(max(1, len(graph.occupations)))
+
+        def priority(step: PathSkillRecommendation) -> tuple[bool, float, str]:
+            uri = step.skill_id
+            skill = graph.skills[uri]
+            label_terms = _terms(step.label)
+            description_terms = _terms(skill.get("description") or "")
+            label_matches = label_terms & role_terms
+            # Give the role title extra weight. Normalise each field by its term count.
+            label_match = (len(label_matches) + len(label_terms & title_terms)) / (2 * max(1, len(label_terms)))
+            description_match = len(description_terms & role_terms) / max(1, len(description_terms))
+            text = 0.70 * label_match + 0.30 * description_match
+            specificity = 0.0
+            if signals.specificity:
+                frequency = graph.requirement_graph.in_degree(uri) if uri in graph.requirement_graph else 0
+                specificity = (1 - math.log1p(frequency) / max_frequency) * _REUSE.get(skill.get("reuseLevel"), 0.5)
+            essential_unlocks = sum(related in essential for related in unlocks.get(uri, []))
+            contributions = (
+                (signals.text * text, "its ESCO skill and role descriptions overlap"),
+                (signals.specificity * specificity, "it is less widely reused across computing occupations"),
+                (signals.gap * step.gap, "it addresses a larger estimated proficiency gap"),
+                (signals.unlock * min(essential_unlocks, 4) / 4, "it clears the remaining prerequisite for essential work"),
+            )
+            contribution, explanation = max(contributions, key=lambda part: part[0])
+            if contribution > 0:
+                reasons[uri] = explanation
+            return uri not in essential, -round(sum(value for value, _ in contributions), 8), uri
+
+        ready.sort(key=priority)
+    elif policy != "serving-v1":
+        raise ValueError(f"Unsupported next-step policy: {policy}")
+
+    next_steps = []
+    for step in ready[:5]:
+        uri = step.skill_id
+        reason = step.reason
+        if uri in reasons:
+            reason += f" Its strongest next-step ranking signal is that {reasons[uri]}."
+        entry = RESOURCES.get(uri)
+        resource = None
+        if entry is not None:
+            title, url, publisher = entry
+            resource = SkillResource(skill_uri=uri, title=title, url=url, publisher=publisher)
+        competency = learner.get(uri)
+        next_steps.append(NextStudyStep(
+            skill_id=uri,
+            label=step.label,
+            curriculum_priority=step.priority,
+            reason=reason,
+            evidence_source=competency.evidence_source if competency is not None else None,
+            prerequisite_edges_checked=len(prerequisites[uri]),
+            unlocks_skill_ids=sorted(unlocks.get(uri, [])),
+            resource=resource,
+        ))
+    return next_steps

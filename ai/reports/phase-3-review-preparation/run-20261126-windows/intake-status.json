@@ -1,0 +1,14 @@
+{
+  "schema_version": "fresh-study-now-intake-v1",
+  "intake_sha256": "6626726ae2dae7f6e7db9f2282c22777881d336e2e300e72ba1ee22d62447718",
+  "occupation_catalogue_sha256": "af38fc44aa72cea2e64ce529a9d2060dfbe72ae12dd9ae96e4152c0d9f1b8759",
+  "cases": 0,
+  "counts_by_partition": {},
+  "counts_by_partition_origin": [],
+  "counts_by_partition_role_level": [],
+  "tag_counts_by_partition_role": [],
+  "near_duplicate_threshold": 0.8,
+  "checks_require_custodian_action": [],
+  "status": "empty_pending_collection",
+  "independence_or_consent_verified_by_software": false
+}

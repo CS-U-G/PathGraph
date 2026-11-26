@@ -138,14 +138,14 @@ def _plot(graph: nx.DiGraph, rows: list[dict[str, Any]], is_dag: bool) -> go.Fig
         positions[uri] = (9.0 * (index % columns) / max(1, columns - 1), grid_start - index // columns)
 
     annotations = []
-    for source, target in graph.edges:
+    for source, target, evidence in graph.edges(data=True):
         sx, sy = positions[source]
         tx, ty = positions[target]
         annotations.append({
             "x": tx, "y": ty, "ax": sx, "ay": sy, "xref": "x", "yref": "y",
             "axref": "x", "ayref": "y", "text": "", "showarrow": True,
             "arrowhead": 3, "arrowsize": 1.2, "arrowwidth": 1.1,
-            "arrowcolor": "#64748b", "standoff": 10, "startstandoff": 9,
+            "arrowcolor": "#75419d" if evidence.get("provenance") == "inferred" else "#64748b", "standoff": 10, "startstandoff": 9,
         })
 
     groups: dict[tuple[str, str, str], list[dict[str, Any]]] = {}

@@ -202,8 +202,7 @@ class TestPydanticModelBehavior:
         assert req.learner.skills[0].proficiency == 0.8
         assert req.learner.skills[1].skill_id is None
         assert req.learner.skills[1].proficiency == 0.4
-        # Third skill has omitted proficiency, must default to 0.5
-        assert req.learner.skills[2].proficiency == 0.5
+        assert req.learner.skills[2].proficiency is None
         assert req.learner.target.occupation_id == "http://data.europa.eu/esco/occupation/2512.1"
 
     def test_pydantic_valid_request_minimal(self) -> None:
@@ -212,16 +211,16 @@ class TestPydanticModelBehavior:
         assert len(req.learner.skills) == 1
         assert req.learner.skills[0].skill_id is None
         assert req.learner.skills[0].label == "Python programming"
-        assert req.learner.skills[0].proficiency == 0.5
+        assert req.learner.skills[0].proficiency is None
 
     def test_pydantic_proficiency_default_and_none_handling(self) -> None:
         # Case 1: omitted
         skill1 = LearnerSkill(label="SQL")
-        assert skill1.proficiency == 0.5
+        assert skill1.proficiency is None
 
         # Case 2: explicitly None
         skill2 = LearnerSkill(label="SQL", proficiency=None)
-        assert skill2.proficiency == 0.5
+        assert skill2.proficiency is None
 
         # Case 3: explicitly 0.0 (boundary)
         skill3 = LearnerSkill(label="SQL", proficiency=0.0)

@@ -39,11 +39,11 @@ CORE_CASES = (
 
 LIMITATIONS = {
     RECOMMENDATIONS: (
-        "Relevance and missing-essential metrics measure agreement with five curated computing personas. "
+        "Relevance and missing-essential metrics measure agreement with five authored computing personas. "
         "Population accuracy, learner outcomes, and career ranking quality are unavailable.",
         "Labelled prerequisite ordering counts only pairs whose two skills are scheduled. "
-        "The graph sequencing check separately uses prerequisite flags from the engine and reports how many steps had graph prerequisites.",
-        "The existing BenchmarkRunner uses its default 50-step cap. Prerequisite edges follow the benchmark's selected policy.",
+        "The graph check counts direct prerequisite edges for scheduled steps, including absent or late prerequisites.",
+        "The benchmark uses the uncapped serving planner. Prerequisite edges follow the selected policy.",
     ),
     EXTRACTION: (
         "These labelled repository examples measure agreement on English lexical extraction. "
@@ -91,44 +91,28 @@ def _measure_case(
 
 
 def _recommendation_cases(runtime: Runtime, repeats: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    from pathgraph_ai.api.schemas import RecommendationRequest, RecommendationResponse
     from pathgraph_ai.benchmarks.personas import ALL_BENCHMARK_PERSONAS
     from pathgraph_ai.benchmarks.runner import BenchmarkRunner
     from pathgraph_ai.benchmarks.schemas import BenchmarkPersona
-    from pathgraph_ai.recommenders.path_engine import OrderingStrategy, PathEngine
-
-    class ObservedEngine(PathEngine):
-        """Retain the response already used by the benchmark's metric calculations."""
-
-        response: RecommendationResponse
-
-        def recommend(
-            self,
-            request: RecommendationRequest,
-            unresolved_skills: list[str] | None = None,
-            strategy: OrderingStrategy | None = None,
-        ) -> RecommendationResponse:
-            self.response = super().recommend(request, unresolved_skills, strategy)
-            return self.response
 
     with TemporaryDirectory(prefix="pathgraph-lab-benchmark-") as tmp:
         runner = BenchmarkRunner(graph=runtime.graph, output_dir=tmp)
-        engine = ObservedEngine(runtime.graph)
-        runner.path_engine = engine
+        engine = runner.path_engine
 
         def run(persona: BenchmarkPersona) -> tuple[list[str], dict[str, Any]]:
-            metrics = runner.evaluate_persona(persona).model_dump(mode="json")
-            path = engine.response.learning_path
+            response = engine.recommend(runner.request_for_persona(persona))
+            metrics = runner.measure_response(persona, response).model_dump(mode="json")
+            path = response.learning_path
             sequence = [step.skill_id for step in path]
             graph_checks = sum(bool(runtime.graph.get_prerequisites(uri, transitive=False)) for uri in sequence)
-            graph_violations = sum(not step.prerequisite_satisfied for step in path)
+            graph_violations = metrics["graph_prerequisite_violations_count"]
             if not metrics["prerequisites_checked_count"]:
                 metrics["prerequisite_violation_rate"] = None
             metrics.update(
                 label_provenance=persona.provenance_and_limitations,
                 graph_steps_with_prerequisites=graph_checks,
                 graph_prerequisite_violations=graph_violations,
-                graph_sequence_valid=graph_violations == 0 if graph_checks else None,
+                graph_sequence_valid=graph_violations == 0 if metrics["graph_prerequisites_checked_count"] else None,
                 duplicate_steps=len(sequence) - len(set(sequence)),
             )
             return sequence, metrics
@@ -140,12 +124,15 @@ def _recommendation_cases(runtime: Runtime, repeats: int) -> tuple[list[dict[str
 
     summary = {}
     for metric in (
-        "precision_at_5", "recall_at_5", "ndcg_at_5", "map_score", "essential_curriculum_coverage",
+        "precision_at_5", "recall_at_5", "relevant_recall_at_5", "ndcg_at_5", "map_score", "essential_curriculum_coverage",
         "prerequisite_violation_rate", "curriculum_bloat_ratio", "leakage_rate",
     ):
         values = observed(metric)
         summary[f"mean_{metric}"] = round(mean(values), 4) if values else None
-    for metric in ("prerequisites_checked_count", "prerequisite_violations_count", "graph_steps_with_prerequisites", "graph_prerequisite_violations"):
+    for metric in (
+        "prerequisites_checked_count", "prerequisite_violations_count",
+        "graph_steps_with_prerequisites", "graph_prerequisites_checked_count", "graph_prerequisite_violations",
+    ):
         summary[metric] = sum(observed(metric))
     summary["engine"] = {
         "ordering_strategy": engine.default_strategy.value,

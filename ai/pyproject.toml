@@ -46,7 +46,7 @@ build = [
 where = ["src"]
 
 [tool.setuptools.package-data]
-pathgraph_ai = ["data/*.json"]
+pathgraph_ai = ["data/*.json", "data/*.csv"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

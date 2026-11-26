@@ -25,9 +25,15 @@ try:
     from starlette.responses import Response
     from starlette.types import ASGIApp, Receive, Scope, Send
 
+    from pathgraph_ai.benchmarks.personas import PERSONA_FRONTEND_TO_FULLSTACK as SAMPLE
+    from lab.assessment import AssessmentState, submit_assessment
     from lab.evaluation import SUITES, evaluate
     from lab.graph_view import build_graph_view
     from lab.pipeline import LabError, inspect_skills, load_runtime, occupation_choices, run_pipeline
+    from pathgraph_ai.learner.assessment import (
+        SOFTWARE_DEVELOPER_OCCUPATION_URI,
+        get_assessment_items_for_occupation,
+    )
 except ImportError as exc:
     if __name__ == "__main__":
         raise SystemExit(
@@ -73,6 +79,16 @@ SCORE_FIELDS = (
     ("Category continuity", "category_continuity"),
 )
 STAGE_FIELDS = (("Stage", "name"), ("Status", "status"), ("Time (ms)", "elapsed_ms"))
+ASSESSMENT_FIELDS = (
+    ("Question / Competency", "skill_label"),
+    ("Selected", "selected_key"),
+    ("Correct", "correct_key"),
+    ("Result", "result"),
+    ("Prior Mastery", "prior_mastery"),
+    ("Updated Mastery", "updated_mastery"),
+    ("Confidence", "confidence"),
+    ("Explanation", "rationale"),
+)
 
 
 class _DisableFileDownloads:
@@ -90,8 +106,8 @@ class _DisableFileDownloads:
 
 def _table(label: str, fields: tuple[tuple[str, str], ...]) -> gr.Dataframe:
     return gr.Dataframe(
-        label=label, headers=[heading for heading, _ in fields], value=[],
-        interactive=False, wrap=True, max_height=380,
+        visible=label not in {"Extraction and resolution results", "Measured summary", "Stage timings"}, label=label, headers=[heading for heading, _ in fields], value=[],
+        interactive=False, wrap=False, max_height=380,
     )
 
 
@@ -123,14 +139,44 @@ def _summary(result: dict[str, Any]) -> str:
     )
     cards = "".join(f'<div class="lab-stat"><strong>{value}</strong><small>{label}</small></div>' for label, value in stats)
     warnings = "".join(f"<p>{escape(warning)}</p>" for warning in result["warnings"])
-    return f'<div class="lab-result"><h3>{target}</h3><div class="lab-stats">{cards}</div>{warnings}</div>'
+    def names(items):
+        return ", ".join(escape(item) for item in items[:6]) + (" …" if len(items) > 6 else "")
+
+    options = result["study_options"]
+    if options["next_steps"]:
+        items = []
+        for step in options["next_steps"]:
+            resource = step["resource"]
+            reading = "No curated resource is available."
+            if resource and resource["url"].startswith("https://"):
+                reading = (f'<a href="{escape(resource["url"])}" target="_blank" rel="noopener noreferrer">'
+                           f'{escape(resource["title"])}</a>')
+            items.append(f"<li><strong>{escape(step['label'])}</strong> · {escape(step['reason'])}<br>{reading}</li>")
+        next_step = '<ol class="lab-sequence">' + "".join(items) + "</ol>"
+    elif stats[2][1]:
+        next_step = "No steps were scheduled. Review the remaining gaps and the optional skill budget."
+    elif stats[1][1]:
+        next_step = "Your supplied levels meet the configured targets for this role."
+    else:
+        next_step = "This role has no requirements in the loaded dataset. Choose another role."
+    overview = (f"<p><b>Recognised skills</b> · {names([r['label'] for r in result['learner']]) or 'None'}</p>"
+                f"<p><b>Skills to develop</b> · {names([r['preferred_label'] for r in result['gaps'] if r['is_unmet']]) or 'None'}</p>"
+                f"<div><b>Study now</b> · {next_step}</div>")
+    return f'<div class="lab-result"><h3>{target}</h3><div class="lab-stats">{cards}</div>{overview}{warnings}</div>'
 
 
 def _extraction_outputs(result: dict[str, Any]) -> tuple[str, list[list[Any]], dict[str, Any]]:
     manual = result.get("manual", [])
     cv = result.get("cv", [])
     rows = [dict(row, input_source=source) for source, items in (("Manual", manual), ("CV", cv)) for row in items]
-    summary = f"{len(manual)} manual inputs inspected · {len(cv)} CV mentions linked"
+    ambiguous = sum("AMBIGU" in row["status"].upper() for row in manual)
+    matched = sum(bool(row.get("skill_uri")) for row in manual)
+    summary = (f"Manual skills: {matched} recognised, {ambiguous} ambiguous, "
+               f"{len(manual) - matched - ambiguous} unmatched. CV: {len(cv)} linked mentions. "
+               "For ambiguous or unmatched labels, try a more specific skill name.")
+    retained = result.get("cv_skill_ids", [])
+    if retained and not cv:
+        summary += f" Using {len(retained)} recognised CV skills saved in this session."
     return _status(result, ". ".join([summary, *result.get("warnings", [])])), _rows(rows, MATCH_FIELDS), result
 
 
@@ -183,7 +229,7 @@ def _view_graph(
     snapshot: dict[str, Any], sequence: str, scope: str,
 ) -> tuple[Any, str, dict[str, Any]]:
     if not snapshot or sequence not in snapshot["paths"]:
-        return None, _notice("Run the pipeline to populate the knowledge graph."), {}
+        return None, _notice("Generate a learning plan to see which skills depend on others."), {}
     try:
         runtime = load_runtime(snapshot["include_inferred"])
         figure, details = build_graph_view(
@@ -193,7 +239,7 @@ def _view_graph(
         return None, _notice(str(exc), error=True), {"error": exc.code}
     except Exception as exc:
         logger.warning("Graph visualization failed (%s)", type(exc).__name__)
-        return None, _notice("The graph view could not be rendered. The pipeline result is available in Learning Paths.", error=True), {}
+        return None, _notice("The graph view could not be rendered. Open Plan details & comparisons to see the steps.", error=True), {}
     dag = "acyclic" if details["visible_is_dag"] else "contains cycles"
     description = f"{details['visible_nodes']} competencies · {details['visible_edges']} prerequisite edges · {dag}"
     return figure, _notice(". ".join([description, *details["warnings"]])), details
@@ -202,6 +248,7 @@ def _view_graph(
 def create_app(upload_dir: Path) -> gr.Blocks:
     """Build the UI without loading the dataset or starting a server."""
     upload_dir = upload_dir.resolve()
+    demo_items = get_assessment_items_for_occupation(SOFTWARE_DEVELOPER_OCCUPATION_URI)
 
     def load_roles() -> tuple[Any, str]:
         try:
@@ -211,7 +258,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
         default = next((uri for label, uri in choices if label.lower() == "data engineer"), None)
         if default is None and choices:
             default = choices[0][1]
-        return gr.update(choices=choices, value=default, interactive=bool(choices)), _notice(f"{len(choices)} ESCO occupations available")
+        return gr.update(choices=choices, value=default, interactive=bool(choices)), _notice(f"{len(choices)} career goals available")
 
     def extraction_ui(manual: str, upload: str | None, fuzzy: bool) -> tuple[Any, ...]:
         try:
@@ -220,32 +267,41 @@ def create_app(upload_dir: Path) -> gr.Blocks:
             result = _upload_error(exc)
         else:
             result = inspect_skills(manual, cv, allow_fuzzy=fuzzy)
-        return (*_extraction_outputs(result), None)
+        status, rows, detail = _extraction_outputs(result)
+        if not manual.strip() and upload is None and not result.get("error"):
+            status = _notice("Enter a skill such as Python or upload an English text CV.", error=True)
+        return status, gr.update(value=rows, visible=bool(rows)), detail, None
 
     def pipeline_ui(
         occupation: str | None, manual: str, upload: str | None, strategy: str, optional: int | None,
         limit: int | None, fuzzy: bool, semantic: bool, threshold: float, inferred: bool, scope: str,
+        assessment: AssessmentState | None, saved_cv: list[str],
     ) -> dict[Any, Any]:
         try:
             cv = read_cv(upload, upload_dir)
         except ValueError as exc:
             result = _upload_error(exc)
         else:
+            override = assessment.competencies if assessment and occupation == SOFTWARE_DEVELOPER_OCCUPATION_URI else None
             result = run_pipeline(
                 occupation or "", manual, cv, strategy=strategy, max_optional_skills=optional,
                 max_path_length=limit, allow_fuzzy=fuzzy, semantic_review=semantic,
                 similarity_threshold=threshold, include_inferred=inferred,
+                learner_competencies_override=override,
+                remembered_cv_skill_ids=saved_cv,
             )
 
         recommendation = result.get("recommendation") or {}
         path = recommendation.get("learning_path", [])
+        study_options = result.get("study_options", {})
+        next_steps = study_options.get("next_steps", [])
         path_labels = {step["skill_id"]: step["label"] for step in path}
         gaps, learner = result.get("gaps", []), result.get("learner", [])
         candidates = result.get("candidates", [])
         resource_result = result.get("resources") or {}
         extraction_result = result.get("extraction") or {}
         extract_status, extract_table, extract_detail = _extraction_outputs(extraction_result) if extraction_result else (
-            _notice("Inspect skills here or run the playground."), [], {},
+            _notice("Enter skill names or upload a CV, then select Find matching skills to see matches below."), [], {},
         )
         snapshot: dict[str, Any] = {}
         sequence_options: list[tuple[str, str]] = []
@@ -256,18 +312,24 @@ def create_app(upload_dir: Path) -> gr.Blocks:
             sequence_options = [(PRODUCTION_SEQUENCE, PRODUCTION_SEQUENCE)]
             sequence_options.extend((f"Research candidate · {item['strategy']}", item["strategy"]) for item in candidates)
             sequence_value = PRODUCTION_SEQUENCE
-            snapshot = dict(paths=paths, learner=learner, gaps=gaps, include_inferred=inferred)
+            snapshot = dict(
+                paths=paths, learner=learner, gaps=gaps, include_inferred=inferred,
+                occupation_id=occupation, next_step=next_steps[0] if next_steps else None,
+            )
         figure, graph_message, graph_report = _view_graph(snapshot, PRODUCTION_SEQUENCE, scope)
         trace = {key: result[key] for key in ("configuration", "stages", "warnings", "error") if key in result}
+        trace["target"] = result.get("target")
         trace["recommendation_metadata"] = recommendation.get("meta")
         return {
             pipeline_status: _summary(result), learner_table: _rows(learner, LEARNER_FIELDS),
             gap_table: _rows(gaps, GAP_FIELDS), gap_details: gaps, cv_upload: None,
-            extraction_status: extract_status, matches: extract_table, extraction_details: extract_detail,
+            cv_state: extraction_result.get("cv_skill_ids", gr.skip()),
+            extraction_status: (_notice("Matches from the latest learning plan.") + extract_status) if extraction_result else extract_status, matches: gr.update(value=extract_table, visible=bool(extract_table)), extraction_details: extract_detail,
             graph_state: snapshot, graph_plot: figure, graph_status: graph_message, graph_details: graph_report,
             graph_sequence: gr.update(choices=sequence_options, value=sequence_value, interactive=bool(sequence_options)),
             production_path: _rows(path, PATH_FIELDS),
-            production_details: {"response": recommendation, "path_metrics": result.get("path_metrics")} if recommendation else {},
+            production_details: {"response": recommendation, "path_metrics": result.get("path_metrics"),
+                                 "study_options": study_options} if recommendation else {},
             resource_links: _resource_links(resource_result, path_labels) if recommendation else _notice("Run a recommendation to look up curated links."),
             resource_details: resource_result,
             score_table: _rows([dict(item, **item["scores"]) for item in candidates], SCORE_FIELDS),
@@ -276,7 +338,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                 for item in candidates
             ],
             semantic_details: result.get("semantic") or {},
-            stage_table: _rows(result.get("stages", []), STAGE_FIELDS), execution_details: trace,
+            stage_table: gr.update(value=_rows(result.get("stages", []), STAGE_FIELDS), visible=bool(result.get("stages"))), execution_details: trace,
         }
 
     def evaluate_ui(suite: str, repeats: int, inferred: bool) -> tuple[str, list[list[Any]], dict[str, Any]]:
@@ -287,74 +349,97 @@ def create_app(upload_dir: Path) -> gr.Blocks:
             for key, value in report["summary"].items() if not isinstance(value, (dict, list))
         ]
         message = report.get("message") or f"{suite} · {status}"
-        return _notice(message, error=status not in {"completed", "passed"}), summary, report
+        if report.get("cases"):
+            message += f" · {len(report['cases'])} reference cases"
+        return _notice(message, error=status not in {"completed", "passed"}), gr.update(value=summary, visible=bool(summary)), report
 
     with gr.Blocks(title="PathGraph AI Lab", delete_cache=(60, 900)) as app:
-        gr.HTML(
-            '<header class="lab-header"><div class="lab-kicker">PathGraph / Local research workspace</div>'
-            '<h1>PathGraph AI Lab</h1><p>Inspect how the ESCO pipeline links competencies, measures gaps, '
-            'and sequences learning steps. Run checks against the same local AI code.</p></header>'
-        )
-        graph_state = gr.State({}, time_to_live=900)
-
-        with gr.Tabs():
-            with gr.Tab("Pipeline Playground"):
+        gr.Markdown("# PathGraph AI Lab", elem_classes="lab-title")
+        graph_state = gr.State({})
+        assessment_state = gr.State(None)
+        cv_state = gr.State([])
+        stale = gr.HTML(visible=False)
+        with gr.Tabs(selected="create") as tabs:
+            with gr.Tab("Create a learning plan", id="create"):
+                gr.Markdown("Choose a career goal, add your current skills, and generate an ordered learning plan.")
                 with gr.Row():
-                    with gr.Column(scale=2, min_width=290, variant="panel", elem_classes="lab-panel"):
-                        gr.Markdown("### Learner scenario")
-                        role = gr.Dropdown(
-                            label="Target ESCO occupation", choices=[], interactive=False,
-                            info="Choose the role whose ESCO requirements define this learner’s competency gaps.",
-                        )
-                        role_status = gr.HTML(_notice("Loading local occupations…"))
-                        competencies = gr.Textbox(
-                            label="Learner competencies", lines=5, placeholder="Python | 0.7\nSQL | 0.6",
-                            info="Enter one skill per line; add `| 0.0–1.0` to set proficiency (otherwise 0.5 is used).",
-                        )
-                        gr.Markdown(
-                            "Optional CV uploads accept UTF-8 `.txt` files. The workbench extracts explicit "
-                            "English ESCO mentions; uploaded text is processed for this run and not retained."
-                        )
-                        cv_upload = gr.File(
-                            label="Optional CV · UTF-8 .txt", file_types=[".txt"], type="filepath",
-                        )
-                        with gr.Accordion("Pipeline settings", open=False):
-                            strategy = gr.Dropdown(
-                                label="Ordering strategy", choices=STRATEGIES, value=OrderingStrategy.GAP_FIRST.value,
-                                info="Choose the tie-breaking strategy used after prerequisite constraints are applied.",
+                    with gr.Column():
+                        gr.Markdown("### 1. Choose your career goal")
+                        role = gr.Dropdown(label="Career goal", choices=[], interactive=False,
+                            info="Choose the job you want this learning plan to prepare you for.")
+                        role_status = gr.HTML(_notice("Loading career goals…"))
+                        example = gr.Button("Load example · sample goal and skills")
+                    with gr.Column():
+                        gr.Markdown("### 2. Add your current skills")
+                        gr.Markdown("Add one skill per row. Use a level from 0 to 1 for your own proficiency estimate. Leave it blank if you’re unsure.")
+                        skills = gr.Dataframe(headers=["Skill", "Your level (optional)"], datatype="str",
+                            row_count=2, column_count=(2, "fixed"), type="array", interactive=True, label="Current skills (optional)")
+                        competencies = gr.Textbox(visible=False)
+                        with gr.Accordion("Add a CV (optional)", open=False):
+                            gr.Markdown("Upload an English UTF-8 .txt file. CV mentions add recognised skills with unknown proficiency. Your entries take precedence. Uploaded text is processed for this run and not retained. Recognised skill IDs stay available for plan refreshes in this session.")
+                            cv_upload = gr.File(label="English CV · UTF-8 .txt", file_types=[".txt"], type="filepath")
+                            forget_cv = gr.Button("Forget recognised CV skills")
+                with gr.Accordion("Demo skill assessment", open=False):
+                    gr.Markdown(
+                        "Answer questions linked to ESCO skills. This demo uses Bayesian Knowledge Tracing "
+                        "with default parameters to estimate mastery. The plan uses the estimate for assessed skills. "
+                        "Reset the assessment to change an answer or try a different history."
+                    )
+                    assessment_status = gr.HTML(_notice("Select Software Developer to open the demo assessment."))
+                    with gr.Group(visible=False) as assessment_group:
+                        assessment_radios = [
+                            gr.Radio(
+                                choices=[(f"{option.key}. {option.text}", option.key) for option in item.options],
+                                label=f"{index}. {item.skill_label.capitalize()} · {item.question}",
                             )
-                            with gr.Row():
-                                optional = gr.Number(label="Optional skill budget", minimum=0, maximum=100, precision=0, value=None, info="Blank uses the service setting.")
-                                limit = gr.Number(label="Maximum path steps", minimum=1, maximum=500, precision=0, value=None, info="Blank uses the service’s uncapped path.")
-                            fuzzy = gr.Checkbox(
-                                label="Allow fuzzy matching for manual skills", value=getattr(settings, "allow_fuzzy_matching", True),
-                                info="Permit close spelling variants to resolve; CV extraction itself remains exact and contextual.",
-                            )
-                            inferred = gr.Checkbox(
-                                label="Include inferred prerequisites", value=settings.include_inferred_prerequisites,
-                                info="Include exploratory inferred edges in ordering and show their provenance in graph diagnostics.",
-                            )
-                            semantic = gr.Checkbox(
-                                label="Inspect offline semantic suggestions", value=False,
-                                info="Compare learner skills with the precomputed embedding artifact; suggestions do not alter the path.",
-                            )
-                            threshold = gr.Slider(
-                                0, 1, value=0.85, step=0.01, label="Semantic review similarity threshold",
-                                info="Show candidates with cosine similarity at or above this value; scores are not calibrated confidence.",
-                            )
-                        gr.Markdown("Runs the local resolver, gap analysis, path planner, and prerequisite checks. Measured stage times appear in Evaluation & Diagnostics.")
-                        run = gr.Button("Run recommendation", variant="primary")
-                    with gr.Column(scale=3, min_width=330, variant="panel", elem_classes="lab-panel"):
-                        gr.Markdown("### Competency gap analysis")
-                        pipeline_status = gr.HTML(_notice("Choose a role and run the pipeline to see its output."))
-                        gap_table = _table("Target requirements and measured gaps", GAP_FIELDS)
-                        with gr.Accordion("Existing learner competencies", open=False):
-                            learner_table = _table("Effective learner evidence", LEARNER_FIELDS)
-                        with gr.Accordion("Gap calculation details", open=False):
-                            gap_details = gr.JSON(label="Gap weights, evidence, impact and canonical IDs")
+                            for index, item in enumerate(demo_items, 1)
+                        ]
+                        with gr.Row():
+                            submit_assessment_btn = gr.Button("Submit assessment & adapt plan", variant="primary")
+                            reset_assessment_btn = gr.Button("Reset assessment history")
+                        assessment_results_table = _table("Assessment scoring and BKT mastery update", ASSESSMENT_FIELDS)
 
-            with gr.Tab("Competency Extraction"):
-                gr.Markdown("### Skill linking\nInspect manual labels and explicit English competency mentions from a UTF-8 text CV.")
+                with gr.Group():
+                    with gr.Accordion("Optional plan settings", open=False):
+                        strategy = gr.Dropdown(
+                            label="Ordering strategy", choices=STRATEGIES, value=OrderingStrategy.GAP_FIRST.value,
+                            info="Choose the tie-breaking strategy used after prerequisite constraints are applied.",
+                        )
+                        with gr.Row():
+                            optional = gr.Number(label="Optional skill budget", minimum=0, maximum=100, precision=0, value=None, info="Blank uses the service setting.")
+                            limit = gr.Number(label="Maximum path steps", minimum=1, maximum=500, precision=0, value=None, info="Blank uses the service’s uncapped path.")
+                        fuzzy = gr.Checkbox(
+                            label="Allow fuzzy matching for manual skills", value=getattr(settings, "allow_fuzzy_matching", True),
+                            info="See close spelling matches. Use the exact skill label to apply a proficiency score.",
+                        )
+                        inferred = gr.Checkbox(
+                            label="Include inferred prerequisites", value=settings.include_inferred_prerequisites,
+                            info="Include exploratory inferred edges in ordering and show their provenance in graph diagnostics.",
+                        )
+                        semantic = gr.Checkbox(
+                            label="Inspect offline semantic suggestions", value=False,
+                            info="Compare learner skills with the precomputed embedding artifact; suggestions do not alter the path.",
+                        )
+                        threshold = gr.Slider(
+                            0, 1, value=0.85, step=0.01, label="Semantic review similarity threshold",
+                            info="Show candidates with cosine similarity at or above this value; scores are not calibrated confidence.",
+                        )
+                    gr.Markdown("### 3. Generate your learning plan")
+                    run = gr.Button("Generate learning plan", variant="primary")
+                pipeline_status = gr.HTML(_notice("Choose a goal or load the sample, then select Generate learning plan."))
+                with gr.Group(visible=False) as plan_summary:
+                    with gr.Row():
+                        open_plan = gr.Button("Open full plan")
+                        open_graph = gr.Button("Explore prerequisites")
+                    gr.Markdown("Gap is the shortfall from target proficiency. Weighted priority adjusts it for requirement weight, evidence and impact.")
+                    gap_table = _table("Target requirements and measured gaps", GAP_FIELDS)
+                    with gr.Accordion("Existing learner competencies", open=False):
+                        learner_table = _table("Effective learner evidence", LEARNER_FIELDS)
+                    with gr.Accordion("Gap calculation details", open=False):
+                        gap_details = gr.JSON(label="Gap weights, evidence, impact and canonical IDs")
+
+            with gr.Tab("Check skill recognition", id="competency"):
+                gr.Markdown("Check how your skill names or CV mentions match the catalogue. You can run this check without a learning plan.")
                 gr.Markdown(
                     "Optional CV uploads accept UTF-8 `.txt` files. Only explicit English ESCO mentions are "
                     "linked; proficiency is not inferred."
@@ -372,58 +457,72 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                         label="Allow fuzzy matching for manual skills", value=getattr(settings, "allow_fuzzy_matching", True),
                         info="Allows spelling-variant matches for manual labels; ambiguous matches remain unresolved.",
                     )
-                    inspect = gr.Button("Inspect competencies", variant="primary")
-                extraction_status = gr.HTML(_notice("Inspect skills here or run the playground."))
+                    inspect = gr.Button("Find matching skills", variant="primary")
+                extraction_status = gr.HTML(_notice("Enter skill names or upload a CV, then select Find matching skills to see matches below."))
                 matches = _table("Extraction and resolution results", MATCH_FIELDS)
                 with gr.Accordion("Matched terms, candidates and resolver diagnostics", open=False):
                     extraction_details = gr.JSON(label="Extraction details")
 
-            with gr.Tab("Knowledge Graph"):
-                gr.Markdown("### Prerequisite graph\nArrows point from prerequisite to dependent. Step numbers show the selected sequence.")
+            with gr.Tab("Explore skill prerequisites", id="knowledge"):
+                gr.Markdown("### Prerequisite graph\nEach arrow points from a prerequisite to the skill that depends on it. Numbers show learning order. Grey arrows are reviewed links; purple arrows are experimental inferred links. The legend identifies skill types.")
                 with gr.Row():
                     graph_sequence = gr.Dropdown(
-                        label="Highlight sequence", choices=[], interactive=False,
+                        label="Plan to number", choices=[], interactive=False,
                         info="Select the production or research sequence to number in the graph.",
                     )
                     graph_scope = gr.Dropdown(
-                        label="Graph scope", choices=GRAPH_SCOPES, value="sequence",
+                        interactive=False, label="Skills to display", choices=GRAPH_SCOPES, value="sequence",
                         info="Choose whether to show dependencies for selected steps or all target requirements.",
                     )
-                graph_status = gr.HTML(_notice("Run the pipeline to populate the knowledge graph."))
-                graph_plot = gr.Plot(label="Competency subgraph")
+                graph_status = gr.HTML(_notice("Generate a learning plan to see which skills depend on others."))
+                graph_start = gr.Button("Create a learning plan")
+                graph_plot = gr.Plot(label="Skill prerequisites", visible=False)
                 with gr.Accordion("Cycle checks, topological order, and edge evidence", open=False):
                     graph_details = gr.JSON(label="Graph diagnostics")
 
-            with gr.Tab("Learning Paths"):
-                gr.Markdown("### Service recommendation\nInspect the actual order, per-step scores, and explanations from the path engine.")
-                production_path = _table("Recommended steps", PATH_FIELDS)
-                with gr.Accordion("Full response, gap coverage and prerequisite compliance", open=False):
-                    production_details = gr.JSON(label="PathEngine response and diagnostics")
-                with gr.Accordion("Curated learning resources", open=False):
-                    resource_links = gr.HTML(_notice("Run a recommendation to look up curated links."))
-                    resource_details = gr.JSON(label="Catalog matches and uncovered competency IDs")
-                gr.Markdown(
-                    "### Research candidates\nCompare the repository’s candidate generator and Pareto scorer on the "
-                    "scheduled competency set. Their composite scores belong to the research comparison."
-                )
-                score_table = _table("Candidate objective scores", SCORE_FIELDS)
-                with gr.Accordion("Candidate orders, coverage, compliance and trade-offs", open=False):
-                    candidate_details = gr.JSON(label="Research candidate details")
-                with gr.Accordion("Offline embedding review", open=False):
-                    semantic_details = gr.JSON(label="Cosine similarity suggestions")
+            with gr.Tab("Plan details & comparisons", id="learning"):
+                gr.Markdown("Follow the recommended steps in order, then explore how experimental orders compare.")
+                plan_start = gr.Button("Create a learning plan")
+                plan_hint = gr.Markdown("Generate a learning plan to see its steps and resources.")
+                with gr.Group(visible=False) as plan_body:
+                    sequence_html = gr.HTML()
+                    with gr.Accordion("Step scores and definitions", open=False):
+                        gr.Markdown("Relevance reflects the goal’s requirement weight, discounted for prerequisite-only steps. Demand measures versatility across occupations.")
+                        production_path = _table("Recommended steps", PATH_FIELDS)
+                    with gr.Accordion("Full response, gap coverage and prerequisite compliance", open=False):
+                        production_details = gr.JSON(label="PathEngine response and diagnostics")
+                    with gr.Accordion("Curated learning resources", open=False):
+                        resource_links = gr.HTML(_notice("Run a recommendation to look up curated links."))
+                        resource_details = gr.JSON(label="Catalog matches and uncovered competency IDs")
+                    gr.Markdown(
+                        "### Research candidates\nCompare the repository’s candidate generator and Pareto scorer on the "
+                        "scheduled competency set. Pareto frontier marks orders no other candidate improves on one objective without worsening another. Composite combines the objective scores for ranking within this comparison."
+                    )
+                    score_table = _table("Candidate objective scores", SCORE_FIELDS)
+                    with gr.Accordion("Candidate orders, coverage, compliance and trade-offs", open=False):
+                        candidate_details = gr.JSON(label="Research candidate details")
+                    with gr.Accordion("Offline embedding review", open=False):
+                        semantic_details = gr.JSON(label="Cosine similarity suggestions")
 
-            with gr.Tab("Evaluation & Diagnostics"):
-                gr.Markdown("### Reproducible checks\nRun the repository’s benchmark personas, labelled skill fixtures, or core test cases.")
+            with gr.Tab("Run system checks", id="evaluation"):
+                gr.Markdown("Check the system against repository reference cases. No learner plan is required.")
                 with gr.Row():
                     suite = gr.Dropdown(
                         label="Evaluation suite", choices=list(SUITES), value=SUITES[0],
                         info="Choose recommendation personas, labelled extraction or matching fixtures, or core tests.",
                     )
-                    repeats = gr.Slider(1, 5, step=1, value=2, precision=0, label="Repetitions", info="Core tests run once.")
+                    repeats = gr.Slider(1, 5, step=1, value=2, precision=0, label="Number of runs", info="Repeat each case to compare ordered outputs and measure execution time. Core tests run once.")
+                explanations = dict(zip(SUITES, [
+                    "Five computing personas compare the recommended order and skills with curated expectations. Precision at 5 measures relevant skills among the first five, recall at 5 measures how many reference skills they cover, and nDCG rewards relevant skills placed early.",
+                    "English text fixtures compare extracted skill mentions with expected identifiers. Precision measures how many returned identifiers were expected. Recall measures how many expected identifiers were found.",
+                    "Labelled skill queries check whether the resolver selects an accepted identifier or abstains. Precision and recall compare returned identifiers with the reference labels.",
+                    "Run the seven configured test files once to check extraction, matching, path safety, candidate scoring and benchmarks. Exit code 0 indicates success.",
+                ]))
+                suite_help = gr.Markdown(explanations[SUITES[0]])
                 eval_inferred = gr.Checkbox(
                     label="Include inferred prerequisites in the recommendation benchmark",
                     value=settings.include_inferred_prerequisites,
-                    info="Applies only to the recommendation suite; inferred edges are exploratory rather than reviewed facts.",
+                    info="Admit experimental inferred links as ordering constraints alongside reviewed prerequisites for this benchmark.",
                 )
                 gr.Markdown("Evaluation scores are computed from the repository’s labelled fixtures. They measure fixture agreement, not population accuracy or learner outcomes.")
                 eval_run = gr.Button("Run evaluation", variant="primary")
@@ -431,7 +530,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                 eval_summary = _table("Measured summary", (("Metric", "metric"), ("Value", "value")))
                 with gr.Accordion("Per-case outcomes, methodology and limitations", open=False):
                     eval_report = gr.JSON(label="Evaluation report")
-                gr.Markdown("### Latest pipeline execution")
+                gr.Markdown("### Latest plan execution\nGenerate a plan to inspect its stage timings and configuration.")
                 stage_table = _table("Stage timings", STAGE_FIELDS)
                 with gr.Accordion("Active configuration, warnings and metadata", open=False):
                     execution_details = gr.JSON(label="Execution trace")
@@ -442,15 +541,173 @@ def create_app(upload_dir: Path) -> gr.Blocks:
             outputs=[extraction_status, matches, extraction_details, inspect_upload],
             api_name="inspect_competencies", api_visibility="undocumented", concurrency_id="inspection",
         )
-        run.click(
-            pipeline_ui,
-            inputs=[role, competencies, cv_upload, strategy, optional, limit, fuzzy, semantic, threshold, inferred, graph_scope],
-            outputs=[pipeline_status, learner_table, gap_table, gap_details, cv_upload, extraction_status,
-                     matches, extraction_details, graph_state, graph_plot, graph_status, graph_details, graph_sequence,
-                     production_path, production_details, resource_links, resource_details, score_table, candidate_details, semantic_details,
-                     stage_table, execution_details],
+        def sample_inputs():
+            return SAMPLE.target_occupation_uri, [[skill.label, str(skill.proficiency)] for skill in SAMPLE.current_skills]
+
+        example.click(sample_inputs, outputs=[role, skills], api_visibility="private")
+        def skill_text(rows):
+            lines = []
+            for index, (name, level) in enumerate(rows, 1):
+                name = str(name or "").strip()
+                level = "" if level is None else str(level).strip()
+                if not name and not level:
+                    continue
+                if not name or any(c in name + level for c in "|\r\n"):
+                    raise gr.Error(f"Row {index}: enter one skill name and an optional number from 0 to 1.")
+                if level:
+                    try:
+                        valid = 0 <= float(level) <= 1
+                    except ValueError:
+                        valid = False
+                    if not valid:
+                        raise gr.Error(f"Row {index}: enter a level from 0 to 1, or leave it blank.")
+                lines.append(f"{name} | {level}" if level else name)
+            return "\n".join(lines)
+
+        plan_inputs = [
+            role, competencies, cv_upload, strategy, optional, limit, fuzzy, semantic, threshold,
+            inferred, graph_scope, assessment_state, cv_state,
+        ]
+        plan_outputs = [
+            pipeline_status, learner_table, gap_table, gap_details, cv_upload, cv_state,
+            extraction_status, matches, extraction_details, graph_state, graph_plot, graph_status,
+            graph_details, graph_sequence, production_path, production_details, resource_links,
+            resource_details, score_table, candidate_details, semantic_details, stage_table, execution_details,
+        ]
+
+        def update_assessment(
+            occupation, skill_rows, upload, ordering, optional_count, max_steps, allow_fuzzy,
+            show_semantic, similarity, include_inferred, scope, current_state, saved_cv, previous_snapshot,
+            *selected_keys,
+        ):
+            manual = skill_text(skill_rows)
+            if selected_keys:
+                answers = {
+                    item.item_id: key for item, key in zip(demo_items, selected_keys, strict=True) if key
+                }
+                try:
+                    updated, rows, added = submit_assessment(occupation, answers, current_state)
+                except ValueError as exc:
+                    raise gr.Error(str(exc)) from exc
+                correct = sum(row["correct"] for row in rows)
+                status = f"{correct}/{len(rows)} recorded answers correct. "
+                status += f"{added} new answers scored." if added else "These answers were already scored."
+            else:
+                updated, rows = None, []
+                status = "Assessment history reset. The plan now uses your manual and recognised CV skills."
+
+            plan = pipeline_ui(
+                occupation, manual, upload, ordering, optional_count, max_steps, allow_fuzzy,
+                show_semantic, similarity, include_inferred, scope, updated, saved_cv,
+            )
+            if not plan[graph_state]:
+                return {**plan, assessment_status: _notice("The plan could not be refreshed. Check the plan status.", error=True)}
+
+            if previous_snapshot and previous_snapshot.get("occupation_id") == occupation:
+                old_step, new_step = previous_snapshot["next_step"], plan[graph_state]["next_step"]
+                if old_step and new_step and old_step["skill_id"] != new_step["skill_id"]:
+                    status += f" The next step changed from {old_step['label']} to {new_step['label']}."
+                elif new_step and old_step:
+                    status += f" Your next step remains {new_step['label']}."
+                elif new_step:
+                    status += f" Start with {new_step['label']}."
+                else:
+                    status += " The refreshed plan has no scheduled steps."
+            return {
+                **plan,
+                assessment_state: updated,
+                assessment_status: _notice(status),
+                assessment_results_table: _rows(rows, ASSESSMENT_FIELDS),
+                **{radio: gr.update(value=updated.answers.get(item.item_id),
+                                    interactive=item.item_id not in updated.answers)
+                   if updated is not None else gr.update(value=None, interactive=True)
+                   for item, radio in zip(demo_items, assessment_radios, strict=True)},
+            }
+
+        def reveal(snapshot, details, resources):
+            ready = bool(snapshot)
+            steps = (details or {}).get("response", {}).get("learning_path", [])
+            labels = {step["skill_id"]: step["label"] for step in steps}
+            blocked_by = (details or {}).get("study_options", {}).get("blocked_by", {})
+            links = {}
+            for resource in (resources or {}).get("rows", []):
+                if resource["url"].startswith("https://"):
+                    links.setdefault(resource["skill_id"], []).append(
+                        f'<a href="{escape(resource["url"])}" target="_blank" rel="noopener noreferrer">{escape(resource["title"])}</a>'
+                    )
+            items = []
+            for step in steps:
+                reading = " · ".join(links.get(step["skill_id"], []))
+                missing = blocked_by.get(step["skill_id"], [])
+                requirement = ", ".join(escape(labels.get(uri, uri)) for uri in missing)
+                items.append(f"<li><strong>{escape(step['label'])}</strong> · {escape(step.get('reason') or '')}"
+                             + (f"<br>Before starting, complete {requirement}." if requirement else "")
+                             + (f"<br>{reading}" if reading else "") + "</li>")
+            sequence = '<ol class="lab-sequence">' + "".join(items) + "</ol>" if items else _notice("No steps were scheduled. Review the requirement gaps on the Create a learning plan screen.")
+            return (gr.update(visible=ready), gr.update(visible=ready), gr.update(visible=not ready),
+                    gr.update(visible=not ready), gr.update(visible=not ready), gr.update(interactive=ready),
+                    gr.update(visible=ready), sequence, gr.update(visible=False))
+
+        generated = run.click(skill_text, skills, competencies, api_visibility="private").success(
+            pipeline_ui, inputs=plan_inputs, outputs=plan_outputs,
             api_name="run_recommendation", api_visibility="undocumented", concurrency_id="inspection",
         )
+        assessment_inputs = [role, skills, *plan_inputs[2:], graph_state]
+        assessment_outputs = [*plan_outputs, assessment_status, assessment_results_table, assessment_state, *assessment_radios]
+        submitted = submit_assessment_btn.click(
+            update_assessment, inputs=[*assessment_inputs, *assessment_radios], outputs=assessment_outputs,
+            api_visibility="private", concurrency_id="inspection",
+        )
+        reset = reset_assessment_btn.click(
+            update_assessment, inputs=assessment_inputs, outputs=assessment_outputs,
+            api_visibility="private", concurrency_id="inspection",
+        )
+        role.change(
+            lambda occupation: gr.update(visible=occupation == SOFTWARE_DEVELOPER_OCCUPATION_URI),
+            role, assessment_group, api_visibility="private",
+        )
+        role.change(
+            lambda occupation: _notice(
+                "Submit an answer to refresh your plan." if occupation == SOFTWARE_DEVELOPER_OCCUPATION_URI
+                else "Select Software Developer to open the demo assessment."
+            ),
+            role, assessment_status, api_visibility="private",
+        )
+        for completed in (generated, submitted, reset):
+            completed.success(
+                reveal, [graph_state, production_details, resource_details],
+                [plan_summary, plan_body, plan_hint, plan_start, graph_start, graph_scope, graph_plot, sequence_html, stale],
+                api_visibility="private",
+            )
+        for button, destination in [(open_plan, "learning"), (open_graph, "knowledge"), (plan_start, "create"), (graph_start, "create")]:
+            button.click(lambda dest=destination: gr.update(selected=dest), outputs=tabs, api_visibility="private")
+
+        def mark_previous(snapshot):
+            return gr.update(visible=bool(snapshot), value=_notice("Inputs changed. Plan results show the previous run. Select Generate learning plan to update them."))
+        forget_cv.click(
+            lambda snapshot: ([], mark_previous(snapshot)), graph_state, [cv_state, stale],
+            api_visibility="private", concurrency_id="inspection",
+        )
+        for field in [role, skills, strategy, optional, limit, fuzzy, semantic, threshold, inferred]:
+            field.input(mark_previous, graph_state, stale, api_visibility="private")
+        for event in (cv_upload.upload, cv_upload.clear, cv_upload.delete):
+            event(mark_previous, graph_state, stale, api_visibility="private")
+        def inspection_changed(report):
+            if report:
+                return _notice("Showing the previous matches. Select Find matching skills to check these inputs.")
+            return gr.skip()
+        for event in (inspect_text.input, inspect_fuzzy.input, inspect_upload.upload, inspect_upload.clear):
+            event(inspection_changed, extraction_details, extraction_status, api_visibility="private")
+
+        def check_changed(report):
+            if report:
+                return _notice(f"Showing the earlier {report['suite']} result. Select Run evaluation to check the current settings.")
+            return gr.skip()
+        for field in (suite, repeats, eval_inferred):
+            field.input(check_changed, eval_report, eval_status, api_visibility="private")
+        example.click(mark_previous, graph_state, stale, api_visibility="private")
+        suite.change(lambda name: (explanations[name], gr.update(interactive=name != SUITES[3], value=1 if name == SUITES[3] else 2),
+                     gr.update(interactive=name == SUITES[0])), suite, [suite_help, repeats, eval_inferred], api_visibility="private")
         for control in (graph_scope, graph_sequence):
             control.input(_view_graph, [graph_state, graph_sequence, graph_scope], [graph_plot, graph_status, graph_details],
                           api_visibility="private", concurrency_id="inspection")
