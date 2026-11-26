@@ -1,0 +1,13 @@
+test_calibration_cannot_be_uploaded_as_reserved_test (__main__.WorkflowTests.test_calibration_cannot_be_uploaded_as_reserved_test) ... ok
+test_duplicate_judgment_ids_are_rejected (__main__.WorkflowTests.test_duplicate_judgment_ids_are_rejected) ... ok
+test_intake_flags_overlap_across_real_partitions (__main__.WorkflowTests.test_intake_flags_overlap_across_real_partitions) ... ok
+test_nominal_chance_and_degenerate_agreement (__main__.WorkflowTests.test_nominal_chance_and_degenerate_agreement) ... ok
+test_packets_and_blank_form_regeneration (__main__.WorkflowTests.test_packets_and_blank_form_regeneration) ... ok
+test_prerequisite_disagreement_cannot_approve_graph (__main__.WorkflowTests.test_prerequisite_disagreement_cannot_approve_graph) ... ok
+test_prior_exposure_is_rejected (__main__.WorkflowTests.test_prior_exposure_is_rejected) ... ok
+test_relevance_disagreement_keeps_raw_decisions (__main__.WorkflowTests.test_relevance_disagreement_keeps_raw_decisions) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.176s
+
+OK

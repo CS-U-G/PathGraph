@@ -23,6 +23,11 @@ def test_all_benchmark_personas_valid():
         assert len(p.provenance_and_limitations) > 20
 
 
+def test_benchmark_skill_omitted_proficiency_is_unknown():
+    skill = BenchmarkSkill(skill_uri="uri:test", label="Test")
+    assert skill.proficiency is None
+
+
 def test_benchmark_skill_validation():
     """Confirms validation of skill proficiency bounds [0.0, 1.0]."""
     skill = BenchmarkSkill(skill_uri="uri:test", label="Test", proficiency=0.75)

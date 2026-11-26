@@ -1,0 +1,29 @@
+2026-11-26 13:21:49,874 [INFO] pathgraph_ai.benchmarks.runner: Initializing CompetencyGraph for benchmark evaluation...
+2026-11-26 13:21:50,173 [INFO] pathgraph_ai.domain.competency_graph: prerequisite_edges_loaded
+2026-11-26 13:21:50,201 [INFO] pathgraph_ai.benchmarks.runner: Executing benchmark evaluations for 5 personas...
+2026-11-26 13:21:50,201 [INFO] pathgraph_ai.benchmarks.runner: Evaluating persona: persona_frontend_to_fullstack (software developer)
+2026-11-26 13:21:50,204 [INFO] pathgraph_ai.benchmarks.runner: Evaluating persona: persona_manual_qa_to_sdet (software tester)
+2026-11-26 13:21:50,206 [INFO] pathgraph_ai.benchmarks.runner: Evaluating persona: persona_data_analyst_to_ml (data scientist)
+2026-11-26 13:21:50,208 [INFO] pathgraph_ai.benchmarks.runner: Evaluating persona: persona_sysadmin_to_devops (cloud DevOps engineer)
+2026-11-26 13:21:50,223 [INFO] pathgraph_ai.benchmarks.runner: Evaluating persona: persona_helpdesk_to_security (ICT security technician)
+2026-11-26 13:21:50,430 [INFO] pathgraph_ai.benchmarks.runner: Saved benchmark JSON report to reports\phase-1-baseline\run-20261126-windows\raw\serving\recommendation_quality_report.json
+2026-11-26 13:21:50,431 [INFO] pathgraph_ai.benchmarks.runner: Saved benchmark Markdown report to reports\phase-1-baseline\run-20261126-windows\raw\serving\recommendation_quality_report.md
+============================================================================
+  PATHGRAPH AI - RECOMMENDATION QUALITY BENCHMARKS
+============================================================================
+
+Benchmark Evaluation Completed Successfully!
+ * Personas Evaluated: 5
+ * Mean Precision@5:   0.2800
+ * Mean Missing-essential Recall@5: 0.2671
+ * Mean Relevant-skill Recall@5:    0.2233
+ * Mean NDCG@5:        0.2581
+ * Mean MAP:           0.2736
+ * Active graph violations / checked edges: 0/1
+ * Mean Bloat Ratio:   8.82x
+ * Negative Leakage:   0.0%
+
+Reports written to:
+ - JSON:     reports\phase-1-baseline\run-20261126-windows\raw\serving\recommendation_quality_report.json
+ - Markdown: reports\phase-1-baseline\run-20261126-windows\raw\serving\recommendation_quality_report.md
+============================================================================

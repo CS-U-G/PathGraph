@@ -11,7 +11,7 @@ class BenchmarkSkill(BaseModel):
 
     skill_uri: str = Field(..., description="Canonical ESCO skill URI.")
     label: str = Field(..., description="Human-readable skill label.")
-    proficiency: float = Field(default=1.0, ge=0.0, le=1.0, description="Proficiency level in [0.0, 1.0].")
+    proficiency: float | None = Field(default=None, ge=0.0, le=1.0, description="Proficiency level in [0.0, 1.0], or unknown.")
 
 
 class BenchmarkPersona(BaseModel):
@@ -73,6 +73,11 @@ class PersonaMetricResult(BaseModel):
     leaked_skills: list[str]
     generated_path_length: int
     verified_missing_essential_count: int
+    catalogue_covered_steps: int | None = None
+    relevant_recall_at_5: float | None = None
+    relevant_recall_at_10: float | None = None
+    graph_prerequisites_checked_count: int = 0
+    graph_prerequisite_violations_count: int = 0
 
 
 class AggregateBenchmarkReport(BaseModel):
@@ -96,3 +101,8 @@ class AggregateBenchmarkReport(BaseModel):
     mean_leakage_rate: float
     observed_weaknesses: list[str]
     recommendations_for_improvement: list[str]
+    mean_relevant_recall_at_5: float | None = None
+    mean_relevant_recall_at_10: float | None = None
+    graph_prerequisites_checked_count: int = 0
+    graph_prerequisite_violations_count: int = 0
+    graph_prerequisite_violation_rate: float | None = None

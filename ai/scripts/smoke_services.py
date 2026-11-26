@@ -89,7 +89,19 @@ def smoke_api() -> None:
         )
         response = json.loads(recommendation)
         assert status == 200 and response["learning_path"], response
-    print("FastAPI localhost smoke passed: health, extraction, recommendation")
+
+        status, payload = _request(
+            f"{base}/v1/recommendation-plan",
+            {"learner": {"skills": [], "target": {"occupation_id": OCCUPATION}}},
+        )
+        plan = json.loads(payload)
+        assert status == 200 and plan["next_steps"], plan
+        assert plan["curriculum"]["learning_path"] == response["learning_path"]
+        assert not {step["skill_id"] for step in plan["next_steps"]}.intersection(plan["blocked_by"])
+        configured_policy = os.environ.get("PATHGRAPH_AI_NEXT_STEP_POLICY")
+        if configured_policy:
+            assert plan["policy"] == configured_policy, plan
+    print("FastAPI localhost smoke passed: health, extraction, curriculum, next steps")
 
 
 def smoke_gradio() -> None:
@@ -102,15 +114,12 @@ def smoke_gradio() -> None:
     ) as body:
         config = json.loads(body)
         assert config["title"] == "PathGraph AI Lab", config.get("title")
-        labels = [
-            item["props"].get("label")
+        tabs = [
+            item["props"].get("id")
             for item in config["components"]
             if item.get("type") == "tabitem"
         ]
-        assert labels == [
-            "Pipeline Playground", "Competency Extraction", "Knowledge Graph",
-            "Learning Paths", "Evaluation & Diagnostics",
-        ], labels
+        assert tabs == ["create", "competency", "knowledge", "learning", "evaluation"], tabs
         endpoints = {item.get("api_name") for item in config["dependencies"]}
         assert {"run_recommendation", "inspect_competencies", "run_evaluation"} <= endpoints, endpoints
         print("Gradio localhost smoke passed: server, workspaces, registered handlers")

@@ -17,7 +17,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from pathgraph_ai.domain.knowledge_state import PerformancePredictor
+from pathgraph_ai.domain.knowledge_state import PerformancePredictor, assessment_score
 from pathgraph_ai.domain.learner import SkillMasteryState
 
 
@@ -76,7 +76,7 @@ class PFAModel:
         category: str | None = None,
     ) -> SkillMasteryState:
         """Update practice counts and compute predicted performance without altering mastery."""
-        is_correct = (evidence is True) if isinstance(evidence, bool) else (float(evidence) >= 0.5)
+        is_correct = assessment_score(evidence) >= 0.5
         new_successes = state.success_count + (1 if is_correct else 0)
         new_failures = state.failure_count + (0 if is_correct else 1)
 

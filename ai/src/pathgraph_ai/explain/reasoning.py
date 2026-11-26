@@ -7,7 +7,6 @@ from typing import Any
 from pathgraph_ai.api.schemas import ReasonCode
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
 
-
 def generate_skill_explanation(
     skill_uri: str,
     skill_label: str,
@@ -21,6 +20,9 @@ def generate_skill_explanation(
     versatility: float,
     high_relevance_threshold: float = 0.70,
     high_demand_threshold: float = 0.50,
+    *,
+    proficiency: float | None = None,
+    evidence_source: str | None = None,
 ) -> tuple[str, list[ReasonCode]]:
     """Builds a deterministic fact-based explanation string and assigns contract reason codes."""
     codes: list[ReasonCode] = []
@@ -50,19 +52,24 @@ def generate_skill_explanation(
     if not codes:
         codes.append(ReasonCode.REQUIRED_BY_TARGET if is_directly_required else ReasonCode.STEPPING_STONE)
 
-    # Fact-based templated explanation
+    source_desc = "an assessment-derived" if evidence_source == "assessment" else "a self-reported"
+    if gap > 1e-4 and proficiency is None:
+        detail = (
+            ". Recognised in the CV. Proficiency is unknown. Assess this skill to confirm the gap."
+            if evidence_source == "cv"
+            else ". Proficiency is unknown. Assess this skill to confirm the gap."
+        )
+    elif gap > 1e-4:
+        detail = f" with a gap of {gap:.2f} based on {source_desc} proficiency of {proficiency:.2f}."
+    else:
+        detail = f". Current proficiency meets the target ({source_desc} {proficiency:.2f})." if proficiency is not None else ". Current proficiency meets the target."
+
     if is_directly_required:
         rel_str = relation_type or "essential"
-        if gap > 1e-4:
-            reason = f"Directly required by target occupation as {rel_str} competency with proficiency gap of {gap:.2f}."
-        else:
-            reason = f"Directly required by target occupation as {rel_str} competency; current mastery meets target."
+        reason = f"Directly required by target occupation as an {rel_str} competency{detail}"
     else:
         dep_str = dependent_label or "target skills"
-        if gap > 1e-4:
-            reason = f"Foundational prerequisite required to unlock '{dep_str}' with proficiency gap of {gap:.2f}."
-        else:
-            reason = f"Foundational prerequisite required to unlock '{dep_str}'; current mastery meets target."
+        reason = f"Foundational prerequisite required to unlock '{dep_str}'{detail}"
 
     return reason, codes
 
@@ -72,7 +79,7 @@ def verify_explanation_fidelity(
     graph: CompetencyGraph,
     occupation_uri: str,
 ) -> tuple[bool, str]:
-    """Verifies that every claim in the explanation and reason codes matches stored graph facts and scores (R10)."""
+    """Check graph-backed role claims and structured fields in a generated explanation."""
     s_uri = item_payload.get("skill_id")
     if not s_uri or s_uri not in graph.skills:
         return False, f"Skill {s_uri} does not exist in graph"
@@ -81,21 +88,30 @@ def verify_explanation_fidelity(
     codes = set(item_payload.get("reason_codes", []))
     reason = item_payload.get("reason", "")
     gap = float(item_payload.get("gap", 0.0))
-    relevance = float(item_payload.get("relevance", 0.0))
     demand = float(item_payload.get("demand", 0.0))
 
     # 1. Directly required vs Stepping stone
-    is_directly_required = graph.requirement_graph.has_edge(occupation_uri, s_uri)
-    if is_directly_required:
-        if ReasonCode.REQUIRED_BY_TARGET.value not in codes:
-            return False, "Directly required skill missing REQUIRED_BY_TARGET reason code"
-        if "Directly required by target" not in reason:
-            return False, "Directly required skill has mismatched reason sentence template"
+    is_direct = ReasonCode.REQUIRED_BY_TARGET.value in codes
+    is_stepping_stone = ReasonCode.STEPPING_STONE.value in codes
+    if is_direct == is_stepping_stone:
+        return False, "Explanation must identify one curriculum role"
+
+    if is_direct:
+        relation = graph.requirement_graph.get_edge_data(occupation_uri, s_uri, {}).get("relation_type")
+        if relation not in {"essential", "optional"} or not reason.startswith(
+            f"Directly required by target occupation as an {relation} competency"
+        ):
+            return False, "Explained requirement does not match the occupation relation"
     else:
-        if ReasonCode.STEPPING_STONE.value not in codes:
-            return False, "Prerequisite skill missing STEPPING_STONE reason code"
-        if "Foundational prerequisite" not in reason:
-            return False, "Stepping stone skill has mismatched reason sentence template"
+        dependents = graph.get_dependents(s_uri, transitive=True)
+        if not any(
+            reason.startswith(
+                f"Foundational prerequisite required to unlock '{graph.skills[dependent].get('preferredLabel')}'"
+            )
+            for dependent in dependents
+            if dependent in graph.skills and graph.requirement_graph.has_edge(occupation_uri, dependent)
+        ):
+            return False, "Explained stepping stone has no matching strict path to a named occupation requirement"
 
     # 2. Mastery gap fidelity
     if gap > 1e-4 and ReasonCode.MASTERY_GAP.value not in codes:

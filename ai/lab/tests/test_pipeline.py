@@ -66,6 +66,7 @@ def test_cv_extracts_mentions_without_retaining_document(runtime: pipeline.Runti
     run = pipeline.run_pipeline(target, "Python|0.2", b"Skills: Python, Java")
     by_uri = {row["skill_id"]: row for row in run["learner"]}
     assert by_uri[runtime.resolver.resolve("Python").skill_uri]["proficiency"] == 0.2
+    assert by_uri[runtime.resolver.resolve("Java").skill_uri]["proficiency"] is None
 
 
 @pytest.mark.parametrize("cv_bytes", [b"\xff\xfe\0", b"text\x00with\0nul", b"\n ", b"\xef\xbb\xbf"])
@@ -136,3 +137,17 @@ def test_catalog_uses_exact_scheduled_skill_ids(runtime: pipeline.Runtime, monke
     without_catalog = pipeline.run_pipeline(target, include_inferred=True)
     assert without_catalog["error"] is None
     assert without_catalog["resources"]["status"] == "unavailable"
+
+
+def test_capped_curriculum_explains_incomplete_essential_coverage(runtime: pipeline.Runtime):
+    target = next(uri for label, uri in pipeline.occupation_choices() if label == "web developer")
+    result = pipeline.run_pipeline(target, max_path_length=1)
+
+    assert result["error"] is None
+    assert len(result["recommendation"]["learning_path"]) == 1
+    coverage = result["path_metrics"]["coverage"]
+    assert coverage["essential_covered"] < coverage["essential_total"]
+    assert any(
+        "step limit" in warning and f"{coverage['essential_covered']} of {coverage['essential_total']}" in warning
+        for warning in result["warnings"]
+    )

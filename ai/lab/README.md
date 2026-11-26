@@ -35,17 +35,23 @@ The prerequisite seed is `knowledge/seeds/prerequisites.csv` by default. Use `PA
 
 | Workspace | What it calls and shows |
 | --- | --- |
-| Pipeline Playground | `LexicalResolver`, `SkillExtractor`, and `PathEngine.recommend`. Enter one skill per line, optionally followed by `\| proficiency` on the 0–1 scale. The default is 0.5. The gap table reports the actual `GapAnalyser` output, including effective proficiency, requirement and evidence weights, and priority. |
-| Competency Extraction | Inspect normalized ESCO labels, matching status, confidence, lexical candidates, and accepted CV mentions. Confidence is a resolver score. Manual labels that are ambiguous or unmatched stay visible. |
-| Knowledge Graph | Explore the real strict prerequisite layer of `CompetencyGraph`. Pan, zoom, and hover for node details. Arrows point from prerequisites to dependents. Graph diagnostics show the admitted edges and provenance, missing prerequisites, cycle checks, and a valid topological order when one exists. |
-| Learning Paths | View the production sequence with `PathEngine` reasons and gap coverage. The local `resource_catalog` supplies publisher links for covered skills. The repository’s `CandidatePathwayGenerator`, `MultiObjectivePathScorer`, and `ParetoOptimizer` compare alternative orders over the same scheduled skills. The optional `SkillGapAnalyzer` cosine review compares precomputed skill vectors separately. |
-| Evaluation & Diagnostics | Run `BenchmarkRunner` on the existing five curated personas, run the local labelled extraction and matching fixtures, or execute the focused existing test suite. Inspect case outcomes, latency, failures, repeatability, and the latest pipeline trace and configuration. |
+| Create a learning plan | `LexicalResolver`, `SkillExtractor`, and `PathEngine.recommend`. Enter one skill per row with an optional self-reported level on the 0–1 scale. A blank level stays unknown. The gap table shows the effective proficiency, requirement and evidence weights, and priority. |
+| Check skill recognition | Inspect normalized ESCO labels, matching status, confidence, lexical candidates, and accepted CV mentions. Confidence is a resolver score. Manual labels that are ambiguous or unmatched stay visible. |
+| Explore skill prerequisites | Explore the real strict prerequisite layer of `CompetencyGraph`. Pan, zoom, and hover for node details. Arrows point from prerequisites to dependents. Graph diagnostics show the admitted edges and provenance, missing prerequisites, cycle checks, and a valid topological order when one exists. |
+| Plan details & comparisons | View the production sequence with `PathEngine` reasons and gap coverage. The local `resource_catalog` supplies publisher links for covered skills. The repository’s `CandidatePathwayGenerator`, `MultiObjectivePathScorer`, and `ParetoOptimizer` compare alternative orders over the same scheduled skills. The optional `SkillGapAnalyzer` cosine review compares precomputed skill vectors separately. |
+| Run system checks | Run `BenchmarkRunner` on the existing five curated personas, run the local labelled extraction and matching fixtures, or execute the focused existing test suite. Inspect case outcomes, latency, failures, repeatability, and the latest pipeline trace and configuration. |
 
-Try **data engineer** with `Python | 0.7` and `SQL | 0.6` on separate lines. Upload a UTF-8 `.txt` CV with `Skills: Git` to include extraction. Linked CV skills enter the scenario at the schema’s default 0.5 proficiency. A manual proficiency takes precedence for the same skill. Run it once with the default policy and again with inferred prerequisites enabled to inspect how the admitted edges affect the sequence.
+Choose **Load example** to inspect the frontend developer benchmark inputs, then select **Generate learning plan**. Upload a UTF-8 `.txt` CV with `Skills: Git` to include extraction. Linked CV skills enter the scenario with unknown proficiency. A manual proficiency takes precedence for the same skill. Run it once with the default policy and again with inferred prerequisites enabled to inspect how the admitted edges affect the sequence.
+
+### Try the adaptive assessment
+
+Choose **Software Developer**, generate a baseline plan, and open **Demo skill assessment**. Answer one or more of the five questions and select **Submit assessment & adapt plan**. The results show the answer, its explanation, and the before and after mastery estimates. The workbench refreshes the ordered plan and shows a resource for the next step when the catalogue has one.
+
+These questions use the default Bayesian Knowledge Tracing parameters for a session-scoped demo. Each question contributes evidence once per attempt. Select **Reset assessment history** to clear the scored answers and return to the plan based on manual entries and recognised CV skills. You can then try a different response history. The demo applies its estimates to Software Developer plans and keeps the public recommendation API’s self-report behaviour.
 
 ## CV handling
 
-Uploads are capped at 400,003 bytes and the extractor accepts at most 100,000 characters by default. The lab reads the file from a private temporary cache and deletes the uploaded copy when it is consumed. Unsubmitted uploads are temporary and the cache is removed on normal shutdown. The lab keeps no CV history or benchmark reports. Accepted competency terms can appear in browser results for the current session. Use UTF-8 text exported from a CV for PDF or Word sources.
+Uploads are capped at 400,003 bytes and the extractor accepts at most 100,000 characters by default. The lab reads the file from a private temporary cache and deletes the uploaded copy when it is consumed. Unsubmitted uploads are temporary and the cache is removed on normal shutdown. Plan refreshes keep recognised ESCO skill IDs in the current session. A new CV replaces those IDs. Use **Forget recognised CV skills** to clear them and then generate a new plan. Accepted terms can appear in the current session’s browser results. Use UTF-8 text exported from a CV for PDF or Word sources.
 
 ## Run tests
 
@@ -56,7 +62,7 @@ python -m pytest lab/tests -q
 python -m pytest tests/unit/test_skill_extractor.py tests/unit/test_lexical_resolver.py tests/unit/test_path_safety.py -q
 ```
 
-The Evaluation tab runs the same local fixtures and core cases without writing the repository’s benchmark reports. The recommendation benchmark retains its 50-step cap. The Playground starts with the service’s uncapped path. Evaluation compares ordered outputs across repetitions and excludes graph-load time from case latency. Ground-truth metrics describe agreement with the curated fixtures. Prerequisite metrics show their denominator and use `null` when no applicable graph steps or labelled pairs are available. In the execution trace, the PathEngine duration includes its gap-analysis stage.
+Run system checks runs the same local fixtures and core cases without writing the repository’s benchmark reports. The recommendation benchmark retains its 50-step cap. The plan builder starts with the service’s uncapped path. Evaluation compares ordered outputs across repetitions and excludes graph-load time from case latency. Ground-truth metrics describe agreement with the curated fixtures. Prerequisite metrics show their denominator and use `null` when no applicable graph steps or labelled pairs are available. In the execution trace, the PathEngine duration includes its gap-analysis stage.
 
 ## Known limits
 

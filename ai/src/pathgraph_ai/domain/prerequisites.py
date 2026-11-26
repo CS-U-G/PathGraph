@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 from dataclasses import dataclass, field
+from io import StringIO
 from pathlib import Path
 from typing import Any
 
@@ -302,7 +303,18 @@ def load_prerequisites_csv(
     csv_path: Path,
     valid_skill_uris: set[str],
 ) -> list[PrerequisiteEdge]:
-    """Loads and structurally validates prerequisite edges from CSV.
+    """Load prerequisite edges from a CSV file."""
+    if not csv_path.exists():
+        raise FileNotFoundError(f"Prerequisite seed file not found: {csv_path}")
+    return parse_prerequisites_csv(csv_path.read_bytes(), valid_skill_uris, csv_path)
+
+
+def parse_prerequisites_csv(
+    contents: bytes,
+    valid_skill_uris: set[str],
+    source_path: Path,
+) -> list[PrerequisiteEdge]:
+    """Structurally validate a prerequisite CSV snapshot.
 
     Enforces:
     - Non-empty provenance
@@ -311,13 +323,10 @@ def load_prerequisites_csv(
     - Both endpoint URIs must exist in valid_skill_uris
     - Rejects contradictory edges and self-loops
     """
-    if not csv_path.exists():
-        raise FileNotFoundError(f"Prerequisite seed file not found: {csv_path}")
-
     edges: list[PrerequisiteEdge] = []
     seen_pairs: set[tuple[str, str]] = set()
 
-    with open(csv_path, "r", encoding="utf-8-sig", newline="") as f:
+    with StringIO(contents.decode("utf-8-sig"), newline="") as f:
         reader = csv.DictReader(f)
         expected_cols = {
             "prerequisite_skill_uri",
@@ -327,9 +336,12 @@ def load_prerequisites_csv(
             "confidence",
             "evidence_source",
         }
-        if not expected_cols.issubset(set(reader.fieldnames or [])):
+        columns = reader.fieldnames or []
+        if len(columns) != len(set(columns)):
+            raise PrerequisiteValidationError(f"Duplicate CSV columns in {source_path}")
+        if not expected_cols.issubset(columns):
             raise PrerequisiteValidationError(
-                f"Missing required columns in {csv_path}. Expected: {expected_cols}"
+                f"Missing required columns in {source_path}. Expected: {expected_cols}"
             )
 
         for line_no, row in enumerate(reader, start=2):

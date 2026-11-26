@@ -31,4 +31,8 @@ async def health_check(request: Request) -> dict[str, Any]:
         "graph_version": settings.graph_version,
         "occupations_count": occupations_count,
         "skills_count": skills_count,
+        "strict_prerequisite_edges": graph.prerequisite_graph.number_of_edges() if graph is not None else 0,
+        "advisory_prerequisite_edges": graph.advisory_prerequisites.number_of_edges() if graph is not None else 0,
+        "includes_inferred_prerequisites": graph.include_inferred_prerequisites if graph is not None else None,
+        "graph_input_sha256": graph.input_sha256 if graph is not None else {},
     }

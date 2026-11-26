@@ -4,6 +4,14 @@ from typing import Any, Protocol, runtime_checkable
 from pathgraph_ai.domain.learner import SkillMasteryState
 
 
+def assessment_score(evidence: float | bool) -> float:
+    """Validate a practice observation, converting booleans to 0.0 or 1.0."""
+    score = float(evidence)
+    if not 0.0 <= score <= 1.0:
+        raise ValueError("Evidence score must be finite and in [0, 1]")
+    return score
+
+
 @runtime_checkable
 class KnowledgeTracer(Protocol):
     """Minimal state-update contract for learner-modelling algorithms."""

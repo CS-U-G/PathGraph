@@ -5,11 +5,13 @@ from __future__ import annotations
 import logging
 
 from fastapi import APIRouter, Request, status
+from fastapi.exceptions import RequestValidationError
 
 from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
 from pathgraph_ai.api.schemas import (
     LearnerProfile,
     LearnerSkill,
+    RecommendationPlan,
     RecommendationRequest,
     RecommendationResponse,
 )
@@ -36,7 +38,27 @@ def generate_recommendations(
     payload: RecommendationRequest,
     request: Request,
 ) -> RecommendationResponse:
-    """Processes learning path recommendation request against canonical ESCO graph."""
+    """Serve the existing strict curriculum contract."""
+    return generate_recommendation_plan(payload, request).curriculum
+
+
+@router.post(
+    "/v1/recommendation-plan",
+    response_model=RecommendationPlan,
+    summary="Get currently eligible study options and the full curriculum",
+)
+def generate_recommendation_plan(
+    payload: RecommendationRequest, request: Request,
+) -> RecommendationPlan:
+    """Resolve learner claims and plan both views from the same evidence."""
+    maximum = settings.max_skills_per_request
+    if len(payload.learner.skills) > maximum:
+        raise RequestValidationError([{
+            "loc": ("body", "learner", "skills"),
+            "msg": f"Submit at most {maximum} skill claims.",
+            "type": "too_long",
+        }])
+
     graph: CompetencyGraph = request.app.state.graph
     resolver: LexicalResolver = request.app.state.resolver
     path_engine: PathEngine = request.app.state.path_engine
@@ -65,18 +87,21 @@ def generate_recommendations(
             query=clean_label, skill_id=skill_uri, allow_fuzzy=settings.allow_fuzzy_matching
         )
         if res.skill_uri and res.skill_uri in graph.skills:
+            proficiency = s.proficiency if res.can_carry_proficiency else None
             resolved_skills.append(
                 LearnerSkill(
                     skill_id=res.skill_uri,
                     label=res.preferred_label or s.label,
-                    proficiency=s.proficiency,
+                    proficiency=proficiency,
                 )
             )
-        else:
-            # Unresolved skill: record in meta.unresolved_skills
-            if clean_label and clean_label not in seen_unresolved:
-                seen_unresolved.add(clean_label)
-                unresolved_skills.append(clean_label)
+            if s.proficiency is None or res.can_carry_proficiency:
+                continue
+        # Include unconfirmed numeric claims so clients can request an exact label or ID.
+        unresolved = clean_label or skill_uri
+        if unresolved and unresolved not in seen_unresolved:
+            seen_unresolved.add(unresolved)
+            unresolved_skills.append(unresolved)
 
     # Form resolved recommendation request for the path engine
     resolved_request = RecommendationRequest(
@@ -86,7 +111,7 @@ def generate_recommendations(
         )
     )
 
-    response = path_engine.recommend(
+    response = path_engine.recommend_plan(
         request=resolved_request,
         unresolved_skills=unresolved_skills,
     )
@@ -94,6 +119,10 @@ def generate_recommendations(
         "recommendation_generated",
         extra={"submitted_skill_count": len(payload.learner.skills),
                "unresolved_skill_count": len(unresolved_skills),
-               "step_count": len(response.learning_path)},
+               "step_count": len(response.curriculum.learning_path),
+               "next_step_policy": response.policy,
+               "eligible_returned": len(response.next_steps),
+               "blocked_step_count": len(response.blocked_by),
+               "prerequisite_edges_checked": response.prerequisite_edges_checked},
     )
     return response

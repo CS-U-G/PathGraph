@@ -1,9 +1,12 @@
 """Unit tests for Bayesian Knowledge Tracing (BKT) and Learner Mastery Service."""
+from unittest.mock import Mock
+
 import pytest
 
 from pathgraph_ai.domain.learner import LearnerProfile, SkillMasteryState
 from pathgraph_ai.learner.bkt import BKTModel, BKTParameters
 from pathgraph_ai.learner.mastery_service import LearnerMasteryService
+from pathgraph_ai.learner.pfa import PFAModel
 from pathgraph_ai.recommenders.interfaces import BKTProficiencyUpdater
 
 
@@ -112,3 +115,23 @@ def test_learner_mastery_service_lifecycle():
     state2 = service.record_evidence("learner-99", "python_basics", evidence=True, difficulty=2)
     assert state2.estimated_mastery > state.estimated_mastery
     assert state2.evidence_count == 2
+
+
+@pytest.mark.parametrize("evidence", [float("nan"), float("inf"), -0.01, 1.01])
+def test_invalid_assessment_is_rejected_before_state_or_persistence(evidence):
+    interactions = Mock()
+    interactions.record_interaction.return_value = ("test-event", True)
+    service = LearnerMasteryService(interaction_repo=interactions)
+    profile = service.get_or_create_profile("learner")
+    state = SkillMasteryState(skill_id="a", estimated_mastery=0.4)
+
+    with pytest.raises(ValueError, match="Evidence score"):
+        service.record_evidence("learner", "a", evidence)
+    interactions.record_interaction.assert_not_called()
+    assert not profile.mastery_states
+
+    with pytest.raises(ValueError, match="Evidence score"):
+        BKTModel().update(0.4, evidence, evidence_count=0)
+    with pytest.raises(ValueError, match="Evidence score"):
+        PFAModel().update_state(state, evidence)
+    assert state.evidence_count == 0

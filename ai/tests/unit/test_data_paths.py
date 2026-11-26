@@ -1,8 +1,11 @@
 """Regression checks for source-tree and explicitly configured data layouts."""
 
+import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pathgraph_ai.settings as settings_module
+from pathgraph_ai.pipelines.build_dataset import ESCODatasetBuilder
 from pathgraph_ai.settings import AI_DIR, Settings
 
 
@@ -34,3 +37,44 @@ def test_installed_package_without_home_uses_project_working_directory(monkeypat
     monkeypatch.setattr(settings_module, "PACKAGE_DIR", tmp_path / "venv/site-packages/pathgraph_ai")
     monkeypatch.chdir(tmp_path)
     assert settings_module._default_ai_dir() == tmp_path.resolve()
+
+
+def test_dataset_hierarchy_is_exported_in_canonical_order(monkeypatch, tmp_path: Path):
+    monkeypatch.setattr(settings_module.settings, "processed_data_dir", tmp_path)
+    builder = ESCODatasetBuilder()
+    profile = SimpleNamespace(
+        raw_occupation_rows=1, unique_occupations=1, duplicate_occupation_rows=0,
+        raw_skill_rows=1, unique_skills=1, duplicate_skill_rows=0,
+        total_alt_labels=0, unique_alt_labels=0,
+    )
+    builder.ingestion = SimpleNamespace(
+        run_profiling=lambda: profile,
+        skills={"skill": {"preferredLabel": "Skill"}},
+        skill_versatility={}, digital_skills_uris=set(), transversal_skills_uris=set(),
+        occupation_skill_relations=[
+            {"occupationUri": "role", "skillUri": "skill", "relationType": "essential"},
+        ],
+        broader_skills=[
+            {"conceptUri": "skill", "broaderUri": "group-z"},
+            {"conceptUri": "skill", "broaderUri": "group-a"},
+            {"conceptUri": "group-z", "broaderUri": "root"},
+        ],
+        skill_skill_relations=[],
+    )
+    audit_file = tmp_path / "audit.txt"
+    audit_file.touch()
+    builder.filter = SimpleNamespace(
+        run_filter=lambda: None,
+        computing_occupations={"role": {"preferredLabel": "Role"}},
+        tier2_unvalidated=[], interdisciplinary_review=[], excluded_occupations=[],
+        write_audit_log=lambda: audit_file,
+        generate_validation_sample=lambda **_: audit_file,
+    )
+    monkeypatch.setattr(builder, "_write_quality_report", lambda *args: None)
+
+    builder.run()
+
+    hierarchy = json.loads((tmp_path / "skill_hierarchy.json").read_bytes())
+    assert [(edge["conceptUri"], edge["broaderUri"]) for edge in hierarchy] == [
+        ("group-z", "root"), ("skill", "group-a"), ("skill", "group-z"),
+    ]

@@ -58,18 +58,24 @@ class Runtime:
 
 
 @lru_cache(maxsize=2)
-def _build_runtime(processed: Path, prerequisites: Path, include_inferred: bool, max_cv_chars: int) -> Runtime:
+def _build_runtime(
+    processed: Path, prerequisites: Path, include_inferred: bool, max_cv_chars: int,
+    include_curriculum: bool,
+) -> Runtime:
     missing = [name for name in _REQUIRED_FILES if not (processed / name).is_file()]
     if missing:
         raise LabError(
             "DATASET_MISSING",
             f"Missing {', '.join(missing)} in {processed}. Build the ESCO dataset or configure PATHGRAPH_AI_PROCESSED_DATA_DIR.",
         )
+    if not prerequisites.is_file():
+        raise LabError("PREREQUISITES_MISSING", f"Missing prerequisite seed file at {prerequisites}.")
     try:
         graph = CompetencyGraph.from_processed_data(
             processed_dir=processed,
             prerequisites_csv_path=prerequisites,
             include_inferred_prerequisites=include_inferred,
+            include_curriculum_prerequisites=include_curriculum,
         )
         resolver = LexicalResolver(graph.skills)
     except PrerequisiteValidationError as exc:
@@ -87,6 +93,7 @@ def load_runtime(include_inferred: bool | None = None) -> Runtime:
     with _RUNTIME_LOCK:
         return _build_runtime(
             settings.processed_data_dir, settings.seeds_dir / "prerequisites.csv", inferred, settings.max_cv_chars,
+            settings.include_curriculum_prerequisites,
         )
 
 
@@ -170,7 +177,7 @@ def _resolution_row(result: ResolutionResult, proficiency: float | None) -> dict
 
 def _extract(
     runtime: Runtime, trace: _Trace, result: dict[str, Any], competencies: str,
-    cv_bytes: bytes | None, allow_fuzzy: bool,
+    cv_bytes: bytes | None, allow_fuzzy: bool, remembered_cv_skill_ids: Sequence[str] = (),
 ) -> tuple[list[LearnerSkill], list[str], dict[str, str]]:
     resolved: list[LearnerSkill] = []
     unresolved: list[str] = []
@@ -178,17 +185,26 @@ def _extract(
     with trace.stage("Resolve manual competencies"):
         for claim in _manual_skills(competencies):
             match = runtime.resolver.resolve(claim.label, allow_fuzzy=allow_fuzzy)
-            result["manual"].append(_resolution_row(match, claim.proficiency))
+            proficiency = claim.proficiency if match.can_carry_proficiency else None
+            confirmation_required = (
+                match.skill_uri is not None and claim.proficiency is not None and not match.can_carry_proficiency
+            )
+            result["manual"].append({
+                **_resolution_row(match, proficiency),
+                "confirmation_required": confirmation_required,
+            })
             if match.skill_uri:
                 sources[match.skill_uri] = "manual"
                 resolved.append(LearnerSkill(
-                    skill_id=match.skill_uri, label=match.preferred_label or claim.label, proficiency=claim.proficiency,
+                    skill_id=match.skill_uri, label=match.preferred_label or claim.label, proficiency=proficiency,
                 ))
-            else:
+            if match.skill_uri is None or confirmation_required:
                 unresolved.append(claim.label)
 
+    matched_cv_ids: dict[str, None] = {}
     if cv_bytes is None:
-        trace.skipped("Extract CV mentions", "No CV supplied.")
+        trace.skipped("Extract CV mentions", "No new CV supplied.")
+        matched_cv_ids = dict.fromkeys(uri for uri in remembered_cv_skill_ids if uri in runtime.graph.skills)
     else:
         with trace.stage("Extract CV mentions"):
             if not isinstance(cv_bytes, bytes) or len(cv_bytes) > 4 * settings.max_cv_chars + 3:
@@ -203,18 +219,19 @@ def _extract(
                 uri = match.skill_uri
                 if uri is None:
                     continue
-                # A user's explicit proficiency takes precedence over a document mention.
-                if uri in sources:
-                    result["cv"].append(_resolution_row(match, None))
-                    continue
-                sources[uri] = "cv"
-                claim = LearnerSkill(skill_id=uri, label=match.preferred_label or uri)
-                result["cv"].append(_resolution_row(match, claim.proficiency))
-                resolved.append(claim)
+                matched_cv_ids[uri] = None
+                result["cv"].append(_resolution_row(match, None))
 
+    for uri in matched_cv_ids:
+        if uri not in sources:
+            sources[uri] = "cv"
+            resolved.append(LearnerSkill(skill_id=uri, label=runtime.graph.skills[uri]["preferredLabel"]))
+
+    result["cv_skill_ids"] = list(matched_cv_ids)
+    manual_matches = sum(row["skill_uri"] is not None for row in result["manual"])
     result["summary"] = {
-        "manual_matches": len(result["manual"]) - len(unresolved),
-        "manual_unmatched": len(unresolved),
+        "manual_matches": manual_matches,
+        "manual_unmatched": len(result["manual"]) - manual_matches,
         "cv_matches": len(result["cv"]),
         "cv_supplied": cv_bytes is not None,
         "unique_resolved": len(sources),
@@ -227,6 +244,8 @@ def _matching_configuration(runtime: Runtime, allow_fuzzy: bool) -> dict[str, An
         "resolver": "LexicalResolver",
         "extractor": "SkillExtractor (exact ESCO mentions in English text)",
         "esco_version": settings.esco_version,
+        "graph_version": settings.graph_version,
+        "graph_input_sha256": runtime.graph.input_sha256,
         "manual_fuzzy_matching": allow_fuzzy,
         "fuzzy_threshold_percent": runtime.resolver.fuzzy_threshold,
         "fuzzy_ambiguity_margin_points": runtime.resolver.ambiguity_margin,
@@ -432,6 +451,8 @@ def run_pipeline(
     strategy: str = "gap_first", max_optional_skills: int | None = None, max_path_length: int | None = None,
     allow_fuzzy: bool | None = None, semantic_review: bool = False, similarity_threshold: float = 0.85,
     include_inferred: bool | None = None,
+    learner_competencies_override: dict[str, LearnerCompetency] | None = None,
+    remembered_cv_skill_ids: Sequence[str] = (),
 ) -> dict[str, Any]:
     """Run the actual engine and return JSON-safe outputs with per-stage diagnostics."""
     if allow_fuzzy is None:
@@ -464,17 +485,22 @@ def run_pipeline(
             max_path_length = _budget(max_path_length, 1, 500, "Maximum path length")
             if semantic_review and (not isinstance(similarity_threshold, (int, float)) or not 0 <= similarity_threshold <= 1):
                 raise LabError("INVALID_CONFIGURATION", "The cosine similarity threshold must be from 0 to 1.")
-        resolved, unresolved, sources = _extract(runtime, trace, result["extraction"], competencies, cv_bytes, allow_fuzzy)
+        resolved, unresolved, sources = _extract(
+            runtime, trace, result["extraction"], competencies, cv_bytes, allow_fuzzy, remembered_cv_skill_ids,
+        )
+
         if cv_bytes is not None and not result["extraction"]["cv"]:
             warnings.append("PathGraph found no supported ESCO mentions in this CV.")
-
-        if not runtime.prerequisites_path.is_file():
-            warnings.append(f"Prerequisite seed file is missing at {runtime.prerequisites_path}. The loader has no seed edges to apply.")
-        elif graph.prerequisite_graph.number_of_edges() == 0:
-            warnings.append("The current prerequisite policy admitted no edges. Sequence checks have no documented prerequisite edges to test.")
+        if any(row["confirmation_required"] for row in result["extraction"]["manual"]):
+            warnings.append("Re-enter the suggested exact skill labels to apply proficiency from fuzzy matches.")
 
         analyser = _ObservedGapAnalyser(graph, trace)
-        engine = PathEngine(graph, gap_analyser=analyser, max_optional_skills=max_optional_skills, max_path_length=max_path_length)
+        engine = PathEngine.for_serving(
+            graph,
+            gap_analyser=analyser,
+            max_optional_skills=max_optional_skills,
+            max_path_length=max_path_length,
+        )
         result["configuration"].update({
             "engine": "PathEngine",
             "strategy": ordering.value,
@@ -482,22 +508,39 @@ def run_pipeline(
             "max_path_length": engine.max_path_length,
             "essential_first": engine.essential_first,
             "prereq_satisfaction_threshold": engine.prereq_satisfaction_threshold,
-            "ranking_embeddings": False,
+            "ranking_embeddings": engine.next_step_policy == "hybrid-rrf-v1",
         })
         request = RecommendationRequest(learner=LearnerProfile(
             skills=resolved, target=RecommendationTarget(occupation_id=occupation_id),
         ))
+        overrides = {
+            uri: LearnerCompetency(
+                uri, evidence_source="cv", evidence_confidence=settings.assumed_evidence_confidence,
+            )
+            for uri, source in sources.items() if source == "cv"
+        }
+        overrides.update(learner_competencies_override or {})
         with trace.stage("PathEngine recommendation"):
-            recommendation = engine.recommend(request, unresolved_skills=unresolved, strategy=ordering)
+            plan = engine.recommend_plan(
+                request,
+                unresolved_skills=unresolved,
+                strategy=ordering,
+                learner_competencies_override=overrides,
+            )
 
+        recommendation = plan.curriculum
         result["gaps"] = [asdict(gap) for gap in analyser.gaps]
         result["recommendation"] = recommendation.model_dump(mode="json")
+        result["study_options"] = plan.model_dump(mode="json", exclude={"curriculum"})
+        result["configuration"]["next_step_policy"] = plan.policy
+        if recommendation.learning_path and not plan.prerequisite_edges_checked:
+            warnings.append("This curriculum has zero active prerequisite checks. It may have undocumented prerequisites.")
         result["learner"] = [
             {
                 "skill_id": uri,
                 "label": (graph.get_skill(uri) or {}).get("preferredLabel") or uri,
                 "proficiency": claim.proficiency,
-                "source": sources[uri],
+                "source": claim.evidence_source if claim.evidence_source == "assessment" else sources.get(uri, claim.evidence_source),
                 "evidence_confidence": claim.evidence_confidence,
                 "prerequisite_satisfied": claim.proficiency is not None and claim.proficiency >= engine.prereq_satisfaction_threshold,
             }
@@ -506,6 +549,13 @@ def run_pipeline(
         satisfied = {row["skill_id"] for row in result["learner"] if row["prerequisite_satisfied"]}
         skill_ids = [step.skill_id for step in recommendation.learning_path]
         result["path_metrics"] = _path_metrics(graph, skill_ids, analyser.gaps, satisfied)
+        coverage = result["path_metrics"]["coverage"]
+        if (max_path_length is not None and len(skill_ids) == max_path_length
+                and coverage["essential_covered"] < coverage["essential_total"]):
+            warnings.append(
+                f"The step limit schedules {coverage['essential_covered']} of {coverage['essential_total']} "
+                "essential gaps. Increase the limit to see more of the curriculum."
+            )
         result["resources"] = _learning_resources(skill_ids)
         if skill_ids:
             try:

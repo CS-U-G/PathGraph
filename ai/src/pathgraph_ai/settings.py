@@ -62,8 +62,12 @@ class Settings(BaseSettings):
     # Taxonomy & Rule Versions
     esco_version: str = "v1.2.1"
     filter_rule_version: str = "1.0.0"
-    graph_version: str = "1.0.0"
+    graph_version: str = "1.2.0"
+    include_curriculum_prerequisites: bool = True
     include_inferred_prerequisites: bool = False
+    next_step_policy: Literal[
+        "serving-v1", "occupation-gap-v1", "occupation-text-gap-v1", "progression-v1", "hybrid-rrf-v1",
+    ] = "serving-v1"
 
     # Gap Analyser & Competency Target Thresholds (Configurable Project Conventions)
     # Target proficiencies on the contract's [0.0, 1.0] scale:
@@ -110,7 +114,7 @@ class Settings(BaseSettings):
         default=0.3,
         ge=0.0,
         le=1.0,
-        description="Evidence confidence q for unassessed/assumed default proficiencies (e.g. validator 0.5 default).",
+        description="Evidence weight used when learner proficiency is unknown.",
     )
     self_reported_evidence_confidence: float = Field(
         default=0.5,

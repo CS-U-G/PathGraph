@@ -1,0 +1,130 @@
+{
+  "candidate_count": 9,
+  "candidate_reverse_pairs": 0,
+  "case_checks": [
+    {
+      "dependent_matches_occupation_requirement": true,
+      "existing_reverse_direction": [],
+      "existing_same_direction": [],
+      "id": "WEB-01",
+      "inferred_mode_reverse_direction": [],
+      "inferred_mode_same_direction": [],
+      "prerequisite_matches_occupation_requirement": true
+    },
+    {
+      "dependent_matches_occupation_requirement": true,
+      "existing_reverse_direction": [],
+      "existing_same_direction": [],
+      "id": "WEB-02",
+      "inferred_mode_reverse_direction": [],
+      "inferred_mode_same_direction": [],
+      "prerequisite_matches_occupation_requirement": true
+    },
+    {
+      "dependent_matches_occupation_requirement": true,
+      "existing_reverse_direction": [],
+      "existing_same_direction": [],
+      "id": "WEB-03",
+      "inferred_mode_reverse_direction": [],
+      "inferred_mode_same_direction": [],
+      "prerequisite_matches_occupation_requirement": true
+    },
+    {
+      "dependent_matches_occupation_requirement": true,
+      "existing_reverse_direction": [],
+      "existing_same_direction": [
+        "strict"
+      ],
+      "id": "DATA-01",
+      "inferred_mode_reverse_direction": [],
+      "inferred_mode_same_direction": [
+        "strict"
+      ],
+      "prerequisite_matches_occupation_requirement": true
+    },
+    {
+      "dependent_matches_occupation_requirement": false,
+      "existing_reverse_direction": [],
+      "existing_same_direction": [],
+      "id": "DATA-02",
+      "inferred_mode_reverse_direction": [],
+      "inferred_mode_same_direction": [],
+      "prerequisite_matches_occupation_requirement": false
+    },
+    {
+      "dependent_matches_occupation_requirement": false,
+      "existing_reverse_direction": [],
+      "existing_same_direction": [
+        "advisory"
+      ],
+      "id": "DATA-03",
+      "inferred_mode_reverse_direction": [],
+      "inferred_mode_same_direction": [
+        "advisory"
+      ],
+      "prerequisite_matches_occupation_requirement": true
+    },
+    {
+      "dependent_matches_occupation_requirement": true,
+      "existing_reverse_direction": [],
+      "existing_same_direction": [],
+      "id": "CLOUD-01",
+      "inferred_mode_reverse_direction": [],
+      "inferred_mode_same_direction": [],
+      "prerequisite_matches_occupation_requirement": false
+    },
+    {
+      "dependent_matches_occupation_requirement": true,
+      "existing_reverse_direction": [],
+      "existing_same_direction": [
+        "advisory"
+      ],
+      "id": "CLOUD-02",
+      "inferred_mode_reverse_direction": [],
+      "inferred_mode_same_direction": [
+        "advisory"
+      ],
+      "prerequisite_matches_occupation_requirement": true
+    },
+    {
+      "dependent_matches_occupation_requirement": true,
+      "existing_reverse_direction": [],
+      "existing_same_direction": [],
+      "id": "CLOUD-03",
+      "inferred_mode_reverse_direction": [],
+      "inferred_mode_same_direction": [],
+      "prerequisite_matches_occupation_requirement": true
+    }
+  ],
+  "class_counts": {
+    "advisory_relation": 4,
+    "hard_prerequisite": 3,
+    "uncertain": 2
+  },
+  "corroborations": 3,
+  "default_serving_graph": {
+    "advisory": 4,
+    "input_sha256": {
+      "curriculum_prerequisites.csv": "dedadb15429e4b493e67c74c49d37b57373a428d4ff58fe0064b1f17df244b49",
+      "occupation_skill_edges.json": "fecdc04c68de78983a81b4971f13e824a49fb8f138a6597a20771dcbe8dbdf12",
+      "occupations.json": "af38fc44aa72cea2e64ce529a9d2060dfbe72ae12dd9ae96e4152c0d9f1b8759",
+      "prerequisites.csv": "e2b453b8a98616e43409c4bbb4f38ecf7440efd7300bb02f60f1ebc907b38b58",
+      "skill_associations.json": "1472b1b2dda23f186f516244864a195453b9ddc693d72cbe807d7cfe22cc8e1e",
+      "skill_hierarchy.json": "11901c85b58a7e3c0bda9c2cc448c99837dc8474a9ea0484c888c2fd87cd5d4f",
+      "skills.json": "d91ec75d8f6d34e5821c7d2e6614e6f42847d368047c40c3bebdcad93e27cc4d"
+    },
+    "strict": 2
+  },
+  "dependent_occupational_catalogue_links": 7,
+  "expected_same_direction_existing_pairs": 3,
+  "hard_graph_cycles_if_scoped_candidates_applied_globally": [],
+  "independent_decisions": 0,
+  "inferred_direct_reverse_conflicts": 0,
+  "inferred_hard_graph_cycles_if_scoped_candidates_applied_globally": [],
+  "new_candidate_count": 6,
+  "schema_version": 1,
+  "self_loops": 0,
+  "serving_direct_reverse_conflicts": 0,
+  "serving_graph_updates": 0,
+  "unique_directed_pairs": 9
+}

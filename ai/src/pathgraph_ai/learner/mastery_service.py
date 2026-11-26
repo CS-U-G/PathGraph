@@ -5,6 +5,7 @@ from collections.abc import Sequence
 from datetime import datetime, timezone
 from typing import Any
 
+from pathgraph_ai.domain.knowledge_state import assessment_score
 from pathgraph_ai.domain.learner import (
     ConfirmedSkill,
     LearnerProfile,
@@ -84,8 +85,8 @@ class LearnerMasteryService:
         difficulty: int | None = None,
     ) -> SkillMasteryState:
         """Record an interaction event, apply BKT update, and persist state."""
-        is_correct = (evidence is True) if isinstance(evidence, bool) else (float(evidence) >= 0.5)
-        numeric_evidence = 1.0 if evidence is True else (0.0 if evidence is False else float(evidence))
+        numeric_evidence = assessment_score(evidence)
+        is_correct = numeric_evidence >= 0.5
 
         if self.interaction_repo is not None:
             _, is_new = self.interaction_repo.record_interaction(
