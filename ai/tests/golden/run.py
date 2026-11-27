@@ -79,6 +79,7 @@ def snapshot():
                 options = summarize_steps(plan["next_steps"])
                 result[f"{role}/{profile}"] = {
                     "first_12": path[:12],
+                    "first_20": path[:20],
                     "next_5": options,
                     "step_count": len(path),
                     "curriculum_with_resource": sum(bool(step["resource"]) for step in path),
@@ -98,6 +99,7 @@ def snapshot():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", type=Path)
+    parser.add_argument("--instructor-review", action="store_true")
     parser.add_argument("--baseline", type=Path, default=Path(__file__).with_name("baseline.json"))
     args = parser.parse_args()
     journeys, startup, p95 = snapshot()
@@ -105,6 +107,14 @@ def main():
     if args.write:
         args.write.parent.mkdir(parents=True, exist_ok=True)
         args.write.write_text(json.dumps(journeys, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if args.instructor_review:
+        examples = {"web developer/declared", "data engineer/cv"}
+        for name, journey in journeys.items():
+            if name.endswith("/beginner") or name in examples:
+                print(f"\n{name}")
+                for i, step in enumerate(journey["first_20"], 1):
+                    print(f"{i:2}. {step['label']} [{step['stage']}]")
+        return
     if args.baseline.exists():
         baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
         for name, after in journeys.items():
