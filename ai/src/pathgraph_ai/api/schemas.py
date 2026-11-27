@@ -132,6 +132,9 @@ class RecommendationRequest(BaseModel):
     )
 
 
+Stage = Literal["Foundations", "Core", "Specialisation", "Professional practice"]
+
+
 class PathSkillRecommendation(BaseModel):
     """An individual recommended skill milestone within the ordered learning path."""
 
@@ -208,6 +211,13 @@ class PathSkillRecommendation(BaseModel):
             )
         },
     )
+    taxonomy: Literal["esco", "overlay"] = "esco"
+    stage: Stage | None = None
+    level: Literal["foundation", "core", "advanced", "practice"] | None = None
+    root_foundation: bool = False
+    why_now: str | None = None
+    unlocks_skill_ids: list[str] = Field(default_factory=list)
+    estimated_effort_hours: float | None = Field(default=None, ge=0)
     reason_codes: list[ReasonCode] = Field(
         ...,
         min_length=1,
@@ -233,6 +243,7 @@ class RecommendationMetadata(BaseModel):
         ),
         json_schema_extra={"example": ["quantum cooking"]},
     )
+    estimated_effort_hours: float | None = Field(default=None, ge=0)
     assumed_known_confirm: list[str] = Field(default_factory=list)
     omitted_essential_skill_ids: list[str] = Field(default_factory=list)
     generated_at: datetime = Field(
@@ -421,6 +432,8 @@ class ResourceRecommendationResponse(BaseModel):
 class NextStudyStep(BaseModel):
     skill_id: str
     label: str
+    stage: Stage | None = None
+    taxonomy: Literal["esco", "overlay"] = "esco"
     curriculum_priority: int
     reason: str
     evidence_source: str | None
@@ -429,12 +442,21 @@ class NextStudyStep(BaseModel):
     resource: SkillResource | None
 
 
+class PathPrerequisite(BaseModel):
+    prerequisite_skill_id: str
+    target_skill_id: str
+    edge_tier: Literal["T0", "T1", "T2", "T3"]
+    hard: bool
+    provenance: str | None = None
+
+
 class RecommendationPlan(BaseModel):
     """Immediate options and the full ordered curriculum for the same learner."""
 
     policy: str
     curriculum: RecommendationResponse
     next_steps: list[NextStudyStep]
+    prerequisite_edges: list[PathPrerequisite] = Field(default_factory=list)
     blocked_by: dict[str, list[str]] = Field(
         description="Scheduled skill IDs mapped to currently unmet direct prerequisite IDs."
     )

@@ -208,7 +208,7 @@ class TestServiceEndpoints:
         assert data["status"] == "healthy"
         assert data["service"] == "PathGraph AI Recommendation Service"
         assert data["occupations_count"] == 96
-        assert data["skills_count"] == 14627
+        assert data["skills_count"] == 14626
         assert "concepts.csv" in data["graph_input_sha256"]
 
     def test_recommendations_valid_full_fixture(self, client: TestClient) -> None:

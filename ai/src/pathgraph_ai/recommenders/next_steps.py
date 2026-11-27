@@ -263,6 +263,8 @@ def rank_next_steps(
             skill_id=uri,
             label=step.label,
             curriculum_priority=step.priority,
+            stage=step.stage,
+            taxonomy=step.taxonomy,
             reason=reason,
             evidence_source=competency.evidence_source if competency is not None else None,
             prerequisite_edges_checked=len(prerequisites[uri]),

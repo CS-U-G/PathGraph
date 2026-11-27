@@ -24,6 +24,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/recommendation-plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get currently eligible study options and the full curriculum
+         * @description Resolve learner claims and plan both views from the same evidence.
+         */
+        post: operations["generate_recommendation_plan_v1_recommendation_plan_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/extract": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Extract explicit ESCO skill mentions from text
+         * @description Links explicit mentions in decoded text to canonical ESCO skills.
+         */
+        post: operations["extract_skills_api_v1_skills_extract_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -53,10 +93,9 @@ export interface components {
             proficiency: number | null;
             /**
              * Source
-             * @default declared
              * @enum {string}
              */
-            source: "declared" | "cv_mention";
+            source?: "declared" | "cv_mention";
         };
         /** @description The target occupational goal for which the recommendation is generated. */
         RecommendationTarget: {
@@ -138,6 +177,23 @@ export interface components {
             reason: string;
             /** @description Array of enumerated machine-readable tags for frontend badge/icon rendering. */
             reason_codes: components["schemas"]["ReasonCode"][];
+            /**
+             * Taxonomy
+             * @enum {string}
+             */
+            taxonomy?: "esco" | "overlay";
+            /** Stage */
+            stage?: ("Foundations" | "Core" | "Specialisation" | "Professional practice") | null;
+            /** Level */
+            level?: ("foundation" | "core" | "advanced" | "practice") | null;
+            /** Root Foundation */
+            root_foundation?: boolean;
+            /** Why Now */
+            why_now?: string | null;
+            /** Unlocks Skill Ids */
+            unlocks_skill_ids?: string[];
+            /** Estimated Effort Hours */
+            estimated_effort_hours?: number | null;
         };
         /** @description Contextual metadata about the generated recommendation run. */
         RecommendationMetadata: {
@@ -163,6 +219,8 @@ export interface components {
             assumed_known_confirm?: string[];
             /** Omitted Essential Skill Ids */
             omitted_essential_skill_ids?: string[];
+            /** Estimated Effort Hours */
+            estimated_effort_hours?: number | null;
         };
         /** @description Complete response containing ordered learning path recommendations and execution metadata. */
         RecommendationResponse: {
@@ -203,6 +261,154 @@ export interface components {
              * @example 2026-09-27T08:00:00Z
              */
             timestamp: string;
+        };
+        /**
+         * RecommendationPlan
+         * @description Immediate options and the full ordered curriculum for the same learner.
+         */
+        RecommendationPlan: {
+            /** Policy */
+            policy: string;
+            curriculum: components["schemas"]["RecommendationResponse"];
+            /** Next Steps */
+            next_steps: components["schemas"]["NextStudyStep"][];
+            /** Prerequisite Edges */
+            prerequisite_edges?: components["schemas"]["PathPrerequisite"][];
+            /**
+             * Blocked By
+             * @description Scheduled skill IDs mapped to currently unmet direct prerequisite IDs.
+             */
+            blocked_by: {
+                [key: string]: string[];
+            };
+            /** Prerequisite Edges Checked */
+            prerequisite_edges_checked: number;
+        };
+        /** NextStudyStep */
+        NextStudyStep: {
+            /** Skill Id */
+            skill_id: string;
+            /** Label */
+            label: string;
+            /** Stage */
+            stage?: ("Foundations" | "Core" | "Specialisation" | "Professional practice") | null;
+            /**
+             * Taxonomy
+             * @default esco
+             * @enum {string}
+             */
+            taxonomy: "esco" | "overlay";
+            /** Curriculum Priority */
+            curriculum_priority: number;
+            /** Reason */
+            reason: string;
+            /** Evidence Source */
+            evidence_source: string | null;
+            /** Prerequisite Edges Checked */
+            prerequisite_edges_checked: number;
+            /** Unlocks Skill Ids */
+            unlocks_skill_ids: string[];
+            resource: components["schemas"]["SkillResource"] | null;
+        };
+        /** PathPrerequisite */
+        PathPrerequisite: {
+            /** Prerequisite Skill Id */
+            prerequisite_skill_id: string;
+            /** Target Skill Id */
+            target_skill_id: string;
+            /**
+             * Edge Tier
+             * @enum {string}
+             */
+            edge_tier: "T0" | "T1" | "T2" | "T3";
+            /** Hard */
+            hard: boolean;
+            /** Provenance */
+            provenance?: string | null;
+        };
+        /** SkillResource */
+        SkillResource: {
+            /** Skill Uri */
+            skill_uri: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+            /** Publisher */
+            publisher: string;
+        };
+        /**
+         * SkillExtractionRequest
+         * @description Request payload for extracting skills from free-form text.
+         */
+        SkillExtractionRequest: {
+            /**
+             * Context
+             * @enum {string}
+             */
+            context?: "generic" | "cv";
+            /**
+             * Text
+             * @description Decoded plain text from a CV or job description
+             */
+            text: string;
+        };
+        /**
+         * SkillExtractionResponse
+         * @description Response payload containing extracted skills.
+         */
+        SkillExtractionResponse: {
+            /** Extracted Skills */
+            extracted_skills?: components["schemas"]["SkillItem"][];
+            /**
+             * Total Extracted
+             * @default 0
+             */
+            total_extracted: number;
+        };
+        /**
+         * SkillItem
+         * @description Skill representation for skill extraction or catalog listings.
+         */
+        SkillItem: {
+            /**
+             * Uri
+             * @description ESCO concept URI
+             */
+            uri?: string | null;
+            /**
+             * Label
+             * @description Skill preferred label or title
+             */
+            label: string;
+            /**
+             * Skill Type
+             * @description knowledge or skill/competence
+             */
+            skill_type?: string | null;
+            /**
+             * Relation Type
+             * @description essential or optional
+             */
+            relation_type?: string | null;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
         };
     };
     responses: never;
@@ -261,6 +467,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    generate_recommendation_plan_v1_recommendation_plan_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecommendationRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecommendationPlan"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    extract_skills_api_v1_skills_extract_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SkillExtractionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkillExtractionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

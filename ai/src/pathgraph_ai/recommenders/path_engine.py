@@ -12,6 +12,7 @@ from typing import Any, Self
 import networkx as nx
 
 from pathgraph_ai.api.schemas import (
+    PathPrerequisite,
     PathSkillRecommendation,
     RecommendationMetadata,
     RecommendationPlan,
@@ -20,6 +21,7 @@ from pathgraph_ai.api.schemas import (
     TargetType,
 )
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
+from pathgraph_ai.domain.computing import LEVELS
 from pathgraph_ai.explain.reasoning import generate_skill_explanation
 from pathgraph_ai.recommenders.gap_analyser import GapAnalyser, LearnerCompetency
 from pathgraph_ai.recommenders.hybrid_rank import load_career_similarity
@@ -65,6 +67,11 @@ class ScheduledStep:
     taxonomy_cluster: str
     dependent_uri: str | None = None
     prerequisites_unknown: bool = False
+
+
+_STAGES = ("Foundations", "Core", "Specialisation", "Professional practice")
+_LEVEL_LABELS = ("foundation", "core", "advanced", "practice")
+_BASE_HOURS = (6, 12, 20, 8)
 
 
 class PathEngine:
@@ -278,6 +285,19 @@ class PathEngine:
                 f"Prerequisite subgraph for target '{occ_uri}' contains cyclic dependencies: {sccs}"
             )
 
+        ranks = self.graph.computing_profiles.get(occ_uri, {})
+        stages: dict[str, int] = {}
+        depths: dict[str, int] = {}
+        if ranks:
+            for uri in nx.topological_sort(induced_subgraph):
+                prereqs = list(induced_subgraph.predecessors(uri))
+                level = (self.graph.get_skill(uri) or {}).get("computing_level")
+                base_stage = LEVELS.get(level, 3)
+                if level is None and induced_subgraph.out_degree(uri):
+                    base_stage = 0  # A required stepping stone belongs before the work it unlocks.
+                stages[uri] = max(base_stage, max((stages[p] for p in prereqs), default=0))
+                depths[uri] = max((depths[p] + 1 for p in prereqs), default=0)
+
         # 6. Topological Sequencing with Priority Queue (Kahn-style)
         in_degrees = {n: induced_subgraph.in_degree(n) for n in induced_subgraph.nodes()}
         ready_queue: list[tuple[Any, ...]] = []
@@ -308,6 +328,21 @@ class PathEngine:
 
         def make_priority_key(skill_uri: str) -> tuple[Any, ...]:
             tier_flag, p_weight, unlocked, vers = priority_components(skill_uri)
+            if ranks and active_strategy == OrderingStrategy.GAP_FIRST and not self.enable_soft_fallback:
+                soft_prerequisites = self.graph.advisory_prerequisites.pred.get(skill_uri, {})
+                soft_penalty = sum(
+                    earlier in needed_skills and earlier not in satisfied_skill_uris
+                    and evidence.get("edge_tier") == "T2"
+                    and stages[earlier] <= stages[skill_uri]
+                    for earlier, evidence in soft_prerequisites.items()
+                )
+                return (
+                    stages[skill_uri], depths[skill_uri], soft_penalty,
+                    skill_uri in learner_competencies
+                    and learner_competencies[skill_uri].evidence_source == "assumed_known_confirm",
+                    ranks.get(skill_uri, float("inf")), -tier_flag, -p_weight, skill_uri,
+                )
+
 
             if active_strategy == OrderingStrategy.UNLOCK_FIRST:
                 return (-tier_flag, -unlocked, -p_weight, -vers, skill_uri)
@@ -363,6 +398,8 @@ class PathEngine:
         already_scheduled: set[str] = set(satisfied_skill_uris)
         prerequisites: dict[str, set[str]] = {}
         blocked_by: dict[str, list[str]] = {}
+        edges: list[PathPrerequisite] = []
+        scheduled_set = set(scheduled_sequence)
 
         for priority_idx, s_uri in enumerate(scheduled_sequence, start=1):
             skill_info = self.graph.get_skill(s_uri) or {}
@@ -418,6 +455,27 @@ class PathEngine:
                 evidence_source=competency.evidence_source if competency is not None else None,
             )
 
+            stage = stages.get(s_uri)
+            dependents = sorted(
+                set(self.graph.prerequisite_graph.succ.get(s_uri, {})) & scheduled_set
+            )
+            if direct_prereqs:
+                first_requirement = self.graph.skills[min(direct_prereqs)]["preferredLabel"]
+                why_now = f"Builds on {first_requirement}."
+            elif dep_lbl:
+                why_now = f"Prepares you for {dep_lbl}."
+            elif s_uri in ranks:
+                why_now = f"Part of the computing profile for {self.graph.occupations[occ_uri]['preferredLabel']}."
+            else:
+                why_now = "Included in the occupation’s ESCO skill requirements."
+            for graph, hard in ((self.graph.prerequisite_graph, True), (self.graph.advisory_prerequisites, False)):
+                for u, evidence in sorted(graph.pred.get(s_uri, {}).items()):
+                    if hard or u in scheduled_set or u in satisfied_skill_uris:
+                        edges.append(PathPrerequisite(
+                            prerequisite_skill_id=u, target_skill_id=s_uri, hard=hard,
+                            edge_tier=evidence.get("edge_tier", "T3"), provenance=evidence.get("provenance"),
+                        ))
+
             item = PathSkillRecommendation(
                 skill_id=s_uri,
                 label=lbl,
@@ -428,6 +486,13 @@ class PathEngine:
                 demand=round(vers, 4),
                 estimated_cost=None,  # Stays null until resource catalog exists
                 reason=reason,
+                taxonomy=skill_info.get("taxonomy", "esco"),
+                stage=_STAGES[stage] if stage is not None else None,
+                level=skill_info.get("computing_level", _LEVEL_LABELS[stage]) if stage is not None else None,
+                root_foundation=stage == 0 and not direct_prereqs,
+                why_now=" ".join(why_now.split()[:25]) if stage is not None else None,
+                unlocks_skill_ids=dependents,
+                estimated_effort_hours=round(max(0.5, _BASE_HOURS[stage] * gap_val), 1) if stage is not None else None,
                 reason_codes=codes,
             )
             recommendation_items.append(item)
@@ -435,6 +500,8 @@ class PathEngine:
         meta = RecommendationMetadata(
             target_occupation_id=occ_uri,
             unresolved_skills=sorted(unresolved),
+            estimated_effort_hours=round(sum(item.estimated_effort_hours or 0 for item in recommendation_items), 1)
+            if stages else None,
             assumed_known_confirm=sorted(
                 uri for uri, competency in learner_competencies.items()
                 if competency.evidence_source == "assumed_known_confirm"
@@ -451,6 +518,7 @@ class PathEngine:
                 essential_needed, learner_competencies, self.next_step_policy, self.ranking_signals,
             ),
             blocked_by=blocked_by,
+            prerequisite_edges=edges,
             prerequisite_edges_checked=sum(map(len, prerequisites.values())),
         )
 

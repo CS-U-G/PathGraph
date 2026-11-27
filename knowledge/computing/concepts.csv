@@ -663,7 +663,7 @@ pg:skill/type-systems,Type systems,,concept,software,foundation,,,machine_author
 pg:skill/typescript,TypeScript,TS,language,software,foundation,http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68,exact,machine_authored
 pg:skill/ubuntu-linux,Ubuntu Linux,Ubuntu,platform,systems,foundation,,,machine_authored
 pg:skill/underfitting,Underfitting,,concept,ai,core,,,machine_authored
-pg:skill/unit-testing,Unit testing,Unit tests,practice,software,foundation,,,machine_authored
+pg:skill/unit-testing,Unit testing,Unit tests,practice,software,foundation,http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,exact,machine_authored
 pg:skill/unsupervised-learning,Unsupervised learning,,concept,ai,core,,,machine_authored
 pg:skill/urls,URLs,Uniform Resource Locators,concept,web,foundation,,,machine_authored
 pg:skill/uv-package-manager,uv package manager,,tool,software,core,,,machine_authored
