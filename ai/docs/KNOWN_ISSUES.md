@@ -1,9 +1,9 @@
 # PathGraph AI known issues
 
-| Severity | Issue | Acceptance status |
+| Severity | Issue | Status |
 | --- | --- | --- |
-| High | Verified resource catalogue expansion and coverage. | WP-C blocked after the initial DNS failure. Existing resources remain available. |
-| High | Dense extraction, embedding-ranked retrieval, and independent extraction improvement. | WP-D blocked after the initial DNS failure. The Round 2 held-out result covers only authored phrase linkage. |
-| High | Path relevance and learner outcomes lack an independent study. | Coverage and compliance measure the planner's behavior on authored inputs. Most graph edges are advisory. |
-| Medium | Many contextual phrases still need precise canonical linkage. | Versions and bounded qualifiers improve the authored fixture. Fuzzy suggestions still require confirmation. |
-| Medium | Legacy research planners, BKT, and PFA remain available. | The live path routes share PathEngine. BKT assessment supports Gradio and has no equivalent authenticated HTTP input. |
+| High | Resource coverage relies on the existing packaged links. | DNS blocked live verification, and the new official candidates are pending promotion. |
+| High | Dense retrieval lacks a measured linking or resource gain. | The pinned offline loader and lexical fallback passed fake-encoder tests. The local weight and tokenizer files were absent. |
+| High | Independent learner relevance and outcomes remain unmeasured. | The ordering audit, property tests, and authored fixtures establish behavior under their tested inputs. |
+| Medium | External generic extraction held its test score. | The automated floor preserves the baseline. Broader extraction effectiveness remains open. |
+| Medium | Legacy ESCO requirements may add professional practice topics to the later curriculum. | The first-20 quality check covers the five seed careers and preserves essential coverage. |

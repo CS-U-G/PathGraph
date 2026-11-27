@@ -1,92 +1,68 @@
 # PathGraph AI evaluation delta
 
-28 November 2026 · Windows FastAPI TestClient · Round 2 baseline `83f428e`
+28 November 2026 · Round 3 · Windows FastAPI TestClient · Baseline `44e9403`
 
-## Results
+## Ordering and evidence checks
 
-| Measure | Round 1 branch | Round 2 branch | Command |
-| --- | --- | --- | --- |
-| Unique prerequisite edges | 209 hard/advisory entries | 1,753 unique edges, including 37 hard and four option-group edges. Zero cycles. | 1, 2 |
-| Seed journeys | 1–3 hard edges checked | 7–10 in all 12 journeys. 12/12 changed the first 12 or study-next order. | 2, 3 |
-| Essential coverage | 11,425 scheduled | 11,475/11,475 scheduled over 480 cases. Zero prerequisite violations, blocker mismatches or stage reversals. | 2 |
-| Frozen CV-style linking | 9/200 correct (4.5%). 0/40 false accepts. | 69/200 correct (34.5%). 0/40 false accepts and 0 wrong IDs. | 4 |
-| Authored-vocabulary regression | 151/151 | 151/151, 0/30 false accepts. | 5 |
-| Existing resource coverage | 21/238 beginner steps and 10/60 study-next cards | 27/252 beginner steps and 14/60 study-next cards. Existing URLs reused. | 2, 3 |
-| Local serving latency | 5.75 ms warm p95 | 13.71 ms warm p95 and 2.048 s startup. Both sweeps covered 480 cases. | 2 |
-| Full test suite | 551 pass | 554 pass. Golden snapshots match at hash seeds 1, 7 and 42. | 6, 7 |
+| Journey | Before | After |
+| --- | --- | --- |
+| Web developer, beginner | Programming 12, JavaScript 3, Authentication 11, REST API 18, Node.js 19, Relational databases 13 | computer programming 5, JavaScript 7, Authentication 22, Node.js 21, REST API 20, Relational databases 15, HTTP 9 |
+| Ethical hacker, beginner | Linux 7, operating systems 17 | operating systems 7, Linux 8. Operating systems is now a hard requirement for the Linux step. |
+| Software developer, beginner | JavaScript 15, data structures 6, OOP 13 | computer programming 1, Python (computer programming) 4, Data structures 7, Object-oriented programming 14. The plan shows Python selected and Java, JavaScript and C# as alternatives. |
+| Web developer, declared | Curriculum opens with DOM, HTTP, Web forms | Confirm first: JavaScript, CSS, HTML. Each check precedes the curriculum and identifies any directly dependent steps. |
+| Data engineer, CV | Relational databases, SQL, Primary keys, Foreign keys | Quick verify: SQL, Python (computer programming), ETL, pandas. At a confirmed level of 0.85, ETL, Python (computer programming), SQL leave the learning path. |
+| Low-value items | Use an application-specific interface was step 20 in software developer | Zero audited low-value labels in the first 20 steps of all five beginner careers. Source essentials are preserved. |
 
-| Beginner career | Hard edges checked | Steps with a graph incident edge or a foundation flag | Steps covered by an edge shown in the plan or a foundation flag |
-| --- | ---: | ---: | ---: |
-| data engineer | 7 | 48/48 | 48/48 |
-| ethical hacker | 8 | 57/57 | 57/57 |
-| ICT system administrator | 10 | 56/56 | 56/56 |
-| web developer | 10 | 48/48 | 45/48 |
-| software developer | 7 | 43/43 | 41/43 |
+Data engineer after verification was requested, before confirmation: Relational databases, SQL, Primary keys, Foreign keys, Data modeling, SQL joins, SQL aggregations, SQL subqueries.
 
-Hard edges require corroboration from a distinct signal such as a pinned ESCO essential relation or tested language, database, or networking structure. Track, skill type, level, taxonomy, and single-source relationships are advisory. The audit checks order compliance, and learner outcomes remain unmeasured.
+Data engineer after confirmation: Relational databases, Primary keys, Foreign keys, Data modeling, SQL joins, SQL aggregations, SQL subqueries, Database transactions.
 
-Alternative groups carry a stable ID, a selected option and evidence satisfaction. The two shipped groups are advisory. The hard-group tests cover scheduling one option and unlocking the dependent with either known option.
+The scan found 0 broader-after-narrower taxonomy inversions across the five full beginner curricula. Additive metadata carries quick checks in both recommendation responses, and Gradio displays them before study steps.
 
-The 240 cases were frozen in `91c8398` before resolver changes. They are authored CV and job-posting examples with canonical labels. Exact canonical acceptance excludes fuzzy suggestions and measures linkage on this fixture.
+## Prerequisite evidence
 
-## Instructor review and first 20 steps
+| Career | Curriculum steps | Hard incident | Advisory only | Foundation roots |
+| --- | ---: | ---: | ---: | ---: |
+| software developer | 47 | 11 | 34 | 3 |
+| web developer | 48 | 16 | 28 | 1 |
+| data engineer | 48 | 8 | 37 | 2 |
+| ethical hacker | 57 | 13 | 43 | 3 |
+| ICT system administrator | 56 | 16 | 40 | 1 |
 
-Five beginner plans and the four Round 1 examples yield seven unique journeys because the beginner software developer and sysadmin plans appear in both lists. These are qualitative instructor-style assessments.
+1,761 unique prerequisite edges, 38 direct hard edges, and zero cycles. One direct edge qualified for promotion, using the ESCO definition and an independent Linux platform signal. Two hard language groups offer the same four choices for implementation practice.
 
-**software developer/beginner**
+Counts use edges shown to the learner and the selected member of each option group. A root can have outgoing edges. Root flags require foundation-level concepts with no incoming hard, advisory, taxonomy or plausible curriculum dependency. The flagged steps are listed in `.work/round3-graph-audit.json`.
 
-1. computer programming · 2. Problem decomposition · 3. Variables · 4. Control flow · 5. Functions · 6. Data structures · 7. algorithms · 8. Time complexity · 9. debug software · 10. Git · 11. Software testing · 12. perform software unit testing · 13. Object-oriented programming · 14. Code review · 15. JavaScript · 16. Relational databases · 17. Design patterns · 18. Integration testing · 19. Continuous integration and delivery · 20. use an application-specific interface
+The 480-case sweep scheduled 11,490/11,490 unmet essentials, with zero ordering violations, blocker mismatches or stage reversals. Warm p95 was 20.27 ms. The checks establish plan invariants.
 
-Starts with code and problem decomposition. Git follows the first programming tasks. Unit testing precedes integration testing.
+## Linking and external regression
 
-**web developer/beginner**
+- Round 2 development set: 69/200 at baseline, 174/200 after generic rules, 185/200 after aliases. Baseline misses were normalisation 121, missing alias 10. Final misses were normalisation 11, missing alias 4. The development diagnostics record every missed phrase. There were zero ambiguity or outside-overlay misses in that fixture.
+- Round 3 held-out set frozen in `979a03d`: 135/200 (67.5%), 0 wrong IDs, 0/40 false accepts. Ten excerpts were authored because `real_text/` had no examples. Extraction matched 25/26 expected IDs, added 2 unexpected IDs, and matched all annotations in 7/10 excerpts.
+- External test: 0.271733 → 0.271733 over 826 mapped sentences. Paired improvement 95% CI [0.0000, 0.0000]. CI rejects aggregate F1 below 0.2717 on the pinned test members.
+- External subset F1: TECH 0.3636, HOUSE 0.2351, TECHWOLF 0.2134. Exact NIL accepts stayed at 15.
+- Legacy vocabulary regression: 151/151 exact links and 0/30 false accepts.
 
-1. HTML · 2. CSS · 3. JavaScript · 4. DOM · 5. HTTP · 6. Web forms · 7. Responsive web design · 8. Web accessibility · 9. Browser developer tools · 10. Git · 11. Authentication · 12. computer programming · 13. Relational databases · 14. SQL · 15. debug software · 16. CSS Flexbox · 17. TypeScript · 18. REST API · 19. Node.js · 20. Integration testing
+## Offline resources and MiniLM
 
-HTML, CSS and JavaScript anchor the browser work. TypeScript is in Core and Haskell is outside the opening sequence.
+- 620 candidate mappings across 113 official URLs. The promoted catalogue accepts verified entries only. Built-in links remain available. Across the original 12 journeys, existing study-next links covered 14/60 cards before and 19/60 after.
+- The verifier fetches each distinct candidate once, captures the HTTP 200 HTML title and date, and writes successful rows to the serving catalogue. A failed page stays pending.
+- The local MiniLM loader pins the revision and supports CPU ONNX inference, lexical fallback and unserved dense suggestions. The fake-encoder checks passed. The actual model was absent and embedding gain remains unmeasured.
+- The MDN network probe returned DNS exit 6. Live promotion and model acquisition remain unverified.
 
-**web developer/declared**
+Full suite: **556 passed**. Golden output hashes matched across three hash seeds.
 
-1. DOM · 2. HTTP · 3. Web forms · 4. Responsive web design · 5. Web accessibility · 6. Browser developer tools · 7. Git · 8. Authentication · 9. HTML · 10. CSS · 11. JavaScript · 12. computer programming · 13. Relational databases · 14. SQL · 15. debug software · 16. CSS Flexbox · 17. TypeScript · 18. REST API · 19. Node.js · 20. Integration testing
+## Reproduce from ai/
 
-Provisional HTML, CSS and JavaScript unlock the DOM and web forms. JavaScript remains visible for confirmation and appears before TypeScript.
+Place the external benchmark ZIP under `references/archives/`, and put `ai/src` and `ai` on `PYTHONPATH` for local script runs.
 
-**data engineer/beginner**
-
-1. Relational databases · 2. SQL · 3. Primary keys · 4. Foreign keys · 5. Data modeling · 6. SQL joins · 7. SQL aggregations · 8. SQL subqueries · 9. Database transactions · 10. Python (computer programming) · 11. CSV · 12. Data validation · 13. Parquet · 14. Data quality · 15. statistics · 16. Batch processing · 17. ETL · 18. Data pipelines · 19. PostgreSQL · 20. Apache Spark
-
-Relations and basic SQL come before keys, joins and aggregates. Validation and file formats precede pipelines.
-
-**data engineer/cv**
-
-1. Relational databases · 2. SQL · 3. Primary keys · 4. Foreign keys · 5. Data modeling · 6. SQL joins · 7. SQL aggregations · 8. SQL subqueries · 9. Database transactions · 10. Python (computer programming) · 11. CSV · 12. Data validation · 13. Parquet · 14. Data quality · 15. statistics · 16. Batch processing · 17. ETL · 18. Data pipelines · 19. PostgreSQL · 20. Apache Spark
-
-Keeps the data foundations and SQL work despite prior CV mentions. Exposure requires confirmation before it can unlock later work.
-
-**ethical hacker/beginner**
-
-1. Information security · 2. Computer networking · 3. TCP/IP · 4. IP addressing · 5. Subnetting · 6. Network ports · 7. Linux · 8. Network security · 9. HTTP · 10. Authentication · 11. Cryptography · 12. Security logging · 13. Threat modeling · 14. Vulnerability management · 15. Application security · 16. computer programming · 17. operating systems · 18. Network traffic analysis · 19. Security auditing · 20. Responsible disclosure
-
-Security principles and transport fundamentals precede traffic analysis. Logging and threat modelling precede auditing and disclosure.
-
-**ICT system administrator/beginner**
-
-1. operating systems · 2. Linux · 3. Filesystem permissions · 4. Shell scripting · 5. Computer networking · 6. TCP/IP · 7. IP addressing · 8. Subnetting · 9. Network ports · 10. DNS · 11. System logging · 12. Monitoring fundamentals · 13. Backup strategies · 14. Virtualization · 15. Windows Server · 16. Cloud computing · 17. Patch management · 18. Incident management · 19. Docker · 20. Ansible
-
-Starts with OS basics, permissions and networking. DNS follows TCP/IP, and logging precedes monitoring and incident work.
-
-## Acceptance and reproducibility
-
-- Removed the direction self-audit. The retained method abstained too often and reused graph-construction signals.
-- WP-C and WP-D blocked by DNS resolution. The initial `curl -sI https://developer.mozilla.org` returned exit code 6, so resource and embedding network work stopped.
-- The graph and resolver results reflect reproducible local and authored checks. [Remaining limitations](KNOWN_ISSUES.md)
-
-Run from `ai/` with both `ai/src` and `ai` on `PYTHONPATH`. Build processed data first if it is absent.
-
-1. `python scripts/build_prerequisite_graph.py`
-2. `python -m scripts.compare_baselines`
-3. `python -m tests.golden.run --instructor-review` or `python -m tests.golden.run --write .work/current.json --baseline .work/round2-before.json` after capturing the same snapshot at `83f428e`.
-4. `python -m tests.golden.blind_links`
-5. `python -m tests.golden.metrics`
-6. `python -m pytest -q tests lab/tests`
-7. Repeat the golden snapshot with `PYTHONHASHSEED` values 1, 7, and 42 and compare its SHA-256 digest.
+1. `python -m tests.golden.check_round3`
+2. `python -m tests.golden.run --write .work/current.json --instructor-review`
+3. `python -m scripts.compare_baselines`
+4. `python -m tests.golden.link_quality development --misses .work/development-misses.json`
+5. `python -m tests.golden.link_quality held-out`
+6. `python scripts/compare_external_skills.py references/archives/Skill-Extraction-benchmark-main.zip test`
+7. `python -m tests.golden.metrics`
+8. `python scripts/verify_catalog.py` or `python scripts/verify_catalog.py --fetch` to promote live results.
+9. `python -m pytest -q tests lab/tests`
+10. Repeat the golden snapshot with `PYTHONHASHSEED` values 1, 7, and 42 and compare SHA-256.

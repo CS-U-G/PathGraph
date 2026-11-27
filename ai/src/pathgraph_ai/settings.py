@@ -58,6 +58,7 @@ class Settings(BaseSettings):
     artifacts_dir: Path = AI_DIR / "artifacts"
     seeds_dir: Path = REPO_ROOT / "knowledge" / "seeds"
     computing_data_dir: Path = REPO_ROOT / "knowledge" / "computing"
+    resources_dir: Path = REPO_ROOT / "knowledge" / "resources"
     skills_embeddings_path: Path = AI_DIR / "data" / "processed" / "skills_embeddings.npz"
     occupations_embeddings_path: Path = AI_DIR / "data" / "processed" / "occupations_embeddings.npz"
 

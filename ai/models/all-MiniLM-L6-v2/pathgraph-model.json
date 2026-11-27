@@ -1,0 +1,8 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "e4ce9877abf3ed59ced85d2278e763d47d74e44a",
+  "onnx": "onnx/model.onnx",
+  "tokenizer": "tokenizer.json",
+  "max_tokens": 256,
+  "dimension": 384
+}

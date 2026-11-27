@@ -22,7 +22,7 @@ from pathgraph_ai.api.schemas import (
     SkillResource,
 )
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
-from pathgraph_ai.recommenders.resource_catalog import RESOURCES
+from pathgraph_ai.recommenders.resource_catalog import resources_for
 from pathgraph_ai.recommenders.skill_gap import SkillGapAnalyzer
 
 router = APIRouter(prefix="/api/v1", tags=["API v1"])
@@ -208,10 +208,9 @@ def recommend_resources(
     resources = []
     uncovered = []
     for uri in dict.fromkeys(graph.computing_aliases.get(raw.strip(), raw.strip()) for raw in payload.skill_uris):
-        entry = RESOURCES.get(uri)
-        if entry is None:
+        entries = resources_for(uri)
+        if not entries:
             uncovered.append(uri)
-            continue
-        title, url, publisher = entry
-        resources.append(SkillResource(skill_uri=uri, title=title, url=url, publisher=publisher))
+        resources.extend(SkillResource(skill_uri=uri, title=title, url=url, publisher=publisher)
+                         for title, url, publisher in entries)
     return ResourceRecommendationResponse(resources=resources, uncovered_skill_uris=uncovered)
