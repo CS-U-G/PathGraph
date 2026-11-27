@@ -56,7 +56,11 @@ def snapshot():
             profiles = {"beginner": [], "declared": [{"label": label} for label in labels]}
             extracted = []
             if role in CVS:
-                response = client.post("/api/v1/skills/extract", json={"text": CVS[role]})
+                extraction_schema = client.app.openapi()["components"]["schemas"]["SkillExtractionRequest"]
+                extraction_request = {"text": CVS[role]}
+                if "context" in extraction_schema["properties"]:
+                    extraction_request["context"] = "cv"
+                response = client.post("/api/v1/skills/extract", json=extraction_request)
                 response.raise_for_status()
                 extracted = response.json()["extracted_skills"]
                 profiles["cv"] = [
@@ -86,6 +90,7 @@ def snapshot():
                     "unresolved": plan["curriculum"]["meta"]["unresolved_skills"],
                     "edges_checked": plan["prerequisite_edges_checked"],
                     "cv_links": [match["label"] for match in extracted] if profile == "cv" else [],
+                    "assumed_known_confirm": plan["curriculum"]["meta"].get("assumed_known_confirm", []),
                 }
     return result, startup, quantiles(timings, n=100, method="inclusive")[94]
 

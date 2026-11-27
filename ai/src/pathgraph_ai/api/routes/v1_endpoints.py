@@ -67,7 +67,9 @@ async def v1_health_check(request: Request) -> HealthResponse:
 def extract_skills(payload: SkillExtractionRequest, request: Request) -> SkillExtractionResponse:
     """Links explicit mentions in decoded text to canonical ESCO skills."""
     graph: CompetencyGraph = request.app.state.graph
-    extractor: SkillExtractor = request.app.state.skill_extractor
+    extractor: SkillExtractor = (
+        request.app.state.cv_skill_extractor if payload.context == "cv" else request.app.state.skill_extractor
+    )
     skills = []
     for result in extractor.extract(payload.text):
         if result.skill_uri is not None:

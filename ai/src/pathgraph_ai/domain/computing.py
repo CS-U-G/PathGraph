@@ -51,6 +51,7 @@ def merge_computing_skills(
             original_aliases = row.get("altLabels") or []
             if isinstance(original_aliases, str):
                 original_aliases = original_aliases.splitlines()
+            row["esco_alt_labels"] = original_aliases
             row["altLabels"] = sorted(set(original_aliases) | set(terms))
         else:
             row = {
@@ -63,3 +64,15 @@ def merge_computing_skills(
             "computing_tracks": concept["tracks"].split("|"), "taxonomy": "esco" if is_exact else "overlay",
         })
     return aliases
+
+
+def esco_extraction_view(skills: dict[str, dict]) -> dict[str, dict]:
+    """Retain the ESCO vocabulary for generic unstructured extraction."""
+    catalogue = {}
+    for uri, row in skills.items():
+        if row.get("taxonomy") == "overlay":
+            continue
+        if "esco_alt_labels" in row:
+            row = {**row, "altLabels": row["esco_alt_labels"], "computing_terms": ()}
+        catalogue[uri] = row
+    return catalogue

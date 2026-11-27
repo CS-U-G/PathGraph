@@ -324,6 +324,7 @@ class SkillItem(BaseModel):
 class SkillExtractionRequest(BaseModel):
     """Request payload for extracting skills from free-form text."""
 
+    context: Literal["generic", "cv"] = "generic"
     text: str = Field(
         ..., min_length=1, max_length=settings.max_cv_chars,
         description="Decoded plain text from a CV or job description",

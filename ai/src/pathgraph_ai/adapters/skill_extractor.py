@@ -53,6 +53,8 @@ _SPARK_FRAMEWORK_CONTEXT = re.compile(r"\s+(?:java\s+(?:micro)?framework|web\s+f
 # explicit skills list for these, and require uppercase for ambiguous acronyms.
 _CONTEXTUAL_WORDS = {"agile", "access", "design", "email", "excel", "go", "lead", "mocha", "plan", "sequel"}
 _AMBIGUOUS_ACRONYMS = {"call", "did"}
+_COMMON_TECH_WORDS = {"react", "docker", "express", "flask", "helm", "pandas", "redis", "rust", "spark"}
+_SPECIFIC_SLASH_TERMS = {"ci cd", "tcp ip"}
 
 
 def validate_extraction_text(text: str, max_length: int = MAX_EXTRACTION_TEXT_LENGTH) -> str:
@@ -97,9 +99,12 @@ class SkillExtractor:
             for end in range(start, last):
                 if end > start:
                     separator = clause[tokens[end - 1].end():tokens[end].start()]
-                    if not _PHRASE_SEPARATOR.fullmatch(separator):
+                    extended = phrase + " " + words[end]
+                    if not _PHRASE_SEPARATOR.fullmatch(separator) and (
+                        separator != "/" or extended not in _SPECIFIC_SLASH_TERMS
+                    ):
                         break
-                    phrase += " " + words[end]
+                    phrase = extended
                 if phrase in self.resolver.norm_pref_index or phrase in self.resolver.norm_alt_index:
                     found = end + 1
             if found > start:
@@ -157,6 +162,9 @@ class SkillExtractor:
                 for term, start, end in self._mentions(clause):
                     if not self._supports_mention(clause, term, start, end, in_skill_list, negative_start):
                         continue
+                    if term in _COMMON_TECH_WORDS and term in self.resolver.computing_terms:
+                        if not in_skill_list and not clause[start:end][0].isupper():
+                            continue
                     result = self.resolver.resolve(clause[start:end], allow_fuzzy=False)
                     if result.skill_uri:
                         results.setdefault(result.skill_uri, result)
