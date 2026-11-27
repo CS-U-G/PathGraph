@@ -39,7 +39,7 @@ def load(path):
             raise ValueError("Resource catalogue columns are invalid.")
         seen = set()
         for line, row in enumerate(reader, start=2):
-            if None in row or not all(row.get(name, "").strip() for name in FIELDS):
+            if None in row or not all((row.get(name) or "").strip() for name in FIELDS):
                 raise ValueError(f"Missing or extra metadata at line {line}.")
             url = urlsplit(row["url"])
             key = (row["skill_id"], row["url"])

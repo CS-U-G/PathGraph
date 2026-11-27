@@ -12,6 +12,7 @@ import networkx as nx
 
 from pathgraph_ai.api.service import create_app
 from pathgraph_ai.recommenders.resource_catalog import RESOURCES
+from pathgraph_ai.settings import settings
 from tests.golden.run import TRACKS, request_plan
 
 
@@ -61,10 +62,21 @@ def main():
                 current["missing_essential"] += len(essential - (rank.keys() | reported | mastered))
                 current["essential_total"] += len(essential - mastered)
                 current["scheduled_essential"] += len((essential - mastered) & rank.keys())
-                current["violations"] += sum(
-                    u not in rank or rank[u] >= rank[v] for v, prerequisites in plan["blocked_by"].items()
-                    for u in prerequisites
-                )
+                levels = {}
+                engine = client.app.state.path_engine
+                for claim in claims:
+                    skill = claim["skill_id"]
+                    value = claim["proficiency"]
+                    if value is None:
+                        value = settings.provisional_proficiency
+                    levels[skill] = min(value, levels.get(skill, 1.0))
+                satisfied = {uri for uri, value in levels.items() if value >= engine.prereq_satisfaction_threshold}
+                for target_id in rank:
+                    unmet = set(hard.predecessors(target_id)) - satisfied
+                    current["violations"] += sum(
+                        u not in rank or rank[u] >= rank[target_id] for u in unmet
+                    )
+                    current["blocker_mismatches"] += unmet != set(plan["blocked_by"].get(target_id, []))
                 current["edges_checked"] += plan["prerequisite_edges_checked"]
                 current["stage_reversals"] += sum(
                     STAGE[a["stage"]] > STAGE[b["stage"]] for a, b in zip(steps, steps[1:])

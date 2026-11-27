@@ -153,7 +153,7 @@ def create_app() -> FastAPI:
         request: Request, exc: InvalidTargetOccupationError
     ) -> JSONResponse:
         correlation_id = getattr(request.state, "correlation_id", None) or uuid4().hex
-        logger.warning("request_rejected", extra={"correlation_id": correlation_id}, exc_info=exc)
+        logger.warning("request_rejected id=%s", correlation_id, exc_info=exc)
         err_payload = ErrorResponse(
             code="INVALID_TARGET_OCCUPATION",
             message="The target occupation is unavailable.",
@@ -172,7 +172,7 @@ def create_app() -> FastAPI:
         request: Request, exc: UnsupportedTargetTypeError
     ) -> JSONResponse:
         correlation_id = getattr(request.state, "correlation_id", None) or uuid4().hex
-        logger.warning("request_rejected", extra={"correlation_id": correlation_id}, exc_info=exc)
+        logger.warning("request_rejected id=%s", correlation_id, exc_info=exc)
         err_payload = ErrorResponse(
             code="UNSUPPORTED_TARGET_TYPE",
             message="The requested target type is unsupported.",
@@ -191,7 +191,7 @@ def create_app() -> FastAPI:
         request: Request, exc: PrerequisiteCycleError
     ) -> JSONResponse:
         correlation_id = getattr(request.state, "correlation_id", None) or uuid4().hex
-        logger.warning("request_rejected", extra={"correlation_id": correlation_id}, exc_info=exc)
+        logger.warning("request_rejected id=%s", correlation_id, exc_info=exc)
         err_payload = ErrorResponse(
             code="PREREQUISITE_CYCLE_DETECTED",
             message="A prerequisite error prevented planning.",
@@ -211,7 +211,7 @@ def create_app() -> FastAPI:
     ) -> JSONResponse:
         correlation_id = getattr(request.state, "correlation_id", None) or uuid4().hex
         logger.error(
-            "request_failed", exc_info=exc,
+            "request_failed id=%s", correlation_id, exc_info=exc,
             extra={"route": request.scope.get("route").path if request.scope.get("route") else None,
                    "error_type": type(exc).__name__, "correlation_id": correlation_id},
         )

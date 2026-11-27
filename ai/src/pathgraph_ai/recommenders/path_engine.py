@@ -339,7 +339,7 @@ class PathEngine:
                     for earlier, evidence in soft_prerequisites.items()
                 )
                 return (
-                    stages[skill_uri], depths[skill_uri], soft_penalty,
+                    stages[skill_uri], depths[skill_uri], skill_uri not in ranks, soft_penalty,
                     skill_uri in learner_competencies
                     and learner_competencies[skill_uri].evidence_source == "assumed_known_confirm",
                     ranks.get(skill_uri, float("inf")), -tier_flag, -p_weight, skill_uri,

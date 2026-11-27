@@ -6,7 +6,7 @@
 "TCP/IP","DNS","System administrators configure and troubleshoot DNS over IP networks.","https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview","https://www.isc.org/docs/2021-webinar-dns-fragmentation.pdf","machine_authored"
 "TCP/IP","Network traffic analysis","Packet analysis reads TCP/IP traffic and protocol fields.","https://www.cisco.com/c/en/us/support/docs/security/umbrella/225250-capture-and-analyze-network-traffic.html","https://www.wireshark.org/pdf/wca-objectives.pdf","machine_authored"
 "Linear algebra","Machine learning","Learners need basic vector and matrix operations to follow the models.","https://developers.google.com/machine-learning/crash-course/prereqs-and-prework","https://bulletin.stanford.edu/courses/cs-229","machine_authored"
-"Probability","Machine learning","Basic probability supports reasoning about models and their predictions.","https://developers.google.com/machine-learning/crash-course/prereqs-and-prework","https://bulletin.stanford.edu/courses/cs-229","machine_authored"
+"Probability","Machine learning","Basic probability supports reasoning about models and their predictions.","https://www.cs.cmu.edu/~aarti/Class/10701_Spring23/Intro_ML_Self_Evaluation_new.pdf","https://bulletin.stanford.edu/courses/cs-229","machine_authored"
 "computer programming","Variables","Programs use named values to store state.","","","machine_authored"
 "Variables","Control flow","Conditions and loops operate on program state.","","","machine_authored"
 "Variables","Functions","Arguments and return values carry data across function boundaries.","","","machine_authored"

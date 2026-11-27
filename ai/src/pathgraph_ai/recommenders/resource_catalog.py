@@ -101,3 +101,10 @@ RESOURCES = {
         "ISO",
     ),
 }
+
+# These existing beginner resources cover the named overlay concepts directly.
+RESOURCES.update({
+    "pg:skill/cloud-computing": RESOURCES[_ESCO_SKILL + "bd14968e-e409-45af-b362-3495ed7b10e0"],
+    "pg:skill/html": RESOURCES[_ESCO_SKILL + "0af062de-eb43-41e9-9b96-249e2cd22d26"],
+    "pg:skill/relational-databases": RESOURCES[_ESCO_SKILL + "598de5b0-5b58-4ea7-8058-a4bc4d18c742"],
+})
