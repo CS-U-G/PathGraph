@@ -76,8 +76,10 @@ def _build_runtime(
             prerequisites_csv_path=prerequisites,
             include_inferred_prerequisites=include_inferred,
             include_curriculum_prerequisites=include_curriculum,
+            computing_data_dir=settings.computing_data_dir,
         )
         resolver = LexicalResolver(graph.skills)
+        resolver.overlay_identifiers = graph.computing_aliases
     except PrerequisiteValidationError as exc:
         raise LabError("INVALID_PREREQUISITES", str(exc)) from exc
     except (OSError, ValueError, KeyError, TypeError) as exc:

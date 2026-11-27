@@ -1,0 +1,65 @@
+"""Computing taxonomy and occupation profiles layered over pinned ESCO data."""
+
+from __future__ import annotations
+
+import csv
+import io
+from hashlib import sha256
+from pathlib import Path
+
+from pathgraph_ai.adapters.lexical_resolver import normalize_text
+
+
+LEVELS = {"foundation": 0, "core": 1, "advanced": 2}
+
+
+def load_rows(path: Path, checksums: dict[str, str]) -> list[dict[str, str]]:
+    contents = path.read_bytes()
+    checksums[path.name] = sha256(contents).hexdigest()
+    return list(csv.DictReader(io.StringIO(contents.decode("utf-8"), newline="")))
+
+
+def merge_computing_skills(
+    rows: list[dict], directory: Path, checksums: dict[str, str],
+) -> dict[str, str]:
+    """Merge exact matches into ESCO and register local concepts when no match exists."""
+    current = {row["conceptUri"]: row for row in rows}
+    aliases: dict[str, str] = {}
+    canonical: set[str] = set()
+    for concept in load_rows(directory / "concepts.csv", checksums):
+        overlay_id = concept["id"]
+        esco_id = concept["esco_uri"]
+        if (
+            not overlay_id.startswith("pg:skill/") or overlay_id in aliases
+            or concept["level"] not in LEVELS
+            or not normalize_text(concept["label"])
+            or concept["provenance"] != "machine_authored"
+            or bool(esco_id) != bool(concept["match_type"])
+            or concept["match_type"] not in {"", "exact", "close", "broader"}
+            or (esco_id and esco_id not in current)
+        ):
+            raise ValueError(f"Invalid computing concept: {overlay_id}")
+        is_exact = concept["match_type"] == "exact"
+        uri = esco_id if is_exact else overlay_id
+        if uri in canonical:
+            raise ValueError(f"Duplicate computing concept: {uri}")
+        canonical.add(uri)
+        aliases[overlay_id] = uri
+        terms = [concept["label"], *filter(None, concept["aliases"].split("|"))]
+        if is_exact:
+            row = current[uri]
+            original_aliases = row.get("altLabels") or []
+            if isinstance(original_aliases, str):
+                original_aliases = original_aliases.splitlines()
+            row["altLabels"] = sorted(set(original_aliases) | set(terms))
+        else:
+            row = {
+                "conceptUri": uri, "preferredLabel": concept["label"], "altLabels": terms[1:],
+                "skillType": "knowledge" if concept["type"] == "concept" else "skill/competence",
+            }
+            rows.append(row)
+        row.update({
+            "computing_terms": terms, "computing_level": concept["level"],
+            "computing_tracks": concept["tracks"].split("|"), "taxonomy": "esco" if is_exact else "overlay",
+        })
+    return aliases

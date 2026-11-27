@@ -67,12 +67,14 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
         prerequisites_csv_path=prereqs_path,
         include_inferred_prerequisites=settings.include_inferred_prerequisites,
         include_curriculum_prerequisites=settings.include_curriculum_prerequisites,
+        computing_data_dir=settings.computing_data_dir,
     )
     if not graph.occupations or not graph.skills:
         raise ValueError("The processed ESCO dataset must contain occupations and skills.")
 
     # Initialize lexical resolver and path recommendation engine
     resolver = LexicalResolver(skills=graph.skills)
+    resolver.overlay_identifiers = graph.computing_aliases
     path_engine = PathEngine.for_serving(graph)
 
     # Attach to application state for zero-cost per-request access

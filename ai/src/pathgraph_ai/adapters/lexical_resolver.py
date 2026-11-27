@@ -81,8 +81,12 @@ class LexicalResolver:
         self.uri_index = skills
         self.norm_pref_index: dict[str, set[str]] = {}
         self.norm_alt_index: dict[str, set[str]] = {}
+        self.computing_terms: dict[str, set[str]] = {}
+        self.overlay_identifiers: dict[str, str] = {}
 
         for uri, skill in skills.items():
+            for name in skill.get("computing_terms", ()):
+                self.computing_terms.setdefault(normalize_text(name), set()).add(uri)
             pref = normalize_text(skill.get("preferredLabel", ""))
             if pref:
                 self.norm_pref_index.setdefault(pref, set()).add(uri)
@@ -163,10 +167,13 @@ class LexicalResolver:
         """Resolves a claimed skill label or canonical identifier."""
         query = (query or "").strip()
         identifier = (skill_id or "").strip() or query
+        identifier = self.overlay_identifiers.get(identifier, identifier)
         if identifier in self.uri_index:
             return ResolutionResult(query or identifier, "EXACT_ID", identifier, self._label(identifier), 1.0, identifier)
 
         term = normalize_text(query)
+        if term in self.computing_terms:
+            return self._exact_result(query, term, self.computing_terms[term], preferred=False)
         if term in self.norm_pref_index:
             return self._exact_result(query, term, self.norm_pref_index[term], preferred=True)
         if term in self.norm_alt_index:

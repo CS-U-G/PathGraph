@@ -12,6 +12,7 @@ from typing import Any
 
 import networkx as nx
 
+from pathgraph_ai.domain.computing import load_rows, merge_computing_skills
 from pathgraph_ai.domain.prerequisites import (
     PrerequisiteValidationError,
     parse_prerequisites_csv,
@@ -67,6 +68,8 @@ class CompetencyGraph:
         self._is_frozen: bool = False
         self.include_inferred_prerequisites: bool | None = None
         self.input_sha256: dict[str, str] = {}
+        self.computing_aliases: dict[str, str] = {}
+        self.computing_profiles: dict[str, dict[str, int]] = {}
 
     @classmethod
     def from_processed_data(
@@ -76,6 +79,7 @@ class CompetencyGraph:
         *,
         include_inferred_prerequisites: bool = True,
         include_curriculum_prerequisites: bool = False,
+        computing_data_dir: Path | None = None,
     ) -> CompetencyGraph:
         """Build the four graph layers and enforce only admitted strict prerequisite edges.
 
@@ -121,7 +125,10 @@ class CompetencyGraph:
 
         # 2. Load 13,939 Unique Skills
         skills_file = processed_dir / "skills.json"
-        for skill in read_json(skills_file):
+        skill_rows = read_json(skills_file)
+        if computing_data_dir is not None:
+            graph.computing_aliases = merge_computing_skills(skill_rows, computing_data_dir, graph.input_sha256)
+        for skill in skill_rows:
             uri = register_entity(skill, "skill")
             graph.skills[uri] = skill
 
@@ -190,6 +197,31 @@ class CompetencyGraph:
                 target_proficiency=target_p,
                 requirement_weight=weight,
             )
+
+        if computing_data_dir is not None:
+            for profile in load_rows(computing_data_dir / "career_profiles.csv", graph.input_sha256):
+                occupation = profile["occupation_id"]
+                skill = graph.computing_aliases[profile["skill_id"]]
+                relation = profile["relation"]
+                rank = int(profile["rank"])
+                level = float(profile["target_level"])
+                if (
+                    occupation not in graph.occupations or relation not in {"essential", "optional"}
+                    or rank < 1 or not 0 < level <= 1 or profile["provenance"] != "machine_authored"
+                ):
+                    raise ValueError(f"Invalid computing profile for {occupation} and {skill}")
+                ranking = graph.computing_profiles.setdefault(occupation, {})
+                if skill in ranking:
+                    raise ValueError(f"Duplicate computing requirement: {occupation} and {skill}")
+                ranking[skill] = rank
+                previous = graph.requirement_graph.get_edge_data(occupation, skill)
+                if previous is None or (relation == "essential" and previous["relation_type"] == "optional"):
+                    graph.requirement_graph.add_edge(
+                        occupation, skill, relation_type=relation, target_proficiency=level,
+                        requirement_weight=(settings.essential_requirement_weight if relation == "essential"
+                                            else settings.optional_requirement_weight),
+                        computing_profile=True,
+                    )
 
         # 4. Layer 2: Taxonomy Hierarchy (G_tax)
         tax_file = processed_dir / "skill_hierarchy.json"

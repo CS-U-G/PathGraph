@@ -208,7 +208,8 @@ class TestServiceEndpoints:
         assert data["status"] == "healthy"
         assert data["service"] == "PathGraph AI Recommendation Service"
         assert data["occupations_count"] == 96
-        assert data["skills_count"] == 13939
+        assert data["skills_count"] == 14627
+        assert "concepts.csv" in data["graph_input_sha256"]
 
     def test_recommendations_valid_full_fixture(self, client: TestClient) -> None:
         """POST /v1/recommendations with valid full fixture and real ESCO target must return 200."""
@@ -369,7 +370,9 @@ class TestServiceEndpoints:
         data = resp.json()
         assert data["target_occupation_uri"] == payload["target_occupation_uri"]
         assert len(data["matched_essential_skills"]) == 1
-        assert len(data["missing_essential_skills"]) == 23
+        missing = {row["skill_uri"] for row in data["missing_essential_skills"]}
+        assert len(missing) == 38
+        assert {"pg:skill/git", "pg:skill/data-structures"} <= missing
 
     def test_v1_learning_path_generate_endpoint(self, client: TestClient) -> None:
         """POST /api/v1/learning-path/generate orders missing skills topologically."""

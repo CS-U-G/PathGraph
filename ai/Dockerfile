@@ -15,6 +15,7 @@ COPY ai/src/ /app/ai/src/
 COPY ai/scripts/build_dataset.py /app/ai/scripts/build_dataset.py
 COPY ai/data/raw/ /app/ai/data/raw/
 COPY knowledge/seeds/prerequisites.csv /app/knowledge/seeds/prerequisites.csv
+COPY knowledge/computing/ /app/knowledge/computing/
 
 WORKDIR /app/ai
 RUN python -m pip install --no-cache-dir -c requirements.txt ".[serve]" \
