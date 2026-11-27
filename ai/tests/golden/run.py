@@ -71,6 +71,11 @@ def snapshot():
                 if "source" not in claim_schema["properties"]:
                     for claim in profiles["cv"]:
                         del claim["source"]
+                elif role == "data engineer":
+                    profiles["cv-confirmed"] = [
+                        {**claim, "source": "declared", "proficiency": 0.85}
+                        for claim in profiles["cv"]
+                    ]
             for profile, claims in profiles.items():
                 start = perf_counter()
                 plan = request_plan(client, occupations[role.casefold()], claims)
@@ -90,7 +95,8 @@ def snapshot():
                     ),
                     "unresolved": plan["curriculum"]["meta"]["unresolved_skills"],
                     "edges_checked": plan["prerequisite_edges_checked"],
-                    "cv_links": [match["label"] for match in extracted] if profile == "cv" else [],
+                    "cv_links": [match["label"] for match in extracted] if profile.startswith("cv") else [],
+                    "quick_checks": plan["curriculum"]["meta"].get("quick_checks", []),
                     "assumed_known_confirm": plan["curriculum"]["meta"].get("assumed_known_confirm", []),
                 }
     return result, startup, quantiles(timings, n=100, method="inclusive")[94]
@@ -110,15 +116,20 @@ def main():
     if args.instructor_review:
         examples = {"web developer/declared", "data engineer/cv"}
         for name, journey in journeys.items():
-            if name.endswith("/beginner") or name in examples:
+            if name.endswith("/beginner") or name in examples or name.endswith("/cv-confirmed"):
                 print(f"\n{name}")
+                for check in journey["quick_checks"]:
+                    print(f"    {check['action']}: {check['label']}")
                 for i, step in enumerate(journey["first_20"], 1):
                     print(f"{i:2}. {step['label']} [{step['stage']}]")
         return
     if args.baseline.exists():
         baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
         for name, after in journeys.items():
-            before = baseline[name]
+            before = baseline.get(name)
+            if before is None:
+                print(f"{name}: new journey, {after['step_count']} steps")
+                continue
             print(f"{name}: steps {before['step_count']} -> {after['step_count']}, "
                   f"edges {before['edges_checked']} -> {after['edges_checked']}")
             for key in ("first_12", "next_5"):
@@ -128,7 +139,7 @@ def main():
                     print(f"  {key} before: {before_labels}\n  {key} after:  {after_labels}")
             if before["unresolved"] != after["unresolved"]:
                 print(f"  unresolved: {before['unresolved']} -> {after['unresolved']}")
-        print(f"journeys_changed={sum(baseline[name] != value for name, value in journeys.items())}/{len(journeys)}")
+        print(f"journeys_changed={sum(baseline.get(name) != value for name, value in journeys.items())}/{len(journeys)}")
 
 
 if __name__ == "__main__":

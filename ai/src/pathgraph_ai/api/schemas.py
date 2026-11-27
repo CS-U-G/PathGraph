@@ -225,6 +225,14 @@ class PathSkillRecommendation(BaseModel):
     )
 
 
+class LearnerQuickCheck(BaseModel):
+    skill_id: str
+    label: str
+    action: Literal["confirm_first", "verify_cv"]
+    instruction: str
+    dependent_skill_ids: list[str] = Field(default_factory=list)
+
+
 class RecommendationMetadata(BaseModel):
     """Contextual metadata about the generated recommendation run."""
 
@@ -244,6 +252,9 @@ class RecommendationMetadata(BaseModel):
         json_schema_extra={"example": ["quantum cooking"]},
     )
     estimated_effort_hours: float | None = Field(default=None, ge=0)
+    quick_checks: list[LearnerQuickCheck] = Field(
+        default_factory=list, description="Evidence checks to present before the learning path."
+    )
     assumed_known_confirm: list[str] = Field(default_factory=list)
     omitted_essential_skill_ids: list[str] = Field(default_factory=list)
     generated_at: datetime = Field(
@@ -452,6 +463,7 @@ class PathPrerequisite(BaseModel):
     provenance: str | None = None
     rationale: str | None = Field(default=None, max_length=140)
     group_id: str | None = None
+    prerequisite_label: str | None = None
     selected: bool | None = None
     group_satisfied: bool | None = None
 

@@ -215,6 +215,8 @@ export interface components {
              * @example 2026-09-27T08:00:00Z
              */
             generated_at: string;
+            /** @description Evidence checks to present before the learning path. */
+            quick_checks?: components["schemas"]["LearnerQuickCheck"][];
             /** Assumed Known Confirm */
             assumed_known_confirm?: string[];
             /** Omitted Essential Skill Ids */
@@ -329,6 +331,7 @@ export interface components {
             provenance?: string | null;
             rationale?: string | null;
             group_id?: string | null;
+            prerequisite_label?: string | null;
             selected?: boolean | null;
             group_satisfied?: boolean | null;
         };
@@ -415,6 +418,14 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        LearnerQuickCheck: {
+            skill_id: string;
+            label: string;
+            /** @enum {string} */
+            action: "confirm_first" | "verify_cv";
+            instruction: string;
+            dependent_skill_ids?: string[];
         };
     };
     responses: never;

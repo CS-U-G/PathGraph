@@ -83,10 +83,12 @@ def main():
                 satisfied = {uri for uri, value in levels.items() if value >= engine.prereq_satisfaction_threshold}
                 for target_id in rank:
                     required = set(hard.predecessors(target_id))
-                    for members in graph.alternative_prerequisites.get(target_id, {}).values():
+                    for group, members in graph.alternative_prerequisites.get(target_id, {}).items():
                         evidence = next(iter(members.values()))
                         if evidence["edge_tier"] <= settings.edge_min_tier and not (members.keys() & satisfied):
-                            required.add(min(members))
+                            track = graph.occupation_tracks.get(occupation, "")
+                            default = graph.first_language_defaults.get(track) if group.startswith("first-language-") else None
+                            required.add(default if default in members else min(members))
                     unmet = required - satisfied
                     current["violations"] += sum(
                         u not in rank or rank[u] >= rank[target_id] for u in unmet

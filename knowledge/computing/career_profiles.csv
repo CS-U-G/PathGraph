@@ -910,6 +910,9 @@ http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1,softw
 http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1,software,pg:skill/design-patterns,essential,0.75,15,machine_authored
 http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1,software,pg:skill/integration-testing,essential,0.75,16,machine_authored
 http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1,software,pg:skill/continuous-integration-and-delivery,essential,0.75,17,machine_authored
+http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1,software,pg:skill/refactoring,essential,0.75,18,machine_authored
+http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1,software,pg:skill/test-driven-development,essential,0.75,19,machine_authored
+http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1,software,pg:skill/requirements-analysis,essential,0.75,20,machine_authored
 http://data.europa.eu/esco/occupation/f31f487b-4ce2-40f3-90e8-7d0011b4ef1d,software,pg:skill/computer-programming,optional,0.50,1,machine_authored
 http://data.europa.eu/esco/occupation/f31f487b-4ce2-40f3-90e8-7d0011b4ef1d,software,pg:skill/git,optional,0.50,2,machine_authored
 http://data.europa.eu/esco/occupation/f31f487b-4ce2-40f3-90e8-7d0011b4ef1d,software,pg:skill/problem-decomposition,optional,0.50,3,machine_authored

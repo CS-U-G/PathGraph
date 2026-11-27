@@ -38,6 +38,9 @@ def read(path: Path) -> list[dict[str, str]]:
 
 
 def verifies(signal: str, pair: tuple[str, str], esco_required: set[tuple[str, str]]) -> bool:
+    if signal == "python_platform_linux":
+        import inspect
+        return "Linux" in inspect.getsource(import_module("platform"))
     if signal == "esco_essential":
         return pair in esco_required
     if signal.startswith("python_ast:"):

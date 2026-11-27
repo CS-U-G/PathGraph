@@ -159,7 +159,23 @@ def _summary(result: dict[str, Any]) -> str:
         next_step = "Your supplied levels meet the configured targets for this role."
     else:
         next_step = "This role has no requirements in the loaded dataset. Choose another role."
-    overview = (f"<p><b>Recognised skills</b> · {names([r['label'] for r in result['learner']]) or 'None'}</p>"
+    meta = result["recommendation"]["meta"]
+    checks = meta.get("quick_checks", [])
+    quick_checks = ""
+    if checks:
+        check_rows = "".join(
+            f"<li><strong>{escape(check['label'])}</strong> · {escape(check['instruction'])}</li>"
+            for check in checks
+        )
+        quick_checks = f"<div><b>Confirm first</b><ul>{check_rows}</ul></div>"
+    language_group = [edge for edge in options.get("prerequisite_edges", [])
+                      if edge.get("group_id") == "first-language-data-structures"]
+    language_choice = ""
+    if language_group:
+        selected = next(edge["prerequisite_label"] for edge in language_group if edge["selected"])
+        alternatives = [edge["prerequisite_label"] for edge in language_group if not edge["selected"]]
+        language_choice = f"<p><b>First language</b> · {escape(selected)}. Alternatives: {names(alternatives)}.</p>"
+    overview = (quick_checks + language_choice + f"<p><b>Recognised skills</b> · {names([r['label'] for r in result['learner']]) or 'None'}</p>"
                 f"<p><b>Skills to develop</b> · {names([r['preferred_label'] for r in result['gaps'] if r['is_unmet']]) or 'None'}</p>"
                 f"<div><b>Study now</b> · {next_step}</div>")
     return f'<div class="lab-result"><h3>{target}</h3><div class="lab-stats">{cards}</div>{overview}{warnings}</div>'

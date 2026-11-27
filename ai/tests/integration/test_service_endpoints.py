@@ -372,8 +372,11 @@ class TestServiceEndpoints:
         assert data["target_occupation_uri"] == payload["target_occupation_uri"]
         assert len(data["matched_essential_skills"]) == 1
         missing = {row["skill_uri"] for row in data["missing_essential_skills"]}
-        assert len(missing) == 38
-        assert {"pg:skill/git", "pg:skill/data-structures"} <= missing
+        assert len(missing) == 41
+        required = {"pg:skill/git", "pg:skill/data-structures", "pg:skill/refactoring",
+                    "pg:skill/test-driven-development", "pg:skill/requirements-analysis"}
+        aliases = client.app.state.graph.computing_aliases
+        assert {aliases.get(skill, skill) for skill in required} <= missing
 
     def test_v1_learning_path_generate_endpoint(self, client: TestClient) -> None:
         """POST /api/v1/learning-path/generate orders missing skills topologically."""

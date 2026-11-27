@@ -71,6 +71,10 @@ class CompetencyGraph:
         self.computing_aliases: dict[str, str] = {}
         self.computing_profiles: dict[str, dict[str, int]] = {}
         self.occupation_tracks: dict[str, str] = {}
+        self.first_language_defaults: dict[str, str] = {}
+        self.curriculum_order: dict[str, set[tuple[str, str]]] = {}
+        self.taxonomy_order: set[tuple[str, str]] = set()
+        self.foundation_predecessors: set[str] = set()
         self.alternative_prerequisites: dict[str, dict[str, dict[str, dict[str, Any]]]] = {}
 
     @classmethod
@@ -333,6 +337,7 @@ class CompetencyGraph:
             if load_generated_evidence:
                 graph._load_generated_prerequisites(computing_data_dir)
                 graph._load_alternative_prerequisites(computing_data_dir)
+                graph._load_curriculum_order(computing_data_dir)
 
         admitted = graph.prerequisite_graph.number_of_edges()
         logger.info(
@@ -487,17 +492,50 @@ class CompetencyGraph:
         if not nx.is_directed_acyclic_graph(topology):
             raise PrerequisiteValidationError("Alternative prerequisite graph contains a cycle.")
 
-    def select_alternatives(self, target: str, known: set[str]) -> list[tuple[str, str, dict[str, Any]]]:
+    def _load_curriculum_order(self, directory: Path) -> None:
+        from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
+
+        resolver = LexicalResolver(self.skills)
+        for row in load_rows(directory / "first_language_defaults.csv", self.input_sha256):
+            uri = resolver.resolve(row["prerequisite"], allow_fuzzy=False).skill_uri
+            if not uri or row["track"] in self.first_language_defaults:
+                raise PrerequisiteValidationError("Invalid default first language.")
+            if any(
+                uri not in members for groups in self.alternative_prerequisites.values()
+                for group, members in groups.items() if group.startswith("first-language-")
+            ):
+                raise PrerequisiteValidationError("Default first language is missing from a group.")
+            self.first_language_defaults[row["track"]] = uri
+
+        for row in load_rows(directory / "curriculum_order.csv", self.input_sha256):
+            earlier, later = (resolver.resolve(row[name], allow_fuzzy=False).skill_uri for name in ("earlier", "later"))
+            if not earlier or not later or earlier == later:
+                raise PrerequisiteValidationError("Invalid curriculum ordering pair.")
+            self.curriculum_order.setdefault(row["track"], set()).add((earlier, later))
+        self.taxonomy_order = {
+            (broader, narrower) for narrower, broader in self.taxonomy_graph.edges()
+            if broader in self.skills and narrower in self.skills
+        }
+        self.foundation_predecessors = {child for _, child in self.taxonomy_order}
+        self.foundation_predecessors.update(
+            child for pairs in self.curriculum_order.values() for _, child in pairs
+        )
+
+    def select_alternatives(
+        self, target: str, known: set[str], track: str = "",
+    ) -> list[tuple[str, str, dict[str, Any]]]:
         """Choose one known member if possible, otherwise a stable default, for each group."""
         result = []
         for group, members in sorted(self.alternative_prerequisites.get(target, {}).items()):
-            selected = min(known.intersection(members) or members.keys())
+            eligible = known.intersection(members) or members.keys()
+            default = self.first_language_defaults.get(track) if group.startswith("first-language-") else None
+            selected = default if default in eligible else min(eligible)
             result.append((group, selected, members[selected]))
         return result
 
-    def effective_prerequisites(self, target: str, known: set[str]) -> set[str]:
+    def effective_prerequisites(self, target: str, known: set[str], track: str = "") -> set[str]:
         return self.get_prerequisites(target) | {
-            member for _, member, evidence in self.select_alternatives(target, known)
+            member for _, member, evidence in self.select_alternatives(target, known, track)
             if evidence["edge_tier"] <= settings.edge_min_tier
         }
 
@@ -533,10 +571,12 @@ class CompetencyGraph:
             return nx.ancestors(self.prerequisite_graph, skill_uri)
         return set(self.prerequisite_graph.predecessors(skill_uri))
 
-    def get_unmet_prerequisites(self, skill_uri: str, satisfied_skill_uris: set[str]) -> set[str]:
+    def get_unmet_prerequisites(
+        self, skill_uri: str, satisfied_skill_uris: set[str], track: str = "",
+    ) -> set[str]:
         """Collect required ancestors, stopping at each already satisfied prerequisite."""
         unmet: set[str] = set()
-        pending = list(self.effective_prerequisites(skill_uri, satisfied_skill_uris))
+        pending = list(self.effective_prerequisites(skill_uri, satisfied_skill_uris, track))
         while pending:
             uri = pending.pop()
             if uri in satisfied_skill_uris or uri in unmet:
@@ -544,7 +584,7 @@ class CompetencyGraph:
             if uri not in self.skills:
                 raise PrerequisiteValidationError(f"Unknown prerequisite skill '{uri}' for '{skill_uri}'")
             unmet.add(uri)
-            pending.extend(self.effective_prerequisites(uri, satisfied_skill_uris))
+            pending.extend(self.effective_prerequisites(uri, satisfied_skill_uris, track))
         return unmet
 
     def get_dependents(self, skill_uri: str, transitive: bool = False) -> set[str]:

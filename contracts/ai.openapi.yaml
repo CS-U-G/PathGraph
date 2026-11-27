@@ -370,6 +370,11 @@ components:
           description: ISO-8601 UTC timestamp when this recommendation plan was generated.
           example: "2026-09-27T08:00:00Z"
 
+        quick_checks:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearnerQuickCheck'
+          description: Evidence checks to present before the learning path.
         assumed_known_confirm:
           items:
             type: string
@@ -579,6 +584,8 @@ components:
           maxLength: 140
         group_id:
           type: [string, 'null']
+        prerequisite_label:
+          type: [string, 'null']
         selected:
           type: [boolean, 'null']
         group_satisfied:
@@ -708,3 +715,21 @@ components:
       - msg
       - type
       title: ValidationError
+
+    LearnerQuickCheck:
+      type: object
+      required: [skill_id, label, action, instruction]
+      properties:
+        skill_id:
+          type: string
+        label:
+          type: string
+        action:
+          type: string
+          enum: [confirm_first, verify_cv]
+        instruction:
+          type: string
+        dependent_skill_ids:
+          type: array
+          items:
+            type: string

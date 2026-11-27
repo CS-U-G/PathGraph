@@ -12,6 +12,7 @@ from typing import Any, Self
 import networkx as nx
 
 from pathgraph_ai.api.schemas import (
+    LearnerQuickCheck,
     LearningPathResponse,
     LearningPathStepResponse,
     PathPrerequisite,
@@ -169,6 +170,7 @@ class PathEngine:
                 f"Target occupation '{occ_uri}' is not a valid Tier 1 core computing occupation."
             )
 
+        track = self.graph.occupation_tracks.get(occ_uri, "")
         active_strategy = strategy or self.default_strategy
         unresolved = set(unresolved_skills or [])
 
@@ -237,7 +239,7 @@ class PathEngine:
         )
 
         for target_skill in sorted_essential:
-            ancestors = self.graph.get_unmet_prerequisites(target_skill, satisfied_skill_uris)
+            ancestors = self.graph.get_unmet_prerequisites(target_skill, satisfied_skill_uris, track)
             for anc in ancestors:
                 essential_needed.add(anc)
                 direct_to_prereq_map.setdefault(anc, target_skill)
@@ -258,7 +260,7 @@ class PathEngine:
 
         optional_needed: set[str] = set(budgeted_optional)
         for target_skill in budgeted_optional:
-            ancestors = self.graph.get_unmet_prerequisites(target_skill, satisfied_skill_uris)
+            ancestors = self.graph.get_unmet_prerequisites(target_skill, satisfied_skill_uris, track)
             for anc in ancestors:
                 if anc not in essential_needed:
                     optional_needed.add(anc)
@@ -272,7 +274,7 @@ class PathEngine:
             induced_subgraph.add_node(s)
 
         for v in needed_skills:
-            for u in self.graph.effective_prerequisites(v, satisfied_skill_uris):
+            for u in self.graph.effective_prerequisites(v, satisfied_skill_uris, track):
                 if u in needed_skills and u not in satisfied_skill_uris:
                     induced_subgraph.add_edge(u, v)
 
@@ -288,10 +290,37 @@ class PathEngine:
             )
 
         ranks = self.graph.computing_profiles.get(occ_uri, {})
+        if ranks and active_strategy == OrderingStrategy.GAP_FIRST:
+            # Taxonomy order guides teaching without treating a broader label as a hard dependency.
+            preferred_order = self.graph.curriculum_order.get(track, set()) | self.graph.taxonomy_order
+            local_order = {
+                (u, v) for u, v in preferred_order
+                if u in needed_skills and v in needed_skills and u not in satisfied_skill_uris
+            }
+            for u, v in sorted(local_order):
+                if not nx.has_path(induced_subgraph, v, u):
+                    induced_subgraph.add_edge(u, v)
+        early_language = {
+            member for uri in needed_skills
+            for group, member, _ in self.graph.select_alternatives(uri, satisfied_skill_uris, track)
+            if group.startswith("first-language-") and member not in satisfied_skill_uris
+        }
         stages: dict[str, int] = {}
         depths: dict[str, int] = {}
+        inherited_rank = dict(ranks)
         if ranks:
-            for uri in nx.topological_sort(induced_subgraph):
+            ordered = list(nx.topological_sort(induced_subgraph))
+            stage_targets = {uri for uri in ordered if uri in ranks or uri in early_language}
+            for uri in reversed(ordered):
+                if uri in stage_targets:
+                    for prerequisite in induced_subgraph.predecessors(uri):
+                        stage_targets.add(prerequisite)
+                        if prerequisite not in ranks:
+                            inherited_rank[prerequisite] = min(
+                                inherited_rank.get(prerequisite, float("inf")),
+                                inherited_rank.get(uri, float("inf")),
+                            )
+            for uri in ordered:
                 prereqs = list(induced_subgraph.predecessors(uri))
                 skill = self.graph.skills[uri]
                 level = skill.get("computing_level")
@@ -302,8 +331,8 @@ class PathEngine:
                     and not induced_subgraph.out_degree(uri)
                 ):
                     base_stage = 3
-                if level is None and any(v in ranks for v in induced_subgraph.successors(uri)):
-                    base_stage = 0  # A stepping stone for a computing profile stays in its early stage.
+                if level is None and uri in stage_targets:
+                    base_stage = 0  # Explain an untyped ancestor alongside the track work it supports.
                 stages[uri] = max(base_stage, max((stages[p] for p in prereqs), default=0))
                 depths[uri] = max((depths[p] + 1 for p in prereqs), default=0)
 
@@ -342,7 +371,7 @@ class PathEngine:
                 for u, evidence in self.graph.advisory_prerequisites.pred.get(uri, {}).items()
             ) + sum(
                 evidence["edge_tier"] == "T2" and option in needed_skills and option not in satisfied_skill_uris
-                for _, option, evidence in self.graph.select_alternatives(uri, satisfied_skill_uris)
+                for _, option, evidence in self.graph.select_alternatives(uri, satisfied_skill_uris, track)
             )
             for uri in needed_skills if uri not in ranks
         }
@@ -351,10 +380,11 @@ class PathEngine:
             tier_flag, p_weight, unlocked, vers = priority_components(skill_uri)
             if ranks and active_strategy == OrderingStrategy.GAP_FIRST and not self.enable_soft_fallback:
                 return (
-                    stages[skill_uri], skill_uri not in ranks,
+                    stages[skill_uri], skill_uri not in inherited_rank and skill_uri not in early_language,
                     skill_uri in learner_competencies
                     and learner_competencies[skill_uri].evidence_source == "assumed_known_confirm",
-                    ranks.get(skill_uri, float("inf")), depths[skill_uri],
+                    3.5 if skill_uri in early_language else inherited_rank.get(skill_uri, float("inf")),
+                    depths[skill_uri],
                     advisory_penalty.get(skill_uri, 0), -tier_flag, -p_weight, skill_uri,
                 )
 
@@ -413,7 +443,7 @@ class PathEngine:
         already_scheduled: set[str] = set(satisfied_skill_uris)
         prerequisites: dict[str, set[str]] = {}
         blocked_by: dict[str, list[str]] = {}
-        effective = {v: self.graph.effective_prerequisites(v, satisfied_skill_uris) for v in scheduled_sequence}
+        effective = {v: self.graph.effective_prerequisites(v, satisfied_skill_uris, track) for v in scheduled_sequence}
         unlocked_targets: dict[str, list[str]] = {}
         for target_id in sorted(effective):
             for prerequisite in effective[target_id]:
@@ -495,12 +525,13 @@ class PathEngine:
                             rationale=(evidence.get("notes") or "")[:140] or None,
                         ))
 
-            for group, selected, _ in self.graph.select_alternatives(s_uri, satisfied_skill_uris):
+            for group, selected, _ in self.graph.select_alternatives(s_uri, satisfied_skill_uris, track):
                 members = self.graph.alternative_prerequisites[s_uri][group]
                 for member, evidence in sorted(members.items()):
                     edges.append(PathPrerequisite(
                         prerequisite_skill_id=member, target_skill_id=s_uri, group_id=group,
                         selected=member == selected, group_satisfied=selected in satisfied_skill_uris,
+                        prerequisite_label=self.graph.skills[member]["preferredLabel"],
                         hard=evidence["edge_tier"] <= settings.edge_min_tier, edge_tier=evidence["edge_tier"],
                         provenance=evidence["provenance"], rationale=evidence["notes"],
                     ))
@@ -518,7 +549,13 @@ class PathEngine:
                 taxonomy=skill_info.get("taxonomy", "esco"),
                 stage=_STAGES[stage] if stage is not None else None,
                 level=skill_info.get("computing_level", _LEVEL_LABELS[stage]) if stage is not None else None,
-                root_foundation=stage == 0 and not direct_prereqs,
+                root_foundation=(
+                    skill_info.get("computing_level") == "foundation" and not direct_prereqs
+                    and not self.graph.advisory_prerequisites.pred.get(s_uri)
+                    and not self.graph.alternative_prerequisites.get(s_uri)
+                    and s_uri not in self.graph.foundation_predecessors
+                    and not induced_subgraph.in_degree(s_uri)
+                ),
                 why_now=" ".join(why_now.split()[:25]) if stage is not None else None,
                 unlocks_skill_ids=dependents,
                 estimated_effort_hours=round(max(0.5, _BASE_HOURS[stage] * gap_val), 1) if stage is not None else None,
@@ -526,7 +563,22 @@ class PathEngine:
             )
             recommendation_items.append(item)
 
+        checks = []
+        for uri, competency in sorted(learner_competencies.items()):
+            if competency.evidence_source == "assumed_known_confirm":
+                action = "confirm_first"
+                text = "Confirm your current level before following the dependent steps."
+            elif competency.evidence_source in {"cv", "cv_mention"}:
+                action = "verify_cv"
+                text = "Confirm this CV mention and enter your current level to update the plan."
+            else:
+                continue
+            checks.append(LearnerQuickCheck(
+                skill_id=uri, label=self.graph.skills[uri]["preferredLabel"], action=action, instruction=text,
+                dependent_skill_ids=unlocked_targets.get(uri, []),
+            ))
         meta = RecommendationMetadata(
+            quick_checks=checks,
             target_occupation_id=occ_uri,
             unresolved_skills=sorted(unresolved),
             estimated_effort_hours=round(sum(item.estimated_effort_hours or 0 for item in recommendation_items), 1)
@@ -555,12 +607,13 @@ class PathEngine:
         self, occupation: str, requested: set[str], possessed: set[str],
     ) -> LearningPathResponse:
         """Sequence the legacy route's selected skills with the serving graph."""
-        needed = requested.union(*(self.graph.get_unmet_prerequisites(uri, possessed) for uri in requested))
+        track = self.graph.occupation_tracks.get(occupation, "")
+        needed = requested.union(*(self.graph.get_unmet_prerequisites(uri, possessed, track) for uri in requested))
         subgraph = nx.DiGraph()
         subgraph.add_nodes_from(needed)
         for target in needed:
             subgraph.add_edges_from(
-                (u, target) for u in self.graph.effective_prerequisites(target, possessed) & needed
+                (u, target) for u in self.graph.effective_prerequisites(target, possessed, track) & needed
             )
         requirements = {req.skill_uri: req.relation_type for req in self.graph.get_occupation_requirements(occupation)}
         labels = {uri: self.graph.skills[uri]["preferredLabel"] for uri in needed}
