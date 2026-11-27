@@ -14,6 +14,14 @@ from rapidfuzz import fuzz, process
 
 SKILL_TOKEN = re.compile(r"(?<!\w)\.[^\W_]+|[^\W_]+(?:\.[^\W_]+)*(?:[+#]+)?")
 _MAX_FUZZY_QUERY_LENGTH = 256
+_RELEASE = re.compile(
+    r"(?P<name>.+?)\s*(?:(?<=\+)v?\d{2}|\s+v?\d{1,3}(?:\.(?:\d{1,3}|x)){0,2})",
+    re.IGNORECASE,
+)
+_SKILL_QUALIFIER = re.compile(
+    r"(?P<name>.+?)\s+(?:programming|development|scripting|framework|runtime|language|administration)",
+    re.IGNORECASE,
+)
 
 # ESCO v1.2.1 includes aliases that denote related concepts. Visual Studio and
 # .NET are broader than Visual Basic. CSS is a particular style sheet language.
@@ -82,11 +90,15 @@ class LexicalResolver:
         self.norm_pref_index: dict[str, set[str]] = {}
         self.norm_alt_index: dict[str, set[str]] = {}
         self.computing_terms: dict[str, set[str]] = {}
+        self._technical_product_terms: set[str] = set()
         self.overlay_identifiers: dict[str, str] = {}
 
         for uri, skill in skills.items():
             for name in skill.get("computing_terms", ()):
-                self.computing_terms.setdefault(normalize_text(name), set()).add(uri)
+                term = normalize_text(name)
+                self.computing_terms.setdefault(term, set()).add(uri)
+                if skill.get("computing_type") in {"language", "framework", "platform", "tool"} and len(term) >= 2:
+                    self._technical_product_terms.add(term)
             pref = normalize_text(skill.get("preferredLabel", ""))
             if pref:
                 self.norm_pref_index.setdefault(pref, set()).add(uri)
@@ -179,5 +191,13 @@ class LexicalResolver:
         if term in self.norm_alt_index:
             return self._exact_result(query, term, self.norm_alt_index[term], preferred=False)
         if allow_fuzzy:
+            for pattern in (_RELEASE, _SKILL_QUALIFIER):
+                match = pattern.fullmatch(query)
+                normalized_name = normalize_text(match.group("name")) if match else ""
+                if normalized_name in self._technical_product_terms:
+                    # Canonicalize a bounded version or role qualifier only on known computing products.
+                    return self._exact_result(
+                        query, normalized_name, self.computing_terms[normalized_name], preferred=False,
+                    )
             return self._fuzzy_result(query, term)
         return ResolutionResult(query, "UNRESOLVED", None, None, 0.0)
