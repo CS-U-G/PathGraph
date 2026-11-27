@@ -288,6 +288,8 @@ class ErrorDetail(BaseModel):
 class ErrorResponse(BaseModel):
     """Standardized error response shape for all 4xx/5xx API responses."""
 
+    correlation_id: str | None = None
+
     model_config = ConfigDict(extra="forbid")
 
     code: str = Field(

@@ -47,6 +47,7 @@ class Settings(BaseSettings):
     port: int = 8000
     log_level: str = "INFO"
     request_timeout_seconds: float = 5.0
+    max_request_bytes: int = Field(default=2_097_152, ge=1)
     max_skills_per_request: int = 50
     max_cv_chars: int = Field(default=100_000, ge=1, le=100_000)
 

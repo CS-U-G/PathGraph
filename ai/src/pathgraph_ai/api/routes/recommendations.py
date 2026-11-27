@@ -9,6 +9,7 @@ from fastapi.exceptions import RequestValidationError
 
 from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
 from pathgraph_ai.api.schemas import (
+    ErrorResponse,
     LearnerProfile,
     LearnerSkill,
     RecommendationPlan,
@@ -19,7 +20,15 @@ from pathgraph_ai.domain.competency_graph import CompetencyGraph
 from pathgraph_ai.recommenders.path_engine import PathEngine
 from pathgraph_ai.settings import settings
 
-router = APIRouter(tags=["Recommendations"])
+router = APIRouter(
+    tags=["Recommendations"],
+    responses={
+        400: {"model": ErrorResponse},
+        413: {"model": ErrorResponse},
+        422: {"model": ErrorResponse},
+        500: {"model": ErrorResponse},
+    },
+)
 logger = logging.getLogger(__name__)
 
 
@@ -87,18 +96,16 @@ def generate_recommendation_plan(
         res = resolver.resolve(
             query=clean_label, skill_id=skill_uri, allow_fuzzy=settings.allow_fuzzy_matching
         )
-        if res.skill_uri and res.skill_uri in graph.skills:
-            proficiency = s.proficiency if res.can_carry_proficiency else None
+        if res.can_carry_proficiency and res.skill_uri in graph.skills:
             resolved_skills.append(
                 LearnerSkill(
                     skill_id=res.skill_uri,
                     label=res.preferred_label or s.label,
-                    proficiency=proficiency,
-                    source=s.source if res.can_carry_proficiency else "cv_mention",
+                    proficiency=s.proficiency,
+                    source=s.source,
                 )
             )
-            if s.proficiency is None or res.can_carry_proficiency:
-                continue
+            continue
         # Include unconfirmed numeric claims so clients can request an exact label or ID.
         unresolved = clean_label or skill_uri
         if unresolved and unresolved not in seen_unresolved:

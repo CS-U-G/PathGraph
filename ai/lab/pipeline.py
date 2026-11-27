@@ -189,19 +189,19 @@ def _extract(
             match = runtime.resolver.resolve(claim.label, allow_fuzzy=allow_fuzzy)
             proficiency = claim.proficiency if match.can_carry_proficiency else None
             confirmation_required = (
-                match.skill_uri is not None and claim.proficiency is not None and not match.can_carry_proficiency
+                match.skill_uri is not None and (claim.proficiency is None or not match.can_carry_proficiency)
             )
             result["manual"].append({
                 **_resolution_row(match, proficiency),
                 "confirmation_required": confirmation_required,
             })
-            if match.skill_uri:
+            if match.can_carry_proficiency:
                 sources[match.skill_uri] = "manual"
                 resolved.append(LearnerSkill(
                     skill_id=match.skill_uri, label=match.preferred_label or claim.label, proficiency=proficiency,
-                    source="declared" if match.can_carry_proficiency else "cv_mention",
+                    source="declared",
                 ))
-            if match.skill_uri is None or confirmation_required:
+            if not match.can_carry_proficiency:
                 unresolved.append(claim.label)
 
     matched_cv_ids: dict[str, None] = {}

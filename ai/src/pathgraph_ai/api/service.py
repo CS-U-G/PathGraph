@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from uuid import uuid4
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
@@ -27,6 +28,7 @@ from pathgraph_ai.recommenders.path_engine import (
     PrerequisiteCycleError,
     UnsupportedTargetTypeError,
 )
+from pathgraph_ai.api.request_limits import RequestLimits
 from pathgraph_ai.settings import settings
 
 logger = logging.getLogger("pathgraph_ai")
@@ -112,6 +114,7 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    app.add_middleware(RequestLimits, maximum=settings.max_request_bytes)
     # This API accepts anonymous requests and does not use browser credentials.
     app.add_middleware(
         CORSMiddleware,
@@ -149,9 +152,12 @@ def create_app() -> FastAPI:
     async def invalid_target_handler(
         request: Request, exc: InvalidTargetOccupationError
     ) -> JSONResponse:
+        correlation_id = getattr(request.state, "correlation_id", None) or uuid4().hex
+        logger.warning("request_rejected", extra={"correlation_id": correlation_id}, exc_info=exc)
         err_payload = ErrorResponse(
             code="INVALID_TARGET_OCCUPATION",
-            message=str(exc),
+            message="The target occupation is unavailable.",
+            correlation_id=correlation_id,
             details=None,
             timestamp=_utc_now(),
         )
@@ -165,9 +171,12 @@ def create_app() -> FastAPI:
     async def unsupported_target_type_handler(
         request: Request, exc: UnsupportedTargetTypeError
     ) -> JSONResponse:
+        correlation_id = getattr(request.state, "correlation_id", None) or uuid4().hex
+        logger.warning("request_rejected", extra={"correlation_id": correlation_id}, exc_info=exc)
         err_payload = ErrorResponse(
             code="UNSUPPORTED_TARGET_TYPE",
-            message=str(exc),
+            message="The requested target type is unsupported.",
+            correlation_id=correlation_id,
             details=None,
             timestamp=_utc_now(),
         )
@@ -181,9 +190,12 @@ def create_app() -> FastAPI:
     async def prerequisite_cycle_handler(
         request: Request, exc: PrerequisiteCycleError
     ) -> JSONResponse:
+        correlation_id = getattr(request.state, "correlation_id", None) or uuid4().hex
+        logger.warning("request_rejected", extra={"correlation_id": correlation_id}, exc_info=exc)
         err_payload = ErrorResponse(
             code="PREREQUISITE_CYCLE_DETECTED",
-            message=str(exc),
+            message="A prerequisite error prevented planning.",
+            correlation_id=correlation_id,
             details=None,
             timestamp=_utc_now(),
         )
@@ -197,13 +209,15 @@ def create_app() -> FastAPI:
     async def generic_exception_handler(
         request: Request, exc: Exception
     ) -> JSONResponse:
+        correlation_id = getattr(request.state, "correlation_id", None) or uuid4().hex
         logger.error(
-            "request_failed",
+            "request_failed", exc_info=exc,
             extra={"route": request.scope.get("route").path if request.scope.get("route") else None,
-                   "error_type": type(exc).__name__},
+                   "error_type": type(exc).__name__, "correlation_id": correlation_id},
         )
         err_payload = ErrorResponse(
             code="INTERNAL_SERVER_ERROR",
+            correlation_id=correlation_id,
             message="An unexpected internal error occurred.",
             details=None,
             timestamp=_utc_now(),

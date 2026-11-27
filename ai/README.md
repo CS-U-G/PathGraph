@@ -22,7 +22,7 @@ The PathGraph AI Service is an independent, CPU-only, fault-tolerant recommendat
   - Lightweight runtime containing `fastapi`, `uvicorn`, `networkx`, `rapidfuzz`, `onnxruntime`, `tokenizers`.
   - **Does NOT install PyTorch** (keeps serving image lightweight and fast).
 - **Build / Offline Dependencies**: `pip install .[build]`
-  - Used by the offline embedding precomputer. `build_embeddings.py` and `export_onnx.py` are placeholders, not working entry points.
+  - Used by the offline embedding precomputer.
   - **Strictly CPU-only PyTorch**: Prevents pulling the default 2.5GB+ CUDA binary wheel.
 
 ### Running locally
@@ -90,11 +90,11 @@ The lab and service share the production resolver, graph and path engine. Neural
 
 Both recommendation endpoints accept up to 50 entries in `learner.skills` by default. Set `PATHGRAPH_AI_MAX_SKILLS_PER_REQUEST` and restart the service to change the limit. Duplicate and unresolved claims count toward it. An oversized list of valid claims returns HTTP 422 with `VALIDATION_ERROR` on `learner.skills`.
 
-Set `PATHGRAPH_AI_NEXT_STEP_POLICY=occupation-gap-v1` and restart FastAPI or Gradio to evaluate the experimental study-now ranking. The `occupation-text-gap-v1` experiment runs the same ranking without ESCO reuse and frequency. Set the policy to `serving-v1` or remove the variable and restart to restore serving order. Prerequisite admission is controlled separately. See the [recommendation quality report](reports/readiness-hardening/CODEX-RECOMMENDATION-QUALITY.md) for replay and blinded review commands.
+Set `PATHGRAPH_AI_NEXT_STEP_POLICY=occupation-gap-v1` and restart FastAPI or Gradio to evaluate the experimental study-now ranking. The `occupation-text-gap-v1` experiment runs the same ranking without ESCO reuse and frequency. Set the policy to `serving-v1` or remove the variable and restart to restore serving order. Prerequisite admission is controlled separately. See [DELTA.md](docs/DELTA.md) for replay commands and [reports/README.md](reports/README.md) for archived evaluations.
 
 The separate gap endpoint compares canonical URIs. Direct sequencing at `POST /api/v1/learning-path/generate` accepts an optional `user_skill_uris` list of already possessed skills. It expands missing strict prerequisites and rejects unknown URIs.
 
-Run `python run_benchmarks.py --output-dir reports/local-benchmark` to evaluate the serving configuration. The `--mode legacy_experiment` option reproduces the historical configuration with inferred dependencies and a 50-step cap. Use `--strategy` to evaluate an alternative ordering on the same personas.
+Run `python run_benchmarks.py --output-dir .work/local-benchmark` to evaluate the serving configuration. The `--mode legacy_experiment` option reproduces the historical configuration with inferred dependencies and a 50-step cap. Use `--strategy` to evaluate an alternative ordering on the same personas.
 
 ### Offline models
 
@@ -108,7 +108,7 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install .[build] --extra-index-url https://download.pytorch.org/whl/cpu
 ```
 
-See the [engineering report](reports/engineering-upgrade/README.md) for the paired results, and the [model evaluation](reports/engineering-upgrade/models.md) for pinned offline experiments.
+The paired engineering results and offline model evaluations are available under the `pre-mission-archive` tag.
 
 To produce embeddings for offline semantic review, install the build extra and run the actual precomputer. Reuse is opt-in and requires an immutable model commit; the cache key includes that revision, serialized ESCO content, serializer settings, and batch size. Changed inputs or a corrupt archive trigger regeneration.
 

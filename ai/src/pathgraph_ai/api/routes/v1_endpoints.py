@@ -11,7 +11,6 @@ from pathgraph_ai.api.schemas import (
     HealthResponse,
     LearningPathRequest,
     LearningPathResponse,
-    LearningPathStepResponse,
     ResourceRecommendationRequest,
     ResourceRecommendationResponse,
     SkillExtractionRequest,
@@ -23,7 +22,6 @@ from pathgraph_ai.api.schemas import (
     SkillResource,
 )
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
-from pathgraph_ai.recommenders.path_generator import LearningPathGenerator, PrerequisiteGraph
 from pathgraph_ai.recommenders.resource_catalog import RESOURCES
 from pathgraph_ai.recommenders.skill_gap import SkillGapAnalyzer
 
@@ -32,7 +30,7 @@ logger = logging.getLogger(__name__)
 
 
 def _known_skills(graph: CompetencyGraph, uris: list[str]) -> set[str]:
-    normalized = {uri.strip() for uri in uris}
+    normalized = {graph.computing_aliases.get(uri.strip(), uri.strip()) for uri in uris}
     if any(uri not in graph.skills for uri in normalized):
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
@@ -191,58 +189,9 @@ def generate_learning_path(
             detail=f"Target occupation '{occ_uri}' not found in ESCO knowledge graph.",
         )
 
-    occ_info = graph.get_occupation(occ_uri) or {}
-    occ_label = occ_info.get("preferredLabel", occ_uri)
-
     possessed = _known_skills(graph, payload.user_skill_uris)
     requested = _known_skills(graph, payload.missing_skill_uris) - possessed
-    needed = set(requested)
-    for skill in requested:
-        needed.update(graph.get_unmet_prerequisites(skill, possessed))
-
-    # Build missing skills list with relation types.
-    reqs_by_skill = {r.skill_uri: r.relation_type for r in graph.get_occupation_requirements(occ_uri)}
-    missing_skills = [
-        {
-            "skillUri": s_uri,
-            "skillLabel": (graph.get_skill(s_uri) or {}).get("preferredLabel", s_uri),
-            "relationType": reqs_by_skill.get(s_uri, "optional"),
-        }
-        for s_uri in sorted(needed)
-    ]
-
-    # Build DAG from competency graph's prerequisite edges
-    prereq_graph = PrerequisiteGraph()
-    for s_uri in needed:
-        direct_prereqs = graph.get_prerequisites(s_uri, transitive=False)
-        for p in set(direct_prereqs) & needed:
-            prereq_graph.add_prerequisite(p, s_uri)
-
-    generator = LearningPathGenerator(prerequisite_graph=prereq_graph)
-    path = generator.generate_path(
-        target_occupation_uri=occ_uri,
-        target_occupation_label=occ_label,
-        missing_skills=missing_skills,
-    )
-
-    steps_response = [
-        LearningPathStepResponse(
-            step_number=step.step_number,
-            skill_uri=step.skill_uri,
-            skill_label=step.skill_label,
-            relation_type=step.relation_type,
-            prerequisites=step.prerequisites,
-        )
-        for step in path.steps
-    ]
-
-    return LearningPathResponse(
-        target_occupation_uri=path.target_occupation_uri,
-        target_occupation_label=path.target_occupation_label,
-        total_steps=path.total_steps,
-        steps=steps_response,
-        has_prerequisite_cycles=path.has_prerequisite_cycles,
-    )
+    return request.app.state.path_engine.sequence_explicit(occ_uri, requested, possessed)
 
 
 @router.post(
@@ -258,7 +207,7 @@ def recommend_resources(
     _known_skills(graph, payload.skill_uris)
     resources = []
     uncovered = []
-    for uri in dict.fromkeys(uri.strip() for uri in payload.skill_uris):
+    for uri in dict.fromkeys(graph.computing_aliases.get(raw.strip(), raw.strip()) for raw in payload.skill_uris):
         entry = RESOURCES.get(uri)
         if entry is None:
             uncovered.append(uri)

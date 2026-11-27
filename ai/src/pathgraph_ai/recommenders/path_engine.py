@@ -12,6 +12,8 @@ from typing import Any, Self
 import networkx as nx
 
 from pathgraph_ai.api.schemas import (
+    LearningPathResponse,
+    LearningPathStepResponse,
     PathPrerequisite,
     PathSkillRecommendation,
     RecommendationMetadata,
@@ -520,6 +522,30 @@ class PathEngine:
             blocked_by=blocked_by,
             prerequisite_edges=edges,
             prerequisite_edges_checked=sum(map(len, prerequisites.values())),
+        )
+
+    def sequence_explicit(
+        self, occupation: str, requested: set[str], possessed: set[str],
+    ) -> LearningPathResponse:
+        """Sequence the legacy route's selected skills with the serving graph."""
+        needed = requested.union(*(self.graph.get_unmet_prerequisites(uri, possessed) for uri in requested))
+        subgraph = self.graph.prerequisite_graph.subgraph(needed)
+        requirements = {req.skill_uri: req.relation_type for req in self.graph.get_occupation_requirements(occupation)}
+        labels = {uri: self.graph.skills[uri]["preferredLabel"] for uri in needed}
+        ordered = nx.lexicographical_topological_sort(
+            subgraph, key=lambda uri: (requirements.get(uri) != "essential", labels[uri], uri),
+        )
+        steps = [
+            LearningPathStepResponse(
+                step_number=index, skill_uri=uri, skill_label=labels[uri],
+                relation_type=requirements.get(uri, "optional"),
+                prerequisites=sorted(subgraph.predecessors(uri)),
+            )
+            for index, uri in enumerate(ordered, 1)
+        ]
+        return LearningPathResponse(
+            target_occupation_uri=occupation, target_occupation_label=self.graph.occupations[occupation]["preferredLabel"],
+            total_steps=len(steps), steps=steps, has_prerequisite_cycles=False,
         )
 
     def _get_primary_cluster(self, skill_uri: str) -> str:

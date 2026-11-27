@@ -267,7 +267,8 @@ class TestServiceEndpoints:
 
         err = ErrorResponse.model_validate(resp.json())
         assert err.code == "INVALID_TARGET_OCCUPATION"
-        assert "invalid_target_99999" in err.message
+        assert "invalid_target_99999" not in err.message
+        assert len(err.correlation_id) == 32
 
     def test_recommendations_unsupported_target_type_returns_400(self, client: TestClient) -> None:
         """POST /v1/recommendations with custom_goal target_type must return HTTP 400."""
