@@ -4,10 +4,14 @@ on:
   pull_request:
     paths:
       - "ai/**"
+      - "knowledge/**"
+      - "contracts/ai.openapi.yaml"
       - ".github/workflows/ci.yml"
   push:
     paths:
       - "ai/**"
+      - "knowledge/**"
+      - "contracts/ai.openapi.yaml"
       - ".github/workflows/ci.yml"
   workflow_dispatch:
 
@@ -44,6 +48,17 @@ jobs:
       - name: Unit and graph tests
         working-directory: ai
         run: python -m pytest tests/unit tests/graph -q
+      - name: Prerequisite and golden journey checks
+        working-directory: ai
+        run: |
+          python -m pytest tests/properties -q
+          python -m tests.golden.check_round3
+      - name: External extraction regression floor
+        working-directory: ai
+        run: |
+          mkdir -p .work
+          curl --fail --silent --show-error --location https://github.com/jensjorisdecorte/Skill-Extraction-benchmark/archive/19305c85e35a74fb2a5128d8ee3798b06470b596.zip -o .work/external.zip
+          python scripts/compare_external_skills.py .work/external.zip test
       - name: Integration and FastAPI endpoint tests
         working-directory: ai
         run: python -m pytest tests/integration -q

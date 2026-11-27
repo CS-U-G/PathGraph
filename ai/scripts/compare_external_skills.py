@@ -5,6 +5,7 @@ import argparse
 from collections import defaultdict
 import json
 from pathlib import Path
+from hashlib import sha256
 from zipfile import ZipFile
 
 import numpy as np
@@ -13,7 +14,7 @@ from evaluate_external_skills import FILES, NIL_LABELS, load_rows
 from pathgraph_ai.adapters.lexical_resolver import LexicalResolver, normalize_text
 from pathgraph_ai.adapters.skill_extractor import SkillExtractor
 from pathgraph_ai.domain.computing import esco_extraction_view, merge_computing_skills
-from pathgraph_ai.settings import settings
+from pathgraph_ai.settings import REPO_ROOT, settings
 
 
 def observations(rows, baseline, candidate):
@@ -71,6 +72,20 @@ def estimate(counts, replicates=2000):
             "delta_ci95": np.quantile(deltas, [0.025, 0.975]).tolist()}
 
 
+F1_FLOOR = 0.2717
+
+
+def verify_test_members(archive, subset):
+    manifest = REPO_ROOT / "ai" / "docs" / "reference-projects" / "manifest.json"
+    sources = json.loads(manifest.read_bytes())
+    benchmark = next(project for project in sources["projects"] if project["name"] == "skill-extraction-benchmark")
+    path = f"data/{subset}_annotations.csv"
+    expected = next(entry["sha256"] for entry in benchmark["files"] if entry["path"] == path)
+    names = [name for name in archive.namelist() if name.endswith("/" + path)]
+    if len(names) != 1 or sha256(archive.read(names[0])).hexdigest() != expected:
+        raise ValueError(f"The external regression data does not match the pinned subset: {subset}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
@@ -87,10 +102,15 @@ def main():
     results = {}
     with ZipFile(args.archive) as archive:
         for subset in FILES[args.partition]:
+            if args.partition == "test":
+                verify_test_members(archive, subset)
             counts, nil = observations(load_rows(archive, subset), baseline, candidate)
             aggregate.extend(counts)
             results[subset] = {**estimate(counts), "nil_exact_accepts_before_after": nil}
-    print(json.dumps({**results, "aggregate": estimate(aggregate)}, indent=2))
+    overall = estimate(aggregate)
+    print(json.dumps({**results, "aggregate": overall}, indent=2))
+    if args.partition == "test" and args.context == "generic" and overall["f1_after"] < F1_FLOOR:
+        raise SystemExit(f"External test F1 {overall['f1_after']:.6f} is below {F1_FLOOR:.4f}.")
 
 
 if __name__ == "__main__":

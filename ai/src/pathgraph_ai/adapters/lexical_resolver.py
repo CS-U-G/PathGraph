@@ -14,14 +14,35 @@ from rapidfuzz import fuzz, process
 
 SKILL_TOKEN = re.compile(r"(?<!\w)\.[^\W_]+|[^\W_]+(?:\.[^\W_]+)*(?:[+#]+)?")
 _MAX_FUZZY_QUERY_LENGTH = 256
-_RELEASE = re.compile(
-    r"(?P<name>.+?)\s*(?:(?<=\+)v?\d{2}|\s+v?\d{1,3}(?:\.(?:\d{1,3}|x)){0,2})",
+_VERSION = re.compile(
+    r"(?P<name>.+?)(?:\s+|(?<=[+#A-Za-z])(?=\d))(?:v\s*)?(?:es)?"
+    r"(?:\(\s*)?\d{1,3}(?:\.(?:\d{1,3}|x)){0,2}(?:\s*\))?(?:\s+LTS)?",
     re.IGNORECASE,
 )
-_SKILL_QUALIFIER = re.compile(
-    r"(?P<name>.+?)\s+(?:programming|development|scripting|framework|runtime|language|administration)",
-    re.IGNORECASE,
+_CONTEXT_PREFIX = re.compile(r"^(?:modern|vanilla|browser-side|client-side|server-side|automated|writing|applied|semantic|relational)\s+", re.IGNORECASE)
+_CONTEXT = re.compile(
+    r"(?:(?:core|technical|frontend|front end|backend|back end|web|server|cloud|native|application|"
+    r"library|systems|system|source|container|database|document|key value|relational|test|unit|"
+    r"api|rest|relational database|version control|command line|operating system|event streaming|"
+    r"infrastructure|configuration|config|network|networking|data analysis|numerical|"
+    r"build|workflow|continuous|access|batch|statistical|text) )*"
+    r"(?:programming|development|scripting|frameworks?|runtime|languages?|administration|"
+    r"platforms?|apis?|endpoints?|workflows?|pipelines?|applications?|apps?|code|"
+    r"containers?|images?|clusters?|databases?|services?|systems?|environments?|modules?|"
+    r"repositories|scripts?|tools?|tooling|models?|tasks?|methods?|techniques?|monitoring|"
+    r"operations?|testing|queries|querying|caching|orchestration|streams?|topics?|dataframes?|"
+    r"arrays?|markup|layouts?|style sheets?|styling|protocols?|rules?|access|integration|"
+    r"automation|components?|provisioning|records?|configuration|authorization|flows?|"
+    r"implementation|implementations|fundamentals|basics|release|lts|front end|frontend|back end|backend|"
+    r"cloud|cache|os|shell|management|metrics|schema|schemas|branches|branching|source control|"
+    r"vcs|pull requests|alerting|observability|messaging|event streaming|playbooks|jobs|dags|"
+    r"data analysis|data processing|numerical computing|training|library|modelling|modeling|"
+    r"authoring|design|test coverage|access control)"
 )
+
+def _compact(term: str) -> str:
+    return re.sub(r"[ .]", "", term)
+
 
 # ESCO v1.2.1 includes aliases that denote related concepts. Visual Studio and
 # .NET are broader than Visual Basic. CSS is a particular style sheet language.
@@ -90,15 +111,18 @@ class LexicalResolver:
         self.norm_pref_index: dict[str, set[str]] = {}
         self.norm_alt_index: dict[str, set[str]] = {}
         self.computing_terms: dict[str, set[str]] = {}
-        self._technical_product_terms: set[str] = set()
+        self._compact_computing: dict[str, set[str]] = {}
+        self._product_ids: set[str] = set()
         self.overlay_identifiers: dict[str, str] = {}
 
         for uri, skill in skills.items():
             for name in skill.get("computing_terms", ()):
                 term = normalize_text(name)
                 self.computing_terms.setdefault(term, set()).add(uri)
+                if len(_compact(term)) >= 4:
+                    self._compact_computing.setdefault(_compact(term), set()).add(uri)
                 if skill.get("computing_type") in {"language", "framework", "platform", "tool"} and len(term) >= 2:
-                    self._technical_product_terms.add(term)
+                    self._product_ids.add(uri)
             pref = normalize_text(skill.get("preferredLabel", ""))
             if pref:
                 self.norm_pref_index.setdefault(pref, set()).add(uri)
@@ -173,6 +197,41 @@ class LexicalResolver:
         uri = next(iter(concept_scores))
         return ResolutionResult(query, "FUZZY_MATCH", uri, self._label(uri), round(best_score / 100, 4), best_term)
 
+    def _resolve_computing_variant(self, query: str, term: str) -> ResolutionResult | None:
+        if not self.computing_terms or len(query) > _MAX_FUZZY_QUERY_LENGTH:
+            return None
+
+        def lookup(text: str) -> set[str]:
+            options = self.computing_terms.get(text) or self._compact_computing.get(_compact(text), set())
+            if options:
+                return options
+            if text.endswith((" test", " tests")):
+                return self.computing_terms.get(text.rsplit(" ", 1)[0] + " testing", set())
+            return set()
+
+        compact_match = lookup(term) or (lookup(term[:-1]) if term.endswith("s") else set())
+        if compact_match:
+            return self._exact_result(query, term, compact_match, preferred=False)
+        reduced = _CONTEXT_PREFIX.sub("", query.strip(" []{}!,;:"))
+        match = _VERSION.fullmatch(reduced)
+        if match:
+            base = normalize_text(match.group("name"))
+            options = lookup(base) & self._product_ids
+            if options:
+                return self._exact_result(query, base, options, preferred=False)
+
+        words = normalize_text(reduced).split()
+        for end in range(len(words), 0, -1):
+            base, suffix = " ".join(words[:end]), " ".join(words[end:])
+            options = lookup(base) or (lookup(base[:-1]) if base.endswith("s") else set())
+            if not options:
+                continue
+            if not suffix or _CONTEXT.fullmatch(suffix):
+                return self._exact_result(query, base, options, preferred=False)
+            if options == lookup(suffix):
+                return self._exact_result(query, base, options, preferred=False)
+        return None
+
     def resolve(
         self, query: str, skill_id: str | None = None, *, allow_fuzzy: bool = True
     ) -> ResolutionResult:
@@ -191,13 +250,8 @@ class LexicalResolver:
         if term in self.norm_alt_index:
             return self._exact_result(query, term, self.norm_alt_index[term], preferred=False)
         if allow_fuzzy:
-            for pattern in (_RELEASE, _SKILL_QUALIFIER):
-                match = pattern.fullmatch(query)
-                normalized_name = normalize_text(match.group("name")) if match else ""
-                if normalized_name in self._technical_product_terms:
-                    # Canonicalize a bounded version or role qualifier only on known computing products.
-                    return self._exact_result(
-                        query, normalized_name, self.computing_terms[normalized_name], preferred=False,
-                    )
+            qualified = self._resolve_computing_variant(query, term)
+            if qualified is not None:
+                return qualified
             return self._fuzzy_result(query, term)
         return ResolutionResult(query, "UNRESOLVED", None, None, 0.0)
