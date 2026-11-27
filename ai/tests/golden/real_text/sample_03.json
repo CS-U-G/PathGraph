@@ -1,0 +1,10 @@
+{
+  "provenance": "authored example",
+  "style": "data job advert",
+  "text": "Skills: SQL, Apache Kafka and PostgreSQL. Collaborate with analysts to produce weekly reports.",
+  "expected_ids": [
+    "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+    "pg:skill/apache-kafka",
+    "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+  ]
+}

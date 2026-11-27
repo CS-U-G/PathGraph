@@ -1,0 +1,9 @@
+{
+  "provenance": "authored example",
+  "style": "QA resume",
+  "text": "Experience: Built regression checks with Playwright and Jest. No experience with Cypress.",
+  "expected_ids": [
+    "pg:skill/playwright",
+    "pg:skill/jest"
+  ]
+}

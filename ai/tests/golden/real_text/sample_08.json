@@ -1,0 +1,9 @@
+{
+  "provenance": "authored example",
+  "style": "academic applicant",
+  "text": "Research experience: Trained a classification model in PyTorch. Used NumPy for preprocessing.",
+  "expected_ids": [
+    "pg:skill/pytorch",
+    "pg:skill/numpy"
+  ]
+}
