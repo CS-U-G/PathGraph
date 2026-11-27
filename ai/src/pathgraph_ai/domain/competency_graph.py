@@ -300,10 +300,15 @@ class CompetencyGraph:
                 graph.advisory_prerequisites.add_edge(
                     e.prerequisite_skill_uri, e.target_skill_uri,
                     confidence=e.confidence, provenance=e.provenance, evidence_source=e.evidence_source,
-                    reviewer=e.reviewer, notes=e.notes,
+                    reviewer=e.reviewer, notes=e.notes, edge_tier="T3",
                 )
                 continue
             if not (reviewed or inferred_allowed):
+                if computing_data_dir is not None and provenance == "inferred":
+                    graph.advisory_prerequisites.add_edge(
+                        e.prerequisite_skill_uri, e.target_skill_uri, edge_tier="T2",
+                        provenance="machine_authored", notes=e.notes, evidence_source=e.evidence_source, confidence=e.confidence,
+                    )
                 continue
             graph.prerequisite_graph.add_edge(
                 e.prerequisite_skill_uri,
@@ -314,7 +319,11 @@ class CompetencyGraph:
                 evidence_source=e.evidence_source,
                 reviewer=e.reviewer,
                 notes=e.notes,
+                edge_tier="T0" if reviewed else "T2",
             )
+        if computing_data_dir is not None:
+            graph._load_computing_prerequisites(computing_data_dir)
+
         admitted = graph.prerequisite_graph.number_of_edges()
         logger.info(
             "prerequisite_edges_loaded",
@@ -363,6 +372,47 @@ class CompetencyGraph:
 
         graph._is_frozen = True
         return graph
+
+    def _load_computing_prerequisites(self, directory: Path) -> None:
+        from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
+
+        rows = load_rows(directory / "prerequisite_evidence.csv", self.input_sha256)
+        resolver = LexicalResolver(self.skills)
+        candidates: dict[tuple[str, str], dict[str, Any]] = {}
+        for row in rows:
+            u = resolver.resolve(row["prerequisite"], allow_fuzzy=False).skill_uri
+            v = resolver.resolve(row["target"], allow_fuzzy=False).skill_uri
+            rationale = row["rationale"]
+            sources = tuple(source for source in (row["source_1"], row["source_2"]) if source)
+            if (
+                not u or not v or u == v or (u, v) in candidates
+                or not 0 < len(rationale) <= 140 or row["provenance"] != "machine_authored"
+                or len(sources) == 2 and sources[0].split("/")[2] == sources[1].split("/")[2]
+            ):
+                raise PrerequisiteValidationError(f"Invalid computing edge: {row}")
+            tier = "T1" if len(sources) == 2 else "T2"
+            candidates[u, v] = {
+                "edge_tier": tier, "provenance": "machine_authored", "notes": rationale,
+                "confidence": 0.5 if tier == "T2" else 0.75,
+                "evidence_source": sources[0] if sources else "machine_authored:pedagogical_order",
+                "evidence_sources": sources,
+            }
+
+        hard = self.prerequisite_graph
+        new_hard = {
+            pair: evidence for pair, evidence in candidates.items()
+            if evidence["edge_tier"] <= settings.edge_min_tier and not hard.has_edge(*pair)
+        }
+        hard.add_edges_from((u, v, evidence) for (u, v), evidence in new_hard.items())
+        active = hard.subgraph([node for node, degree in hard.degree() if degree])
+        if not nx.is_directed_acyclic_graph(active):
+            raise PrerequisiteValidationError("Computing prerequisites introduce a strict cycle.")
+        reduced = nx.transitive_reduction(active)
+        hard.remove_edges_from(pair for pair in new_hard if not reduced.has_edge(*pair))
+
+        for (u, v), evidence in candidates.items():
+            if not hard.has_edge(u, v) and evidence["edge_tier"] > settings.edge_min_tier:
+                self.advisory_prerequisites.add_edge(u, v, **evidence)
 
     def get_occupation(self, uri: str) -> dict[str, Any] | None:
         return self.occupations.get(uri)

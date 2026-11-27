@@ -66,6 +66,7 @@ class Settings(BaseSettings):
     graph_version: str = "1.2.0"
     include_curriculum_prerequisites: bool = True
     include_inferred_prerequisites: bool = False
+    edge_min_tier: Literal["T0", "T1"] = "T1"
     next_step_policy: Literal[
         "serving-v1", "occupation-gap-v1", "occupation-text-gap-v1", "progression-v1", "hybrid-rrf-v1",
     ] = "serving-v1"
