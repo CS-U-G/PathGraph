@@ -22,3 +22,4 @@ data/interim/*.json
 # Large model artifacts & binary weights
 artifacts/embeddings/*.npy
 artifacts/onnx/*.onnx
+/.work/
