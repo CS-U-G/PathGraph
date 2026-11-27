@@ -24,9 +24,9 @@ def app_client():
 
 
 @pytest.mark.parametrize(("levels", "blocked"), [
-    ([], True), ([None], True), ([0.49], True), ([0.50], False), ([0.95, 0.10], True),
+    ([], True), ([None], False), ([0.49], True), ([0.50], False), ([0.95, 0.10], True),
 ])
-def test_packaged_prerequisite_uses_explicit_numeric_evidence(app_client, levels, blocked):
+def test_packaged_prerequisite_uses_provisional_or_numeric_evidence(app_client, levels, blocked):
     request = {"learner": {
         "target": {"occupation_id": WEB},
         "skills": [

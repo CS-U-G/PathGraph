@@ -180,25 +180,23 @@ class PathEngine:
                     unresolved.add(unresolved_skill)
                 continue
 
-            prof = s.proficiency
             previous = learner_competencies.get(uri)
-            if previous is not None and prof is None:
+            if previous is not None and previous.evidence_source == "assessment":
                 continue
-            # If an assessed or higher-confidence competency already exists, preserve it
-            # or merge with the lower proficiency if multiple self-reports conflict.
+            if s.source == "cv_mention":
+                if previous is None:
+                    learner_competencies[uri] = LearnerCompetency(uri, evidence_source="cv_mention")
+                continue
+            provisional = s.proficiency is None
+            proficiency = settings.provisional_proficiency if provisional else s.proficiency
             if previous is not None and previous.proficiency is not None:
-                if previous.evidence_source == "assessment":
-                    # Assessed evidence has verified provenance and is not overridden by self-reports
+                if (previous.proficiency, previous.evidence_source != "assumed_known_confirm") <= (
+                    proficiency, not provisional,
+                ):
                     continue
-                prof = min(prof, previous.proficiency) if prof is not None else previous.proficiency
             learner_competencies[uri] = LearnerCompetency(
-                skill_uri=uri,
-                proficiency=prof,
-                evidence_source="assumed" if prof is None else "self_reported",
-                evidence_confidence=(
-                    settings.assumed_evidence_confidence if prof is None
-                    else settings.self_reported_evidence_confidence
-                ),
+                uri, proficiency, "assumed_known_confirm" if provisional else "self_reported",
+                settings.assumed_evidence_confidence if provisional else settings.self_reported_evidence_confidence,
             )
         satisfied_skill_uris = {
             uri
@@ -239,10 +237,15 @@ class PathEngine:
         budgeted_optional: list[str] = []
         if self.max_optional_skills > 0:
             sorted_optional = sorted(
-                unmet_optional_uris,
-                key=lambda u: (-gaps_by_uri[u].priority_weight, u),
+                (g.skill_uri for g in gaps if g.relation_type == "optional"),
+                key=lambda u: (
+                    self.graph.computing_profiles.get(occ_uri, {}).get(u, float("inf")),
+                    -gaps_by_uri[u].unblocking_impact, u,
+                ),
             )
-            budgeted_optional = sorted_optional[: self.max_optional_skills]
+            budgeted_optional = [
+                uri for uri in sorted_optional[: self.max_optional_skills] if uri in unmet_optional_uris
+            ]
 
         optional_needed: set[str] = set(budgeted_optional)
         for target_skill in budgeted_optional:
@@ -432,6 +435,11 @@ class PathEngine:
         meta = RecommendationMetadata(
             target_occupation_id=occ_uri,
             unresolved_skills=sorted(unresolved),
+            assumed_known_confirm=sorted(
+                uri for uri, competency in learner_competencies.items()
+                if competency.evidence_source == "assumed_known_confirm"
+            ),
+            omitted_essential_skill_ids=sorted(unmet_essential_uris - set(scheduled_sequence)),
             generated_at=datetime.now(timezone.utc),
         )
 

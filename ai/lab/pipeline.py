@@ -199,6 +199,7 @@ def _extract(
                 sources[match.skill_uri] = "manual"
                 resolved.append(LearnerSkill(
                     skill_id=match.skill_uri, label=match.preferred_label or claim.label, proficiency=proficiency,
+                    source="declared" if match.can_carry_proficiency else "cv_mention",
                 ))
             if match.skill_uri is None or confirmation_required:
                 unresolved.append(claim.label)
@@ -227,7 +228,7 @@ def _extract(
     for uri in matched_cv_ids:
         if uri not in sources:
             sources[uri] = "cv"
-            resolved.append(LearnerSkill(skill_id=uri, label=runtime.graph.skills[uri]["preferredLabel"]))
+            resolved.append(LearnerSkill(skill_id=uri, label=runtime.graph.skills[uri]["preferredLabel"], source="cv_mention"))
 
     result["cv_skill_ids"] = list(matched_cv_ids)
     manual_matches = sum(row["skill_uri"] is not None for row in result["manual"])
@@ -517,7 +518,7 @@ def run_pipeline(
         ))
         overrides = {
             uri: LearnerCompetency(
-                uri, evidence_source="cv", evidence_confidence=settings.assumed_evidence_confidence,
+                uri, evidence_source="cv_mention", evidence_confidence=settings.assumed_evidence_confidence,
             )
             for uri, source in sources.items() if source == "cv"
         }

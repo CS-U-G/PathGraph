@@ -46,11 +46,17 @@ export interface components {
              */
             label: string;
             /**
-             * @description Learner proficiency from 0.0 to 1.0. Optional; if omitted or null, defaults to 0.5 (representing baseline working competence).
-             * @default 0.5
+             * @description Learner-reported proficiency from 0.0 to 1.0. Omitted or null indicates unknown proficiency.
+             * @default null
              * @example 0.7
              */
             proficiency: number | null;
+            /**
+             * Source
+             * @default declared
+             * @enum {string}
+             */
+            source: "declared" | "cv_mention";
         };
         /** @description The target occupational goal for which the recommendation is generated. */
         RecommendationTarget: {
@@ -153,6 +159,10 @@ export interface components {
              * @example 2026-09-27T08:00:00Z
              */
             generated_at: string;
+            /** Assumed Known Confirm */
+            assumed_known_confirm?: string[];
+            /** Omitted Essential Skill Ids */
+            omitted_essential_skill_ids?: string[];
         };
         /** @description Complete response containing ordered learning path recommendations and execution metadata. */
         RecommendationResponse: {

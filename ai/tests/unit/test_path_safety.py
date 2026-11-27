@@ -49,7 +49,7 @@ def test_mastered_intermediate_cuts_off_its_prerequisites():
     assert steps[0].prerequisite_satisfied
 
 
-def test_unknown_proficiency_can_neither_satisfy_target_nor_skip_prerequisite():
+def test_level_free_declarations_unlock_and_prompt_confirmation():
     graph = _graph("foundation", "goal", required=("goal",))
     graph.requirement_graph["occupation"]["goal"]["relation_type"] = "optional"
     graph.prerequisite_graph.add_edge("foundation", "goal")
@@ -57,8 +57,13 @@ def test_unknown_proficiency_can_neither_satisfy_target_nor_skip_prerequisite():
 
     steps = _recommend(engine, ("foundation", None), ("goal", None))
 
-    assert [step.skill_id for step in steps] == ["foundation", "goal"]
-    assert all("Proficiency is unknown" in step.reason for step in steps)
+    assert steps == []
+    response = engine.recommend(RecommendationRequest(learner=LearnerProfile(
+        target=RecommendationTarget(occupation_id="occupation"),
+        skills=[LearnerSkill(skill_id="foundation", label="foundation")],
+    )))
+    assert response.meta.assumed_known_confirm == ["foundation"]
+    assert [step.skill_id for step in response.learning_path] == ["goal"]
     assert _recommend(engine, ("goal", 0.5)) == []
 
 

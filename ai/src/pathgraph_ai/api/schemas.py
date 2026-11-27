@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from enum import Enum
-from typing import Annotated, Any, Optional
+from typing import Annotated, Any, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -68,6 +68,8 @@ class LearnerSkill(BaseModel):
         ),
         json_schema_extra={"example": 0.7},
     )
+
+    source: Literal["declared", "cv_mention"] = "declared"
 
     @field_validator("proficiency", mode="before")
     @classmethod
@@ -231,6 +233,8 @@ class RecommendationMetadata(BaseModel):
         ),
         json_schema_extra={"example": ["quantum cooking"]},
     )
+    assumed_known_confirm: list[str] = Field(default_factory=list)
+    omitted_essential_skill_ids: list[str] = Field(default_factory=list)
     generated_at: datetime = Field(
         ...,
         description="ISO-8601 UTC timestamp when this recommendation plan was generated.",

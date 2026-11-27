@@ -56,9 +56,11 @@ def generate_skill_explanation(
     if gap > 1e-4 and proficiency is None:
         detail = (
             ". Recognised in the CV. Proficiency is unknown. Assess this skill to confirm the gap."
-            if evidence_source == "cv"
+            if evidence_source in {"cv", "cv_mention"}
             else ". Proficiency is unknown. Assess this skill to confirm the gap."
         )
+    elif evidence_source == "assumed_known_confirm":
+        detail = f" with a gap of {gap:.2f}. Confirm your provisionally recorded skill level."
     elif gap > 1e-4:
         detail = f" with a gap of {gap:.2f} based on {source_desc} proficiency of {proficiency:.2f}."
     else:

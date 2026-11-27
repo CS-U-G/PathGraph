@@ -78,6 +78,7 @@ def generate_recommendation_plan(
                     skill_id=skill_uri,
                     label=s.label,
                     proficiency=s.proficiency,
+                    source=s.source,
                 )
             )
             continue
@@ -93,6 +94,7 @@ def generate_recommendation_plan(
                     skill_id=res.skill_uri,
                     label=res.preferred_label or s.label,
                     proficiency=proficiency,
+                    source=s.source if res.can_carry_proficiency else "cv_mention",
                 )
             )
             if s.proficiency is None or res.can_carry_proficiency:

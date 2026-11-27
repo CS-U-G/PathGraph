@@ -112,6 +112,9 @@ class Settings(BaseSettings):
     )
 
     # Evidence Confidence (q) by source
+    provisional_proficiency: float = Field(default=0.60, ge=0.0, le=1.0)
+    cv_gap_discount: float = Field(default=0.15, ge=0.0, le=0.25)
+
     assumed_evidence_confidence: float = Field(
         default=0.3,
         ge=0.0,
