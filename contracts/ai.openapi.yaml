@@ -574,6 +574,15 @@ components:
           - type: string
           - type: 'null'
           title: Provenance
+        rationale:
+          type: [string, 'null']
+          maxLength: 140
+        group_id:
+          type: [string, 'null']
+        selected:
+          type: [boolean, 'null']
+        group_satisfied:
+          type: [boolean, 'null']
       type: object
       required:
       - prerequisite_skill_id

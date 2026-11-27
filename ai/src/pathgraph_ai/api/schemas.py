@@ -450,6 +450,10 @@ class PathPrerequisite(BaseModel):
     edge_tier: Literal["T0", "T1", "T2", "T3"]
     hard: bool
     provenance: str | None = None
+    rationale: str | None = Field(default=None, max_length=140)
+    group_id: str | None = None
+    selected: bool | None = None
+    group_satisfied: bool | None = None
 
 
 class RecommendationPlan(BaseModel):

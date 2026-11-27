@@ -60,7 +60,7 @@ def merge_computing_skills(
             }
             rows.append(row)
         row.update({
-            "computing_terms": terms, "computing_level": concept["level"],
+            "computing_terms": terms, "computing_level": concept["level"], "computing_type": concept["type"],
             "computing_tracks": concept["tracks"].split("|"), "taxonomy": "esco" if is_exact else "overlay",
         })
     return aliases

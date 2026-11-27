@@ -327,6 +327,10 @@ export interface components {
             hard: boolean;
             /** Provenance */
             provenance?: string | null;
+            rationale?: string | null;
+            group_id?: string | null;
+            selected?: boolean | null;
+            group_satisfied?: boolean | null;
         };
         /** SkillResource */
         SkillResource: {

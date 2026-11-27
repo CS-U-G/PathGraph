@@ -1,0 +1,48 @@
+track,foundation,include_types,topic_pattern
+software,computer programming,language|framework|tool|practice|concept,programming|debug|profil|test|recursion|compil|runtime|memory|control flow|data structure|variables|functions
+software,Algorithms,concept,search|sort|complexity|graph|tree|queue|hash table|array|linked list
+software,Version control,tool|practice,git|bitbucket|code review|version|release|commit|pull request
+software,Software testing,tool|practice|concept,test|mock|quality|pytest|JUnit|nunit|xunit|jest|defect
+software,Functions,concept|practice,functional|recursion|dependency injection|unit testing
+software,Data structures,concept,memory|array|queue|stack|tree|complexity|sorting|binary search|hash table|list
+software,Build automation,tool|practice,cmake|maven|gradle|webpack|rollup|vite|esbuild|jenkins|cargo|package|build|continuous integration
+software,Requirements analysis,practice|concept,design pattern|event driven|domain driven|architecture|design by contract|technical requirement
+web,HTML,concept|framework|language,web|markup|css|dom|template|accessibility|aria|browser|react|svelte|angular|forms
+web,CSS,concept|framework,layout|flexbox|grid|responsive|tailwind|bootstrap|styles|css|visual design
+web,HTTP,concept|platform|tool,api|http|headers|network|cache|websocket|cookie|cors|url|rate limit|proxy|server|postman|curl
+web,JavaScript,tool|framework|platform|concept|language,js|javascript|node|typescript|react|svelte|angular|vue|webpack|vite|babel|npm|pnpm|browser|dom|jsx|event
+web,DOM,concept|practice|tool,browser|web components|playwright|selenium|cypress|responsive|aria|accessibility|web forms
+web,Web accessibility,concept|practice|tool,accessibility|aria|wcag|lighthouse|design system
+web,Client-server architecture,concept|platform,rest|websocket|graphql|microservices|serverless|server side|api|service workers|session
+data,Relational databases,concept|platform|tool|language,data|sql|schema|stored|constraint|index|postgres|mysql|maria|sqlite|duckdb|oracle|normalization|joins
+data,SQL,concept|platform|tool,joins|sql|queries|query|window functions|postgres|mysql|maria|sqlite|bigquery|snowflake|index|stored|view|database
+data,Data modeling,concept|practice|tool,normaliz|schema|entities|warehouse|data catalog|lineage|data governance|data contract|data model|fact table|dimension
+data,Data validation,concept|practice|tool,quality|pydantic|great expectations|schema evolution|validation|data contract|data governance|data profiling
+data,Data pipelines,concept|platform|tool,etl|elt|airflow|dagster|prefect|spark|data processing|data warehouse|stream|batch|kafka|beam|flink|nifi
+data,File systems,concept|platform,parquet|avro|csv|data lake|storage|persistence|data serialization
+data,Batch processing,concept|platform|tool,spark|beam|batch|duckdb|data pipeline|airflow|dbt
+data,Database transactions,concept,acid|isolation|transaction|write ahead logging|replication|recovery|consistent
+ai,Python,tool|framework|concept,numpy|scipy|pandas|plot|jupyter|model|pytorch|tensorflow|sklearn|scikit|data analysis
+ai,Statistics,concept|tool|framework,statist|probab|regression|classifi|sampling|bias|correl|f1|recall|precision|validation|calibration|drift|evaluation
+ai,Linear algebra,concept|framework|tool,vector|matrix|embedd|linear|neural|transformer|optimization|gradient|pca|tensor|similarity
+ai,Machine learning,concept|tool|framework,learn|model|train|neural|classification|regression|cluster|supervised|calibrat|gradient|fairness
+ai,Neural networks,concept|tool|framework,neural|deep learning|attention|transformer|backpropagation|pytorch|tensorflow|keras|quantization
+ai,Train-validation-test split,concept|practice,validation|model evaluation|leakage|overfitting|hyperparameter|ablation|regularization|bias variance
+ai,Embeddings,concept|tool,vector|nearest|similarity|semantic|retrieval|faiss|qdrant|rag|chroma|pgvector
+security,Information security,concept|tool|practice,security|vulnerab|privacy|threat|risk|controls|authentic|governance|incident|audit
+security,Network security,concept|tool|practice,network|firewall|intrusion|vpn|tls|dns|wireguard|packet|traffic|suricata|zeek
+security,Security logging,concept|tool|practice,logging|logs|siem|audit|alert|splunk|wazuh|observability|correlation|monitor|threat hunting
+security,Authentication,concept|tool|practice,authenti|authorization|access control|identity|password|mfa|rbac|abac|oauth|key management
+security,Cryptography,concept|tool|practice,cryptograph|cipher|hashing|encryp|signatures|tls|certificat|key management|pki|gnupg|openssl
+security,Threat modeling,concept|tool|practice,threat|vulnerab|secure configuration|attack surface|risk|architecture|control validation
+security,Security incident response,concept|tool|practice,incident|forensic|evidence|recovery|disclosure|detection|containment|triage
+systems,Computer networking,concept|platform|tool|practice,network|dns|dhcp|tcp|ethernet|router|routing|gateway|socket|load balanc|cloud|firewall|nginx|packet|ipv|subnet
+systems,Operating systems,concept|platform|tool|practice,linux|debian|ubuntu|windows server|system|bash|filesystem|permissions|container|process|thread|shell|backup
+systems,Cloud computing,concept|platform|tool|practice,cloud|azure|aws|gcp|serverless|virtualiz|deploy|infrastructure|terraform|lambda|open shift|kubernetes|storage
+systems,Container fundamentals,concept|platform|tool|practice,container|docker|podman|kubernetes|helm|images|orchestrat|openshift|cgroups|image building
+systems,System logging,concept|platform|tool|practice,logging|alerting|prometheus|grafana|observability|monitor|tracing|metrics|fluent|log analysis
+systems,Configuration management,concept|platform|tool|practice,ansible|puppet|chef|salt|terraform|opentofu|patch|configuration|iac|infrastructure as code
+systems,Virtualization,concept|platform|tool|practice,virtualiz|vmware|proxmox|hyper v|kvm|vagrant|packer|virtual machine
+systems,IP addressing,concept|platform|tool|practice,network|ip addressing|ipv4|ipv6|routing|subnet|dns|dhcp|packet|gateway|switch|ethernet
+systems,Backup strategies,concept|platform|tool|practice,backup|restore|recovery|storage replication|disaster|rsync
+systems,Monitoring fundamentals,concept|platform|tool|practice,alert|prometheus|grafana|observe|observability|monitor|telemetry|metrics|logging

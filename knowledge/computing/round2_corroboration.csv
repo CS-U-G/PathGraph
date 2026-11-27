@@ -1,0 +1,29 @@
+prerequisite,target,rationale,knowledge_signal,independent_signal
+computer programming,Variables,Start from a simple program before using named values to hold state.,program execution and state,python_ast:Assign
+computer programming,Functions,A first program introduces execution before reusable callable blocks.,program execution and reuse,python_ast:FunctionDef
+computer programming,Control flow,A first program introduces statement execution before choices and loops.,program execution and branching,python_ast:If
+computer programming,debug software,Reading and running source code is necessary to trace a defect.,debugging traces executing code,python_stdlib:bdb:trace_dispatch
+Functions,Unit testing,Introductory unit tests invoke a callable and inspect its result.,unit tests exercise behavior in isolation,python_stdlib:unittest:FunctionTestCase
+HTML,DOM,Learn elements and nesting before inspecting their representation in the browser.,the document tree represents HTML elements,python_stdlib:html.parser:parse_starttag
+HTML,Web forms,Learn HTML elements before assembling a web form.,web forms are HTML elements,mdn_html_course
+CSS,CSS Flexbox,Flexbox layout is expressed through CSS declarations.,flex layout is a CSS layout model,mdn_css_course
+JavaScript,TypeScript,Read JavaScript expressions before adding TypeScript type annotations.,TypeScript uses JavaScript expressions and control flow,typescript_distribution
+JavaScript,Node.js,Read JavaScript before running it with Node.,Node executes JavaScript,local_node_runtime
+HTTP,REST API,An HTTP REST client must understand methods and response codes.,the track uses REST over HTTP,python_stdlib:http.client:request
+Relational databases,SQL,Learn tables and rows before querying relational data with SQL.,the SQL track uses relational tables,postgresql_tutorial
+Relational databases,Primary keys,A primary key constrains row identity in a relation.,row identity is defined on a table,sqlite_primary_key
+Relational databases,Foreign keys,A foreign key relates child table rows to rows in a parent table.,referential integrity requires table relationships,sqlite_foreign_key
+SQL,SQL aggregations,Aggregate queries use SQL expressions over collections of rows.,an aggregate is part of a SQL query,sqlite_aggregate
+SQL,SQL subqueries,A subquery embeds one SQL query inside another.,subqueries require knowledge of SQL queries,sqlite_subquery
+SQL,Database transactions,In the database track use SQL operations to exercise commit and rollback.,the exercise groups SQL changes into a transaction,sqlite_transaction
+Computer networking,TCP/IP,Start with hosts and communication before the protocol suite that connects them.,TCP/IP defines communication between network endpoints,python_stdlib:socket:create_connection
+Computer networking,IP addressing,Identify hosts and networks before interpreting their IP addresses.,an IP address identifies a network interface,windows_tcpip_documentation
+IP addressing,Subnetting,Read individual IP addresses before grouping them into network prefixes.,subnets group IP addresses by prefix,python_stdlib:ipaddress:IPv4Network
+TCP/IP,Network ports,Understand transport protocols before choosing their numbered service endpoints.,ports identify transport endpoints rather than hosts,python_stdlib:socket:getservbyname
+Operating systems,Filesystem permissions,Understand operating-system resources before applying file permissions.,permissions are enforced by the operating system,python_stdlib:stat:S_IMODE
+Operating systems,Shell scripting,A shell script controls processes and invokes operating-system services.,shell scripts rely on OS process execution,python_stdlib:subprocess:Popen
+System logging,Monitoring fundamentals,Read a system event log before using log signals to monitor a system.,logging supplies operational event evidence,python_stdlib:logging:Handler
+cyber attack counter-measures,manage system security,Understand countermeasures before applying them in system security practice.,protecting systems uses established defensive controls,esco_essential
+cyber attack counter-measures,cyber security,Learn common defensive countermeasures before integrating them into cybersecurity practice.,cybersecurity practice includes defending systems,esco_essential
+system backup best practice,perform backups,Learn backup and restoration requirements before performing operational backups.,backup operations follow a retention and restoration plan,esco_essential
+information security strategy,implement ICT risk management,A documented security strategy identifies the organizational objectives used in an ICT risk plan.,risk treatment follows organizational security objectives,esco_essential

@@ -70,6 +70,8 @@ class CompetencyGraph:
         self.input_sha256: dict[str, str] = {}
         self.computing_aliases: dict[str, str] = {}
         self.computing_profiles: dict[str, dict[str, int]] = {}
+        self.occupation_tracks: dict[str, str] = {}
+        self.alternative_prerequisites: dict[str, dict[str, dict[str, dict[str, Any]]]] = {}
 
     @classmethod
     def from_processed_data(
@@ -80,15 +82,18 @@ class CompetencyGraph:
         include_inferred_prerequisites: bool = True,
         include_curriculum_prerequisites: bool = False,
         computing_data_dir: Path | None = None,
+        load_generated_evidence: bool = True,
     ) -> CompetencyGraph:
         """Build the four graph layers and enforce only admitted strict prerequisite edges.
 
-        Serving explicitly disables inferred edges by default. The loader retains the
-        legacy inferred mode for offline analyses that use the candidate seed graph.
+        Computing serving admits only corroborated edges. The base graph keeps
+        the historical inferred mode for analyses that use the legacy seed.
         """
         if not prerequisites_csv_path.is_file():
             raise FileNotFoundError(f"Prerequisite seed file not found: {prerequisites_csv_path}")
         graph = cls()
+        # The historical inferred switch remains available on the base graph.
+        include_inferred_prerequisites = include_inferred_prerequisites and computing_data_dir is None
         graph.include_inferred_prerequisites = include_inferred_prerequisites
         current_idx = 0
 
@@ -210,6 +215,8 @@ class CompetencyGraph:
                     or rank < 1 or not 0 < level <= 1 or profile["provenance"] != "machine_authored"
                 ):
                     raise ValueError(f"Invalid computing profile for {occupation} and {skill}")
+                if graph.occupation_tracks.setdefault(occupation, profile["track"]) != profile["track"]:
+                    raise ValueError(f"Inconsistent computing track for {occupation}")
                 ranking = graph.computing_profiles.setdefault(occupation, {})
                 if skill in ranking:
                     raise ValueError(f"Duplicate computing requirement: {occupation} and {skill}")
@@ -323,6 +330,9 @@ class CompetencyGraph:
             )
         if computing_data_dir is not None:
             graph._load_computing_prerequisites(computing_data_dir)
+            if load_generated_evidence:
+                graph._load_generated_prerequisites(computing_data_dir)
+                graph._load_alternative_prerequisites(computing_data_dir)
 
         admitted = graph.prerequisite_graph.number_of_edges()
         logger.info(
@@ -414,6 +424,83 @@ class CompetencyGraph:
             if not hard.has_edge(u, v) and evidence["edge_tier"] > settings.edge_min_tier:
                 self.advisory_prerequisites.add_edge(u, v, **evidence)
 
+    def _load_generated_prerequisites(self, directory: Path) -> None:
+        # Prefer the generated, reduced evidence over conflicting legacy T2 candidates.
+        self.advisory_prerequisites.remove_edges_from([
+            (u, v) for u, v, data in self.advisory_prerequisites.edges(data=True) if data["edge_tier"] == "T2"
+        ])
+        structural = nx.DiGraph(self.prerequisite_graph.edges())
+        structural.add_edges_from(
+            (u, v) for u, v, evidence in self.advisory_prerequisites.edges(data=True)
+            if evidence["edge_tier"] == "T1"
+        )
+        for row in load_rows(directory / "generated_prerequisites.csv", self.input_sha256):
+            u, v = row["prerequisite"], row["target"]
+            tier = row["tier"]
+            if (
+                u not in self.skills or v not in self.skills or u == v or structural.has_edge(u, v)
+                or row["provenance"] != "machine_authored" or not 0 < len(row["rationale"]) <= 140
+                or tier not in {"T1", "T2"} or not row["signal_1"]
+                or (tier == "T1" and (not row["signal_2"] or row["signal_1"] == row["signal_2"]))
+            ):
+                raise PrerequisiteValidationError(f"Invalid prerequisite evidence: {u} -> {v}")
+            structural.add_edge(u, v)
+            graph = self.prerequisite_graph if tier <= settings.edge_min_tier else self.advisory_prerequisites
+            graph.add_edge(
+                u, v, edge_tier=tier, provenance=row["provenance"], notes=row["rationale"],
+                evidence_source=row["signal_1"], evidence_sources=tuple(filter(None, (row["signal_1"], row["signal_2"]))),
+                confidence=0.75 if tier == "T1" else 0.5,
+            )
+        if not nx.is_directed_acyclic_graph(structural):
+            raise PrerequisiteValidationError("Generated prerequisite graph contains a cycle.")
+
+    def _load_alternative_prerequisites(self, directory: Path) -> None:
+        from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
+
+        resolver = LexicalResolver(self.skills)
+        topology = nx.DiGraph(self.prerequisite_graph.edges())
+        topology.add_edges_from(
+            (u, v) for u, v, evidence in self.advisory_prerequisites.edges(data=True) if evidence["edge_tier"] == "T2"
+        )
+        identities: dict[str, tuple[str, str]] = {}
+        for row in load_rows(directory / "prerequisite_alternatives.csv", self.input_sha256):
+            group, tier = row["group_id"], row["tier"]
+            u = resolver.resolve(row["prerequisite"], allow_fuzzy=False).skill_uri
+            v = resolver.resolve(row["target"], allow_fuzzy=False).skill_uri
+            if (
+                not u or not v or u == v or not group or not 0 < len(row["rationale"]) <= 140
+                or tier not in {"T1", "T2"} or not row["signal_1"]
+                or (tier == "T1" and (not row["signal_2"] or row["signal_1"] == row["signal_2"]))
+                or identities.setdefault(group, (v, tier)) != (v, tier)
+            ):
+                raise PrerequisiteValidationError(f"Invalid alternative prerequisite: {group}")
+            members = self.alternative_prerequisites.setdefault(v, {}).setdefault(group, {})
+            if u in members or self.prerequisite_graph.has_edge(u, v):
+                raise PrerequisiteValidationError(f"Duplicated or required alternative member: {group}")
+            members[u] = {
+                "edge_tier": tier, "provenance": "machine_authored", "notes": row["rationale"],
+                "evidence_sources": tuple(filter(None, (row["signal_1"], row["signal_2"]))),
+            }
+            topology.add_edge(u, v)
+        if any(len(self.alternative_prerequisites[v][group]) < 2 for group, (v, _) in identities.items()):
+            raise PrerequisiteValidationError("Each prerequisite group needs multiple alternatives.")
+        if not nx.is_directed_acyclic_graph(topology):
+            raise PrerequisiteValidationError("Alternative prerequisite graph contains a cycle.")
+
+    def select_alternatives(self, target: str, known: set[str]) -> list[tuple[str, str, dict[str, Any]]]:
+        """Choose one known member if possible, otherwise a stable default, for each group."""
+        result = []
+        for group, members in sorted(self.alternative_prerequisites.get(target, {}).items()):
+            selected = min(known.intersection(members) or members.keys())
+            result.append((group, selected, members[selected]))
+        return result
+
+    def effective_prerequisites(self, target: str, known: set[str]) -> set[str]:
+        return self.get_prerequisites(target) | {
+            member for _, member, evidence in self.select_alternatives(target, known)
+            if evidence["edge_tier"] <= settings.edge_min_tier
+        }
+
     def get_occupation(self, uri: str) -> dict[str, Any] | None:
         return self.occupations.get(uri)
 
@@ -449,7 +536,7 @@ class CompetencyGraph:
     def get_unmet_prerequisites(self, skill_uri: str, satisfied_skill_uris: set[str]) -> set[str]:
         """Collect required ancestors, stopping at each already satisfied prerequisite."""
         unmet: set[str] = set()
-        pending = list(self.get_prerequisites(skill_uri))
+        pending = list(self.effective_prerequisites(skill_uri, satisfied_skill_uris))
         while pending:
             uri = pending.pop()
             if uri in satisfied_skill_uris or uri in unmet:
@@ -457,7 +544,7 @@ class CompetencyGraph:
             if uri not in self.skills:
                 raise PrerequisiteValidationError(f"Unknown prerequisite skill '{uri}' for '{skill_uri}'")
             unmet.add(uri)
-            pending.extend(self.get_prerequisites(uri))
+            pending.extend(self.effective_prerequisites(uri, satisfied_skill_uris))
         return unmet
 
     def get_dependents(self, skill_uri: str, transitive: bool = False) -> set[str]:

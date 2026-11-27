@@ -40,7 +40,17 @@ def main():
         startup = perf_counter() - started
         graph = client.app.state.graph
         hard = graph.prerequisite_graph
-        assert nx.is_directed_acyclic_graph(hard)
+        structural = nx.DiGraph(hard.edges())
+        structural.add_edges_from(
+            (u, v) for u, v, evidence in graph.advisory_prerequisites.edges(data=True)
+            if evidence["edge_tier"] in {"T1", "T2", "T3"}
+        )
+        structural.add_edges_from(
+            (u, v) for v, groups in graph.alternative_prerequisites.items()
+            for members in groups.values() for u in members
+        )
+        assert nx.is_directed_acyclic_graph(structural)
+        incident = {node for node, degree in structural.degree() if degree}
         for occupation, row in graph.occupations.items():
             target = row["preferredLabel"]
             essential = {r.skill_uri for r in graph.get_occupation_requirements(occupation)
@@ -72,7 +82,12 @@ def main():
                     levels[skill] = min(value, levels.get(skill, 1.0))
                 satisfied = {uri for uri, value in levels.items() if value >= engine.prereq_satisfaction_threshold}
                 for target_id in rank:
-                    unmet = set(hard.predecessors(target_id)) - satisfied
+                    required = set(hard.predecessors(target_id))
+                    for members in graph.alternative_prerequisites.get(target_id, {}).values():
+                        evidence = next(iter(members.values()))
+                        if evidence["edge_tier"] <= settings.edge_min_tier and not (members.keys() & satisfied):
+                            required.add(min(members))
+                    unmet = required - satisfied
                     current["violations"] += sum(
                         u not in rank or rank[u] >= rank[target_id] for u in unmet
                     )
@@ -99,11 +114,18 @@ def main():
                     for u in hard.predecessors(v):
                         static["edges_checked"] += 1
                         static["violations"] += u not in static_ranks or static_ranks[u] >= static_ranks[v]
+                visible_edges = {
+                    edge[key] for edge in plan["prerequisite_edges"]
+                    for key in ("prerequisite_skill_id", "target_skill_id")
+                    if edge["group_id"] is None or edge["selected"]
+                }
                 by_track[target] = {
                     "steps": len(steps),
                     "with_resources": sum(u in RESOURCES for u in ids),
                     "hard_incident_or_root": sum(bool(hard.degree(step["skill_id"])) or step["root_foundation"]
                                                  for step in steps),
+                    "incident_or_root": sum(step["skill_id"] in incident or step["root_foundation"] for step in steps),
+                    "plan_incident_or_root": sum(step["skill_id"] in visible_edges or step["root_foundation"] for step in steps),
                     "edges_checked": plan["prerequisite_edges_checked"],
                 }
         sensitive = 0
@@ -117,6 +139,9 @@ def main():
             ])["curriculum"]["learning_path"]
             sensitive += empty != declared
     print(json.dumps({
+        "hard_edges": hard.number_of_edges(),
+        "advisory_edges": graph.advisory_prerequisites.number_of_edges(),
+        "structural_edges": structural.number_of_edges(), "cycles": 0,
         "B0_seed_beginner": b0, "B1_seed_beginner": static,
         "B2_seed_beginner": by_track, "B2_all_cases": current,
         "seed_declared_plan_changes": sensitive, "startup_s": round(startup, 3),

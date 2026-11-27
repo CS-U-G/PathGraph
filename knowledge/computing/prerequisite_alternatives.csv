@@ -1,0 +1,5 @@
+group_id,prerequisite,target,tier,rationale,signal_1,signal_2
+practice-language,Python,Software testing,T2,Python is one language in which to practise introductory tests.,coursework_option,
+practice-language,JavaScript,Software testing,T2,JavaScript is one language in which to practise introductory tests.,coursework_option,
+logging-platform,Linux,System logging,T2,A Linux workstation is one suitable setting for inspecting system logs.,lab_platform,
+logging-platform,Windows Server,System logging,T2,A Windows server is one suitable setting for inspecting system logs.,lab_platform,
