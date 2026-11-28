@@ -17,4 +17,4 @@ Paths for which optional recommendation suggestions are enabled use MiniLM from 
 
 The offline resource candidates are in `knowledge/resources/candidates.csv`. Featured plans only serve verified catalogue rows. `python scripts/verify_catalog.py --fetch` records successful HTTPS HTTP 200 HTML page titles in the serving catalogue. Candidate rows remain unverified until that check succeeds.
 
-The [evaluation delta](DELTA.md) records the branch baseline, the ordering changes and the measured results. In the review sheet, rows 1–150 after the header are for AI Engineer, and rows 151–300 are for Full-Stack Developer. Verdicts are blank.
+The [evaluation delta](DELTA.md) records the branch baseline, the ordering changes and the measured results. The readable review sheet lists its applicable tracks on each row and combines shared pairs. Verdicts are blank. The AI roadmap puts ESCO-only essential items in an Additional ESCO requirements stage after the core path.

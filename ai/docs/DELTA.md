@@ -1,5 +1,129 @@
 # PathGraph AI evaluation delta
 
+## Round 5 · Graph and review cleanup
+
+28 November 2026 · Windows FastAPI TestClient · Before: `b1a70d9`.
+
+| Career | Beginner steps | Core | ESCO extras | Hard incident | Advisory only | Foundation flags | NO EDGE | Hard edges exercised |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| AI Engineer | 68 | 40 | 28 | 30 | 18 | 4 | 20 | 29 |
+| Full-Stack Developer | 35 | 35 | 0 | 21 | 13 | 4 | 0 | 18 |
+
+The AI extras are ESCO-only essential steps with no overlay concept. They remain in essential coverage and follow the core path in **Additional ESCO requirements**. Hard predecessors required by core work stay with that work. ESCO taxonomy ordering stays within each stage group.
+
+AI exercised 35 → 29 hard edges. Product prerequisites were demoted, and the two first-language alternatives now cite external curriculum and language-reference sources. Each exercised edge has two publisher links in `.work/hard-edge-signals.csv`.
+
+Full-Stack exercised 14 → 18 hard edges. Git is a foundation. The Docker lab uses Command line, HTTP and Linux. The containerized Web deployment exercise uses Docker, HTTP and Git. The Docker lab is the explicit scope for its hard product edges, which stay out of the review sheet.
+
+Round 4's Full-Stack exclusions now apply to serving, including Django. The checker loads only the requested track's exclusions. The regression checks both stacks and verifies that an AI-only exclusion does not leak into Full-Stack.
+
+The regenerated sheet has 253 distinct pairs, including 47 assigned to both tracks. All 300 prior rows were re-audited. Pairs excluded by either track are omitted. Embeddings → Vector search was restored as advisory. Embeddings → Vectors is excluded because vectors are the prerequisite concept.
+
+The 485-case comparison covered all 11,720 unmet essentials. It exercised 1,000 hard-edge occurrences overall, with 145 for AI and 90 for Full-Stack. It found zero prerequisite violations, blocker mismatches, and stage reversals. The full suite passed 563 tests. The legacy golden matched byte-for-byte. A regression run caught the legacy statistics-to-modeling edge during evidence filtering. Georgia Tech and Duke independently corroborate the edge, and the focused suite confirmed the blocker behaves as before. Two-track snapshots matched across seeds 1, 7, and 42. External test F1 held at 0.271733 on 826 mapped sentences.
+
+From `ai/`, run `python -m scripts.ingest_review_verdicts --generate`, `python -m tests.golden.two_track --write .work/current.json --expected tests/golden/two_track_snapshot.json --audit .work/round5-audit.json --hard-edge-signals .work/hard-edge-signals.csv`, and `python -m scripts.compare_baselines`.
+
+### Prior review rows changed
+
+- Row 5 · ai · Python (computer programming) → NumPy. Demoted to advisory and removed from review. Product, vendor dialect, or format/protocol association.
+- Row 6 · ai · Python (computer programming) → pandas. Demoted to advisory and removed from review. Product, vendor dialect, or format/protocol association.
+- Row 12 · ai · Feature engineering → scikit-learn. Demoted to advisory and removed from review. Product, vendor dialect, or format/protocol association.
+- Row 17 · ai · Model evaluation → MLflow. Demoted to advisory and removed from review. Product, vendor dialect, or format/protocol association.
+- Row 22 · ai · Neural networks → PyTorch. Demoted to advisory and removed from review. Product, vendor dialect, or format/protocol association.
+- Row 23 · ai · Neural networks → TensorFlow. Demoted to advisory and removed from review. Product, vendor dialect, or format/protocol association.
+- Row 34 · ai · computer programming → Functions. Removed from review across both tracks. Excluded in at least one track.
+- Row 35 · ai · computer programming → debug software. Removed from review across both tracks. Excluded in at least one track.
+- Row 37 · ai · computer programming → Control flow. Removed from review across both tracks. Excluded in at least one track.
+- Row 38 · ai · computer programming → Variables. Removed from review across both tracks. Excluded in at least one track.
+- Row 39 · ai · Relational databases → SQL. Removed from review across both tracks. Excluded in at least one track.
+- Row 40 · ai · SQL → Database transactions. Removed from review across both tracks. Excluded in at least one track.
+- Row 41 · ai · SQL → SQL aggregations. Removed from review across both tracks. Excluded in at least one track.
+- Row 43 · ai · SQL → SQL subqueries. Removed from review across both tracks. Excluded in at least one track.
+- Row 44 · ai · Functions → perform software unit testing. Removed from review across both tracks. Excluded in at least one track.
+- Row 45 · ai · Relational databases → Foreign keys. Removed from review across both tracks. Excluded in at least one track.
+- Row 46 · ai · Relational databases → Primary keys. Removed from review across both tracks. Excluded in at least one track.
+- Row 60 · ai · machine learning → scikit-learn. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 67 · ai · Python (computer programming) → PyTorch. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 68 · ai · Python (computer programming) → scikit-learn. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 69 · ai · Python (computer programming) → TensorFlow. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 75 · ai · Git → MLflow. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 77 · ai · Model monitoring → MLflow. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 107 · ai · Python (computer programming) → Jupyter Notebook. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 108 · ai · Python (computer programming) → JupyterLab. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 109 · ai · Python (computer programming) → Matplotlib. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 111 · ai · Python (computer programming) → Plotly. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 112 · ai · Python (computer programming) → SciPy. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 126 · ai · Data validation → Great Expectations. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 127 · ai · Data validation → Pydantic. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 130 · ai · Embeddings → Chroma vector database. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 132 · ai · Embeddings → FAISS. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 133 · ai · Embeddings → Qdrant. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 137 · ai · Embeddings → Vectors. Removed from review across both tracks. Excluded in at least one track.
+- Row 139 · ai · Git → GitHub. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 144 · ai · Neural networks → Hugging Face Transformers. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 145 · ai · Neural networks → Keras. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 151 · full-stack · use markup languages → style sheet languages. Removed from review across both tracks. Excluded in at least one track.
+- Row 152 · full-stack · Relational databases → SQL. Removed from review across both tracks. Excluded in at least one track.
+- Row 155 · full-stack · JavaScript → Node.js. Demoted to advisory and removed from review. Product, vendor dialect, or format/protocol association.
+- Row 156 · full-stack · JavaScript → React. Demoted to advisory and removed from review. Product, vendor dialect, or format/protocol association.
+- Row 157 · full-stack · HTML → DOM. Removed from review across both tracks. Excluded in at least one track.
+- Row 158 · full-stack · HTML → Web forms. Removed from review across both tracks. Excluded in at least one track.
+- Row 160 · full-stack · HTTP → REST API. Removed from review across both tracks. Excluded in at least one track.
+- Row 162 · full-stack · computer programming → Functions. Removed from review across both tracks. Excluded in at least one track.
+- Row 163 · full-stack · Functions → perform software unit testing. Removed from review across both tracks. Excluded in at least one track.
+- Row 164 · full-stack · computer programming → debug software. Removed from review across both tracks. Excluded in at least one track.
+- Row 165 · full-stack · computer programming → Control flow. Removed from review across both tracks. Excluded in at least one track.
+- Row 166 · full-stack · computer programming → Variables. Removed from review across both tracks. Excluded in at least one track.
+- Row 167 · full-stack · SQL → Database transactions. Removed from review across both tracks. Excluded in at least one track.
+- Row 168 · full-stack · SQL → SQL aggregations. Removed from review across both tracks. Excluded in at least one track.
+- Row 170 · full-stack · SQL → SQL subqueries. Removed from review across both tracks. Excluded in at least one track.
+- Row 171 · full-stack · CSS → CSS Flexbox. Removed from review across both tracks. Excluded in at least one track.
+- Row 172 · full-stack · Relational databases → Foreign keys. Removed from review across both tracks. Excluded in at least one track.
+- Row 173 · full-stack · Relational databases → Primary keys. Removed from review across both tracks. Excluded in at least one track.
+- Row 179 · full-stack · JavaScript → Express.js. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 180 · full-stack · SQL → PostgreSQL. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 184 · full-stack · DOM → Playwright. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 195 · full-stack · HTML → Sass. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 199 · full-stack · JavaScript → Angular. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 200 · full-stack · JavaScript → Babel JavaScript compiler. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 201 · full-stack · JavaScript → Bun JavaScript runtime. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 202 · full-stack · JavaScript → NestJS. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 203 · full-stack · JavaScript → Next.js. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 204 · full-stack · JavaScript → npm. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 205 · full-stack · JavaScript → pnpm. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 206 · full-stack · JavaScript → SolidJS. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 207 · full-stack · JavaScript → Svelte. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 208 · full-stack · JavaScript → SvelteKit. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 209 · full-stack · JavaScript → Vite. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 210 · full-stack · JavaScript → Vitest. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 211 · full-stack · JavaScript → Vue.js. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 212 · full-stack · JavaScript → webpack. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 213 · full-stack · SQL → MySQL. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 214 · full-stack · SQL → BigQuery. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 220 · full-stack · SQL → MariaDB. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 222 · full-stack · SQL → Oracle Database. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 225 · full-stack · SQL → Snowflake. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 226 · full-stack · SQL → SQLAlchemy. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 231 · full-stack · CSS → Bootstrap. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 236 · full-stack · CSS → Tailwind CSS. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 265 · full-stack · DOM → Cypress. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 266 · full-stack · DOM → Selenium. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 269 · full-stack · Git → GitHub. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 270 · full-stack · HTML → Less CSS. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 281 · full-stack · HTTP → Postman. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 283 · full-stack · HTTP → URLs. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 285 · full-stack · Problem decomposition → Git. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 293 · full-stack · Relational databases → Data serialization. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 296 · full-stack · Relational databases → PL/SQL. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 297 · full-stack · Relational databases → Transact-SQL. Removed from review. Product, vendor dialect, or format/protocol association.
+- Row 299 · full-stack · REST API → OpenAPI. Removed from review. Product, vendor dialect, or format/protocol association.
+
+### Other review corrections
+
+- AI · Embeddings → Vector search. Restored as advisory because the vector-search lesson takes embeddings as input.
+- AI · Embeddings → Vectors. Excluded because vectors precede embeddings.
+- Full-Stack · Version control → Git. Removed from serving and review so the introductory Git exercise can teach both together.
+
 ## Round 4 · AI Engineer prerequisite coverage
 
 28 November 2026 · Windows FastAPI TestClient · Replayed from Round 3 commit `f688ad0`.

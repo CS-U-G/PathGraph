@@ -12,7 +12,7 @@ from typing import Any
 
 import networkx as nx
 
-from pathgraph_ai.domain.computing import AI_ENGINEER, FULL_STACK, RELEASE_TRACKS, WEB_DEVELOPER, load_rows, merge_computing_skills
+from pathgraph_ai.domain.computing import AI_ENGINEER, FULL_STACK, RELEASE_TRACKS, WEB_DEVELOPER, advisory_only_relationship, load_rows, merge_computing_skills
 from pathgraph_ai.domain.prerequisites import (
     PrerequisiteValidationError,
     parse_prerequisites_csv,
@@ -568,9 +568,15 @@ class CompetencyGraph:
                     raise PrerequisiteValidationError(f"Invalid scoped prerequisite: {row}")
                 hard = self.scoped_prerequisites.setdefault(track, nx.DiGraph())
                 advisory = self.scoped_advisory.setdefault(track, nx.DiGraph())
-                if any(graph.has_edge(u, v) for graph in (hard, advisory, self.prerequisite_graph)):
+                shared = self.prerequisite_graph.get_edge_data(u, v)
+                # An existing hard edge can receive scoped corroboration while retaining its original tier.
+                if shared and (tier != "T1" or shared["evidence_source"] not in sources):
+                    raise PrerequisiteValidationError(f"Scoped evidence conflicts with a shared edge: {track}: {u} -> {v}")
+                if hard.has_edge(u, v) or advisory.has_edge(u, v):
                     raise PrerequisiteValidationError(f"Duplicate scoped prerequisite: {track}: {u} -> {v}")
-                graph = hard if tier == "T1" else advisory
+                if shared:
+                    tier = shared["edge_tier"]
+                graph = hard if tier in {"T0", "T1"} else advisory
                 graph.add_edge(u, v, edge_tier=tier, provenance="machine_authored",
                                notes=rationale, evidence_sources=sources, evidence_source=sources[0])
 
@@ -579,11 +585,33 @@ class CompetencyGraph:
         audit = directory / "review_sheet_exclusions.csv"
         if audit.is_file():
             for row in load_rows(audit, self.input_sha256):
-                if row["track"] == "ai":
+                if row["track"] in {"ai", "full-stack"}:
                     u, v = row["prerequisite_id"], row["dependent_id"]
                     if u not in self.skills or v not in self.skills or not row["reason"].strip():
-                        raise PrerequisiteValidationError(f"Invalid AI review exclusion: {u} -> {v}")
-                    self.scoped_exclusions.setdefault("ai", set()).add((u, v))
+                        raise PrerequisiteValidationError(f"Invalid track review exclusion: {u} -> {v}")
+                    track = row["track"]
+                    self.scoped_exclusions.setdefault(track, set()).add((u, v))
+                    for scoped in (self.scoped_prerequisites, self.scoped_advisory):
+                        if track in scoped and scoped[track].has_edge(u, v):
+                            scoped[track].remove_edge(u, v)
+        from pathgraph_ai.domain.prerequisite_review import independent_signals
+
+        for track in ("ai", "full-stack"):
+            hard = self.scoped_prerequisites.setdefault(track, nx.DiGraph())
+            advisory = self.scoped_advisory.setdefault(track, nx.DiGraph())
+            shared = self.prerequisite_graph
+            audited_exclusions = set(self.scoped_exclusions.get(track, ()))
+            for u, v in set(hard.edges()) | set(shared.edges()):
+                evidence = hard.get_edge_data(u, v) or shared[u][v]
+                exercise = hard.has_edge(u, v) and track == "full-stack" and v == "pg:skill/docker"
+                weak = track == "ai" and independent_signals(evidence) is None
+                if weak or (advisory_only_relationship(self.skills[u], self.skills[v]) and not exercise):
+                    if hard.has_edge(u, v):
+                        hard.remove_edge(u, v)
+                    if shared.has_edge(u, v):
+                        self.scoped_exclusions.setdefault(track, set()).add((u, v))
+                    if (u, v) not in audited_exclusions:
+                        advisory.add_edge(u, v, **{**evidence, "edge_tier": "T2"})
         apply_reviews(self, directory / "review_verdicts.csv")
         for track in sorted(self.scoped_prerequisites.keys() | self.scoped_exclusions.keys()):
             topology = nx.DiGraph()
@@ -593,7 +621,7 @@ class CompetencyGraph:
             topology.add_edges_from(
                 (u, v) for v, groups in self.alternative_prerequisites.items()
                 for group in groups for u in self.alternative_members(v, group, track)
-                if groups[group][u]["edge_tier"] <= settings.edge_min_tier
+                if self.alternative_members(v, group, track)[u]["edge_tier"] <= settings.edge_min_tier
             )
             if not nx.is_directed_acyclic_graph(topology):
                 raise PrerequisiteValidationError(f"Scoped prerequisites introduce a cycle: {track}")
@@ -626,8 +654,13 @@ class CompetencyGraph:
     def alternative_members(self, target: str, group: str, track: str) -> dict[str, dict[str, Any]]:
         members = self.alternative_prerequisites[target][group]
         if track in RELEASE_TRACKS and group.startswith("first-language-"):
-            return {uri: evidence for uri, evidence in members.items()
-                    if uri != self.computing_aliases.get("pg:skill/c-sharp")}
+            members = {uri: evidence for uri, evidence in members.items()
+                       if uri != self.computing_aliases.get("pg:skill/c-sharp")}
+            if track == "ai":
+                from pathgraph_ai.domain.prerequisite_review import independent_signals
+
+                if any(independent_signals(evidence) is None for evidence in members.values()):
+                    return {uri: {**evidence, "edge_tier": "T2"} for uri, evidence in members.items()}
         return members
 
     def select_alternatives(

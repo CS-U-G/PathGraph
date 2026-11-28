@@ -24,7 +24,7 @@ from pathgraph_ai.api.schemas import (
     TargetType,
 )
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
-from pathgraph_ai.domain.computing import LEVELS, RELEASE_TRACKS
+from pathgraph_ai.domain.computing import AI_ENGINEER, LEVELS, RELEASE_TRACKS
 from pathgraph_ai.explain.reasoning import generate_skill_explanation
 from pathgraph_ai.recommenders.gap_analyser import GapAnalyser, LearnerCompetency
 from pathgraph_ai.recommenders.hybrid_rank import load_career_similarity
@@ -72,7 +72,7 @@ class ScheduledStep:
     prerequisites_unknown: bool = False
 
 
-_STAGES = ("Foundations", "Core", "Specialisation", "Professional practice")
+_STAGES = ("Foundations", "Core", "Specialisation", "Professional practice", "Additional ESCO requirements")
 _LEVEL_LABELS = ("foundation", "core", "advanced", "practice")
 _BASE_HOURS = (6, 12, 20, 8)
 
@@ -298,6 +298,13 @@ class PathEngine:
                 f"Prerequisite subgraph for target '{occ_uri}' contains cyclic dependencies: {sccs}"
             )
 
+        extras = {
+            uri for uri in unmet_essential_uris
+            if occ_uri == AI_ENGINEER and uri not in ranks and not self.graph.skills[uri].get("computing_type")
+        }
+        for target_skill in needed_skills - extras:
+            # A hard predecessor belongs with the core step it unlocks.
+            extras.difference_update(nx.ancestors(induced_subgraph, target_skill))
         if ranks and active_strategy == OrderingStrategy.GAP_FIRST:
             # Taxonomy order guides teaching without treating a broader label as a hard dependency.
             preferred_order = self.graph.curriculum_order.get(track, set()) | self.graph.taxonomy_order
@@ -310,6 +317,7 @@ class PathEngine:
             local_order = {
                 (u, v) for u, v in preferred_order
                 if u in needed_skills and v in needed_skills and u not in satisfied_skill_uris
+                and (u not in extras or v in extras)
             }
             for u, v in sorted(local_order):
                 if not nx.has_path(induced_subgraph, v, u):
@@ -338,14 +346,14 @@ class PathEngine:
                 prereqs = list(induced_subgraph.predecessors(uri))
                 skill = self.graph.skills[uri]
                 level = skill.get("computing_level")
-                base_stage = LEVELS.get(level, 3)
+                base_stage = 4 if uri in extras else LEVELS.get(level, 3)
                 if (
                     uri not in ranks and skill.get("computing_type") == "language"
                     and self.graph.occupation_tracks[occ_uri] not in skill["computing_tracks"]
                     and not induced_subgraph.out_degree(uri)
                 ):
                     base_stage = 3
-                if level is None and uri in stage_targets:
+                if level is None and uri in stage_targets and uri not in extras:
                     base_stage = 0  # Explain an untyped ancestor alongside the track work it supports.
                 stages[uri] = max(base_stage, max((stages[p] for p in prereqs), default=0))
                 depths[uri] = max((depths[p] + 1 for p in prereqs), default=0)
@@ -382,7 +390,7 @@ class PathEngine:
             uri: sum(
                 u in needed_skills and u not in satisfied_skill_uris
                 and evidence.get("evidence_source") == "instructor_sequence"
-                for u, evidence in self.graph.advisory_prerequisites.pred.get(uri, {}).items()
+                for u, evidence in self.graph.advisory_predecessors(uri, track).items()
             ) + sum(
                 evidence["edge_tier"] == "T2" and option in needed_skills and option not in satisfied_skill_uris
                 for _, option, evidence in self.graph.select_alternatives(uri, satisfied_skill_uris, track)
@@ -391,6 +399,9 @@ class PathEngine:
         }
 
         def make_priority_key(skill_uri: str) -> tuple[Any, ...]:
+            return (skill_uri in extras, *strategy_priority(skill_uri))
+
+        def strategy_priority(skill_uri: str) -> tuple[Any, ...]:
             tier_flag, p_weight, unlocked, vers = priority_components(skill_uri)
             if ranks and active_strategy == OrderingStrategy.GAP_FIRST and not self.enable_soft_fallback:
                 return (
@@ -566,17 +577,19 @@ class PathEngine:
                 reason=reason,
                 taxonomy=skill_info.get("taxonomy", "esco"),
                 stage=_STAGES[stage] if stage is not None else None,
-                level=skill_info.get("computing_level", _LEVEL_LABELS[stage]) if stage is not None else None,
+                level=skill_info.get("computing_level", _LEVEL_LABELS[min(stage, len(_LEVEL_LABELS) - 1)]) if stage is not None else None,
+                extra=s_uri in extras,
                 root_foundation=(
                     skill_info.get("computing_level") == "foundation" and not direct_prereqs
                     and not advisory
                     and not self.graph.alternative_prerequisites.get(s_uri)
-                    and s_uri not in self.graph.foundation_predecessors
+                    and (s_uri not in self.graph.foundation_predecessors
+                         or track in {"full-stack", "full-stack-django"} and s_uri == "pg:skill/git")
                     and not induced_subgraph.in_degree(s_uri)
                 ),
                 why_now=" ".join(why_now.split()[:25]) if stage is not None else None,
                 unlocks_skill_ids=dependents,
-                estimated_effort_hours=round(max(0.5, _BASE_HOURS[stage] * gap_val), 1) if stage is not None else None,
+                estimated_effort_hours=round(max(0.5, _BASE_HOURS[min(stage, len(_BASE_HOURS) - 1)] * gap_val), 1) if stage is not None else None,
                 reason_codes=codes,
             )
             recommendation_items.append(item)

@@ -188,9 +188,11 @@ export interface components {
              */
             taxonomy?: "esco" | "overlay";
             /** Stage */
-            stage?: ("Foundations" | "Core" | "Specialisation" | "Professional practice") | null;
+            stage?: ("Foundations" | "Core" | "Specialisation" | "Professional practice" | "Additional ESCO requirements") | null;
             /** Level */
             level?: ("foundation" | "core" | "advanced" | "practice") | null;
+            /** @default false */
+            extra: boolean;
             /** Root Foundation */
             root_foundation?: boolean;
             /** Why Now */
@@ -308,7 +310,7 @@ export interface components {
             /** Label */
             label: string;
             /** Stage */
-            stage?: ("Foundations" | "Core" | "Specialisation" | "Professional practice") | null;
+            stage?: ("Foundations" | "Core" | "Specialisation" | "Professional practice" | "Additional ESCO requirements") | null;
             /**
              * Taxonomy
              * @default esco

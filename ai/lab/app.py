@@ -68,7 +68,7 @@ MATCH_FIELDS = (
     ("ESCO competency", "preferred_label"), ("Status", "status"), ("Match confidence", "confidence"),
 )
 PATH_FIELDS = (
-    ("Step", "priority"), ("Competency", "label"), ("Gap", "gap"),
+    ("Step", "priority"), ("Competency", "label"), ("Stage", "stage"), ("Gap", "gap"),
     ("Prerequisites satisfied", "prerequisite_satisfied"), ("Relevance", "relevance"),
     ("Demand", "demand"), ("Reason", "reason"),
 )
@@ -657,15 +657,21 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                     links.setdefault(resource["skill_id"], []).append(
                         f'<a href="{escape(resource["url"])}" target="_blank" rel="noopener noreferrer">{escape(resource["title"])}</a>'
                     )
-            items = []
+            items, extras = [], []
             for step in steps:
                 reading = " · ".join(links.get(step["skill_id"], []))
                 missing = blocked_by.get(step["skill_id"], [])
                 requirement = ", ".join(escape(labels.get(uri, uri)) for uri in missing)
-                items.append(f"<li><strong>{escape(step['label'])}</strong> · {escape(step.get('reason') or '')}"
+                destination = extras if step.get("extra") else items
+                destination.append(f"<li><strong>{escape(step['label'])}</strong> · {escape(step.get('reason') or '')}"
                              + (f"<br>Before starting, complete {requirement}." if requirement else "")
                              + (f"<br>{reading}" if reading else "") + "</li>")
-            sequence = '<ol class="lab-sequence">' + "".join(items) + "</ol>" if items else _notice("No steps were scheduled. Review the requirement gaps on the Create a learning plan screen.")
+            sequence = '<ol class="lab-sequence">' + "".join(items) + "</ol>" if items else ""
+            if extras:
+                sequence += (f'<h3>Additional ESCO requirements</h3><ol class="lab-sequence" start="{len(items) + 1}">'
+                             + "".join(extras) + "</ol>")
+            if not sequence:
+                sequence = _notice("No steps were scheduled. Review the requirement gaps on the Create a learning plan screen.")
             return (gr.update(visible=ready), gr.update(visible=ready), gr.update(visible=not ready),
                     gr.update(visible=not ready), gr.update(visible=not ready), gr.update(interactive=ready),
                     gr.update(visible=ready), sequence, gr.update(visible=False))

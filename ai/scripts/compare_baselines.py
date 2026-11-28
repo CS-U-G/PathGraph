@@ -16,7 +16,7 @@ from pathgraph_ai.settings import settings
 from tests.golden.run import TRACKS, request_plan
 
 
-STAGE = {name: i for i, name in enumerate(("Foundations", "Core", "Specialisation", "Professional practice"))}
+STAGE = {name: i for i, name in enumerate(("Foundations", "Core", "Specialisation", "Professional practice", "Additional ESCO requirements"))}
 
 
 def profiles(graph, occupation):

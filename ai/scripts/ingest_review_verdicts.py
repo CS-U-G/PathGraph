@@ -16,13 +16,15 @@ from pathgraph_ai.settings import settings
 from scripts.compare_baselines import check_plan_dependencies
 
 SHEET_FIELDS = ("learn_FIRST", "THEN_learn", "verdict", "prerequisite_id", "dependent_id")
+READABLE_FIELDS = ("row", "tracks", "learn_FIRST", "THEN_learn", "tier", "why",
+                   "verdict", "prerequisite_id", "dependent_id")
 
 
 def read_sheet(path):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         columns = set(reader.fieldnames or ())
-        if columns not in (set(SHEET_FIELDS), set(SHEET_FIELDS) | {"track"}):
+        if columns not in (set(SHEET_FIELDS), set(SHEET_FIELDS) | {"track"}, set(READABLE_FIELDS)):
             raise ValueError("Unexpected readable-sheet columns.")
         rows = list(reader)
         if any(None in row or None in row.values() for row in rows):
@@ -40,19 +42,31 @@ def write_csv(path, fields, rows, *, bom=False):
 def generate(path):
     from tests.golden.two_track import audited_edges, plan
 
-    if path.exists() and any(row["verdict"].strip() for row in read_sheet(path)):
-        raise ValueError("The existing sheet has verdicts. Save the new sheet to another path.")
+    if path.exists():
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            existing = csv.DictReader(stream)
+            verdict_field = "reviewer_verdict" if "reviewer_verdict" in (existing.fieldnames or ()) else "verdict"
+            if verdict_field not in (existing.fieldnames or ()) or any(
+                (row.get(verdict_field) or "").strip() for row in existing
+            ):
+                raise ValueError("Save the new sheet to another path. This file may contain reviewer decisions.")
     with TestClient(create_app()) as client:
         graph = client.app.state.graph
-        rows = []
-        for title, occupation in RELEASE_CAREERS.items():
+        pairs = {}
+        for occupation in RELEASE_CAREERS.values():
+            track = graph.occupation_tracks[occupation]
             edges, _, _ = audited_edges(graph, occupation, plan(client, occupation))
-            for u, v, _, _, _ in edges:
-                rows.append(dict(track=graph.occupation_tracks[occupation],
-                                 learn_FIRST=graph.skills[u]["preferredLabel"],
-                                 THEN_learn=graph.skills[v]["preferredLabel"],
-                                 verdict="", prerequisite_id=u, dependent_id=v))
-    write_csv(path, (*SHEET_FIELDS, "track"), rows, bom=True)
+            for u, v, tier, why, _ in edges:
+                pair = pairs.setdefault((u, v), {"tracks": set(), "evidence": (tier, why)})
+                pair["tracks"].add(track)
+                pair["evidence"] = min(pair["evidence"], (tier, why))
+        rows = [
+            dict(row=index, tracks="|".join(sorted(item["tracks"])), tier=item["evidence"][0],
+                 why=item["evidence"][1], learn_FIRST=graph.skills[u]["preferredLabel"],
+                 THEN_learn=graph.skills[v]["preferredLabel"], verdict="", prerequisite_id=u, dependent_id=v)
+            for index, ((u, v), item) in enumerate(pairs.items(), 1)
+        ]
+    write_csv(path, READABLE_FIELDS, rows, bom=True)
     return len(rows)
 
 
@@ -130,20 +144,20 @@ def _ingest_locked(rows, reviewer, directory):
         for row in rows:
             u, v = row["prerequisite_id"].strip(), row["dependent_id"].strip()
             verdict = row["verdict"].strip().upper()
-            track = row.get("track", "").strip()
-            if not track:
-                possible = [key for key in sorted(TRACKS) if
-                            (u in graph.hard_predecessors(v, key) or u in graph.advisory_predecessors(v, key))
-                            and graph.skills[v].get("computing_tracks") and key in graph.skills[v]["computing_tracks"]]
-                if len(possible) != 1:
+            tracks = (row.get("tracks") or row.get("track") or "").strip().split("|")
+            if tracks == [""]:
+                tracks = [key for key in sorted(TRACKS) if
+                          (u in graph.hard_predecessors(v, key) or u in graph.advisory_predecessors(v, key))
+                          and graph.skills[v].get("computing_tracks") and key in graph.skills[v]["computing_tracks"]]
+                if len(tracks) != 1:
                     raise ValueError(f"Missing or ambiguous track for {u} -> {v}. Use the generated sheet.")
-                track, = possible
-            key = (track, u, v)
-            if track not in TRACKS or verdict not in VERDICTS or key in updates:
-                raise ValueError(f"Invalid or duplicate decision for {key}.")
-            if u not in graph.hard_predecessors(v, track) and u not in graph.advisory_predecessors(v, track):
-                raise ValueError(f"Unknown prerequisite in {track}: {u} -> {v}.")
-            updates[key] = dict(track=track, prerequisite_id=u, dependent_id=v, verdict=verdict, reviewer=reviewer)
+            for track in tracks:
+                key = (track, u, v)
+                if track not in TRACKS or verdict not in VERDICTS or key in updates:
+                    raise ValueError(f"Invalid or duplicate decision for {key}.")
+                if u not in graph.hard_predecessors(v, track) and u not in graph.advisory_predecessors(v, track):
+                    raise ValueError(f"Unknown prerequisite in {track}: {u} -> {v}.")
+                updates[key] = dict(track=track, prerequisite_id=u, dependent_id=v, verdict=verdict, reviewer=reviewer)
         merged = {**original, **updates}
         write_csv(trial_file, REVIEW_FIELDS, [merged[key] for key in sorted(merged)])
         validate_and_resolve(staged)

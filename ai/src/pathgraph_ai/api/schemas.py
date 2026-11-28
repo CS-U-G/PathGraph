@@ -135,7 +135,7 @@ class RecommendationRequest(BaseModel):
     )
 
 
-Stage = Literal["Foundations", "Core", "Specialisation", "Professional practice"]
+Stage = Literal["Foundations", "Core", "Specialisation", "Professional practice", "Additional ESCO requirements"]
 
 
 class PathSkillRecommendation(BaseModel):
@@ -218,6 +218,7 @@ class PathSkillRecommendation(BaseModel):
     stage: Stage | None = None
     level: Literal["foundation", "core", "advanced", "practice"] | None = None
     root_foundation: bool = False
+    extra: bool = False
     why_now: str | None = None
     unlocks_skill_ids: list[str] = Field(default_factory=list)
     estimated_effort_hours: float | None = Field(default=None, ge=0)

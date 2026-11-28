@@ -322,6 +322,7 @@ components:
             - Core
             - Specialisation
             - Professional practice
+            - Additional ESCO requirements
           - type: 'null'
           title: Stage
         level:
@@ -334,6 +335,9 @@ components:
             - practice
           - type: 'null'
           title: Level
+        extra:
+          type: boolean
+          default: false
         root_foundation:
           type: boolean
           title: Root Foundation
@@ -539,6 +543,7 @@ components:
             - Core
             - Specialisation
             - Professional practice
+            - Additional ESCO requirements
           - type: 'null'
           title: Stage
         taxonomy:

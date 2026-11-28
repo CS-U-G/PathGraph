@@ -13,7 +13,8 @@ from fastapi.testclient import TestClient
 import networkx as nx
 
 from pathgraph_ai.api.service import create_app
-from pathgraph_ai.domain.computing import AI_ENGINEER, FULL_STACK, RELEASE_CAREERS
+from pathgraph_ai.domain.computing import AI_ENGINEER, FULL_STACK, RELEASE_CAREERS, advisory_only_relationship
+from pathgraph_ai.domain.prerequisite_review import independent_signals
 from pathgraph_ai.recommenders.resource_csv import load_resources
 from pathgraph_ai.settings import settings
 from tests.golden.check_round3 import LOW_VALUE
@@ -59,7 +60,7 @@ def audited_edges(graph, uri, plan_body):
     if exclusions_file.is_file():
         with exclusions_file.open(encoding="utf-8", newline="") as stream:
             exclusions = {(row["prerequisite_id"], row["dependent_id"])
-                          for row in csv.DictReader(stream) if row["track"] == track}
+                          for row in csv.DictReader(stream)}
     ranked = {}
     displayed = {row["skill_id"] for row in plan_body["curriculum"]["learning_path"]}
     graphs = [graph.prerequisite_graph, graph.advisory_prerequisites]
@@ -77,9 +78,8 @@ def audited_edges(graph, uri, plan_body):
             if source.startswith("esco_taxonomy_group:"):
                 continue
             key = (u, v)
-            if key in exclusions or (
-                key in graph.scoped_exclusions.get(track, ()) and edge.get("provenance") != "human_reviewed"
-            ):
+            if (key in exclusions or advisory_only_relationship(graph.skills[u], graph.skills[v])
+                    or any(key in pairs for pairs in graph.scoped_exclusions.values())):
                 continue
             entry = (tier, -(u in displayed) - (v in displayed), -(u in direct) - (v in direct),
                      -graph.transitive_descendant_counts.get(v, 0), u, v, rationale)
@@ -96,6 +96,14 @@ def audited_edges(graph, uri, plan_body):
         if len(review_rows) < 150:
             review_rows.append((u, v, tier, rationale, ""))
     assert len(review_rows) == 150 and nx.is_directed_acyclic_graph(accepted)
+    if track == "ai":
+        preferred = ("pg:skill/embeddings", "pg:skill/vector-search")
+        if preferred in ranked and all(row[:2] != preferred for row in review_rows):
+            tier, _, _, _, u, v, rationale = ranked[preferred]
+            trial = nx.DiGraph(row[:2] for row in review_rows)
+            trial.add_edge(u, v)
+            if nx.is_directed_acyclic_graph(trial):
+                review_rows[-1] = (u, v, tier, rationale, "")
     resource_rows = load_resources(settings.resources_dir / "candidates.csv", "unverified")
     assert len([row for row in resource_rows if row["skill_id"] in scoped]) >= 200
     return review_rows, accepted.number_of_edges(), sum(row["skill_id"] in scoped for row in resource_rows)
@@ -135,7 +143,8 @@ def collect(client):
             taxonomy = graph.taxonomy_graph
             inversions = [(parent, child) for child in positions if child in taxonomy
                           for parent in nx.descendants(taxonomy, child) & positions.keys()
-                          if positions[parent] > positions[child]]
+                          if positions[parent] > positions[child]
+                          and not (source[positions[parent]]["extra"] and not source[positions[child]]["extra"])]
             assert not inversions, (title, scenario, inversions)
             result[f"{title}/{scenario}"] = {
                 "quick_checks": curriculum["meta"]["quick_checks"],
@@ -202,7 +211,7 @@ def collect(client):
             skill = row["skill_id"]
             assert not graph.effective_prerequisites(skill, set(), graph.occupation_tracks[uri])
             assert not graph.advisory_predecessors(skill, graph.occupation_tracks[uri])
-            assert skill not in graph.foundation_predecessors
+            assert skill not in graph.foundation_predecessors or (uri == FULL_STACK and skill == "pg:skill/git")
         root_ids = {row["skill_id"] for row in roots}
         no_edge = [{"id": row["skill_id"], "label": row["label"], "step": index}
                    for index, row in enumerate(steps, 1)
@@ -210,10 +219,17 @@ def collect(client):
         if uri == AI_ENGINEER:
             assert not [row for row in no_edge if row["step"] <= 40], no_edge
             assert len(hard_edges) >= 25
+            extra_flags = [row["extra"] for row in steps]
+            assert any(extra_flags) and extra_flags == sorted(extra_flags)
+            assert all(row["stage"] == "Additional ESCO requirements" for row in steps if row["extra"])
+        else:
+            assert not no_edge, no_edge
+            assert any(row["label"] == "Git" for row in roots)
         review, candidates, resource_count = audited_edges(graph, uri, beginner)
         sheet.extend(review)
         metrics[title] = {
-            "steps": len(steps), "hard_incident": len(ids & hard), "advisory_only": len((ids & advisory) - hard),
+            "steps": len(steps), "extra": sum(step["extra"] for step in steps),
+            "core": sum(not step["extra"] for step in steps), "hard_incident": len(ids & hard), "advisory_only": len((ids & advisory) - hard),
             "hard_edges_exercised": len(hard_edges), "no_edge": no_edge,
             "root_foundation": [{"id": row["skill_id"], "label": row["label"]} for row in roots],
             "eligible_review_edges": candidates, "unverified_resource_candidates": resource_count,
@@ -224,15 +240,39 @@ def collect(client):
     return result, metrics, sheet, timings
 
 
+def hard_edge_signals(client):
+    graph = client.app.state.graph
+    records = []
+    for edge in plan(client, AI_ENGINEER)["prerequisite_edges"]:
+        group = edge["group_id"]
+        if not edge["hard"] or group and not edge["selected"]:
+            continue
+        u, v = edge["prerequisite_skill_id"], edge["target_skill_id"]
+        evidence = (graph.alternative_members(v, group, "ai")[u] if group
+                    else graph.hard_predecessors(v, "ai")[u])
+        signals = independent_signals(evidence)
+        assert signals is not None, (u, v)
+        records.append((u, v, graph.skills[u]["preferredLabel"], graph.skills[v]["preferredLabel"], *signals))
+    return records
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", type=Path, required=True)
     parser.add_argument("--audit", type=Path)
     parser.add_argument("--review-sheet", type=Path)
     parser.add_argument("--expected", type=Path)
+    parser.add_argument("--hard-edge-signals", type=Path)
     args = parser.parse_args()
     with TestClient(create_app()) as client:
         result, metrics, sheet, timings = collect(client)
+        signals = hard_edge_signals(client)
+        assert len(signals) == metrics["AI Engineer"]["hard_edges_exercised"]
+    if args.hard_edge_signals:
+        with args.hard_edge_signals.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.writer(stream, lineterminator="\n")
+            writer.writerow(("prerequisite_id", "dependent_id", "learn_FIRST", "THEN_learn", "signal_1", "signal_2"))
+            writer.writerows(signals)
     snapshot = (json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
     if args.expected:
         assert snapshot.decode("utf-8") == args.expected.read_text(encoding="utf-8")

@@ -4,10 +4,11 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 from typing import TYPE_CHECKING
+from urllib.parse import urlsplit
 
 import networkx as nx
 
-from pathgraph_ai.domain.computing import load_rows
+from pathgraph_ai.domain.computing import advisory_only_relationship, load_rows
 from pathgraph_ai.domain.prerequisites import PrerequisiteValidationError
 
 if TYPE_CHECKING:
@@ -16,6 +17,17 @@ if TYPE_CHECKING:
 REVIEW_FIELDS = ("track", "prerequisite_id", "dependent_id", "verdict", "reviewer")
 VERDICTS = {"OK", "WRONG_DIRECTION", "NOT_NEEDED"}
 TRACKS = {"ai", "full-stack"}
+
+
+def independent_signals(evidence):
+    """Require two distinct publishers. Local checks are supporting context."""
+    sources = evidence.get("evidence_sources", ())
+    by_host = {}
+    for source in sources:
+        url = urlsplit(source)
+        if url.scheme == "https" and url.hostname:
+            by_host.setdefault(url.hostname.removeprefix("www."), source)
+    return tuple(by_host.values())[:2] if len(by_host) >= 2 else None
 
 
 def apply_reviews(graph: CompetencyGraph, path: Path) -> None:
@@ -47,6 +59,10 @@ def apply_reviews(graph: CompetencyGraph, path: Path) -> None:
         graph.scoped_exclusions.setdefault(track, set()).add((u, v))
         if verdict != "NOT_NEEDED":
             source, target = (v, u) if verdict == "WRONG_DIRECTION" else (u, v)
+            if advisory_only_relationship(graph.skills[source], graph.skills[target]):
+                raise PrerequisiteValidationError(f"Review cannot make a product or format association hard: {key}")
+            if track == "ai" and independent_signals(original) is None:
+                raise PrerequisiteValidationError(f"An AI hard edge requires two independent sources: {key}")
             if scope_hard.has_edge(source, target):
                 raise PrerequisiteValidationError(f"Review would duplicate a scoped edge: {key}")
             scope_hard.add_edge(source, target, **{

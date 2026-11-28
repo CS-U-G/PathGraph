@@ -83,3 +83,30 @@ def esco_extraction_view(skills: dict[str, dict]) -> dict[str, dict]:
             row = {**row, "altLabels": row["esco_alt_labels"], "computing_terms": ()}
         catalogue[uri] = row
     return catalogue
+
+
+_PRODUCT_TYPES = {"platform", "tool", "framework"}
+_PRODUCT_LANGUAGES = {"pl sql", "transact sql", "sass", "less css"}
+_NON_REQUIRED_FORMAT_EDGES = {
+    ("client-server architecture", "graphql"),
+    ("client-server architecture", "websocket"),
+    ("html", "websocket"),
+    ("javascript", "json"),
+    ("http", "urls"),
+    ("rest api", "openapi"),
+    ("relational databases", "data serialization"),
+}
+
+
+def advisory_only_relationship(source: dict, dependent: dict) -> bool:
+    # Across both tracks, a product or vendor dialect is advisory at most, and a
+    # format or protocol with no actual dependency is also advisory at most.
+    # Both are omitted from review. The Docker deployment exercise has explicit
+    # scoped prerequisites for its concrete workflow and stays out of review.
+    before = normalize_text(source["preferredLabel"])
+    after = normalize_text(dependent["preferredLabel"])
+    return (
+        dependent.get("computing_type") in _PRODUCT_TYPES
+        or after in _PRODUCT_LANGUAGES
+        or (before, after) in _NON_REQUIRED_FORMAT_EDGES
+    )

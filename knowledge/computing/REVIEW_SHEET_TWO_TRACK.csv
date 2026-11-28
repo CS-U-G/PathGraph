@@ -1,301 +1,254 @@
-prerequisite,dependent,tier,rationale,reviewer_verdict
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,T1,"The introductory track uses variables, expressions and functions when it introduces Python exercises.",
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/supervised-learning,T1,"Learn the task, training data and prediction vocabulary before choosing supervised objectives.",
-http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/data-drift,T1,Compare reference and new feature distributions to recognise changes in inputs.,
-http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/model-evaluation,T1,Summarise held-out performance across observations or folds before interpreting the estimate.,
-http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/numpy,T1,NumPy exercises manipulate arrays with Python expressions and function calls.,
-http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/pandas,T1,The data preparation labs load and transform tables through Python DataFrame APIs.,
-pg:skill/calculus,pg:skill/backpropagation,T1,Apply the chain rule to differentiate the loss through successive network operations.,
-pg:skill/calculus,pg:skill/gradient-descent,T1,Use derivatives to choose the direction of a parameter update that reduces the loss.,
-pg:skill/classification,pg:skill/confusion-matrix,T1,Derive confusion counts from actual and predicted labels for a classification task.,
-pg:skill/confusion-matrix,pg:skill/precision-and-recall,T1,"Compute both metrics from true positives, false positives and false negatives.",
-pg:skill/data-validation,pg:skill/feature-engineering,T1,Identify missing or invalid raw values before encoding or transforming the affected features.,
-pg:skill/feature-engineering,pg:skill/scikit-learn,T1,Fit the prepared design matrix in a scikit-learn classification exercise.,
-pg:skill/linear-algebra,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,T1,Learners need basic vector and matrix operations to follow the models.,
-pg:skill/linear-algebra,pg:skill/embeddings,T1,Interpret embeddings as vectors and understand distance before comparing representations.,
-pg:skill/linear-algebra,pg:skill/neural-networks,T1,A dense layer applies weighted sums and matrix operations to input vectors.,
-pg:skill/model-deployment,pg:skill/model-monitoring,T1,Configure production monitoring after the model has a deployed inference endpoint.,
-pg:skill/model-evaluation,pg:skill/mlflow,T1,Define a model metric before recording and comparing it across experiment runs.,
-pg:skill/model-evaluation,pg:skill/model-deployment,T1,Check held-out metrics against an acceptance baseline before releasing the model.,
-pg:skill/model-evaluation,pg:skill/model-monitoring,T1,Establish reference metrics before monitoring changes in live model quality.,
-pg:skill/neural-networks,http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080,T1,Extend the single-layer network to stacked layers before training deep models.,
-pg:skill/neural-networks,pg:skill/backpropagation,T1,Identify the forward computation and trainable parameters before tracing gradients backward.,
-pg:skill/neural-networks,pg:skill/pytorch,T1,The PyTorch lab builds a network from layers before fitting the learned parameters.,
-pg:skill/neural-networks,pg:skill/tensorflow,T1,The first Keras lab defines dense layers before fitting and evaluating a model.,
-pg:skill/pandas,pg:skill/data-validation,T1,Validate column types and missing data after learning how to read and inspect a table.,
-pg:skill/pandas,pg:skill/exploratory-data-analysis,T1,Explore distributions and missing values after loading and inspecting a table.,
-pg:skill/precision-and-recall,pg:skill/f1-score,T1,Compute F1 from its precision and recall components.,
-pg:skill/probability,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,T1,Basic probability supports reasoning about models and their predictions.,
-pg:skill/probability,pg:skill/model-evaluation,T1,Learn to interpret estimated class probabilities before evaluating probabilistic predictions and thresholds.,
-pg:skill/supervised-learning,pg:skill/classification,T1,Classification exercises learn decision rules from labeled examples.,
-pg:skill/supervised-learning,pg:skill/regression,T1,Learn to distinguish input features from labeled numeric targets before fitting a regression.,
-pg:skill/supervised-learning,pg:skill/train-validation-test-split,T1,Separate labeled examples into subsets after identifying the supervised prediction task.,
-pg:skill/train-validation-test-split,pg:skill/cross-validation,T1,Understand holdout evaluation before resampling training data across folds.,
-pg:skill/train-validation-test-split,pg:skill/model-evaluation,T1,Reserve unseen examples before estimating the performance of the trained model.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/functions,T1,A first program introduces execution before reusable callable blocks.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1,T1,Reading and running source code is necessary to trace a defect.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,T1,Writing unit tests requires invoking and checking small units of code.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/control-flow,T1,A first program introduces statement execution before choices and loops.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/variables,T1,Start from a simple program before using named values to hold state.,
-pg:skill/relational-databases,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,T1,Learn tables and rows before querying relational data with SQL.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-transactions,T1,In the database track use SQL operations to exercise commit and rollback.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sql-aggregations,T1,Aggregate queries use SQL expressions over collections of rows.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sql-joins,T1,A join combines rows from multiple tables within a SQL query.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sql-subqueries,T1,A subquery embeds one SQL query inside another.,
-pg:skill/functions,http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,T1,Introductory unit tests invoke a callable and inspect its result.,
-pg:skill/relational-databases,pg:skill/foreign-keys,T1,A foreign key relates child table rows to rows in a parent table.,
-pg:skill/relational-databases,pg:skill/primary-keys,T1,A primary key constrains row identity in a relation.,
-http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522,http://data.europa.eu/esco/skill/47a49cd6-097d-457a-9f7b-c290c14930d5,T2,ESCO places analyse big data under use data processing techniques.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/629685b8-5f9e-4522-8cff-b3e2c4ec625a,T2,Digital batch/stream processing requires programmatic implementations.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/data-structures,T2,Study computer programming as background for Data structures.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/object-oriented-programming,T2,Study computer programming as background for Object-oriented programming.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/software-testing,T2,Study computer programming as background for Software testing.,
-http://data.europa.eu/esco/skill/348b74cd-49ce-4844-8bdf-ec188b497213,http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389,T2,ESCO links visual presentation techniques as associated knowledge for deliver visual presentation of data.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/classification,T2,Study machine learning as background for Classification.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/gradient-descent,T2,Study machine learning as background for Gradient descent.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-deployment,T2,Study machine learning as background for Model deployment.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-monitoring,T2,Monitoring evaluates behavior of a fitted model over time.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-serving,T2,Study machine learning as background for Model serving.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/neural-networks,T2,Neural networks are one model family.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/regression,T2,Study machine learning as background for Regression.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/scikit-learn,T2,The library exposes common learning algorithms.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/train-validation-test-split,T2,Study machine learning as background for Train-validation-test split.,
-http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,T2,Algorithm fundamentals help compare training and inference operations.,
-http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,http://data.europa.eu/esco/skill/bb165899-d95f-4433-95f2-173fefd716d2,T2,ESCO links statistics as associated knowledge for develop statistical software.,
-http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/exploratory-data-analysis,T2,Exploration uses summary statistics and distributions.,
-http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/precision-and-recall,T2,Study statistics as background for Precision and recall.,
-http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/exploratory-data-analysis,T2,Study Python (computer programming) as background for Exploratory data analysis.,
-http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/pytorch,T2,Study Python (computer programming) as background for PyTorch.,
-http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/scikit-learn,T2,Study Python (computer programming) as background for scikit-learn.,
-http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/tensorflow,T2,Study Python (computer programming) as background for TensorFlow.,
-http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,T2,ESCO places machine learning under principles of artificial intelligence.,
-http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2,http://data.europa.eu/esco/skill/5608d5a0-6d5e-43b7-be37-616501729bb4,T2,ESCO places artificial neural networks under principles of artificial intelligence.,
-pg:skill/backpropagation,http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080,T2,Connect the chain rule to trainable layers in deep architectures.,
-pg:skill/data-validation,pg:skill/train-validation-test-split,T2,Check row identity and data quality before creating the held-out sets.,
-pg:skill/docker,pg:skill/model-deployment,T2,Packaging the inference environment in a container supports this deployment exercise.,
-pg:skill/git,pg:skill/mlflow,T2,Capture the code revision associated with a recorded experiment.,
-pg:skill/gradient-descent,pg:skill/backpropagation,T2,Place backward gradient computation in the context of the optimizer update it supplies.,
-pg:skill/model-monitoring,pg:skill/mlflow,T2,Use a tracked baseline when inspecting changes across model versions.,
-pg:skill/model-serving,pg:skill/model-deployment,T2,Identify how the serving platform will deliver predictions before releasing a model.,
-pg:skill/supervised-learning,pg:skill/cross-validation,T2,Cross-validation tests supervised models on multiple folds.,
-pg:skill/supervised-learning,pg:skill/f1-score,T2,F1 measures classification results against known labels.,
-http://data.europa.eu/esco/skill/99207709-d076-4cce-ba38-e90d3bb28806,http://data.europa.eu/esco/skill/5da8018b-ae85-4cde-ad93-0394369018f3,T2,ESCO places SPARQL under resource description framework query language.,
-http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5,http://data.europa.eu/esco/skill/fda917eb-0d6a-4371-8c93-2a10bf950966,T2,ESCO links data models as associated knowledge for manage ICT semantic integration.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/lock-free-programming,T2,Study computer programming as background for Lock-free programming.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/pair-programming,T2,Study computer programming as background for Pair programming.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/performance-profiling,T2,Study computer programming as background for Performance profiling.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/clustering,T2,Study machine learning as background for Clustering.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/document-classification,T2,Study machine learning as background for Document classification.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/gradient-boosting,T2,Study machine learning as background for Gradient boosting.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/large-language-models,T2,Study machine learning as background for Large language models.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/learning-to-rank,T2,Study machine learning as background for Learning to rank.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/linear-regression,T2,Study machine learning as background for Linear regression.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/logistic-regression,T2,Study machine learning as background for Logistic regression.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/machine-learning-operations,T2,Study machine learning as background for Machine learning operations.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-calibration,T2,Study machine learning as background for Model calibration.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-distillation,T2,Study machine learning as background for Model distillation.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-fairness,T2,Study machine learning as background for Model fairness.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/multimodal-learning,T2,Study machine learning as background for Multimodal learning.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/reinforcement-learning,T2,Study machine learning as background for Reinforcement learning.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/transfer-learning,T2,Study machine learning as background for Transfer learning.,
-http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/unsupervised-learning,T2,Study machine learning as background for Unsupervised learning.,
-http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/binary-search,T2,Binary search applies a specific strategy to ordered data.,
-http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/sorting-algorithms,T2,Study algorithms as background for Sorting algorithms.,
-http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/space-complexity,T2,Study algorithms as background for Space complexity.,
-http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/time-complexity,T2,Study algorithms as background for Time complexity.,
-http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/prompt-evaluation,T2,Study statistics as background for Prompt evaluation.,
-http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/retrieval-evaluation,T2,Study statistics as background for Retrieval evaluation.,
-http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/jupyter-notebook,T2,Study Python (computer programming) as background for Jupyter Notebook.,
-http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/jupyterlab,T2,Study Python (computer programming) as background for JupyterLab.,
-http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/matplotlib,T2,Study Python (computer programming) as background for Matplotlib.,
-http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/model-calibration,T2,Study Python (computer programming) as background for Model calibration.,
-http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/plotly,T2,Study Python (computer programming) as background for Plotly.,
-http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/scipy,T2,Study Python (computer programming) as background for SciPy.,
-pg:skill/control-flow,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,T2,Common algorithms use branches and loops.,
-pg:skill/data-structures,pg:skill/arrays,T2,Study Data structures as background for Arrays.,
-pg:skill/data-structures,pg:skill/binary-search,T2,Study Data structures as background for Binary search.,
-pg:skill/data-structures,pg:skill/hash-tables,T2,Hash tables are one concrete data structure.,
-pg:skill/data-structures,pg:skill/linked-lists,T2,Study Data structures as background for Linked lists.,
-pg:skill/data-structures,pg:skill/queues,T2,Study Data structures as background for Queues.,
-pg:skill/data-structures,pg:skill/sorting-algorithms,T2,Sorting works on data collections.,
-pg:skill/data-structures,pg:skill/space-complexity,T2,Study Data structures as background for Space complexity.,
-pg:skill/data-structures,pg:skill/stacks,T2,Study Data structures as background for Stacks.,
-pg:skill/data-structures,pg:skill/time-complexity,T2,Runtime estimates depend on operations supported by each data structure.,
-pg:skill/data-structures,pg:skill/trees,T2,Study Data structures as background for Trees.,
-pg:skill/data-validation,pg:skill/data-contracts,T2,Study Data validation as background for Data contracts.,
-pg:skill/data-validation,pg:skill/data-quality,T2,Study Data validation as background for Data quality.,
-pg:skill/data-validation,pg:skill/great-expectations,T2,Study Data validation as background for Great Expectations.,
-pg:skill/data-validation,pg:skill/pydantic,T2,Study Data validation as background for Pydantic.,
-pg:skill/data-validation,pg:skill/schema-evolution,T2,Study Data validation as background for Schema evolution.,
-pg:skill/embeddings,pg:skill/approximate-nearest-neighbors,T2,Study Embeddings as background for Approximate nearest neighbors.,
-pg:skill/embeddings,pg:skill/chroma-vector-database,T2,Study Embeddings as background for Chroma vector database.,
-pg:skill/embeddings,pg:skill/cosine-similarity,T2,Study Embeddings as background for Cosine similarity.,
-pg:skill/embeddings,pg:skill/faiss,T2,Study Embeddings as background for FAISS.,
-pg:skill/embeddings,pg:skill/qdrant,T2,Study Embeddings as background for Qdrant.,
-pg:skill/embeddings,pg:skill/retrieval-augmented-generation,T2,Study Embeddings as background for Retrieval-augmented generation.,
-pg:skill/embeddings,pg:skill/retrieval-evaluation,T2,Study Embeddings as background for Retrieval evaluation.,
-pg:skill/embeddings,pg:skill/semantic-search,T2,Study Embeddings as background for Semantic search.,
-pg:skill/embeddings,pg:skill/vectors,T2,Study Embeddings as background for Vectors.,
-pg:skill/git,pg:skill/code-review,T2,A diff provides the basis for reviewing changes.,
-pg:skill/git,pg:skill/github,T2,Repository collaboration uses version-control operations.,
-pg:skill/linear-algebra,pg:skill/matrix-multiplication,T2,Study Linear algebra as background for Matrix multiplication.,
-pg:skill/linear-algebra,pg:skill/optimization,T2,Study Linear algebra as background for Optimization.,
-pg:skill/linear-algebra,pg:skill/principal-component-analysis,T2,Study Linear algebra as background for Principal component analysis.,
-pg:skill/neural-networks,pg:skill/attention-mechanism,T2,Study Neural networks as background for Attention mechanism.,
-pg:skill/neural-networks,pg:skill/hugging-face-transformers,T2,Study Neural networks as background for Hugging Face Transformers.,
-pg:skill/neural-networks,pg:skill/keras,T2,Study Neural networks as background for Keras.,
-pg:skill/neural-networks,pg:skill/quantization,T2,Study Neural networks as background for Quantization.,
-pg:skill/neural-networks,pg:skill/transformers-architecture,T2,Study Neural networks as background for Transformers architecture.,
-pg:skill/object-oriented-programming,pg:skill/design-patterns,T2,Object and interface vocabulary helps explain common design patterns.,
-pg:skill/relational-databases,pg:skill/data-validation,T2,Study Relational databases as background for Data validation.,
-pg:skill/software-testing,pg:skill/contract-testing,T2,Study Software testing as background for Contract testing.,
-http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26,http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794,T0,MDN explicitly assumes HTML familiarity before CSS styling. Applied to the paired ESCO document markup and styling competencies.,
-pg:skill/relational-databases,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,T1,Learn tables and rows before querying relational data with SQL.,
-pg:skill/html,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,T1,CSS rules style elements defined in HTML.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,T1,Writing unit tests requires invoking and checking small units of code.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/node-js,T1,Read JavaScript before running it with Node.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/react,T1,React components use JavaScript functions.,
-pg:skill/html,pg:skill/dom,T1,Learn elements and nesting before inspecting their representation in the browser.,
-pg:skill/html,pg:skill/web-forms,T1,Learn HTML elements before assembling a web form.,
-pg:skill/http,pg:skill/authentication,T1,"Web authentication handles HTTP requests and responses, including credential challenges.",
-pg:skill/http,pg:skill/rest-api,T1,An HTTP REST client must understand methods and response codes.,
-pg:skill/server-side-development,pg:skill/authentication,T1,Learn server request handling before establishing and checking an authenticated session.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/functions,T1,A first program introduces execution before reusable callable blocks.,
-pg:skill/functions,http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,T1,Introductory unit tests invoke a callable and inspect its result.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1,T1,Reading and running source code is necessary to trace a defect.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/control-flow,T1,A first program introduces statement execution before choices and loops.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/variables,T1,Start from a simple program before using named values to hold state.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-transactions,T1,In the database track use SQL operations to exercise commit and rollback.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sql-aggregations,T1,Aggregate queries use SQL expressions over collections of rows.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sql-joins,T1,A join combines rows from multiple tables within a SQL query.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sql-subqueries,T1,A subquery embeds one SQL query inside another.,
-http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/css-flexbox,T1,Flexbox layout is expressed through CSS declarations.,
-pg:skill/relational-databases,pg:skill/foreign-keys,T1,A foreign key relates child table rows to rows in a parent table.,
-pg:skill/relational-databases,pg:skill/primary-keys,T1,A primary key constrains row identity in a relation.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/data-structures,T2,Study computer programming as background for Data structures.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/object-oriented-programming,T2,Study computer programming as background for Object-oriented programming.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/software-testing,T2,Study computer programming as background for Software testing.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68,T2,Read JavaScript expressions before adding TypeScript type annotations.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/dom,T2,Study JavaScript as background for DOM.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/express-js,T2,Study JavaScript as background for Express.js.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996,T2,SQL is used to query PostgreSQL tables.,
-http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/responsive-web-design,T2,Responsive layouts apply CSS rules to different viewport sizes.,
-pg:skill/client-server-architecture,pg:skill/rest-api,T2,Study Client-server architecture as background for REST API.,
-pg:skill/client-server-architecture,pg:skill/session-management,T2,Study Client-server architecture as background for Session management.,
-pg:skill/dom,pg:skill/playwright,T2,Study DOM as background for Playwright.,
-pg:skill/dom,pg:skill/responsive-web-design,T2,Study DOM as background for Responsive web design.,
-pg:skill/dom,pg:skill/web-accessibility,T2,Study DOM as background for Web accessibility.,
-pg:skill/dom,pg:skill/web-forms,T2,Study DOM as background for Web forms.,
-pg:skill/http,pg:skill/client-server-architecture,T2,Study HTTP as background for Client-server architecture.,
-pg:skill/http,pg:skill/https,T2,Study HTTP as background for HTTPS.,
-pg:skill/relational-databases,pg:skill/data-modeling,T2,Modeling relational data requires understanding tables and relationships.,
-http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,T2,ESCO places JavaScript under web programming.,
-http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,T2,ESCO places CSS under style sheet languages.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/9d2e926f-53d9-41f5-98f3-19dfaa687f3f,T2,Code authoring precedes version control (Git) workflow adoption.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,T2,Study computer programming as background for Python (computer programming).,
-pg:skill/html,http://data.europa.eu/esco/skill/1110c92f-3059-445a-9436-0f4200d365f5,T2,Study HTML as background for Sass.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/lock-free-programming,T2,Study computer programming as background for Lock-free programming.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/pair-programming,T2,Study computer programming as background for Pair programming.,
-http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/performance-profiling,T2,Study computer programming as background for Performance profiling.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,http://data.europa.eu/esco/skill/1ffac4ac-fda7-407d-8ed1-ca8f4a8dc146,T2,Study JavaScript as background for Angular.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/babel-javascript-compiler,T2,Study JavaScript as background for Babel JavaScript compiler.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/bun-javascript-runtime,T2,Study JavaScript as background for Bun JavaScript runtime.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/nestjs,T2,Study JavaScript as background for NestJS.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/next-js,T2,Study JavaScript as background for Next.js.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/npm,T2,Study JavaScript as background for npm.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/pnpm,T2,Study JavaScript as background for pnpm.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/solidjs,T2,Study JavaScript as background for SolidJS.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/svelte,T2,Study JavaScript as background for Svelte.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/sveltekit,T2,Study JavaScript as background for SvelteKit.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/vite,T2,Study JavaScript as background for Vite.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/vitest,T2,Study JavaScript as background for Vitest.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/vue-js,T2,Study JavaScript as background for Vue.js.,
-http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/webpack,T2,Study JavaScript as background for webpack.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,http://data.europa.eu/esco/skill/4da171e5-779c-4983-a76f-91c16751e99f,T2,Study SQL as background for MySQL.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/bigquery,T2,Study SQL as background for BigQuery.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/data-warehousing,T2,Warehouse development uses SQL transformations and queries.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-constraints,T2,Study SQL as background for Database constraints.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-indexing,T2,Study SQL as background for Database indexing.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-schemas,T2,Study SQL as background for Database schemas.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-views,T2,Study SQL as background for Database views.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/mariadb,T2,Study SQL as background for MariaDB.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/materialized-views,T2,Study SQL as background for Materialized views.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/oracle-database,T2,Study SQL as background for Oracle Database.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/query-optimization,T2,Study SQL as background for Query optimization.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/query-plans,T2,Study SQL as background for Query plans.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/snowflake,T2,Study SQL as background for Snowflake.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sqlalchemy,T2,Study SQL as background for SQLAlchemy.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/stored-procedures,T2,Study SQL as background for Stored procedures.,
-http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/window-functions,T2,Study SQL as background for Window functions.,
-http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,pg:skill/continuous-integration-and-delivery,T2,CI pipelines can run automated tests on each change.,
-http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,pg:skill/test-driven-development,T2,A test-driven workflow relies on writing small repeatable tests.,
-http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/bootstrap,T2,Study CSS as background for Bootstrap.,
-http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/css-box-model,T2,Study CSS as background for CSS box model.,
-http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/css-custom-properties,T2,Study CSS as background for CSS custom properties.,
-http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/css-grid,T2,Study CSS as background for CSS Grid.,
-http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/css-specificity,T2,Study CSS as background for CSS specificity.,
-http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/tailwind-css,T2,Study CSS as background for Tailwind CSS.,
-pg:skill/client-server-architecture,pg:skill/graphql,T2,Study Client-server architecture as background for GraphQL.,
-pg:skill/client-server-architecture,pg:skill/microservices,T2,Study Client-server architecture as background for Microservices.,
-pg:skill/client-server-architecture,pg:skill/server-side-rendering,T2,Study Client-server architecture as background for Server-side rendering.,
-pg:skill/client-server-architecture,pg:skill/serverless-functions,T2,Study Client-server architecture as background for Serverless functions.,
-pg:skill/client-server-architecture,pg:skill/websocket,T2,Study Client-server architecture as background for WebSocket.,
-pg:skill/data-modeling,pg:skill/data-catalogues,T2,Study Data modeling as background for Data catalogues.,
-pg:skill/data-modeling,pg:skill/data-contracts,T2,Study Data modeling as background for Data contracts.,
-pg:skill/data-modeling,pg:skill/data-lineage,T2,Study Data modeling as background for Data lineage.,
-pg:skill/data-modeling,pg:skill/database-normalization,T2,Study Data modeling as background for Database normalization.,
-pg:skill/data-modeling,pg:skill/database-schemas,T2,Study Data modeling as background for Database schemas.,
-pg:skill/data-modeling,pg:skill/dimension-tables,T2,Study Data modeling as background for Dimension tables.,
-pg:skill/data-modeling,pg:skill/dimensional-modeling,T2,Study Data modeling as background for Dimensional modeling.,
-pg:skill/data-modeling,pg:skill/fact-tables,T2,Study Data modeling as background for Fact tables.,
-pg:skill/data-modeling,pg:skill/schema-evolution,T2,Study Data modeling as background for Schema evolution.,
-pg:skill/data-modeling,pg:skill/slowly-changing-dimensions,T2,Study Data modeling as background for Slowly changing dimensions.,
-pg:skill/data-modeling,pg:skill/star-schema,T2,Study Data modeling as background for Star schema.,
-pg:skill/data-structures,pg:skill/arrays,T2,Study Data structures as background for Arrays.,
-pg:skill/data-structures,pg:skill/binary-search,T2,Study Data structures as background for Binary search.,
-pg:skill/data-structures,pg:skill/hash-tables,T2,Hash tables are one concrete data structure.,
-pg:skill/data-structures,pg:skill/linked-lists,T2,Study Data structures as background for Linked lists.,
-pg:skill/data-structures,pg:skill/queues,T2,Study Data structures as background for Queues.,
-pg:skill/data-structures,pg:skill/sorting-algorithms,T2,Sorting works on data collections.,
-pg:skill/data-structures,pg:skill/space-complexity,T2,Study Data structures as background for Space complexity.,
-pg:skill/data-structures,pg:skill/stacks,T2,Study Data structures as background for Stacks.,
-pg:skill/data-structures,pg:skill/time-complexity,T2,Runtime estimates depend on operations supported by each data structure.,
-pg:skill/data-structures,pg:skill/trees,T2,Study Data structures as background for Trees.,
-pg:skill/dom,pg:skill/browser-compatibility-testing,T2,Study DOM as background for Browser compatibility testing.,
-pg:skill/dom,pg:skill/cross-browser-testing,T2,Study DOM as background for Cross-browser testing.,
-pg:skill/dom,pg:skill/cypress,T2,Study DOM as background for Cypress.,
-pg:skill/dom,pg:skill/selenium,T2,Study DOM as background for Selenium.,
-pg:skill/dom,pg:skill/web-components,T2,Custom elements are exposed through browser document APIs.,
-pg:skill/git,pg:skill/code-review,T2,A diff provides the basis for reviewing changes.,
-pg:skill/git,pg:skill/github,T2,Repository collaboration uses version-control operations.,
-pg:skill/html,pg:skill/less-css,T2,Study HTML as background for Less CSS.,
-pg:skill/html,pg:skill/progressive-web-apps,T2,Study HTML as background for Progressive web apps.,
-pg:skill/html,pg:skill/template-rendering,T2,Study HTML as background for Template rendering.,
-pg:skill/html,pg:skill/web-performance,T2,Study HTML as background for Web performance.,
-pg:skill/html,pg:skill/web-standards,T2,Study HTML as background for Web standards.,
-pg:skill/http,pg:skill/cookies,T2,Study HTTP as background for Cookies.,
-pg:skill/http,pg:skill/cross-origin-resource-sharing,T2,CORS is negotiated via HTTP headers.,
-pg:skill/http,pg:skill/http-caching,T2,Study HTTP as background for HTTP caching.,
-pg:skill/http,pg:skill/http-headers,T2,Study HTTP as background for HTTP headers.,
-pg:skill/http,pg:skill/http-methods,T2,Study HTTP as background for HTTP methods.,
-pg:skill/http,pg:skill/http-status-codes,T2,Status codes communicate an HTTP response outcome.,
-pg:skill/http,pg:skill/postman,T2,Study HTTP as background for Postman.,
-pg:skill/http,pg:skill/rate-limiting,T2,Study HTTP as background for Rate limiting.,
-pg:skill/http,pg:skill/urls,T2,Study HTTP as background for URLs.,
-pg:skill/object-oriented-programming,pg:skill/design-patterns,T2,Object and interface vocabulary helps explain common design patterns.,
-pg:skill/problem-decomposition,pg:skill/git,T2,Let learners shape a small problem before introducing version control.,
-pg:skill/relational-databases,pg:skill/change-data-capture,T2,Study Relational databases as background for Change data capture.,
-pg:skill/relational-databases,pg:skill/data-lakehouses,T2,Study Relational databases as background for Data lakehouses.,
-pg:skill/relational-databases,pg:skill/data-lakes,T2,Study Relational databases as background for Data lakes.,
-pg:skill/relational-databases,pg:skill/data-observability,T2,Study Relational databases as background for Data observability.,
-pg:skill/relational-databases,pg:skill/data-partitioning,T2,Study Relational databases as background for Data partitioning.,
-pg:skill/relational-databases,pg:skill/data-pipelines,T2,Study Relational databases as background for Data pipelines.,
-pg:skill/relational-databases,pg:skill/data-provenance,T2,Study Relational databases as background for Data provenance.,
-pg:skill/relational-databases,pg:skill/data-serialization,T2,Study Relational databases as background for Data serialization.,
-pg:skill/relational-databases,pg:skill/data-types,T2,Study Relational databases as background for Data types.,
-pg:skill/relational-databases,pg:skill/data-validation,T2,Study Relational databases as background for Data validation.,
-pg:skill/relational-databases,pg:skill/pl-sql,T2,Study Relational databases as background for PL/SQL.,
-pg:skill/relational-databases,pg:skill/transact-sql,T2,Study Relational databases as background for Transact-SQL.,
-pg:skill/rest-api,pg:skill/api-pagination,T2,Pagination is an API design concern.,
-pg:skill/rest-api,pg:skill/openapi,T2,OpenAPI describes HTTP API operations.,
-pg:skill/software-testing,pg:skill/contract-testing,T2,Study Software testing as background for Contract testing.,
+﻿row,tracks,learn_FIRST,THEN_learn,tier,why,verdict,prerequisite_id,dependent_id
+1,ai|full-stack,computer programming,Python (computer programming),T1,"The introductory track uses variables, expressions and functions when it introduces Python exercises.",,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d
+2,ai,machine learning,Supervised learning,T1,"Learn the task, training data and prediction vocabulary before choosing supervised objectives.",,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/supervised-learning
+3,ai,statistics,Data drift,T1,Compare reference and new feature distributions to recognise changes in inputs.,,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/data-drift
+4,ai,statistics,Model evaluation,T1,Summarise held-out performance across observations or folds before interpreting the estimate.,,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/model-evaluation
+5,ai,Calculus,Backpropagation,T1,Apply the chain rule to differentiate the loss through successive network operations.,,pg:skill/calculus,pg:skill/backpropagation
+6,ai,Calculus,Gradient descent,T1,Use derivatives to choose the direction of a parameter update that reduces the loss.,,pg:skill/calculus,pg:skill/gradient-descent
+7,ai,Classification,Confusion matrix,T1,Derive confusion counts from actual and predicted labels for a classification task.,,pg:skill/classification,pg:skill/confusion-matrix
+8,ai,Confusion matrix,Precision and recall,T1,"Compute both metrics from true positives, false positives and false negatives.",,pg:skill/confusion-matrix,pg:skill/precision-and-recall
+9,ai,Data validation,Feature engineering,T1,Identify missing or invalid raw values before encoding or transforming the affected features.,,pg:skill/data-validation,pg:skill/feature-engineering
+10,ai,Linear algebra,machine learning,T1,Learners need basic vector and matrix operations to follow the models.,,pg:skill/linear-algebra,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43
+11,ai,Linear algebra,Embeddings,T1,Interpret embeddings as vectors and understand distance before comparing representations.,,pg:skill/linear-algebra,pg:skill/embeddings
+12,ai,Linear algebra,Neural networks,T1,A dense layer applies weighted sums and matrix operations to input vectors.,,pg:skill/linear-algebra,pg:skill/neural-networks
+13,ai,Model deployment,Model monitoring,T1,Configure production monitoring after the model has a deployed inference endpoint.,,pg:skill/model-deployment,pg:skill/model-monitoring
+14,ai,Model evaluation,Model deployment,T1,Check held-out metrics against an acceptance baseline before releasing the model.,,pg:skill/model-evaluation,pg:skill/model-deployment
+15,ai,Model evaluation,Model monitoring,T1,Establish reference metrics before monitoring changes in live model quality.,,pg:skill/model-evaluation,pg:skill/model-monitoring
+16,ai,Neural networks,deep learning,T1,Extend the single-layer network to stacked layers before training deep models.,,pg:skill/neural-networks,http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080
+17,ai,Neural networks,Backpropagation,T1,Identify the forward computation and trainable parameters before tracing gradients backward.,,pg:skill/neural-networks,pg:skill/backpropagation
+18,ai,pandas,Data validation,T1,Validate column types and missing data after learning how to read and inspect a table.,,pg:skill/pandas,pg:skill/data-validation
+19,ai,pandas,Exploratory data analysis,T1,Explore distributions and missing values after loading and inspecting a table.,,pg:skill/pandas,pg:skill/exploratory-data-analysis
+20,ai,Precision and recall,F1 score,T1,Compute F1 from its precision and recall components.,,pg:skill/precision-and-recall,pg:skill/f1-score
+21,ai,Probability,machine learning,T1,Basic probability supports reasoning about models and their predictions.,,pg:skill/probability,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43
+22,ai,Probability,Model evaluation,T1,Learn to interpret estimated class probabilities before evaluating probabilistic predictions and thresholds.,,pg:skill/probability,pg:skill/model-evaluation
+23,ai,Supervised learning,Classification,T1,Classification exercises learn decision rules from labeled examples.,,pg:skill/supervised-learning,pg:skill/classification
+24,ai,Supervised learning,Regression,T1,Learn to distinguish input features from labeled numeric targets before fitting a regression.,,pg:skill/supervised-learning,pg:skill/regression
+25,ai,Supervised learning,Train-validation-test split,T1,Separate labeled examples into subsets after identifying the supervised prediction task.,,pg:skill/supervised-learning,pg:skill/train-validation-test-split
+26,ai,Train-validation-test split,Cross-validation,T1,Understand holdout evaluation before resampling training data across folds.,,pg:skill/train-validation-test-split,pg:skill/cross-validation
+27,ai,Train-validation-test split,Model evaluation,T1,Reserve unseen examples before estimating the performance of the trained model.,,pg:skill/train-validation-test-split,pg:skill/model-evaluation
+28,ai|full-stack,computer programming,perform software unit testing,T1,Writing unit tests requires invoking and checking small units of code.,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899
+29,ai|full-stack,SQL,SQL joins,T1,A join combines rows from multiple tables within a SQL query.,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sql-joins
+30,ai,use data processing techniques,analyse big data,T2,ESCO places analyse big data under use data processing techniques.,,http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522,http://data.europa.eu/esco/skill/47a49cd6-097d-457a-9f7b-c290c14930d5
+31,ai,computer programming,digital data processing,T2,Digital batch/stream processing requires programmatic implementations.,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/629685b8-5f9e-4522-8cff-b3e2c4ec625a
+32,ai|full-stack,computer programming,Data structures,T2,Study computer programming as background for Data structures.,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/data-structures
+33,ai|full-stack,computer programming,Object-oriented programming,T2,Study computer programming as background for Object-oriented programming.,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/object-oriented-programming
+34,ai|full-stack,computer programming,Software testing,T2,Study computer programming as background for Software testing.,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/software-testing
+35,ai,visual presentation techniques,deliver visual presentation of data,T2,ESCO links visual presentation techniques as associated knowledge for deliver visual presentation of data.,,http://data.europa.eu/esco/skill/348b74cd-49ce-4844-8bdf-ec188b497213,http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389
+36,ai,machine learning,Classification,T2,Study machine learning as background for Classification.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/classification
+37,ai,machine learning,Gradient descent,T2,Study machine learning as background for Gradient descent.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/gradient-descent
+38,ai,machine learning,Model deployment,T2,Study machine learning as background for Model deployment.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-deployment
+39,ai,machine learning,Model monitoring,T2,Monitoring evaluates behavior of a fitted model over time.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-monitoring
+40,ai,machine learning,Model serving,T2,Study machine learning as background for Model serving.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-serving
+41,ai,machine learning,Neural networks,T2,Neural networks are one model family.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/neural-networks
+42,ai,machine learning,Regression,T2,Study machine learning as background for Regression.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/regression
+43,ai,machine learning,Train-validation-test split,T2,Study machine learning as background for Train-validation-test split.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/train-validation-test-split
+44,ai,algorithms,machine learning,T2,Algorithm fundamentals help compare training and inference operations.,,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43
+45,ai,statistics,develop statistical software,T2,ESCO links statistics as associated knowledge for develop statistical software.,,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,http://data.europa.eu/esco/skill/bb165899-d95f-4433-95f2-173fefd716d2
+46,ai,statistics,Exploratory data analysis,T2,Exploration uses summary statistics and distributions.,,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/exploratory-data-analysis
+47,ai,statistics,Precision and recall,T2,Study statistics as background for Precision and recall.,,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/precision-and-recall
+48,ai,Python (computer programming),Exploratory data analysis,T2,Study Python (computer programming) as background for Exploratory data analysis.,,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/exploratory-data-analysis
+49,ai,principles of artificial intelligence,machine learning,T2,ESCO places machine learning under principles of artificial intelligence.,,http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43
+50,ai,principles of artificial intelligence,artificial neural networks,T2,ESCO places artificial neural networks under principles of artificial intelligence.,,http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2,http://data.europa.eu/esco/skill/5608d5a0-6d5e-43b7-be37-616501729bb4
+51,ai,Backpropagation,deep learning,T2,Connect the chain rule to trainable layers in deep architectures.,,pg:skill/backpropagation,http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080
+52,ai,Data validation,Train-validation-test split,T2,Check row identity and data quality before creating the held-out sets.,,pg:skill/data-validation,pg:skill/train-validation-test-split
+53,ai,Docker,Model deployment,T2,Packaging the inference environment in a container supports this deployment exercise.,,pg:skill/docker,pg:skill/model-deployment
+54,ai,Gradient descent,Backpropagation,T2,Place backward gradient computation in the context of the optimizer update it supplies.,,pg:skill/gradient-descent,pg:skill/backpropagation
+55,ai,Model serving,Model deployment,T2,Identify how the serving platform will deliver predictions before releasing a model.,,pg:skill/model-serving,pg:skill/model-deployment
+56,ai,Supervised learning,Cross-validation,T2,Cross-validation tests supervised models on multiple folds.,,pg:skill/supervised-learning,pg:skill/cross-validation
+57,ai,Supervised learning,F1 score,T2,F1 measures classification results against known labels.,,pg:skill/supervised-learning,pg:skill/f1-score
+58,ai,resource description framework query language,SPARQL,T2,ESCO places SPARQL under resource description framework query language.,,http://data.europa.eu/esco/skill/99207709-d076-4cce-ba38-e90d3bb28806,http://data.europa.eu/esco/skill/5da8018b-ae85-4cde-ad93-0394369018f3
+59,ai,data models,manage ICT semantic integration,T2,ESCO links data models as associated knowledge for manage ICT semantic integration.,,http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5,http://data.europa.eu/esco/skill/fda917eb-0d6a-4371-8c93-2a10bf950966
+60,ai|full-stack,computer programming,Lock-free programming,T2,Study computer programming as background for Lock-free programming.,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/lock-free-programming
+61,ai|full-stack,computer programming,Pair programming,T2,Study computer programming as background for Pair programming.,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/pair-programming
+62,ai|full-stack,computer programming,Performance profiling,T2,Study computer programming as background for Performance profiling.,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/performance-profiling
+63,ai,machine learning,Clustering,T2,Study machine learning as background for Clustering.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/clustering
+64,ai,machine learning,Document classification,T2,Study machine learning as background for Document classification.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/document-classification
+65,ai,machine learning,Gradient boosting,T2,Study machine learning as background for Gradient boosting.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/gradient-boosting
+66,ai,machine learning,Large language models,T2,Study machine learning as background for Large language models.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/large-language-models
+67,ai,machine learning,Learning to rank,T2,Study machine learning as background for Learning to rank.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/learning-to-rank
+68,ai,machine learning,Linear regression,T2,Study machine learning as background for Linear regression.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/linear-regression
+69,ai,machine learning,Logistic regression,T2,Study machine learning as background for Logistic regression.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/logistic-regression
+70,ai,machine learning,Machine learning operations,T2,Study machine learning as background for Machine learning operations.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/machine-learning-operations
+71,ai,machine learning,Model calibration,T2,Study machine learning as background for Model calibration.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-calibration
+72,ai,machine learning,Model distillation,T2,Study machine learning as background for Model distillation.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-distillation
+73,ai,machine learning,Model fairness,T2,Study machine learning as background for Model fairness.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-fairness
+74,ai,machine learning,Multimodal learning,T2,Study machine learning as background for Multimodal learning.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/multimodal-learning
+75,ai,machine learning,Reinforcement learning,T2,Study machine learning as background for Reinforcement learning.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/reinforcement-learning
+76,ai,machine learning,Transfer learning,T2,Study machine learning as background for Transfer learning.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/transfer-learning
+77,ai,machine learning,Unsupervised learning,T2,Study machine learning as background for Unsupervised learning.,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/unsupervised-learning
+78,ai,algorithms,Binary search,T2,Binary search applies a specific strategy to ordered data.,,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/binary-search
+79,ai,algorithms,Sorting algorithms,T2,Study algorithms as background for Sorting algorithms.,,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/sorting-algorithms
+80,ai,algorithms,Space complexity,T2,Study algorithms as background for Space complexity.,,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/space-complexity
+81,ai,algorithms,Time complexity,T2,Study algorithms as background for Time complexity.,,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/time-complexity
+82,ai,statistics,Prompt evaluation,T2,Study statistics as background for Prompt evaluation.,,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/prompt-evaluation
+83,ai,statistics,Retrieval evaluation,T2,Study statistics as background for Retrieval evaluation.,,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/retrieval-evaluation
+84,ai,Python (computer programming),Model calibration,T2,Study Python (computer programming) as background for Model calibration.,,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/model-calibration
+85,ai,Control flow,algorithms,T2,Common algorithms use branches and loops.,,pg:skill/control-flow,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38
+86,ai|full-stack,Data structures,Arrays,T2,Study Data structures as background for Arrays.,,pg:skill/data-structures,pg:skill/arrays
+87,ai|full-stack,Data structures,Binary search,T2,Study Data structures as background for Binary search.,,pg:skill/data-structures,pg:skill/binary-search
+88,ai|full-stack,Data structures,Hash tables,T2,Hash tables are one concrete data structure.,,pg:skill/data-structures,pg:skill/hash-tables
+89,ai|full-stack,Data structures,Linked lists,T2,Study Data structures as background for Linked lists.,,pg:skill/data-structures,pg:skill/linked-lists
+90,ai|full-stack,Data structures,Queues,T2,Study Data structures as background for Queues.,,pg:skill/data-structures,pg:skill/queues
+91,ai|full-stack,Data structures,Sorting algorithms,T2,Sorting works on data collections.,,pg:skill/data-structures,pg:skill/sorting-algorithms
+92,ai|full-stack,Data structures,Space complexity,T2,Study Data structures as background for Space complexity.,,pg:skill/data-structures,pg:skill/space-complexity
+93,ai|full-stack,Data structures,Stacks,T2,Study Data structures as background for Stacks.,,pg:skill/data-structures,pg:skill/stacks
+94,ai|full-stack,Data structures,Time complexity,T2,Runtime estimates depend on operations supported by each data structure.,,pg:skill/data-structures,pg:skill/time-complexity
+95,ai|full-stack,Data structures,Trees,T2,Study Data structures as background for Trees.,,pg:skill/data-structures,pg:skill/trees
+96,ai,Data validation,Data contracts,T2,Study Data validation as background for Data contracts.,,pg:skill/data-validation,pg:skill/data-contracts
+97,ai,Data validation,Data quality,T2,Study Data validation as background for Data quality.,,pg:skill/data-validation,pg:skill/data-quality
+98,ai,Data validation,Schema evolution,T2,Study Data validation as background for Schema evolution.,,pg:skill/data-validation,pg:skill/schema-evolution
+99,ai,Embeddings,Approximate nearest neighbors,T2,Study Embeddings as background for Approximate nearest neighbors.,,pg:skill/embeddings,pg:skill/approximate-nearest-neighbors
+100,ai,Embeddings,Cosine similarity,T2,Study Embeddings as background for Cosine similarity.,,pg:skill/embeddings,pg:skill/cosine-similarity
+101,ai,Embeddings,Retrieval-augmented generation,T2,Study Embeddings as background for Retrieval-augmented generation.,,pg:skill/embeddings,pg:skill/retrieval-augmented-generation
+102,ai,Embeddings,Retrieval evaluation,T2,Study Embeddings as background for Retrieval evaluation.,,pg:skill/embeddings,pg:skill/retrieval-evaluation
+103,ai,Embeddings,Semantic search,T2,Study Embeddings as background for Semantic search.,,pg:skill/embeddings,pg:skill/semantic-search
+104,ai,Embeddings,Vector search,T2,Study Embeddings as background for Vector search.,,pg:skill/embeddings,pg:skill/vector-search
+105,ai|full-stack,Git,Code review,T2,A diff provides the basis for reviewing changes.,,pg:skill/git,pg:skill/code-review
+106,ai,Linear algebra,Matrix multiplication,T2,Study Linear algebra as background for Matrix multiplication.,,pg:skill/linear-algebra,pg:skill/matrix-multiplication
+107,ai,Linear algebra,Optimization,T2,Study Linear algebra as background for Optimization.,,pg:skill/linear-algebra,pg:skill/optimization
+108,ai,Linear algebra,Principal component analysis,T2,Study Linear algebra as background for Principal component analysis.,,pg:skill/linear-algebra,pg:skill/principal-component-analysis
+109,ai,Neural networks,Attention mechanism,T2,Study Neural networks as background for Attention mechanism.,,pg:skill/neural-networks,pg:skill/attention-mechanism
+110,ai,Neural networks,Quantization,T2,Study Neural networks as background for Quantization.,,pg:skill/neural-networks,pg:skill/quantization
+111,ai,Neural networks,Transformers architecture,T2,Study Neural networks as background for Transformers architecture.,,pg:skill/neural-networks,pg:skill/transformers-architecture
+112,ai|full-stack,Object-oriented programming,Design patterns,T2,Object and interface vocabulary helps explain common design patterns.,,pg:skill/object-oriented-programming,pg:skill/design-patterns
+113,ai|full-stack,Relational databases,Data validation,T2,Study Relational databases as background for Data validation.,,pg:skill/relational-databases,pg:skill/data-validation
+114,ai|full-stack,Software testing,Contract testing,T2,Study Software testing as background for Contract testing.,,pg:skill/software-testing,pg:skill/contract-testing
+115,ai|full-stack,Software testing,Integration testing,T2,Learn what a test checks before testing interactions across components.,,pg:skill/software-testing,pg:skill/integration-testing
+116,ai|full-stack,Software testing,Mocking,T2,Study Software testing as background for Mocking.,,pg:skill/software-testing,pg:skill/mocking
+117,ai|full-stack,Software testing,Property-based testing,T2,Study Software testing as background for Property-based testing.,,pg:skill/software-testing,pg:skill/property-based-testing
+118,ai|full-stack,Software testing,Regression testing,T2,Study Software testing as background for Regression testing.,,pg:skill/software-testing,pg:skill/regression-testing
+119,ai,Train-validation-test split,Ablation study,T2,Study Train-validation-test split as background for Ablation study.,,pg:skill/train-validation-test-split,pg:skill/ablation-study
+120,ai,Train-validation-test split,Bias-variance tradeoff,T2,Study Train-validation-test split as background for Bias-variance tradeoff.,,pg:skill/train-validation-test-split,pg:skill/bias-variance-tradeoff
+121,ai,Train-validation-test split,Data leakage,T2,Study Train-validation-test split as background for Data leakage.,,pg:skill/train-validation-test-split,pg:skill/data-leakage
+122,ai,Train-validation-test split,Hyperparameter tuning,T2,Study Train-validation-test split as background for Hyperparameter tuning.,,pg:skill/train-validation-test-split,pg:skill/hyperparameter-tuning
+123,ai,Train-validation-test split,Overfitting,T2,Study Train-validation-test split as background for Overfitting.,,pg:skill/train-validation-test-split,pg:skill/overfitting
+124,ai,Train-validation-test split,Regularization,T2,Study Train-validation-test split as background for Regularization.,,pg:skill/train-validation-test-split,pg:skill/regularization
+125,ai|full-stack,JavaScript,TypeScript,T2,Read JavaScript expressions before adding TypeScript type annotations.,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68
+126,ai,database development tools,design database scheme,T2,ESCO links database development tools as associated knowledge for design database scheme.,,http://data.europa.eu/esco/skill/9ef0f3a0-9ce2-4ef1-a987-0366b5cb2dbe,http://data.europa.eu/esco/skill/6c08403c-a5bb-4868-b8c2-b7d039c0e511
+127,ai,ICT project management methodologies,Agile project management,T2,ESCO places Agile project management under ICT project management methodologies.,,http://data.europa.eu/esco/skill/bec4359e-cb92-468f-a997-8fb28e32fba9,http://data.europa.eu/esco/skill/0a9acb6b-1139-4be9-b431-3a80a959f2f4
+128,ai,ICT project management methodologies,Process-based management,T2,ESCO places Process-based management under ICT project management methodologies.,,http://data.europa.eu/esco/skill/bec4359e-cb92-468f-a997-8fb28e32fba9,http://data.europa.eu/esco/skill/d5a59ca8-2e91-472e-8571-d12ce4478679
+129,ai,ICT project management methodologies,lean project management,T2,ESCO places lean project management under ICT project management methodologies.,,http://data.europa.eu/esco/skill/bec4359e-cb92-468f-a997-8fb28e32fba9,http://data.europa.eu/esco/skill/da6393d5-a53c-4863-abc7-51f36281d74e
+130,ai|full-stack,Variables,Functions,T2,Arguments and return values carry data across function boundaries.,,pg:skill/variables,pg:skill/functions
+131,ai|full-stack,SQL,Data warehousing,T2,Warehouse development uses SQL transformations and queries.,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/data-warehousing
+132,ai|full-stack,SQL,Database constraints,T2,Study SQL as background for Database constraints.,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-constraints
+133,ai|full-stack,SQL,Database indexing,T2,Study SQL as background for Database indexing.,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-indexing
+134,ai|full-stack,SQL,Database schemas,T2,Study SQL as background for Database schemas.,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-schemas
+135,ai|full-stack,SQL,Database views,T2,Study SQL as background for Database views.,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-views
+136,ai|full-stack,SQL,Materialized views,T2,Study SQL as background for Materialized views.,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/materialized-views
+137,ai|full-stack,SQL,Query optimization,T2,Study SQL as background for Query optimization.,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/query-optimization
+138,ai|full-stack,SQL,Query plans,T2,Study SQL as background for Query plans.,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/query-plans
+139,ai|full-stack,SQL,Stored procedures,T2,Study SQL as background for Stored procedures.,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/stored-procedures
+140,ai|full-stack,SQL,Window functions,T2,Study SQL as background for Window functions.,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/window-functions
+141,ai|full-stack,perform software unit testing,Continuous integration and delivery,T2,CI pipelines can run automated tests on each change.,,http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,pg:skill/continuous-integration-and-delivery
+142,ai|full-stack,perform software unit testing,Test-driven development,T2,A test-driven workflow relies on writing small repeatable tests.,,http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,pg:skill/test-driven-development
+143,ai,Build automation,Continuous integration and delivery,T2,Study Build automation as background for Continuous integration and delivery.,,pg:skill/build-automation,pg:skill/continuous-integration-and-delivery
+144,ai,CSV,ETL,T2,Delimited files are one common ETL input.,,pg:skill/csv,pg:skill/etl
+145,ai|full-stack,Data modeling,Data catalogues,T2,Study Data modeling as background for Data catalogues.,,pg:skill/data-modeling,pg:skill/data-catalogues
+146,ai|full-stack,Data modeling,Data contracts,T2,Study Data modeling as background for Data contracts.,,pg:skill/data-modeling,pg:skill/data-contracts
+147,ai|full-stack,Data modeling,Data lineage,T2,Study Data modeling as background for Data lineage.,,pg:skill/data-modeling,pg:skill/data-lineage
+148,ai|full-stack,Data modeling,Database normalization,T2,Study Data modeling as background for Database normalization.,,pg:skill/data-modeling,pg:skill/database-normalization
+149,ai|full-stack,Data modeling,Database schemas,T2,Study Data modeling as background for Database schemas.,,pg:skill/data-modeling,pg:skill/database-schemas
+150,ai|full-stack,Data modeling,Dimension tables,T2,Study Data modeling as background for Dimension tables.,,pg:skill/data-modeling,pg:skill/dimension-tables
+151,full-stack,HTML,CSS,T1,CSS rules style elements defined in HTML.,,pg:skill/html,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777
+152,full-stack,Docker,Web deployment,T1,Build and validate the container image before deploying the track's containerized web service.,,pg:skill/docker,pg:skill/web-deployment
+153,full-stack,Git,Web deployment,T1,Choose a repository and source revision before deploying the track's web service.,,pg:skill/git,pg:skill/web-deployment
+154,full-stack,HTTP,Authentication,T1,"Web authentication handles HTTP requests and responses, including credential challenges.",,pg:skill/http,pg:skill/authentication
+155,full-stack,HTTP,Web deployment,T1,Check the web service's HTTP port and verify that it responds after deployment.,,pg:skill/http,pg:skill/web-deployment
+156,full-stack,Server-side development,Authentication,T1,Learn server request handling before establishing and checking an authenticated session.,,pg:skill/server-side-development,pg:skill/authentication
+157,full-stack,JavaScript,DOM,T2,Study JavaScript as background for DOM.,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/dom
+158,full-stack,CSS,Responsive web design,T2,Responsive layouts apply CSS rules to different viewport sizes.,,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/responsive-web-design
+159,full-stack,Client-server architecture,REST API,T2,Study Client-server architecture as background for REST API.,,pg:skill/client-server-architecture,pg:skill/rest-api
+160,full-stack,Client-server architecture,Session management,T2,Study Client-server architecture as background for Session management.,,pg:skill/client-server-architecture,pg:skill/session-management
+161,full-stack,DOM,Responsive web design,T2,Study DOM as background for Responsive web design.,,pg:skill/dom,pg:skill/responsive-web-design
+162,full-stack,DOM,Web accessibility,T2,Study DOM as background for Web accessibility.,,pg:skill/dom,pg:skill/web-accessibility
+163,full-stack,DOM,Web forms,T2,Study DOM as background for Web forms.,,pg:skill/dom,pg:skill/web-forms
+164,full-stack,HTTP,Client-server architecture,T2,Study HTTP as background for Client-server architecture.,,pg:skill/http,pg:skill/client-server-architecture
+165,full-stack,HTTP,HTTPS,T2,Study HTTP as background for HTTPS.,,pg:skill/http,pg:skill/https
+166,full-stack,Relational databases,Data modeling,T2,Modeling relational data requires understanding tables and relationships.,,pg:skill/relational-databases,pg:skill/data-modeling
+167,full-stack,web programming,JavaScript,T2,ESCO places JavaScript under web programming.,,http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7
+168,full-stack,style sheet languages,CSS,T2,ESCO places CSS under style sheet languages.,,http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777
+169,full-stack,computer programming,tools for software configuration management,T2,Code authoring precedes version control (Git) workflow adoption.,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/9d2e926f-53d9-41f5-98f3-19dfaa687f3f
+170,full-stack,CSS,CSS box model,T2,Study CSS as background for CSS box model.,,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/css-box-model
+171,full-stack,CSS,CSS custom properties,T2,Study CSS as background for CSS custom properties.,,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/css-custom-properties
+172,full-stack,CSS,CSS Grid,T2,Study CSS as background for CSS Grid.,,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/css-grid
+173,full-stack,CSS,CSS specificity,T2,Study CSS as background for CSS specificity.,,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/css-specificity
+174,full-stack,Client-server architecture,GraphQL,T2,Study Client-server architecture as background for GraphQL.,,pg:skill/client-server-architecture,pg:skill/graphql
+175,full-stack,Client-server architecture,Microservices,T2,Study Client-server architecture as background for Microservices.,,pg:skill/client-server-architecture,pg:skill/microservices
+176,full-stack,Client-server architecture,Server-side rendering,T2,Study Client-server architecture as background for Server-side rendering.,,pg:skill/client-server-architecture,pg:skill/server-side-rendering
+177,full-stack,Client-server architecture,Serverless functions,T2,Study Client-server architecture as background for Serverless functions.,,pg:skill/client-server-architecture,pg:skill/serverless-functions
+178,full-stack,Client-server architecture,WebSocket,T2,Study Client-server architecture as background for WebSocket.,,pg:skill/client-server-architecture,pg:skill/websocket
+179,full-stack,Data modeling,Dimensional modeling,T2,Study Data modeling as background for Dimensional modeling.,,pg:skill/data-modeling,pg:skill/dimensional-modeling
+180,full-stack,Data modeling,Fact tables,T2,Study Data modeling as background for Fact tables.,,pg:skill/data-modeling,pg:skill/fact-tables
+181,full-stack,Data modeling,Schema evolution,T2,Study Data modeling as background for Schema evolution.,,pg:skill/data-modeling,pg:skill/schema-evolution
+182,full-stack,Data modeling,Slowly changing dimensions,T2,Study Data modeling as background for Slowly changing dimensions.,,pg:skill/data-modeling,pg:skill/slowly-changing-dimensions
+183,full-stack,Data modeling,Star schema,T2,Study Data modeling as background for Star schema.,,pg:skill/data-modeling,pg:skill/star-schema
+184,full-stack,DOM,Browser compatibility testing,T2,Study DOM as background for Browser compatibility testing.,,pg:skill/dom,pg:skill/browser-compatibility-testing
+185,full-stack,DOM,Cross-browser testing,T2,Study DOM as background for Cross-browser testing.,,pg:skill/dom,pg:skill/cross-browser-testing
+186,full-stack,DOM,Web Components,T2,Custom elements are exposed through browser document APIs.,,pg:skill/dom,pg:skill/web-components
+187,full-stack,HTML,Progressive web apps,T2,Study HTML as background for Progressive web apps.,,pg:skill/html,pg:skill/progressive-web-apps
+188,full-stack,HTML,Template rendering,T2,Study HTML as background for Template rendering.,,pg:skill/html,pg:skill/template-rendering
+189,full-stack,HTML,Web performance,T2,Study HTML as background for Web performance.,,pg:skill/html,pg:skill/web-performance
+190,full-stack,HTML,Web standards,T2,Study HTML as background for Web standards.,,pg:skill/html,pg:skill/web-standards
+191,full-stack,HTTP,Cookies,T2,Study HTTP as background for Cookies.,,pg:skill/http,pg:skill/cookies
+192,full-stack,HTTP,Cross-origin resource sharing,T2,CORS is negotiated via HTTP headers.,,pg:skill/http,pg:skill/cross-origin-resource-sharing
+193,full-stack,HTTP,HTTP caching,T2,Study HTTP as background for HTTP caching.,,pg:skill/http,pg:skill/http-caching
+194,full-stack,HTTP,HTTP headers,T2,Study HTTP as background for HTTP headers.,,pg:skill/http,pg:skill/http-headers
+195,full-stack,HTTP,HTTP methods,T2,Study HTTP as background for HTTP methods.,,pg:skill/http,pg:skill/http-methods
+196,full-stack,HTTP,HTTP status codes,T2,Status codes communicate an HTTP response outcome.,,pg:skill/http,pg:skill/http-status-codes
+197,full-stack,HTTP,Rate limiting,T2,Study HTTP as background for Rate limiting.,,pg:skill/http,pg:skill/rate-limiting
+198,full-stack,Relational databases,Change data capture,T2,Study Relational databases as background for Change data capture.,,pg:skill/relational-databases,pg:skill/change-data-capture
+199,full-stack,Relational databases,Data lakehouses,T2,Study Relational databases as background for Data lakehouses.,,pg:skill/relational-databases,pg:skill/data-lakehouses
+200,full-stack,Relational databases,Data lakes,T2,Study Relational databases as background for Data lakes.,,pg:skill/relational-databases,pg:skill/data-lakes
+201,full-stack,Relational databases,Data observability,T2,Study Relational databases as background for Data observability.,,pg:skill/relational-databases,pg:skill/data-observability
+202,full-stack,Relational databases,Data partitioning,T2,Study Relational databases as background for Data partitioning.,,pg:skill/relational-databases,pg:skill/data-partitioning
+203,full-stack,Relational databases,Data pipelines,T2,Study Relational databases as background for Data pipelines.,,pg:skill/relational-databases,pg:skill/data-pipelines
+204,full-stack,Relational databases,Data provenance,T2,Study Relational databases as background for Data provenance.,,pg:skill/relational-databases,pg:skill/data-provenance
+205,full-stack,Relational databases,Data types,T2,Study Relational databases as background for Data types.,,pg:skill/relational-databases,pg:skill/data-types
+206,full-stack,REST API,API pagination,T2,Pagination is an API design concern.,,pg:skill/rest-api,pg:skill/api-pagination
+207,full-stack,Web accessibility,Accessibility testing,T2,Study Web accessibility as background for Accessibility testing.,,pg:skill/web-accessibility,pg:skill/accessibility-testing
+208,full-stack,Web accessibility,ARIA,T2,Study Web accessibility as background for ARIA.,,pg:skill/web-accessibility,pg:skill/aria
+209,full-stack,Web accessibility,Design systems,T2,Study Web accessibility as background for Design systems.,,pg:skill/web-accessibility,pg:skill/design-systems
+210,full-stack,Web accessibility,Web content accessibility guidelines,T2,Study Web accessibility as background for Web content accessibility guidelines.,,pg:skill/web-accessibility,pg:skill/web-content-accessibility-guidelines
+211,full-stack,Functions,Dependency injection,T2,Study Functions as background for Dependency injection.,,pg:skill/functions,pg:skill/dependency-injection
+212,full-stack,Functions,Functional programming,T2,Study Functions as background for Functional programming.,,pg:skill/functions,pg:skill/functional-programming
+213,full-stack,Functions,Recursion,T2,Recursion requires a function that invokes itself.,,pg:skill/functions,pg:skill/recursion
+214,full-stack,Haskell,use functional programming,T2,ESCO links Haskell as associated knowledge for use functional programming.,,http://data.europa.eu/esco/skill/000f1d3d-220f-4789-9c0a-cc742521fb02,http://data.europa.eu/esco/skill/d31fab87-2a7d-485c-b699-2901ca294b15
+215,full-stack,use an application-specific interface,web services,T2,API contracts define the endpoints exposed by web services.,,http://data.europa.eu/esco/skill/04fe962b-4017-4eb7-9139-7d69b6922bc9,http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c
+216,full-stack,domain name service,web services,T2,Service discovery and URL routing depend on DNS infrastructure.,,http://data.europa.eu/esco/skill/071233c4-ad2b-4f50-b79f-768d2231163e,http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c
+217,full-stack,use markup languages,translate requirements into visual design,T2,DOM and page structuring understanding precedes visual layout implementation.,,http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26,http://data.europa.eu/esco/skill/2d6d4784-0992-48e7-b100-22d7229b3f0a
+218,full-stack,use markup languages,develop digital content,T2,Digital content formatting and layout utilize markup semantics.,,http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26,http://data.europa.eu/esco/skill/5fd5c985-eaaa-47aa-8314-62359c54505a
+219,full-stack,Lisp,use functional programming,T2,ESCO links Lisp as associated knowledge for use functional programming.,,http://data.europa.eu/esco/skill/0de61385-de6d-4146-ba32-1cc1bc102220,http://data.europa.eu/esco/skill/d31fab87-2a7d-485c-b699-2901ca294b15
+220,full-stack,Java (computer programming),use object-oriented programming,T2,ESCO links Java (computer programming) as associated knowledge for use object-oriented programming.,,http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389,http://data.europa.eu/esco/skill/5b9cde20-f1b9-4adc-bfb3-dbf70b14138d
+221,full-stack,use software design patterns,develop software prototype,T2,Architecting scalable prototypes benefits from proven design patterns.,,http://data.europa.eu/esco/skill/2b7a79e5-84d8-4880-be66-3d9bb05bea17,http://data.europa.eu/esco/skill/797a4416-0b8d-44f3-8fcd-eb10bd0be6b4
+222,full-stack,Prolog (computer programming),use logic programming,T2,ESCO links Prolog (computer programming) as associated knowledge for use logic programming.,,http://data.europa.eu/esco/skill/2bde42ae-e776-41c1-9ded-b07b30bfe985,http://data.europa.eu/esco/skill/2c4e11ef-da18-4e19-816b-e6bc19e12424
+223,full-stack,Prolog (computer programming),use functional programming,T2,ESCO links Prolog (computer programming) as associated knowledge for use functional programming.,,http://data.europa.eu/esco/skill/2bde42ae-e776-41c1-9ded-b07b30bfe985,http://data.europa.eu/esco/skill/d31fab87-2a7d-485c-b699-2901ca294b15
+224,full-stack,translate requirements into visual design,implement front-end website design,T2,Visual wireframes guide technical HTML/CSS/JS frontend realization.,,http://data.europa.eu/esco/skill/2d6d4784-0992-48e7-b100-22d7229b3f0a,http://data.europa.eu/esco/skill/c4b1f326-224a-420a-b8b3-814a8f13b6cb
+225,full-stack,software anomalies,debug software,T2,ESCO links software anomalies as associated knowledge for debug software.,,http://data.europa.eu/esco/skill/438ff259-d086-4004-acda-1ec3e1631bc6,http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1
+226,full-stack,C#,use object-oriented programming,T2,ESCO links C# as associated knowledge for use object-oriented programming.,,http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a,http://data.europa.eu/esco/skill/5b9cde20-f1b9-4adc-bfb3-dbf70b14138d
+227,full-stack,object-oriented modelling,use object-oriented programming,T2,ESCO links object-oriented modelling as associated knowledge for use object-oriented programming.,,http://data.europa.eu/esco/skill/5be3d306-6cf1-4b49-aa1d-01651dd4ba4c,http://data.europa.eu/esco/skill/5b9cde20-f1b9-4adc-bfb3-dbf70b14138d
+228,full-stack,WebCMS,WordPress,T2,ESCO places WordPress under WebCMS.,,http://data.europa.eu/esco/skill/5c66ce3a-658d-43b1-9d8d-0f39be6c0f2e,http://data.europa.eu/esco/skill/6d289e8b-2cc1-4eda-ab1f-ad1090ef98f0
+229,full-stack,WebCMS,Joomla,T2,ESCO places Joomla under WebCMS.,,http://data.europa.eu/esco/skill/5c66ce3a-658d-43b1-9d8d-0f39be6c0f2e,http://data.europa.eu/esco/skill/d2adb565-a865-424d-aeb5-9fbcbf2afe2a
+230,full-stack,develop digital content,content development processes,T2,Content lifecycle management establishes workflows over digital content creation.,,http://data.europa.eu/esco/skill/5fd5c985-eaaa-47aa-8314-62359c54505a,http://data.europa.eu/esco/skill/e74f4f21-8d45-412c-b5c3-652e6167ee32
+231,full-stack,ICT debugging tools,debug software,T2,"Debugging tools (GDB, IDE debuggers) are prerequisites to resolving runtime software faults.",,http://data.europa.eu/esco/skill/6014921e-1d25-4039-adc2-04852d61880e,http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1
+232,full-stack,web programming,PHP,T2,ESCO places PHP under web programming.,,http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28,http://data.europa.eu/esco/skill/4350c38d-0fe9-4ca7-bab9-40ed7f72b04f
+233,full-stack,web programming,IBM WebSphere,T2,ESCO places IBM WebSphere under web programming.,,http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28,http://data.europa.eu/esco/skill/a4e31589-3632-4926-91d0-15b889c90b9b
+234,full-stack,web programming,WildFly,T2,ESCO places WildFly under web programming.,,http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28,http://data.europa.eu/esco/skill/b16bcbcb-1d3f-42b3-a6a5-b91348a72b70
+235,full-stack,web programming,AJAX,T2,ESCO places AJAX under web programming.,,http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28,http://data.europa.eu/esco/skill/b4dc6e4f-dc7d-445f-8ce2-d7b9d225e282
+236,full-stack,web programming,implement front-end website design,T2,Client-side web scripting powers interactive responsive website frontends.,,http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28,http://data.europa.eu/esco/skill/c4b1f326-224a-420a-b8b3-814a8f13b6cb
+237,full-stack,web programming,web services,T2,Backend services (REST/GraphQL) build upon web protocol programming.,,http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28,http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c
+238,full-stack,use software libraries,use an application-specific interface,T2,Consuming SDKs and REST clients utilizes third-party library ecosystems.,,http://data.europa.eu/esco/skill/8b94aa1e-89c9-459d-b3b4-1dfab8dec2df,http://data.europa.eu/esco/skill/04fe962b-4017-4eb7-9139-7d69b6922bc9
+239,full-stack,create flowchart diagram,analyse software specifications,T2,Algorithmic flowcharts aid the structural analysis of software specifications.,,http://data.europa.eu/esco/skill/901105f8-3a08-453e-b1dc-23619e317fd3,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998
+240,full-stack,integrated development environment software,KDevelop,T2,ESCO places KDevelop under integrated development environment software.,,http://data.europa.eu/esco/skill/925463a7-d51f-4d5b-9f79-4d28cf30acde,http://data.europa.eu/esco/skill/013441c1-1f13-47e9-80c4-9a53e8e1bc05
+241,full-stack,integrated development environment software,Xcode,T2,ESCO places Xcode under integrated development environment software.,,http://data.europa.eu/esco/skill/925463a7-d51f-4d5b-9f79-4d28cf30acde,http://data.europa.eu/esco/skill/449d119b-2d66-43a9-9230-7d27f16afbb6
+242,full-stack,integrated development environment software,ICT debugging tools,T2,Debugging suites are typically integrated within IDE platforms.,,http://data.europa.eu/esco/skill/925463a7-d51f-4d5b-9f79-4d28cf30acde,http://data.europa.eu/esco/skill/6014921e-1d25-4039-adc2-04852d61880e
+243,full-stack,integrated development environment software,Eclipse (integrated development environment software),T2,ESCO places Eclipse (integrated development environment software) under integrated development environment software.,,http://data.europa.eu/esco/skill/925463a7-d51f-4d5b-9f79-4d28cf30acde,http://data.europa.eu/esco/skill/6b6a9252-2ed7-4862-a02f-1578f4a532ea
+244,full-stack,integrated development environment software,Microsoft Visual C++,T2,ESCO places Microsoft Visual C++ under integrated development environment software.,,http://data.europa.eu/esco/skill/925463a7-d51f-4d5b-9f79-4d28cf30acde,http://data.europa.eu/esco/skill/8369ede5-4200-4a44-be2e-bc60ef959259
+245,full-stack,tools for software configuration management,Apache Maven,T2,ESCO places Apache Maven under tools for software configuration management.,,http://data.europa.eu/esco/skill/9d2e926f-53d9-41f5-98f3-19dfaa687f3f,http://data.europa.eu/esco/skill/0d168770-4d9c-4096-b048-a6577818d306
+246,full-stack,tools for software configuration management,Puppet (tools for software configuration management),T2,ESCO places Puppet (tools for software configuration management) under tools for software configuration management.,,http://data.europa.eu/esco/skill/9d2e926f-53d9-41f5-98f3-19dfaa687f3f,http://data.europa.eu/esco/skill/6417a4cc-6f61-4459-a114-761a7fa0279d
+247,full-stack,tools for software configuration management,STAF,T2,ESCO places STAF under tools for software configuration management.,,http://data.europa.eu/esco/skill/9d2e926f-53d9-41f5-98f3-19dfaa687f3f,http://data.europa.eu/esco/skill/69f0167e-75d9-46cf-847f-72a592880ebb
+248,full-stack,tools for software configuration management,web based collaborative platforms,T2,Collaborative coding portals (GitHub/GitLab) build upon version control.,,http://data.europa.eu/esco/skill/9d2e926f-53d9-41f5-98f3-19dfaa687f3f,http://data.europa.eu/esco/skill/93e65de1-923c-437e-aa5b-e6002967ce71
+249,full-stack,tools for software configuration management,Salt (tools for software configuration management),T2,ESCO places Salt (tools for software configuration management) under tools for software configuration management.,,http://data.europa.eu/esco/skill/9d2e926f-53d9-41f5-98f3-19dfaa687f3f,http://data.europa.eu/esco/skill/c7451027-8249-405a-bb1b-342ff0f3fb3b
+250,full-stack,tools for software configuration management,Jenkins (tools for software configuration management),T2,ESCO places Jenkins (tools for software configuration management) under tools for software configuration management.,,http://data.europa.eu/esco/skill/9d2e926f-53d9-41f5-98f3-19dfaa687f3f,http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da
+251,full-stack,C++,use object-oriented programming,T2,ESCO links C++ as associated knowledge for use object-oriented programming.,,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,http://data.europa.eu/esco/skill/5b9cde20-f1b9-4adc-bfb3-dbf70b14138d
+252,full-stack,style sheet languages,LESS,T2,ESCO places LESS under style sheet languages.,,http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794,http://data.europa.eu/esco/skill/26fa7a33-a426-4cd5-9792-33bf668612e1
+253,full-stack,style sheet languages,web programming,T2,Dynamic frontend behavior manipulates styles defined in stylesheets.,,http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794,http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28

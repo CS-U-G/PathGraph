@@ -134,13 +134,14 @@ def test_default_graph_checks_cold_start_paths_across_all_occupations(app_client
         assert response.status_code == 200, occupation
         plan = response.json()
         roles_with_checks += bool(plan["prerequisite_edges_checked"])
+        track = graph.occupation_tracks.get(occupation, "")
         seen = set()
         for step in plan["curriculum"]["learning_path"]:
             uri = step["skill_id"]
-            assert graph.get_prerequisites(uri) <= seen
+            assert graph.effective_prerequisites(uri, set(), track) <= seen
             seen.add(uri)
         for step in plan["next_steps"]:
-            assert not graph.get_prerequisites(step["skill_id"])
+            assert not graph.effective_prerequisites(step["skill_id"], set(), track)
         assert all(req.skill_uri in seen for req in graph.get_occupation_requirements(occupation)
                    if req.relation_type == "essential")
     assert roles_with_checks > 0
