@@ -10,6 +10,13 @@ from pathlib import Path
 from pathgraph_ai.adapters.lexical_resolver import normalize_text
 
 
+AI_ENGINEER = "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8"
+FULL_STACK = "pg:career/full-stack-developer"
+WEB_DEVELOPER = "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d"
+RELEASE_CAREERS = {"AI Engineer": AI_ENGINEER, "Full-Stack Developer": FULL_STACK}
+RELEASE_TRACKS = {"ai", "full-stack", "full-stack-django"}
+
+
 LEVELS = {"foundation": 0, "core": 1, "advanced": 2}
 
 

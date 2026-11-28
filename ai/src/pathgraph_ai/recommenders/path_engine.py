@@ -24,7 +24,7 @@ from pathgraph_ai.api.schemas import (
     TargetType,
 )
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
-from pathgraph_ai.domain.computing import LEVELS
+from pathgraph_ai.domain.computing import LEVELS, RELEASE_TRACKS
 from pathgraph_ai.explain.reasoning import generate_skill_explanation
 from pathgraph_ai.recommenders.gap_analyser import GapAnalyser, LearnerCompetency
 from pathgraph_ai.recommenders.hybrid_rank import load_career_similarity
@@ -106,7 +106,8 @@ class PathEngine:
         self.next_step_policy = next_step_policy
         if next_step_policy == "hybrid-rrf-v1":
             similarity = load_career_similarity(settings.skills_embeddings_path, settings.occupations_embeddings_path)
-            if self.graph.occupations.keys() - similarity.occupations.keys():
+            esco_occupations = {uri for uri, row in graph.occupations.items() if row.get("taxonomy") != "overlay"}
+            if esco_occupations - similarity.occupations.keys():
                 raise ValueError("Hybrid ranking requires embeddings for all served occupations.")
         self.ranking_signals = ranking_signals or (
             PROGRESSION_SIGNALS if next_step_policy == "progression-v1" else RankingSignals()
@@ -171,6 +172,14 @@ class PathEngine:
             )
 
         track = self.graph.occupation_tracks.get(occ_uri, "")
+        ranks = self.graph.computing_profiles.get(occ_uri, {})
+        if track == "full-stack":
+            is_django = target.stack == "python-django"
+            if is_django:
+                track = "full-stack-django"
+            tokens = ("python", "django", "fastapi") if is_django else ("node-js", "express-js", "typescript")
+            ranks = {**ranks, **{self.graph.computing_aliases["pg:skill/" + token]: 5 + index
+                                for index, token in enumerate(tokens)}}
         active_strategy = strategy or self.default_strategy
         unresolved = set(unresolved_skills or [])
 
@@ -250,7 +259,7 @@ class PathEngine:
             sorted_optional = sorted(
                 (g.skill_uri for g in gaps if g.relation_type == "optional"),
                 key=lambda u: (
-                    self.graph.computing_profiles.get(occ_uri, {}).get(u, float("inf")),
+                    ranks.get(u, float("inf")),
                     -gaps_by_uri[u].unblocking_impact, u,
                 ),
             )
@@ -289,10 +298,15 @@ class PathEngine:
                 f"Prerequisite subgraph for target '{occ_uri}' contains cyclic dependencies: {sccs}"
             )
 
-        ranks = self.graph.computing_profiles.get(occ_uri, {})
         if ranks and active_strategy == OrderingStrategy.GAP_FIRST:
             # Taxonomy order guides teaching without treating a broader label as a hard dependency.
             preferred_order = self.graph.curriculum_order.get(track, set()) | self.graph.taxonomy_order
+            if track in RELEASE_TRACKS:
+                taxonomy = self.graph.taxonomy_graph
+                preferred_order |= {
+                    (parent, child) for child in needed_skills if child in taxonomy
+                    for parent in nx.descendants(taxonomy, child) & needed_skills
+                }
             local_order = {
                 (u, v) for u, v in preferred_order
                 if u in needed_skills and v in needed_skills and u not in satisfied_skill_uris
@@ -516,8 +530,13 @@ class PathEngine:
                 why_now = f"Part of the computing profile for {self.graph.occupations[occ_uri]['preferredLabel']}."
             else:
                 why_now = "Included in the occupation’s ESCO skill requirements."
-            for graph, hard in ((self.graph.prerequisite_graph, True), (self.graph.advisory_prerequisites, False)):
-                for u, evidence in sorted(graph.pred.get(s_uri, {}).items()):
+            scoped = self.graph.scoped_predecessors(s_uri, track)
+            hard_predecessors = {**self.graph.prerequisite_graph.pred.get(s_uri, {}), **scoped}
+            advisory = self.graph.advisory_prerequisites.pred.get(s_uri, {})
+            for predecessors, hard in ((hard_predecessors, True), (advisory, False)):
+                for u, evidence in sorted(predecessors.items()):
+                    if not hard and u in hard_predecessors:
+                        continue
                     if hard or u in scheduled_set or u in satisfied_skill_uris:
                         edges.append(PathPrerequisite(
                             prerequisite_skill_id=u, target_skill_id=s_uri, hard=hard,
@@ -526,7 +545,7 @@ class PathEngine:
                         ))
 
             for group, selected, _ in self.graph.select_alternatives(s_uri, satisfied_skill_uris, track):
-                members = self.graph.alternative_prerequisites[s_uri][group]
+                members = self.graph.alternative_members(s_uri, group, track)
                 for member, evidence in sorted(members.items()):
                     edges.append(PathPrerequisite(
                         prerequisite_skill_id=member, target_skill_id=s_uri, group_id=group,

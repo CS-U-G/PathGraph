@@ -2,8 +2,8 @@
 
 | Severity | Issue | Status |
 | --- | --- | --- |
-| High | Resource coverage relies on the existing packaged links. | DNS blocked live verification, and the new official candidates are pending promotion. |
-| High | Dense retrieval lacks a measured linking or resource gain. | The pinned offline loader and lexical fallback passed fake-encoder tests. The local weight and tokenizer files were absent. |
-| High | Independent learner relevance and outcomes remain unmeasured. | The ordering audit, property tests, and authored fixtures establish behavior under their tested inputs. |
-| Medium | External generic extraction held its test score. | The automated floor preserves the baseline. Broader extraction effectiveness remains open. |
-| Medium | Legacy ESCO requirements may add professional practice topics to the later curriculum. | The first-20 quality check covers the five seed careers and preserves essential coverage. |
+| High | The featured plans have zero verified catalogue rows in this checkout. | Offline resource candidates and the promotion command are present. The MDN shell probe returned DNS exit 6. |
+| High | Relevance and learning outcomes are unmeasured on independent learners. | Current golden journeys and linking phrases are authored evidence. The 300-row edge sheet has blank reviewer verdicts. |
+| Medium | The new phrase set contains one wrong canonical assignment. | The lexical and opt-in dense suggestion variants had the same wrong-ID count. Dense suggestions require confirmation. |
+| Medium | Some curriculum steps have limited prerequisite coverage. | AI Engineer has 6 hard-incident and 34 advisory-only steps out of 64. Full-Stack Developer has 18 and 12 out of 33. The graph audit lists foundation roots. |
+| Medium | The dense experiment measures warm, single-claim requests. | Batch latency and cold startup are outside that measurement. The model is optional and its local binaries are excluded from Git. |

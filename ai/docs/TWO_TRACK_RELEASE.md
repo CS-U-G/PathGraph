@@ -1,0 +1,20 @@
+# PathGraph two-track v1
+
+The learner chooses **AI Engineer** or **Full-Stack Developer** in the Gradio workbench. FastAPI advertises the same featured careers at `/health`. Existing canonical ESCO occupations remain loadable by ID.
+
+| Career | Target ID | Curriculum |
+| --- | --- | --- |
+| AI Engineer | `http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8` | Python, linear algebra, probability, statistics, data handling, machine learning, evaluation, deep learning, serving and deployment |
+| Full-Stack Developer | `pg:career/full-stack-developer` | Front end, server-side development, databases, testing and deployment. `target.stack` accepts `javascript-node` or `python-django`. The default is JavaScript and Node.js. |
+
+The two source records contribute a union of 157 canonical concepts alongside the existing computing overlay. Web Developer supplies source links for the full-stack profile. The profile defines which competencies are essential. The base ESCO occupation and its relations remain available.
+
+The planner keeps ESCO requirements, skill associations and instructional prerequisites distinct. Hard edges constrain eligibility. Advisory edges carry provenance and a rationale. The two added authentication edges cite independent specification or curriculum and framework signals. The first implementation language is a hard alternative group of Python, JavaScript, and Java for the two featured tracks. The target and stack supply the default, and confirmed learner evidence can satisfy an alternative.
+
+The plan begins with provisional or CV verification prompts when applicable. A CV mention and a vector suggestion leave proficiency unresolved. A confirmed skill can remove a gap or unlock its dependents. The graph shows selected hard prerequisites for the chosen stack alongside the ordered plan.
+
+Paths for which optional recommendation suggestions are enabled use MiniLM from local files. Place the ONNX weights and tokenizer at the paths in `ai/models/all-MiniLM-L6-v2/pathgraph-model.json`, then set `PATHGRAPH_AI_LOCAL_MINILM_ENABLED=true`. The model revision and file hashes are pinned. When the files are absent, the API uses lexical matching. Suggested IDs require confirmation and never carry the submitted proficiency. The default API configuration is lexical.
+
+The offline resource candidates are in `knowledge/resources/candidates.csv`. Featured plans only serve verified catalogue rows. `python scripts/verify_catalog.py --fetch` records successful HTTPS HTTP 200 HTML page titles in the serving catalogue. Candidate rows remain unverified until that check succeeds.
+
+The [evaluation delta](DELTA.md) records the branch baseline, the ordering changes and the measured results. In the review sheet, rows 1–150 after the header are for AI Engineer, and rows 151–300 are for Full-Stack Developer. Verdicts are blank.

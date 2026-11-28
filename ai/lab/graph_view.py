@@ -20,6 +20,7 @@ def build_graph_view(
     selected_path: Sequence[str],
     *,
     scope: Literal["sequence", "target"] = "sequence",
+    track: str | None = None,
 ) -> tuple[go.Figure, dict[str, Any]]:
     """Show recorded strict edges around the learner, requirements, and chosen order."""
     gap_by_id = {row["skill_uri"]: row for row in gaps}
@@ -34,17 +35,31 @@ def build_graph_view(
     active = set(path_steps) | {uri for uri in requirements if gap_by_id[uri]["is_unmet"]}
     missing_by_skill = {}
     for uri in sorted(active):
-        unmet = graph.get_unmet_prerequisites(uri, satisfied)
+        unmet = graph.get_unmet_prerequisites(uri, satisfied, track or "")
         if unmet:
             missing_by_skill[uri] = sorted(unmet)
     missing = {uri for prerequisites in missing_by_skill.values() for uri in prerequisites}
     relevant_dependents = active | missing
-    prerequisites = {uri for dependent in relevant_dependents for uri in graph.get_prerequisites(dependent)}
+    if track is None:
+        direct = {uri: graph.get_prerequisites(uri) for uri in relevant_dependents}
+    else:
+        direct = {uri: graph.effective_prerequisites(uri, satisfied, track) for uri in relevant_dependents}
+    prerequisites = {uri for predecessors in direct.values() for uri in predecessors}
 
     # Preserve the graph's real edges between visible competencies, including satisfied context.
     visible = nx.DiGraph()
     visible.add_nodes_from(sorted(focus | prerequisites | learner_by_id.keys()))
     visible.add_edges_from(graph.prerequisite_graph.subgraph(visible.nodes).edges(data=True))
+
+    if track is not None:
+        for target, predecessors in sorted(direct.items()):
+            for source in sorted(predecessors):
+                if source in visible and target in visible and not visible.has_edge(source, target):
+                    evidence = graph.scoped_predecessors(target, track).get(source)
+                    if evidence is None:
+                        evidence = next(row for _, member, row in graph.select_alternatives(target, satisfied, track)
+                                        if member == source)
+                    visible.add_edge(source, target, **evidence)
 
     strict_is_dag, cycle_components = graph.check_prerequisite_acyclicity()
     visible_is_dag = nx.is_directed_acyclic_graph(visible)
@@ -80,8 +95,17 @@ def build_graph_view(
         warnings.append("No admitted prerequisite edges connect the competencies in this view.")
 
     labels = {row["skill_id"]: row["label"] for row in rows}
-    checked_steps = sum(bool(graph.get_prerequisites(uri)) for uri in selected_path)
-    violations = check_sequence_prerequisites(graph, selected_path, satisfied)
+    checked_steps = sum(bool(direct[uri]) for uri in selected_path)
+    if track is None:
+        violations = check_sequence_prerequisites(graph, selected_path, satisfied)
+    else:
+        violations = []
+        learned = set(satisfied)
+        for step, target in enumerate(selected_path, 1):
+            violations.extend({"step": step, "prerequisite": source, "dependent": target,
+                               "reason": "late" if source in path_steps else "absent"}
+                              for source in sorted(direct[target] - learned))
+            learned.add(target)
     report = {
         "scope": scope,
         "strict_graph_edges": strict_edges,

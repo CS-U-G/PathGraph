@@ -1,11 +1,11 @@
 # PathGraph AI
 
-Mission. Build a prerequisite-aware, personalised, career-oriented learning-path engine whose output a learner can see is better.
+Mission. Build a prerequisite-aware, personalised learning-path engine for AI Engineer and Full-Stack Developer. Other occupations stay loadable for compatibility.
 
 Rules.
 
 - Every task must change learner-visible behaviour or fix a verified defect. Show before/after output.
-- Source and tests first. Documentation is limited to ai/docs/DELTA.md and ai/docs/KNOWN_ISSUES.md. Do not create reports, ledgers, handoffs, gates or review procedures.
+- Source and tests first. Documentation is limited to ai/docs/TWO_TRACK_RELEASE.md (at most 80 lines), ai/docs/DELTA.md and ai/docs/KNOWN_ISSUES.md. Do not create reports, ledgers, handoffs, gates or review procedures.
 - Absent human reviewers never block work. Use evidence tiers and label machine-authored content as such.
 - Never fabricate URLs, citations or results. Every reported number comes from a command you ran.
 - Preserve determinism, prerequisite compliance, full essential coverage, API back-compat, and green tests.

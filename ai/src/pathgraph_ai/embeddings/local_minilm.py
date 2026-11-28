@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from hashlib import file_digest
 import json
 import logging
 from pathlib import Path
@@ -65,12 +66,19 @@ def load_local_minilm(
         return None
     settings_file = json.loads(config.read_bytes())
     if (settings_file["model"], settings_file["revision"]) != (
-        "sentence-transformers/all-MiniLM-L6-v2", settings.model_revision,
+        "sentence-transformers/all-MiniLM-L6-v2", settings.local_model_revision,
     ):
         raise ValueError("The local model configuration does not match the pinned MiniLM revision.")
     model, tokenizer = (directory / settings_file[key] for key in ("onnx", "tokenizer"))
     if not model.is_file() or not tokenizer.is_file():
         return None
+    checksums = settings_file.get("sha256", {})
+    for key, path in (("onnx", model), ("tokenizer", tokenizer)):
+        if key in checksums:
+            with path.open("rb") as stream:
+                if file_digest(stream, "sha256").hexdigest() != checksums[key]:
+                    logger.warning("Local MiniLM %s checksum mismatch; using lexical resolution.", key)
+                    return None
     try:
         return factory(model, tokenizer, settings_file["max_tokens"], settings_file["dimension"])
     except ImportError:
@@ -86,7 +94,7 @@ class DenseCandidate:
 
 
 class ExperimentalSkillLinker:
-    """Add dense suggestions to lexical abstentions. The serving resolver stays lexical."""
+    """Offer dense candidates for lexical abstentions without transferring proficiency."""
 
     def __init__(self, lexical: LexicalResolver, encoder: Encoder | None):
         self.lexical = lexical
@@ -103,19 +111,24 @@ class ExperimentalSkillLinker:
         self, query: str, *, minimum_score: float = 0.82, minimum_margin: float = 0.08,
     ) -> tuple[ResolutionResult, DenseCandidate | None]:
         lexical = self.lexical.resolve(query)
+        return lexical, self.suggest(query, lexical, minimum_score=minimum_score, minimum_margin=minimum_margin)
+
+    def suggest(
+        self, query: str, lexical: ResolutionResult, *, minimum_score: float = 0.82, minimum_margin: float = 0.08,
+    ) -> DenseCandidate | None:
         if (
             lexical.can_carry_proficiency or lexical.status == "AMBIGUOUS"
             or self.encoder is None or self.embeddings is None or not query.strip()
         ):
-            return lexical, None
+            return None
         vector = self.encoder.encode([query])[0]
         norm = np.linalg.norm(vector)
         if not norm:
-            return lexical, None
+            return None
         scores = self.embeddings @ (vector / norm)
         ordered = sorted(range(len(scores)), key=lambda i: (-float(scores[i]), self.ids[i]))
         idx = ordered[0]
         score = float(scores[idx])
         if score < minimum_score or (len(ordered) > 1 and score - scores[ordered[1]] < minimum_margin):
-            return lexical, None
-        return lexical, DenseCandidate(self.ids[idx], self.labels[idx], score)
+            return None
+        return DenseCandidate(self.ids[idx], self.labels[idx], score)

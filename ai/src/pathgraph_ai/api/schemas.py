@@ -96,6 +96,9 @@ class RecommendationTarget(BaseModel):
         description="Type of target goal. Defaults to 'occupation'. Reserved for future custom goal extensions.",
         json_schema_extra={"example": "occupation"},
     )
+    stack: Literal["javascript-node", "python-django"] | None = Field(
+        default=None, description="Optional technology stack for Full-Stack Developer.",
+    )
     custom_goal: Optional[str] = Field(
         default=None,
         description=(
@@ -233,6 +236,13 @@ class LearnerQuickCheck(BaseModel):
     dependent_skill_ids: list[str] = Field(default_factory=list)
 
 
+class SkillSuggestion(BaseModel):
+    input_label: str
+    skill_id: str
+    label: str
+    similarity: float
+
+
 class RecommendationMetadata(BaseModel):
     """Contextual metadata about the generated recommendation run."""
 
@@ -250,6 +260,9 @@ class RecommendationMetadata(BaseModel):
             "enabling client UI to inform the user."
         ),
         json_schema_extra={"example": ["quantum cooking"]},
+    )
+    skill_suggestions: list[SkillSuggestion] = Field(
+        default_factory=list, description="Candidates for unresolved labels that require learner confirmation."
     )
     estimated_effort_hours: float | None = Field(default=None, ge=0)
     quick_checks: list[LearnerQuickCheck] = Field(

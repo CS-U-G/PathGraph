@@ -112,6 +112,11 @@ export interface components {
              */
             target_type: "occupation" | "custom_goal";
             /**
+             * @description Optional technology stack for Full-Stack Developer.
+             * @enum {string|null}
+             */
+            stack?: "javascript-node" | "python-django" | null;
+            /**
              * @description Optional free-text description of custom learning goal or specialization; reserved for future semantic matching extensions.
              * @default null
              * @example null
@@ -195,6 +200,12 @@ export interface components {
             /** Estimated Effort Hours */
             estimated_effort_hours?: number | null;
         };
+        SkillSuggestion: {
+            input_label: string;
+            skill_id: string;
+            label: string;
+            similarity: number;
+        };
         /** @description Contextual metadata about the generated recommendation run. */
         RecommendationMetadata: {
             /**
@@ -202,6 +213,8 @@ export interface components {
              * @example http://data.europa.eu/esco/occupation/2512.1
              */
             target_occupation_id: string;
+            /** @description Candidates that require learner confirmation. */
+            skill_suggestions?: components["schemas"]["SkillSuggestion"][];
             /**
              * @description Input skill labels that the semantic resolver could not map to canonical ESCO skills, enabling client UI to inform the user.
              * @example [

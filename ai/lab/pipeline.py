@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
-from typing import Any
+from typing import Any, Literal
 
 import networkx as nx
 
@@ -19,6 +19,7 @@ from pathgraph_ai.adapters.skill_extractor import SkillExtractor
 from pathgraph_ai.api.schemas import LearnerProfile, LearnerSkill, RecommendationRequest, RecommendationTarget
 from pathgraph_ai.benchmarks.metrics import essential_curriculum_coverage
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
+from pathgraph_ai.domain.computing import RELEASE_CAREERS
 from pathgraph_ai.domain.prerequisites import PrerequisiteValidationError
 from pathgraph_ai.recommenders.candidate_generator import CandidatePathwayGenerator
 from pathgraph_ai.recommenders.gap_analyser import GapAnalyser, LearnerCompetency, SkillGap
@@ -29,9 +30,9 @@ from pathgraph_ai.recommenders.skill_gap import SkillGapAnalyzer
 from pathgraph_ai.settings import settings
 
 try:
-    from pathgraph_ai.recommenders.resource_catalog import RESOURCES as _RESOURCE_CATALOG
+    from pathgraph_ai.recommenders.resource_catalog import resources_for as _resources_for
 except ImportError:
-    _RESOURCE_CATALOG = None
+    _resources_for = None
 
 logger = logging.getLogger(__name__)
 _RUNTIME_LOCK = Lock()
@@ -99,8 +100,10 @@ def load_runtime(include_inferred: bool | None = None) -> Runtime:
         )
 
 
-def occupation_choices(include_inferred: bool | None = None) -> list[tuple[str, str]]:
+def occupation_choices(include_inferred: bool | None = None, *, featured: bool = False) -> list[tuple[str, str]]:
     graph = load_runtime(include_inferred).graph
+    if featured:
+        return [(label, uri) for label, uri in RELEASE_CAREERS.items() if uri in graph.occupations]
     return sorted(
         ((occupation.get("preferredLabel") or uri, uri) for uri, occupation in graph.occupations.items()),
         key=lambda option: (option[0].casefold(), option[1]),
@@ -431,8 +434,8 @@ def _budget(value: int | None, minimum: int, maximum: int, name: str) -> int | N
     return int(value)
 
 
-def _learning_resources(skill_ids: Sequence[str]) -> dict[str, Any]:
-    if _RESOURCE_CATALOG is None:
+def _learning_resources(skill_ids: Sequence[str], *, verified_only: bool = False) -> dict[str, Any]:
+    if _resources_for is None:
         return {
             "status": "unavailable", "rows": [], "uncovered_skill_ids": [],
             "message": "This checkout has no curated PathGraph learning resource catalog.",
@@ -440,7 +443,7 @@ def _learning_resources(skill_ids: Sequence[str]) -> dict[str, Any]:
 
     rows, uncovered = [], []
     for uri in dict.fromkeys(skill_ids):
-        entry = _RESOURCE_CATALOG.get(uri)
+        entry = next(iter(_resources_for(uri, verified_only=verified_only)), None)
         if entry is None:
             uncovered.append(uri)
         else:
@@ -456,6 +459,7 @@ def run_pipeline(
     include_inferred: bool | None = None,
     learner_competencies_override: dict[str, LearnerCompetency] | None = None,
     remembered_cv_skill_ids: Sequence[str] = (),
+    stack: Literal["javascript-node", "python-django"] | None = None,
 ) -> dict[str, Any]:
     """Run the actual engine and return JSON-safe outputs with per-stage diagnostics."""
     if allow_fuzzy is None:
@@ -514,7 +518,7 @@ def run_pipeline(
             "ranking_embeddings": engine.next_step_policy == "hybrid-rrf-v1",
         })
         request = RecommendationRequest(learner=LearnerProfile(
-            skills=resolved, target=RecommendationTarget(occupation_id=occupation_id),
+            skills=resolved, target=RecommendationTarget(occupation_id=occupation_id, stack=stack),
         ))
         overrides = {
             uri: LearnerCompetency(
@@ -559,7 +563,7 @@ def run_pipeline(
                 f"The step limit schedules {coverage['essential_covered']} of {coverage['essential_total']} "
                 "essential gaps. Increase the limit to see more of the curriculum."
             )
-        result["resources"] = _learning_resources(skill_ids)
+        result["resources"] = _learning_resources(skill_ids, verified_only=occupation_id in RELEASE_CAREERS.values())
         if skill_ids:
             try:
                 with trace.stage("Rank alternative orderings"):

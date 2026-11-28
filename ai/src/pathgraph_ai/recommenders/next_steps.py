@@ -11,7 +11,8 @@ from pathgraph_ai.api.schemas import NextStudyStep, PathSkillRecommendation, Ski
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
 from pathgraph_ai.recommenders.gap_analyser import LearnerCompetency
 from pathgraph_ai.recommenders.hybrid_rank import bm25_scores, load_career_similarity, reciprocal_rank_scores
-from pathgraph_ai.recommenders.resource_catalog import RESOURCES
+from pathgraph_ai.domain.computing import RELEASE_CAREERS
+from pathgraph_ai.recommenders.resource_catalog import resources_for
 from pathgraph_ai.settings import settings
 
 
@@ -99,7 +100,7 @@ def _rank_hybrid(
             role.get("preferredLabel") or "", role.get("description") or "",
             {step.skill_id: (step.label, graph.skills[step.skill_id].get("description") or "") for step in tier},
         ) if policy != "hybrid-semantic-only" else {}
-        dense = semantic.scores(occupation, ids) if semantic else {}
+        dense = semantic.scores(occupation, ids) if semantic and occupation in semantic.occupations else {}
         progress = {
             uri: _partial_mastery(learner.get(uri)) + min(1.0, downstream.get(uri, 0.0))
             for uri in ids
@@ -253,7 +254,7 @@ def rank_next_steps(
         reason = step.reason
         if uri in reasons:
             reason += f" Its strongest next-step ranking signal is that {reasons[uri]}."
-        entry = RESOURCES.get(uri)
+        entry = next(iter(resources_for(uri, verified_only=occupation in RELEASE_CAREERS.values())), None)
         resource = None
         if entry is not None:
             title, url, publisher = entry

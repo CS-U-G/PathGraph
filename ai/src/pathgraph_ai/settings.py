@@ -153,6 +153,8 @@ class Settings(BaseSettings):
         description="Lazily load embedding model on first retrieval request rather than at boot.",
     )
     model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
+    local_minilm_enabled: bool = False
+    local_model_revision: str = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
     model_revision: str = "e4ce9877abf3ed59ced85d2278e763d47d74e44a"
     embedding_dim: int = 384
     max_seq_length: int = 64

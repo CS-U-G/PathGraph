@@ -1,0 +1,2762 @@
+{
+  "AI Engineer/advanced": {
+    "blocked_by": {
+      "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43": [
+        "pg:skill/probability"
+      ]
+    },
+    "next_steps": [
+      "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+      "pg:skill/probability",
+      "pg:skill/numpy",
+      "pg:skill/pandas",
+      "pg:skill/data-validation"
+    ],
+    "quick_checks": [],
+    "steps": [
+      [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "computer programming"
+      ],
+      [
+        "pg:skill/probability",
+        "Probability"
+      ],
+      [
+        "pg:skill/numpy",
+        "NumPy"
+      ],
+      [
+        "pg:skill/pandas",
+        "pandas"
+      ],
+      [
+        "pg:skill/data-validation",
+        "Data validation"
+      ],
+      [
+        "pg:skill/exploratory-data-analysis",
+        "Exploratory data analysis"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2",
+        "principles of artificial intelligence"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
+      ],
+      [
+        "pg:skill/software-testing",
+        "Software testing"
+      ],
+      [
+        "pg:skill/git",
+        "Git"
+      ],
+      [
+        "pg:skill/data-structures",
+        "Data structures"
+      ],
+      [
+        "pg:skill/object-oriented-programming",
+        "Object-oriented programming"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38",
+        "algorithms"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
+        "machine learning"
+      ],
+      [
+        "pg:skill/supervised-learning",
+        "Supervised learning"
+      ],
+      [
+        "pg:skill/model-evaluation",
+        "Model evaluation"
+      ],
+      [
+        "pg:skill/regression",
+        "Regression"
+      ],
+      [
+        "pg:skill/classification",
+        "Classification"
+      ],
+      [
+        "pg:skill/cross-validation",
+        "Cross-validation"
+      ],
+      [
+        "pg:skill/precision-and-recall",
+        "Precision and recall"
+      ],
+      [
+        "pg:skill/gradient-descent",
+        "Gradient descent"
+      ],
+      [
+        "pg:skill/neural-networks",
+        "Neural networks"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
+        "deep learning"
+      ],
+      [
+        "pg:skill/pytorch",
+        "PyTorch"
+      ],
+      [
+        "pg:skill/docker",
+        "Docker"
+      ],
+      [
+        "pg:skill/model-monitoring",
+        "Model monitoring"
+      ],
+      [
+        "pg:skill/tensorflow",
+        "TensorFlow"
+      ],
+      [
+        "pg:skill/data-drift",
+        "Data drift"
+      ],
+      [
+        "pg:skill/f1-score",
+        "F1 score"
+      ],
+      [
+        "pg:skill/scikit-learn",
+        "scikit-learn"
+      ],
+      [
+        "pg:skill/embeddings",
+        "Embeddings"
+      ],
+      [
+        "pg:skill/model-serving",
+        "Model serving"
+      ],
+      [
+        "pg:skill/model-deployment",
+        "Model deployment"
+      ],
+      [
+        "pg:skill/mlflow",
+        "MLflow"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/03ff0d53-573a-47a0-a0ad-1995815a4339",
+        "information structure"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f",
+        "computer simulation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/09f2f811-a3fb-4de3-a70f-6420a6935575",
+        "systems development life-cycle"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9",
+        "creatively use digital technologies"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1bba98a7-92b9-450b-9235-e0c905f8f3c4",
+        "information architecture"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/25f0ea33-b4a2-4f31-b7b4-7d20e827b180",
+        "data mining"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3",
+        "design process"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/348b74cd-49ce-4844-8bdf-ec188b497213",
+        "visual presentation techniques"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/629685b8-5f9e-4522-8cff-b3e2c4ec625a",
+        "digital data processing"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/696e3b5b-8b61-45af-ae4c-3ab700f197ec",
+        "information extraction"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7482a123-e801-48de-9733-262125671410",
+        "task algorithmisation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/906323f4-00c4-4c3b-ab5a-8af77be3456e",
+        "create data sets"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/93aaf65c-5aad-4e6f-a7ba-ce9bf7c0e6e6",
+        "information categorisation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/98301d4a-2cc3-439d-8d7f-0b6ac76302bb",
+        "business process modelling"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/99207709-d076-4cce-ba38-e90d3bb28806",
+        "resource description framework query language"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/b04f377b-ee80-4b38-aca1-19d266a23b17",
+        "analyse business requirements"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/bb165899-d95f-4433-95f2-173fefd716d2",
+        "develop statistical software"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389",
+        "deliver visual presentation of data"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/c5e8abde-d2ba-4e8e-a65e-720b71180666",
+        "unstructured data"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/cbe2c304-1e7d-489a-97d9-a7d3e37a9db6",
+        "apply ICT systems theory"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/d9e5349e-8791-49c2-8ba4-839fdd1606c2",
+        "define technical requirements"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/edebd83d-35f6-4ed5-a940-6c203d178c01",
+        "data science"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5",
+        "data models"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522",
+        "use data processing techniques"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/5608d5a0-6d5e-43b7-be37-616501729bb4",
+        "artificial neural networks"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/8c4c49d4-9708-433f-8ca7-bf2c5211ee49",
+        "develop creative ideas"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/47a49cd6-097d-457a-9f7b-c290c14930d5",
+        "analyse big data"
+      ]
+    ]
+  },
+  "AI Engineer/beginner": {
+    "blocked_by": {
+      "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43": [
+        "pg:skill/linear-algebra",
+        "pg:skill/probability"
+      ],
+      "pg:skill/data-structures": [
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      ],
+      "pg:skill/object-oriented-programming": [
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      ]
+    },
+    "next_steps": [
+      "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+      "pg:skill/linear-algebra",
+      "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+      "pg:skill/probability",
+      "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+    ],
+    "quick_checks": [],
+    "steps": [
+      [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "computer programming"
+      ],
+      [
+        "pg:skill/linear-algebra",
+        "Linear algebra"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+        "Python (computer programming)"
+      ],
+      [
+        "pg:skill/probability",
+        "Probability"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+        "statistics"
+      ],
+      [
+        "pg:skill/numpy",
+        "NumPy"
+      ],
+      [
+        "pg:skill/pandas",
+        "pandas"
+      ],
+      [
+        "pg:skill/data-validation",
+        "Data validation"
+      ],
+      [
+        "pg:skill/exploratory-data-analysis",
+        "Exploratory data analysis"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2",
+        "principles of artificial intelligence"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
+      ],
+      [
+        "pg:skill/software-testing",
+        "Software testing"
+      ],
+      [
+        "pg:skill/git",
+        "Git"
+      ],
+      [
+        "pg:skill/data-structures",
+        "Data structures"
+      ],
+      [
+        "pg:skill/object-oriented-programming",
+        "Object-oriented programming"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38",
+        "algorithms"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
+        "machine learning"
+      ],
+      [
+        "pg:skill/supervised-learning",
+        "Supervised learning"
+      ],
+      [
+        "pg:skill/model-evaluation",
+        "Model evaluation"
+      ],
+      [
+        "pg:skill/regression",
+        "Regression"
+      ],
+      [
+        "pg:skill/classification",
+        "Classification"
+      ],
+      [
+        "pg:skill/cross-validation",
+        "Cross-validation"
+      ],
+      [
+        "pg:skill/precision-and-recall",
+        "Precision and recall"
+      ],
+      [
+        "pg:skill/gradient-descent",
+        "Gradient descent"
+      ],
+      [
+        "pg:skill/neural-networks",
+        "Neural networks"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
+        "deep learning"
+      ],
+      [
+        "pg:skill/pytorch",
+        "PyTorch"
+      ],
+      [
+        "pg:skill/docker",
+        "Docker"
+      ],
+      [
+        "pg:skill/model-monitoring",
+        "Model monitoring"
+      ],
+      [
+        "pg:skill/tensorflow",
+        "TensorFlow"
+      ],
+      [
+        "pg:skill/data-drift",
+        "Data drift"
+      ],
+      [
+        "pg:skill/f1-score",
+        "F1 score"
+      ],
+      [
+        "pg:skill/scikit-learn",
+        "scikit-learn"
+      ],
+      [
+        "pg:skill/embeddings",
+        "Embeddings"
+      ],
+      [
+        "pg:skill/model-serving",
+        "Model serving"
+      ],
+      [
+        "pg:skill/model-deployment",
+        "Model deployment"
+      ],
+      [
+        "pg:skill/mlflow",
+        "MLflow"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/03ff0d53-573a-47a0-a0ad-1995815a4339",
+        "information structure"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f",
+        "computer simulation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/09f2f811-a3fb-4de3-a70f-6420a6935575",
+        "systems development life-cycle"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9",
+        "creatively use digital technologies"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1bba98a7-92b9-450b-9235-e0c905f8f3c4",
+        "information architecture"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/25f0ea33-b4a2-4f31-b7b4-7d20e827b180",
+        "data mining"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3",
+        "design process"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/348b74cd-49ce-4844-8bdf-ec188b497213",
+        "visual presentation techniques"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/629685b8-5f9e-4522-8cff-b3e2c4ec625a",
+        "digital data processing"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/696e3b5b-8b61-45af-ae4c-3ab700f197ec",
+        "information extraction"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7482a123-e801-48de-9733-262125671410",
+        "task algorithmisation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/906323f4-00c4-4c3b-ab5a-8af77be3456e",
+        "create data sets"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/93aaf65c-5aad-4e6f-a7ba-ce9bf7c0e6e6",
+        "information categorisation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/98301d4a-2cc3-439d-8d7f-0b6ac76302bb",
+        "business process modelling"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/99207709-d076-4cce-ba38-e90d3bb28806",
+        "resource description framework query language"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/b04f377b-ee80-4b38-aca1-19d266a23b17",
+        "analyse business requirements"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/bb165899-d95f-4433-95f2-173fefd716d2",
+        "develop statistical software"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389",
+        "deliver visual presentation of data"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/c5e8abde-d2ba-4e8e-a65e-720b71180666",
+        "unstructured data"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/cbe2c304-1e7d-489a-97d9-a7d3e37a9db6",
+        "apply ICT systems theory"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/d9e5349e-8791-49c2-8ba4-839fdd1606c2",
+        "define technical requirements"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/edebd83d-35f6-4ed5-a940-6c203d178c01",
+        "data science"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5",
+        "data models"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522",
+        "use data processing techniques"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/5608d5a0-6d5e-43b7-be37-616501729bb4",
+        "artificial neural networks"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/8c4c49d4-9708-433f-8ca7-bf2c5211ee49",
+        "develop creative ideas"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/47a49cd6-097d-457a-9f7b-c290c14930d5",
+        "analyse big data"
+      ]
+    ]
+  },
+  "AI Engineer/career-switcher": {
+    "blocked_by": {
+      "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43": [
+        "pg:skill/linear-algebra",
+        "pg:skill/probability"
+      ]
+    },
+    "next_steps": [
+      "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+      "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+      "pg:skill/linear-algebra",
+      "pg:skill/probability",
+      "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+    ],
+    "quick_checks": [],
+    "steps": [
+      [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "computer programming"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+        "Python (computer programming)"
+      ],
+      [
+        "pg:skill/linear-algebra",
+        "Linear algebra"
+      ],
+      [
+        "pg:skill/probability",
+        "Probability"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+        "statistics"
+      ],
+      [
+        "pg:skill/numpy",
+        "NumPy"
+      ],
+      [
+        "pg:skill/pandas",
+        "pandas"
+      ],
+      [
+        "pg:skill/data-validation",
+        "Data validation"
+      ],
+      [
+        "pg:skill/exploratory-data-analysis",
+        "Exploratory data analysis"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2",
+        "principles of artificial intelligence"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
+      ],
+      [
+        "pg:skill/software-testing",
+        "Software testing"
+      ],
+      [
+        "pg:skill/git",
+        "Git"
+      ],
+      [
+        "pg:skill/data-structures",
+        "Data structures"
+      ],
+      [
+        "pg:skill/object-oriented-programming",
+        "Object-oriented programming"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38",
+        "algorithms"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
+        "machine learning"
+      ],
+      [
+        "pg:skill/supervised-learning",
+        "Supervised learning"
+      ],
+      [
+        "pg:skill/model-evaluation",
+        "Model evaluation"
+      ],
+      [
+        "pg:skill/regression",
+        "Regression"
+      ],
+      [
+        "pg:skill/classification",
+        "Classification"
+      ],
+      [
+        "pg:skill/cross-validation",
+        "Cross-validation"
+      ],
+      [
+        "pg:skill/precision-and-recall",
+        "Precision and recall"
+      ],
+      [
+        "pg:skill/gradient-descent",
+        "Gradient descent"
+      ],
+      [
+        "pg:skill/neural-networks",
+        "Neural networks"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
+        "deep learning"
+      ],
+      [
+        "pg:skill/pytorch",
+        "PyTorch"
+      ],
+      [
+        "pg:skill/docker",
+        "Docker"
+      ],
+      [
+        "pg:skill/model-monitoring",
+        "Model monitoring"
+      ],
+      [
+        "pg:skill/tensorflow",
+        "TensorFlow"
+      ],
+      [
+        "pg:skill/data-drift",
+        "Data drift"
+      ],
+      [
+        "pg:skill/f1-score",
+        "F1 score"
+      ],
+      [
+        "pg:skill/scikit-learn",
+        "scikit-learn"
+      ],
+      [
+        "pg:skill/embeddings",
+        "Embeddings"
+      ],
+      [
+        "pg:skill/model-serving",
+        "Model serving"
+      ],
+      [
+        "pg:skill/model-deployment",
+        "Model deployment"
+      ],
+      [
+        "pg:skill/mlflow",
+        "MLflow"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/03ff0d53-573a-47a0-a0ad-1995815a4339",
+        "information structure"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f",
+        "computer simulation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/09f2f811-a3fb-4de3-a70f-6420a6935575",
+        "systems development life-cycle"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9",
+        "creatively use digital technologies"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1bba98a7-92b9-450b-9235-e0c905f8f3c4",
+        "information architecture"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/25f0ea33-b4a2-4f31-b7b4-7d20e827b180",
+        "data mining"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3",
+        "design process"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/348b74cd-49ce-4844-8bdf-ec188b497213",
+        "visual presentation techniques"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/629685b8-5f9e-4522-8cff-b3e2c4ec625a",
+        "digital data processing"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/696e3b5b-8b61-45af-ae4c-3ab700f197ec",
+        "information extraction"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7482a123-e801-48de-9733-262125671410",
+        "task algorithmisation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/906323f4-00c4-4c3b-ab5a-8af77be3456e",
+        "create data sets"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/93aaf65c-5aad-4e6f-a7ba-ce9bf7c0e6e6",
+        "information categorisation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/98301d4a-2cc3-439d-8d7f-0b6ac76302bb",
+        "business process modelling"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/99207709-d076-4cce-ba38-e90d3bb28806",
+        "resource description framework query language"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/b04f377b-ee80-4b38-aca1-19d266a23b17",
+        "analyse business requirements"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/bb165899-d95f-4433-95f2-173fefd716d2",
+        "develop statistical software"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389",
+        "deliver visual presentation of data"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/c5e8abde-d2ba-4e8e-a65e-720b71180666",
+        "unstructured data"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/cbe2c304-1e7d-489a-97d9-a7d3e37a9db6",
+        "apply ICT systems theory"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/d9e5349e-8791-49c2-8ba4-839fdd1606c2",
+        "define technical requirements"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/edebd83d-35f6-4ed5-a940-6c203d178c01",
+        "data science"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5",
+        "data models"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522",
+        "use data processing techniques"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/5608d5a0-6d5e-43b7-be37-616501729bb4",
+        "artificial neural networks"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/8c4c49d4-9708-433f-8ca7-bf2c5211ee49",
+        "develop creative ideas"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/47a49cd6-097d-457a-9f7b-c290c14930d5",
+        "analyse big data"
+      ]
+    ]
+  },
+  "AI Engineer/confirmed-cv": {
+    "blocked_by": {
+      "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43": [
+        "pg:skill/linear-algebra",
+        "pg:skill/probability"
+      ]
+    },
+    "next_steps": [
+      "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+      "pg:skill/linear-algebra",
+      "pg:skill/probability",
+      "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+      "pg:skill/numpy"
+    ],
+    "quick_checks": [],
+    "steps": [
+      [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "computer programming"
+      ],
+      [
+        "pg:skill/linear-algebra",
+        "Linear algebra"
+      ],
+      [
+        "pg:skill/probability",
+        "Probability"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+        "statistics"
+      ],
+      [
+        "pg:skill/numpy",
+        "NumPy"
+      ],
+      [
+        "pg:skill/pandas",
+        "pandas"
+      ],
+      [
+        "pg:skill/data-validation",
+        "Data validation"
+      ],
+      [
+        "pg:skill/exploratory-data-analysis",
+        "Exploratory data analysis"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2",
+        "principles of artificial intelligence"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
+      ],
+      [
+        "pg:skill/software-testing",
+        "Software testing"
+      ],
+      [
+        "pg:skill/git",
+        "Git"
+      ],
+      [
+        "pg:skill/data-structures",
+        "Data structures"
+      ],
+      [
+        "pg:skill/object-oriented-programming",
+        "Object-oriented programming"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38",
+        "algorithms"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
+        "machine learning"
+      ],
+      [
+        "pg:skill/supervised-learning",
+        "Supervised learning"
+      ],
+      [
+        "pg:skill/model-evaluation",
+        "Model evaluation"
+      ],
+      [
+        "pg:skill/regression",
+        "Regression"
+      ],
+      [
+        "pg:skill/classification",
+        "Classification"
+      ],
+      [
+        "pg:skill/cross-validation",
+        "Cross-validation"
+      ],
+      [
+        "pg:skill/precision-and-recall",
+        "Precision and recall"
+      ],
+      [
+        "pg:skill/gradient-descent",
+        "Gradient descent"
+      ],
+      [
+        "pg:skill/neural-networks",
+        "Neural networks"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
+        "deep learning"
+      ],
+      [
+        "pg:skill/pytorch",
+        "PyTorch"
+      ],
+      [
+        "pg:skill/docker",
+        "Docker"
+      ],
+      [
+        "pg:skill/model-monitoring",
+        "Model monitoring"
+      ],
+      [
+        "pg:skill/tensorflow",
+        "TensorFlow"
+      ],
+      [
+        "pg:skill/data-drift",
+        "Data drift"
+      ],
+      [
+        "pg:skill/f1-score",
+        "F1 score"
+      ],
+      [
+        "pg:skill/scikit-learn",
+        "scikit-learn"
+      ],
+      [
+        "pg:skill/embeddings",
+        "Embeddings"
+      ],
+      [
+        "pg:skill/model-serving",
+        "Model serving"
+      ],
+      [
+        "pg:skill/model-deployment",
+        "Model deployment"
+      ],
+      [
+        "pg:skill/mlflow",
+        "MLflow"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/03ff0d53-573a-47a0-a0ad-1995815a4339",
+        "information structure"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f",
+        "computer simulation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/09f2f811-a3fb-4de3-a70f-6420a6935575",
+        "systems development life-cycle"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9",
+        "creatively use digital technologies"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1bba98a7-92b9-450b-9235-e0c905f8f3c4",
+        "information architecture"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/25f0ea33-b4a2-4f31-b7b4-7d20e827b180",
+        "data mining"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3",
+        "design process"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/348b74cd-49ce-4844-8bdf-ec188b497213",
+        "visual presentation techniques"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/629685b8-5f9e-4522-8cff-b3e2c4ec625a",
+        "digital data processing"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/696e3b5b-8b61-45af-ae4c-3ab700f197ec",
+        "information extraction"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7482a123-e801-48de-9733-262125671410",
+        "task algorithmisation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/906323f4-00c4-4c3b-ab5a-8af77be3456e",
+        "create data sets"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/93aaf65c-5aad-4e6f-a7ba-ce9bf7c0e6e6",
+        "information categorisation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/98301d4a-2cc3-439d-8d7f-0b6ac76302bb",
+        "business process modelling"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/99207709-d076-4cce-ba38-e90d3bb28806",
+        "resource description framework query language"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/b04f377b-ee80-4b38-aca1-19d266a23b17",
+        "analyse business requirements"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/bb165899-d95f-4433-95f2-173fefd716d2",
+        "develop statistical software"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389",
+        "deliver visual presentation of data"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/c5e8abde-d2ba-4e8e-a65e-720b71180666",
+        "unstructured data"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/cbe2c304-1e7d-489a-97d9-a7d3e37a9db6",
+        "apply ICT systems theory"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/d9e5349e-8791-49c2-8ba4-839fdd1606c2",
+        "define technical requirements"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/edebd83d-35f6-4ed5-a940-6c203d178c01",
+        "data science"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5",
+        "data models"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522",
+        "use data processing techniques"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/5608d5a0-6d5e-43b7-be37-616501729bb4",
+        "artificial neural networks"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/8c4c49d4-9708-433f-8ca7-bf2c5211ee49",
+        "develop creative ideas"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/47a49cd6-097d-457a-9f7b-c290c14930d5",
+        "analyse big data"
+      ]
+    ]
+  },
+  "AI Engineer/cv": {
+    "blocked_by": {
+      "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43": [
+        "pg:skill/linear-algebra",
+        "pg:skill/probability"
+      ],
+      "pg:skill/data-structures": [
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      ],
+      "pg:skill/object-oriented-programming": [
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      ]
+    },
+    "next_steps": [
+      "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+      "pg:skill/linear-algebra",
+      "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+      "pg:skill/probability",
+      "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+    ],
+    "quick_checks": [
+      {
+        "action": "verify_cv",
+        "dependent_skill_ids": [
+          "pg:skill/data-structures",
+          "pg:skill/object-oriented-programming"
+        ],
+        "instruction": "Confirm this CV mention and enter your current level to update the plan.",
+        "label": "Python (computer programming)",
+        "skill_id": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      }
+    ],
+    "steps": [
+      [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "computer programming"
+      ],
+      [
+        "pg:skill/linear-algebra",
+        "Linear algebra"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+        "Python (computer programming)"
+      ],
+      [
+        "pg:skill/probability",
+        "Probability"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+        "statistics"
+      ],
+      [
+        "pg:skill/numpy",
+        "NumPy"
+      ],
+      [
+        "pg:skill/pandas",
+        "pandas"
+      ],
+      [
+        "pg:skill/data-validation",
+        "Data validation"
+      ],
+      [
+        "pg:skill/exploratory-data-analysis",
+        "Exploratory data analysis"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2",
+        "principles of artificial intelligence"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
+      ],
+      [
+        "pg:skill/software-testing",
+        "Software testing"
+      ],
+      [
+        "pg:skill/git",
+        "Git"
+      ],
+      [
+        "pg:skill/data-structures",
+        "Data structures"
+      ],
+      [
+        "pg:skill/object-oriented-programming",
+        "Object-oriented programming"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38",
+        "algorithms"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
+        "machine learning"
+      ],
+      [
+        "pg:skill/supervised-learning",
+        "Supervised learning"
+      ],
+      [
+        "pg:skill/model-evaluation",
+        "Model evaluation"
+      ],
+      [
+        "pg:skill/regression",
+        "Regression"
+      ],
+      [
+        "pg:skill/classification",
+        "Classification"
+      ],
+      [
+        "pg:skill/cross-validation",
+        "Cross-validation"
+      ],
+      [
+        "pg:skill/precision-and-recall",
+        "Precision and recall"
+      ],
+      [
+        "pg:skill/gradient-descent",
+        "Gradient descent"
+      ],
+      [
+        "pg:skill/neural-networks",
+        "Neural networks"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
+        "deep learning"
+      ],
+      [
+        "pg:skill/pytorch",
+        "PyTorch"
+      ],
+      [
+        "pg:skill/docker",
+        "Docker"
+      ],
+      [
+        "pg:skill/model-monitoring",
+        "Model monitoring"
+      ],
+      [
+        "pg:skill/tensorflow",
+        "TensorFlow"
+      ],
+      [
+        "pg:skill/data-drift",
+        "Data drift"
+      ],
+      [
+        "pg:skill/f1-score",
+        "F1 score"
+      ],
+      [
+        "pg:skill/scikit-learn",
+        "scikit-learn"
+      ],
+      [
+        "pg:skill/embeddings",
+        "Embeddings"
+      ],
+      [
+        "pg:skill/model-serving",
+        "Model serving"
+      ],
+      [
+        "pg:skill/model-deployment",
+        "Model deployment"
+      ],
+      [
+        "pg:skill/mlflow",
+        "MLflow"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/03ff0d53-573a-47a0-a0ad-1995815a4339",
+        "information structure"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f",
+        "computer simulation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/09f2f811-a3fb-4de3-a70f-6420a6935575",
+        "systems development life-cycle"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9",
+        "creatively use digital technologies"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1bba98a7-92b9-450b-9235-e0c905f8f3c4",
+        "information architecture"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/25f0ea33-b4a2-4f31-b7b4-7d20e827b180",
+        "data mining"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3",
+        "design process"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/348b74cd-49ce-4844-8bdf-ec188b497213",
+        "visual presentation techniques"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/629685b8-5f9e-4522-8cff-b3e2c4ec625a",
+        "digital data processing"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/696e3b5b-8b61-45af-ae4c-3ab700f197ec",
+        "information extraction"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7482a123-e801-48de-9733-262125671410",
+        "task algorithmisation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/906323f4-00c4-4c3b-ab5a-8af77be3456e",
+        "create data sets"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/93aaf65c-5aad-4e6f-a7ba-ce9bf7c0e6e6",
+        "information categorisation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/98301d4a-2cc3-439d-8d7f-0b6ac76302bb",
+        "business process modelling"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/99207709-d076-4cce-ba38-e90d3bb28806",
+        "resource description framework query language"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/b04f377b-ee80-4b38-aca1-19d266a23b17",
+        "analyse business requirements"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/bb165899-d95f-4433-95f2-173fefd716d2",
+        "develop statistical software"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389",
+        "deliver visual presentation of data"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/c5e8abde-d2ba-4e8e-a65e-720b71180666",
+        "unstructured data"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/cbe2c304-1e7d-489a-97d9-a7d3e37a9db6",
+        "apply ICT systems theory"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/d9e5349e-8791-49c2-8ba4-839fdd1606c2",
+        "define technical requirements"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/edebd83d-35f6-4ed5-a940-6c203d178c01",
+        "data science"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5",
+        "data models"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522",
+        "use data processing techniques"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/5608d5a0-6d5e-43b7-be37-616501729bb4",
+        "artificial neural networks"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/8c4c49d4-9708-433f-8ca7-bf2c5211ee49",
+        "develop creative ideas"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/47a49cd6-097d-457a-9f7b-c290c14930d5",
+        "analyse big data"
+      ]
+    ]
+  },
+  "AI Engineer/declared": {
+    "blocked_by": {
+      "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43": [
+        "pg:skill/probability"
+      ]
+    },
+    "next_steps": [
+      "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+      "pg:skill/probability",
+      "pg:skill/numpy",
+      "pg:skill/pandas",
+      "pg:skill/data-validation"
+    ],
+    "quick_checks": [
+      {
+        "action": "confirm_first",
+        "dependent_skill_ids": [],
+        "instruction": "Confirm your current level before following the dependent steps.",
+        "label": "statistics",
+        "skill_id": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      },
+      {
+        "action": "confirm_first",
+        "dependent_skill_ids": [
+          "pg:skill/data-structures",
+          "pg:skill/object-oriented-programming"
+        ],
+        "instruction": "Confirm your current level before following the dependent steps.",
+        "label": "Python (computer programming)",
+        "skill_id": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      },
+      {
+        "action": "confirm_first",
+        "dependent_skill_ids": [
+          "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+        ],
+        "instruction": "Confirm your current level before following the dependent steps.",
+        "label": "Linear algebra",
+        "skill_id": "pg:skill/linear-algebra"
+      }
+    ],
+    "steps": [
+      [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "computer programming"
+      ],
+      [
+        "pg:skill/probability",
+        "Probability"
+      ],
+      [
+        "pg:skill/numpy",
+        "NumPy"
+      ],
+      [
+        "pg:skill/pandas",
+        "pandas"
+      ],
+      [
+        "pg:skill/data-validation",
+        "Data validation"
+      ],
+      [
+        "pg:skill/exploratory-data-analysis",
+        "Exploratory data analysis"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2",
+        "principles of artificial intelligence"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
+      ],
+      [
+        "pg:skill/software-testing",
+        "Software testing"
+      ],
+      [
+        "pg:skill/git",
+        "Git"
+      ],
+      [
+        "pg:skill/data-structures",
+        "Data structures"
+      ],
+      [
+        "pg:skill/object-oriented-programming",
+        "Object-oriented programming"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+        "Python (computer programming)"
+      ],
+      [
+        "pg:skill/linear-algebra",
+        "Linear algebra"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+        "statistics"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38",
+        "algorithms"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
+        "machine learning"
+      ],
+      [
+        "pg:skill/supervised-learning",
+        "Supervised learning"
+      ],
+      [
+        "pg:skill/model-evaluation",
+        "Model evaluation"
+      ],
+      [
+        "pg:skill/regression",
+        "Regression"
+      ],
+      [
+        "pg:skill/classification",
+        "Classification"
+      ],
+      [
+        "pg:skill/cross-validation",
+        "Cross-validation"
+      ],
+      [
+        "pg:skill/precision-and-recall",
+        "Precision and recall"
+      ],
+      [
+        "pg:skill/gradient-descent",
+        "Gradient descent"
+      ],
+      [
+        "pg:skill/neural-networks",
+        "Neural networks"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
+        "deep learning"
+      ],
+      [
+        "pg:skill/pytorch",
+        "PyTorch"
+      ],
+      [
+        "pg:skill/docker",
+        "Docker"
+      ],
+      [
+        "pg:skill/model-monitoring",
+        "Model monitoring"
+      ],
+      [
+        "pg:skill/tensorflow",
+        "TensorFlow"
+      ],
+      [
+        "pg:skill/data-drift",
+        "Data drift"
+      ],
+      [
+        "pg:skill/f1-score",
+        "F1 score"
+      ],
+      [
+        "pg:skill/scikit-learn",
+        "scikit-learn"
+      ],
+      [
+        "pg:skill/embeddings",
+        "Embeddings"
+      ],
+      [
+        "pg:skill/model-serving",
+        "Model serving"
+      ],
+      [
+        "pg:skill/model-deployment",
+        "Model deployment"
+      ],
+      [
+        "pg:skill/mlflow",
+        "MLflow"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/03ff0d53-573a-47a0-a0ad-1995815a4339",
+        "information structure"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f",
+        "computer simulation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/09f2f811-a3fb-4de3-a70f-6420a6935575",
+        "systems development life-cycle"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9",
+        "creatively use digital technologies"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1bba98a7-92b9-450b-9235-e0c905f8f3c4",
+        "information architecture"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/25f0ea33-b4a2-4f31-b7b4-7d20e827b180",
+        "data mining"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3",
+        "design process"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/348b74cd-49ce-4844-8bdf-ec188b497213",
+        "visual presentation techniques"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/629685b8-5f9e-4522-8cff-b3e2c4ec625a",
+        "digital data processing"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/696e3b5b-8b61-45af-ae4c-3ab700f197ec",
+        "information extraction"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7482a123-e801-48de-9733-262125671410",
+        "task algorithmisation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/906323f4-00c4-4c3b-ab5a-8af77be3456e",
+        "create data sets"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/93aaf65c-5aad-4e6f-a7ba-ce9bf7c0e6e6",
+        "information categorisation"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/98301d4a-2cc3-439d-8d7f-0b6ac76302bb",
+        "business process modelling"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/99207709-d076-4cce-ba38-e90d3bb28806",
+        "resource description framework query language"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/b04f377b-ee80-4b38-aca1-19d266a23b17",
+        "analyse business requirements"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/bb165899-d95f-4433-95f2-173fefd716d2",
+        "develop statistical software"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389",
+        "deliver visual presentation of data"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/c5e8abde-d2ba-4e8e-a65e-720b71180666",
+        "unstructured data"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/cbe2c304-1e7d-489a-97d9-a7d3e37a9db6",
+        "apply ICT systems theory"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/d9e5349e-8791-49c2-8ba4-839fdd1606c2",
+        "define technical requirements"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/edebd83d-35f6-4ed5-a940-6c203d178c01",
+        "data science"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5",
+        "data models"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522",
+        "use data processing techniques"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/5608d5a0-6d5e-43b7-be37-616501729bb4",
+        "artificial neural networks"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/8c4c49d4-9708-433f-8ca7-bf2c5211ee49",
+        "develop creative ideas"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/47a49cd6-097d-457a-9f7b-c290c14930d5",
+        "analyse big data"
+      ]
+    ]
+  },
+  "Full-Stack Developer/advanced": {
+    "blocked_by": {
+      "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742": [
+        "pg:skill/relational-databases"
+      ],
+      "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "pg:skill/functions"
+      ],
+      "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777": [
+        "pg:skill/html"
+      ],
+      "pg:skill/authentication": [
+        "pg:skill/server-side-development"
+      ],
+      "pg:skill/dom": [
+        "pg:skill/html"
+      ],
+      "pg:skill/functions": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
+      "pg:skill/web-forms": [
+        "pg:skill/html"
+      ]
+    },
+    "next_steps": [
+      "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+      "pg:skill/html",
+      "pg:skill/client-server-architecture",
+      "pg:skill/json",
+      "pg:skill/responsive-web-design"
+    ],
+    "quick_checks": [],
+    "steps": [
+      [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "computer programming"
+      ],
+      [
+        "pg:skill/html",
+        "HTML"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+        "CSS"
+      ],
+      [
+        "pg:skill/client-server-architecture",
+        "Client-server architecture"
+      ],
+      [
+        "pg:skill/json",
+        "JSON"
+      ],
+      [
+        "pg:skill/dom",
+        "DOM"
+      ],
+      [
+        "pg:skill/web-forms",
+        "Web forms"
+      ],
+      [
+        "pg:skill/responsive-web-design",
+        "Responsive web design"
+      ],
+      [
+        "pg:skill/git",
+        "Git"
+      ],
+      [
+        "pg:skill/relational-databases",
+        "Relational databases"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+        "SQL"
+      ],
+      [
+        "pg:skill/data-modeling",
+        "Data modeling"
+      ],
+      [
+        "pg:skill/software-testing",
+        "Software testing"
+      ],
+      [
+        "pg:skill/functions",
+        "Functions"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899",
+        "perform software unit testing"
+      ],
+      [
+        "pg:skill/data-structures",
+        "Data structures"
+      ],
+      [
+        "pg:skill/object-oriented-programming",
+        "Object-oriented programming"
+      ],
+      [
+        "pg:skill/web-accessibility",
+        "Web accessibility"
+      ],
+      [
+        "pg:skill/https",
+        "HTTPS"
+      ],
+      [
+        "pg:skill/express-js",
+        "Express.js"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68",
+        "TypeScript"
+      ],
+      [
+        "pg:skill/server-side-development",
+        "Server-side development"
+      ],
+      [
+        "pg:skill/node-js",
+        "Node.js"
+      ],
+      [
+        "pg:skill/rest-api",
+        "REST API"
+      ],
+      [
+        "pg:skill/authentication",
+        "Authentication"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+        "PostgreSQL"
+      ],
+      [
+        "pg:skill/docker",
+        "Docker"
+      ],
+      [
+        "pg:skill/playwright",
+        "Playwright"
+      ],
+      [
+        "pg:skill/session-management",
+        "Session management"
+      ],
+      [
+        "pg:skill/web-deployment",
+        "Web deployment"
+      ]
+    ]
+  },
+  "Full-Stack Developer/beginner": {
+    "blocked_by": {
+      "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742": [
+        "pg:skill/relational-databases"
+      ],
+      "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "pg:skill/functions"
+      ],
+      "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777": [
+        "pg:skill/html"
+      ],
+      "pg:skill/authentication": [
+        "pg:skill/http",
+        "pg:skill/server-side-development"
+      ],
+      "pg:skill/data-structures": [
+        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      ],
+      "pg:skill/dom": [
+        "pg:skill/html"
+      ],
+      "pg:skill/functions": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
+      "pg:skill/node-js": [
+        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      ],
+      "pg:skill/object-oriented-programming": [
+        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      ],
+      "pg:skill/react": [
+        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      ],
+      "pg:skill/rest-api": [
+        "pg:skill/http"
+      ],
+      "pg:skill/web-forms": [
+        "pg:skill/html"
+      ]
+    },
+    "next_steps": [
+      "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+      "pg:skill/html",
+      "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+      "pg:skill/http",
+      "pg:skill/client-server-architecture"
+    ],
+    "quick_checks": [],
+    "steps": [
+      [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "computer programming"
+      ],
+      [
+        "pg:skill/html",
+        "HTML"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+        "CSS"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+        "JavaScript"
+      ],
+      [
+        "pg:skill/http",
+        "HTTP"
+      ],
+      [
+        "pg:skill/client-server-architecture",
+        "Client-server architecture"
+      ],
+      [
+        "pg:skill/json",
+        "JSON"
+      ],
+      [
+        "pg:skill/dom",
+        "DOM"
+      ],
+      [
+        "pg:skill/web-forms",
+        "Web forms"
+      ],
+      [
+        "pg:skill/responsive-web-design",
+        "Responsive web design"
+      ],
+      [
+        "pg:skill/git",
+        "Git"
+      ],
+      [
+        "pg:skill/relational-databases",
+        "Relational databases"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+        "SQL"
+      ],
+      [
+        "pg:skill/data-modeling",
+        "Data modeling"
+      ],
+      [
+        "pg:skill/software-testing",
+        "Software testing"
+      ],
+      [
+        "pg:skill/functions",
+        "Functions"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899",
+        "perform software unit testing"
+      ],
+      [
+        "pg:skill/data-structures",
+        "Data structures"
+      ],
+      [
+        "pg:skill/object-oriented-programming",
+        "Object-oriented programming"
+      ],
+      [
+        "pg:skill/web-accessibility",
+        "Web accessibility"
+      ],
+      [
+        "pg:skill/https",
+        "HTTPS"
+      ],
+      [
+        "pg:skill/express-js",
+        "Express.js"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68",
+        "TypeScript"
+      ],
+      [
+        "pg:skill/server-side-development",
+        "Server-side development"
+      ],
+      [
+        "pg:skill/node-js",
+        "Node.js"
+      ],
+      [
+        "pg:skill/rest-api",
+        "REST API"
+      ],
+      [
+        "pg:skill/react",
+        "React"
+      ],
+      [
+        "pg:skill/authentication",
+        "Authentication"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+        "PostgreSQL"
+      ],
+      [
+        "pg:skill/docker",
+        "Docker"
+      ],
+      [
+        "pg:skill/playwright",
+        "Playwright"
+      ],
+      [
+        "pg:skill/session-management",
+        "Session management"
+      ],
+      [
+        "pg:skill/web-deployment",
+        "Web deployment"
+      ]
+    ]
+  },
+  "Full-Stack Developer/career-switcher": {
+    "blocked_by": {
+      "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742": [
+        "pg:skill/relational-databases"
+      ],
+      "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "pg:skill/functions"
+      ],
+      "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777": [
+        "pg:skill/html"
+      ],
+      "pg:skill/authentication": [
+        "pg:skill/http",
+        "pg:skill/server-side-development"
+      ],
+      "pg:skill/dom": [
+        "pg:skill/html"
+      ],
+      "pg:skill/functions": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
+      "pg:skill/node-js": [
+        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      ],
+      "pg:skill/react": [
+        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      ],
+      "pg:skill/rest-api": [
+        "pg:skill/http"
+      ],
+      "pg:skill/web-forms": [
+        "pg:skill/html"
+      ]
+    },
+    "next_steps": [
+      "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+      "pg:skill/html",
+      "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+      "pg:skill/http",
+      "pg:skill/client-server-architecture"
+    ],
+    "quick_checks": [],
+    "steps": [
+      [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "computer programming"
+      ],
+      [
+        "pg:skill/html",
+        "HTML"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+        "CSS"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+        "JavaScript"
+      ],
+      [
+        "pg:skill/http",
+        "HTTP"
+      ],
+      [
+        "pg:skill/client-server-architecture",
+        "Client-server architecture"
+      ],
+      [
+        "pg:skill/json",
+        "JSON"
+      ],
+      [
+        "pg:skill/dom",
+        "DOM"
+      ],
+      [
+        "pg:skill/web-forms",
+        "Web forms"
+      ],
+      [
+        "pg:skill/responsive-web-design",
+        "Responsive web design"
+      ],
+      [
+        "pg:skill/git",
+        "Git"
+      ],
+      [
+        "pg:skill/relational-databases",
+        "Relational databases"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+        "SQL"
+      ],
+      [
+        "pg:skill/data-modeling",
+        "Data modeling"
+      ],
+      [
+        "pg:skill/software-testing",
+        "Software testing"
+      ],
+      [
+        "pg:skill/functions",
+        "Functions"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899",
+        "perform software unit testing"
+      ],
+      [
+        "pg:skill/data-structures",
+        "Data structures"
+      ],
+      [
+        "pg:skill/object-oriented-programming",
+        "Object-oriented programming"
+      ],
+      [
+        "pg:skill/web-accessibility",
+        "Web accessibility"
+      ],
+      [
+        "pg:skill/https",
+        "HTTPS"
+      ],
+      [
+        "pg:skill/express-js",
+        "Express.js"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68",
+        "TypeScript"
+      ],
+      [
+        "pg:skill/server-side-development",
+        "Server-side development"
+      ],
+      [
+        "pg:skill/node-js",
+        "Node.js"
+      ],
+      [
+        "pg:skill/rest-api",
+        "REST API"
+      ],
+      [
+        "pg:skill/react",
+        "React"
+      ],
+      [
+        "pg:skill/authentication",
+        "Authentication"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+        "PostgreSQL"
+      ],
+      [
+        "pg:skill/docker",
+        "Docker"
+      ],
+      [
+        "pg:skill/playwright",
+        "Playwright"
+      ],
+      [
+        "pg:skill/session-management",
+        "Session management"
+      ],
+      [
+        "pg:skill/web-deployment",
+        "Web deployment"
+      ]
+    ]
+  },
+  "Full-Stack Developer/confirmed-cv": {
+    "blocked_by": {
+      "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742": [
+        "pg:skill/relational-databases"
+      ],
+      "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "pg:skill/functions"
+      ],
+      "pg:skill/authentication": [
+        "pg:skill/http",
+        "pg:skill/server-side-development"
+      ],
+      "pg:skill/dom": [
+        "pg:skill/html"
+      ],
+      "pg:skill/functions": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
+      "pg:skill/rest-api": [
+        "pg:skill/http"
+      ],
+      "pg:skill/web-forms": [
+        "pg:skill/html"
+      ]
+    },
+    "next_steps": [
+      "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+      "pg:skill/html",
+      "pg:skill/http",
+      "pg:skill/client-server-architecture",
+      "pg:skill/json"
+    ],
+    "quick_checks": [],
+    "steps": [
+      [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "computer programming"
+      ],
+      [
+        "pg:skill/html",
+        "HTML"
+      ],
+      [
+        "pg:skill/http",
+        "HTTP"
+      ],
+      [
+        "pg:skill/client-server-architecture",
+        "Client-server architecture"
+      ],
+      [
+        "pg:skill/json",
+        "JSON"
+      ],
+      [
+        "pg:skill/dom",
+        "DOM"
+      ],
+      [
+        "pg:skill/web-forms",
+        "Web forms"
+      ],
+      [
+        "pg:skill/responsive-web-design",
+        "Responsive web design"
+      ],
+      [
+        "pg:skill/git",
+        "Git"
+      ],
+      [
+        "pg:skill/relational-databases",
+        "Relational databases"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+        "SQL"
+      ],
+      [
+        "pg:skill/data-modeling",
+        "Data modeling"
+      ],
+      [
+        "pg:skill/software-testing",
+        "Software testing"
+      ],
+      [
+        "pg:skill/functions",
+        "Functions"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899",
+        "perform software unit testing"
+      ],
+      [
+        "pg:skill/data-structures",
+        "Data structures"
+      ],
+      [
+        "pg:skill/object-oriented-programming",
+        "Object-oriented programming"
+      ],
+      [
+        "pg:skill/web-accessibility",
+        "Web accessibility"
+      ],
+      [
+        "pg:skill/https",
+        "HTTPS"
+      ],
+      [
+        "pg:skill/express-js",
+        "Express.js"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68",
+        "TypeScript"
+      ],
+      [
+        "pg:skill/server-side-development",
+        "Server-side development"
+      ],
+      [
+        "pg:skill/node-js",
+        "Node.js"
+      ],
+      [
+        "pg:skill/rest-api",
+        "REST API"
+      ],
+      [
+        "pg:skill/authentication",
+        "Authentication"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+        "PostgreSQL"
+      ],
+      [
+        "pg:skill/docker",
+        "Docker"
+      ],
+      [
+        "pg:skill/playwright",
+        "Playwright"
+      ],
+      [
+        "pg:skill/session-management",
+        "Session management"
+      ],
+      [
+        "pg:skill/web-deployment",
+        "Web deployment"
+      ]
+    ]
+  },
+  "Full-Stack Developer/cv": {
+    "blocked_by": {
+      "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742": [
+        "pg:skill/relational-databases"
+      ],
+      "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "pg:skill/functions"
+      ],
+      "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777": [
+        "pg:skill/html"
+      ],
+      "pg:skill/authentication": [
+        "pg:skill/http",
+        "pg:skill/server-side-development"
+      ],
+      "pg:skill/data-structures": [
+        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      ],
+      "pg:skill/dom": [
+        "pg:skill/html"
+      ],
+      "pg:skill/functions": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
+      "pg:skill/node-js": [
+        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      ],
+      "pg:skill/object-oriented-programming": [
+        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      ],
+      "pg:skill/react": [
+        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      ],
+      "pg:skill/rest-api": [
+        "pg:skill/http"
+      ],
+      "pg:skill/web-forms": [
+        "pg:skill/html"
+      ]
+    },
+    "next_steps": [
+      "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+      "pg:skill/html",
+      "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+      "pg:skill/http",
+      "pg:skill/client-server-architecture"
+    ],
+    "quick_checks": [
+      {
+        "action": "verify_cv",
+        "dependent_skill_ids": [
+          "pg:skill/data-structures",
+          "pg:skill/node-js",
+          "pg:skill/object-oriented-programming",
+          "pg:skill/react"
+        ],
+        "instruction": "Confirm this CV mention and enter your current level to update the plan.",
+        "label": "JavaScript",
+        "skill_id": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      {
+        "action": "verify_cv",
+        "dependent_skill_ids": [],
+        "instruction": "Confirm this CV mention and enter your current level to update the plan.",
+        "label": "CSS",
+        "skill_id": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+      },
+      {
+        "action": "verify_cv",
+        "dependent_skill_ids": [],
+        "instruction": "Confirm this CV mention and enter your current level to update the plan.",
+        "label": "React",
+        "skill_id": "pg:skill/react"
+      }
+    ],
+    "steps": [
+      [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "computer programming"
+      ],
+      [
+        "pg:skill/html",
+        "HTML"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+        "CSS"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+        "JavaScript"
+      ],
+      [
+        "pg:skill/http",
+        "HTTP"
+      ],
+      [
+        "pg:skill/client-server-architecture",
+        "Client-server architecture"
+      ],
+      [
+        "pg:skill/json",
+        "JSON"
+      ],
+      [
+        "pg:skill/dom",
+        "DOM"
+      ],
+      [
+        "pg:skill/web-forms",
+        "Web forms"
+      ],
+      [
+        "pg:skill/responsive-web-design",
+        "Responsive web design"
+      ],
+      [
+        "pg:skill/git",
+        "Git"
+      ],
+      [
+        "pg:skill/relational-databases",
+        "Relational databases"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+        "SQL"
+      ],
+      [
+        "pg:skill/data-modeling",
+        "Data modeling"
+      ],
+      [
+        "pg:skill/software-testing",
+        "Software testing"
+      ],
+      [
+        "pg:skill/functions",
+        "Functions"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899",
+        "perform software unit testing"
+      ],
+      [
+        "pg:skill/data-structures",
+        "Data structures"
+      ],
+      [
+        "pg:skill/object-oriented-programming",
+        "Object-oriented programming"
+      ],
+      [
+        "pg:skill/web-accessibility",
+        "Web accessibility"
+      ],
+      [
+        "pg:skill/https",
+        "HTTPS"
+      ],
+      [
+        "pg:skill/express-js",
+        "Express.js"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68",
+        "TypeScript"
+      ],
+      [
+        "pg:skill/server-side-development",
+        "Server-side development"
+      ],
+      [
+        "pg:skill/node-js",
+        "Node.js"
+      ],
+      [
+        "pg:skill/rest-api",
+        "REST API"
+      ],
+      [
+        "pg:skill/react",
+        "React"
+      ],
+      [
+        "pg:skill/authentication",
+        "Authentication"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+        "PostgreSQL"
+      ],
+      [
+        "pg:skill/docker",
+        "Docker"
+      ],
+      [
+        "pg:skill/playwright",
+        "Playwright"
+      ],
+      [
+        "pg:skill/session-management",
+        "Session management"
+      ],
+      [
+        "pg:skill/web-deployment",
+        "Web deployment"
+      ]
+    ]
+  },
+  "Full-Stack Developer/declared": {
+    "blocked_by": {
+      "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742": [
+        "pg:skill/relational-databases"
+      ],
+      "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "pg:skill/functions"
+      ],
+      "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777": [
+        "pg:skill/html"
+      ],
+      "pg:skill/authentication": [
+        "pg:skill/server-side-development"
+      ],
+      "pg:skill/dom": [
+        "pg:skill/html"
+      ],
+      "pg:skill/functions": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
+      "pg:skill/web-forms": [
+        "pg:skill/html"
+      ]
+    },
+    "next_steps": [
+      "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+      "pg:skill/html",
+      "pg:skill/client-server-architecture",
+      "pg:skill/json",
+      "pg:skill/responsive-web-design"
+    ],
+    "quick_checks": [
+      {
+        "action": "confirm_first",
+        "dependent_skill_ids": [
+          "pg:skill/data-structures",
+          "pg:skill/node-js",
+          "pg:skill/object-oriented-programming",
+          "pg:skill/react"
+        ],
+        "instruction": "Confirm your current level before following the dependent steps.",
+        "label": "JavaScript",
+        "skill_id": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      {
+        "action": "confirm_first",
+        "dependent_skill_ids": [
+          "pg:skill/authentication",
+          "pg:skill/rest-api"
+        ],
+        "instruction": "Confirm your current level before following the dependent steps.",
+        "label": "HTTP",
+        "skill_id": "pg:skill/http"
+      },
+      {
+        "action": "confirm_first",
+        "dependent_skill_ids": [],
+        "instruction": "Confirm your current level before following the dependent steps.",
+        "label": "React",
+        "skill_id": "pg:skill/react"
+      }
+    ],
+    "steps": [
+      [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "computer programming"
+      ],
+      [
+        "pg:skill/html",
+        "HTML"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+        "CSS"
+      ],
+      [
+        "pg:skill/client-server-architecture",
+        "Client-server architecture"
+      ],
+      [
+        "pg:skill/json",
+        "JSON"
+      ],
+      [
+        "pg:skill/dom",
+        "DOM"
+      ],
+      [
+        "pg:skill/web-forms",
+        "Web forms"
+      ],
+      [
+        "pg:skill/responsive-web-design",
+        "Responsive web design"
+      ],
+      [
+        "pg:skill/git",
+        "Git"
+      ],
+      [
+        "pg:skill/relational-databases",
+        "Relational databases"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+        "SQL"
+      ],
+      [
+        "pg:skill/data-modeling",
+        "Data modeling"
+      ],
+      [
+        "pg:skill/software-testing",
+        "Software testing"
+      ],
+      [
+        "pg:skill/functions",
+        "Functions"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899",
+        "perform software unit testing"
+      ],
+      [
+        "pg:skill/data-structures",
+        "Data structures"
+      ],
+      [
+        "pg:skill/object-oriented-programming",
+        "Object-oriented programming"
+      ],
+      [
+        "pg:skill/web-accessibility",
+        "Web accessibility"
+      ],
+      [
+        "pg:skill/https",
+        "HTTPS"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+        "JavaScript"
+      ],
+      [
+        "pg:skill/http",
+        "HTTP"
+      ],
+      [
+        "pg:skill/express-js",
+        "Express.js"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68",
+        "TypeScript"
+      ],
+      [
+        "pg:skill/server-side-development",
+        "Server-side development"
+      ],
+      [
+        "pg:skill/node-js",
+        "Node.js"
+      ],
+      [
+        "pg:skill/rest-api",
+        "REST API"
+      ],
+      [
+        "pg:skill/authentication",
+        "Authentication"
+      ],
+      [
+        "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+        "PostgreSQL"
+      ],
+      [
+        "pg:skill/docker",
+        "Docker"
+      ],
+      [
+        "pg:skill/playwright",
+        "Playwright"
+      ],
+      [
+        "pg:skill/session-management",
+        "Session management"
+      ],
+      [
+        "pg:skill/react",
+        "React"
+      ],
+      [
+        "pg:skill/web-deployment",
+        "Web deployment"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+track,prerequisite,dependent,rationale,source_1,source_2
+full-stack,HTTP,Authentication,"Web authentication handles HTTP requests and responses, including credential challenges.",https://www.rfc-editor.org/info/rfc9110/,https://docs.djangoproject.com/en/5.2/topics/auth/default/
+full-stack,Server-side development,Authentication,Learn server request handling before establishing and checking an authenticated session.,https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction,https://docs.djangoproject.com/en/5.2/topics/auth/default/

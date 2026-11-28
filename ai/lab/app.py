@@ -25,7 +25,7 @@ try:
     from starlette.responses import Response
     from starlette.types import ASGIApp, Receive, Scope, Send
 
-    from pathgraph_ai.benchmarks.personas import PERSONA_FRONTEND_TO_FULLSTACK as SAMPLE
+    from pathgraph_ai.domain.computing import AI_ENGINEER, FULL_STACK
     from lab.assessment import AssessmentState, submit_assessment
     from lab.evaluation import SUITES, evaluate
     from lab.graph_view import build_graph_view
@@ -250,6 +250,7 @@ def _view_graph(
         runtime = load_runtime(snapshot["include_inferred"])
         figure, details = build_graph_view(
             runtime.graph, snapshot["gaps"], snapshot["learner"], snapshot["paths"][sequence], scope=scope,
+            track=snapshot.get("track"),
         )
     except LabError as exc:
         return None, _notice(str(exc), error=True), {"error": exc.code}
@@ -268,12 +269,10 @@ def create_app(upload_dir: Path) -> gr.Blocks:
 
     def load_roles() -> tuple[Any, str]:
         try:
-            choices = occupation_choices()
+            choices = occupation_choices(featured=True)
         except LabError as exc:
             return gr.update(choices=[], interactive=False), _notice(str(exc), error=True)
-        default = next((uri for label, uri in choices if label.lower() == "data engineer"), None)
-        if default is None and choices:
-            default = choices[0][1]
+        default = choices[0][1] if choices else None
         return gr.update(choices=choices, value=default, interactive=bool(choices)), _notice(f"{len(choices)} career goals available")
 
     def extraction_ui(manual: str, upload: str | None, fuzzy: bool) -> tuple[Any, ...]:
@@ -291,7 +290,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
     def pipeline_ui(
         occupation: str | None, manual: str, upload: str | None, strategy: str, optional: int | None,
         limit: int | None, fuzzy: bool, semantic: bool, threshold: float, inferred: bool, scope: str,
-        assessment: AssessmentState | None, saved_cv: list[str],
+        assessment: AssessmentState | None, saved_cv: list[str], stack: str | None = None,
     ) -> dict[Any, Any]:
         try:
             cv = read_cv(upload, upload_dir)
@@ -304,7 +303,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                 max_path_length=limit, allow_fuzzy=fuzzy, semantic_review=semantic,
                 similarity_threshold=threshold, include_inferred=inferred,
                 learner_competencies_override=override,
-                remembered_cv_skill_ids=saved_cv,
+                remembered_cv_skill_ids=saved_cv, stack=stack,
             )
 
         recommendation = result.get("recommendation") or {}
@@ -331,6 +330,8 @@ def create_app(upload_dir: Path) -> gr.Blocks:
             snapshot = dict(
                 paths=paths, learner=learner, gaps=gaps, include_inferred=inferred,
                 occupation_id=occupation, next_step=next_steps[0] if next_steps else None,
+                track=("full-stack-django" if stack == "python-django" else "full-stack")
+                if occupation == FULL_STACK else ("ai" if occupation == AI_ENGINEER else None),
             )
         figure, graph_message, graph_report = _view_graph(snapshot, PRODUCTION_SEQUENCE, scope)
         trace = {key: result[key] for key in ("configuration", "stages", "warnings", "error") if key in result}
@@ -384,6 +385,11 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                         role = gr.Dropdown(label="Career goal", choices=[], interactive=False,
                             info="Choose the job you want this learning plan to prepare you for.")
                         role_status = gr.HTML(_notice("Loading career goals…"))
+                        technology_stack = gr.Dropdown(
+                            label="Technology stack",
+                            choices=[("JavaScript and Node.js", "javascript-node"), ("Python and Django", "python-django")],
+                            value="javascript-node", visible=False,
+                        )
                         example = gr.Button("Load example · sample goal and skills")
                     with gr.Column():
                         gr.Markdown("### 2. Add your current skills")
@@ -558,7 +564,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
             api_name="inspect_competencies", api_visibility="undocumented", concurrency_id="inspection",
         )
         def sample_inputs():
-            return SAMPLE.target_occupation_uri, [[skill.label, str(skill.proficiency)] for skill in SAMPLE.current_skills]
+            return AI_ENGINEER, [["Python", "0.6"], ["Statistics", ""]]
 
         example.click(sample_inputs, outputs=[role, skills], api_visibility="private")
         def skill_text(rows):
@@ -664,8 +670,12 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                     gr.update(visible=not ready), gr.update(visible=not ready), gr.update(interactive=ready),
                     gr.update(visible=ready), sequence, gr.update(visible=False))
 
+        role.change(
+            lambda occupation: gr.update(visible=occupation == FULL_STACK),
+            role, technology_stack, api_visibility="private",
+        )
         generated = run.click(skill_text, skills, competencies, api_visibility="private").success(
-            pipeline_ui, inputs=plan_inputs, outputs=plan_outputs,
+            pipeline_ui, inputs=[*plan_inputs, technology_stack], outputs=plan_outputs,
             api_name="run_recommendation", api_visibility="undocumented", concurrency_id="inspection",
         )
         assessment_inputs = [role, skills, *plan_inputs[2:], graph_state]
@@ -704,7 +714,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
             lambda snapshot: ([], mark_previous(snapshot)), graph_state, [cv_state, stale],
             api_visibility="private", concurrency_id="inspection",
         )
-        for field in [role, skills, strategy, optional, limit, fuzzy, semantic, threshold, inferred]:
+        for field in [role, skills, strategy, optional, limit, fuzzy, semantic, threshold, inferred, technology_stack]:
             field.input(mark_previous, graph_state, stale, api_visibility="private")
         for event in (cv_upload.upload, cv_upload.clear, cv_upload.delete):
             event(mark_previous, graph_state, stale, api_visibility="private")

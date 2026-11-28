@@ -715,3 +715,6 @@ pg:skill/zero-knowledge-proofs,Zero-knowledge proofs,,concept,security,advanced,
 pg:skill/zero-trust-architecture,Zero trust architecture,,concept,security,core,,,machine_authored
 pg:skill/zig,Zig,,language,software,foundation,,,machine_authored
 pg:skill/zsh,Zsh,,tool,systems,core,,,machine_authored
+pg:skill/model-evaluation,Model evaluation,evaluate model performance,practice,ai,core,,,machine_authored
+pg:skill/server-side-development,Server-side development,backend development|server-side programming,practice,full-stack,core,,,machine_authored
+pg:skill/web-deployment,Web deployment,deploy a web application,practice,full-stack,advanced,,,machine_authored

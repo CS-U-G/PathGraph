@@ -1,68 +1,42 @@
 # PathGraph AI evaluation delta
 
-28 November 2026 · Round 3 · Windows FastAPI TestClient · Baseline `44e9403`
+28 November 2026 · Two-track release · Local Windows FastAPI TestClient
 
-## Ordering and evidence checks
+## Reconciliation and legacy comparison
 
-| Journey | Before | After |
+The isolated `ai-improvements` branch fast-forwarded from `5e1c8d0` to the recovered Round 2 tip `44e9403` before new work. Its full suite passed 554 tests. The final full suite passed 558 tests. Round 2 golden snapshots matched at hash seeds 1, 7, and 42. The two-track snapshot and updated legacy snapshot each matched at those same seeds.
+
+Across the original 12 legacy journeys, curriculum resource matches went from 71 to 73, next-step resource matches from 14 to 19, steps incident to a hard edge from 155 to 159, and exercised edges from 101 to 109. No original journey lost a next-step resource match. The retained vocabulary replay linked 151 of 151 terms with zero accepts on 30 negatives.
+
+## Ordering, evidence, and graph
+
+| Check | Round 2 baseline | Two-track v1 |
 | --- | --- | --- |
-| Web developer, beginner | Programming 12, JavaScript 3, Authentication 11, REST API 18, Node.js 19, Relational databases 13 | computer programming 5, JavaScript 7, Authentication 22, Node.js 21, REST API 20, Relational databases 15, HTTP 9 |
-| Ethical hacker, beginner | Linux 7, operating systems 17 | operating systems 7, Linux 8. Operating systems is now a hard requirement for the Linux step. |
-| Software developer, beginner | JavaScript 15, data structures 6, OOP 13 | computer programming 1, Python (computer programming) 4, Data structures 7, Object-oriented programming 14. The plan shows Python selected and Java, JavaScript and C# as alternatives. |
-| Web developer, declared | Curriculum opens with DOM, HTTP, Web forms | Confirm first: JavaScript, CSS, HTML. Each check precedes the curriculum and identifies any directly dependent steps. |
-| Data engineer, CV | Relational databases, SQL, Primary keys, Foreign keys | Quick verify: SQL, Python (computer programming), ETL, pandas. At a confirmed level of 0.85, ETL, Python (computer programming), SQL leave the learning path. |
-| Low-value items | Use an application-specific interface was step 20 in software developer | Zero audited low-value labels in the first 20 steps of all five beginner careers. Source essentials are preserved. |
+| AI Engineer beginner | Python 1, computer programming 9 | Computer programming 1, Python 3. Model evaluation and deployment appear in the path. |
+| Full-Stack Developer beginner | Legacy Web Developer proxy had JavaScript 3, computer programming 12, HTTP 5, Authentication 11, and Node.js 19 | Computer programming 1, JavaScript 4, HTTP 5, server-side development 24, Authentication 28. Authentication is blocked by both HTTP and server-side development. |
+| CV evidence | The existing path accepted a CV mention as exposure. | Both journeys expose verification first. Confirmation removed Python for AI Engineer and CSS, JavaScript, and React for Full-Stack. |
+| Low-value and taxonomy ordering | Legacy Web Developer put “use an application-specific interface” at 23. The new AI Engineer profile initially had a transitive taxonomy inversion on digital data processing. | Both beginner top-20 checks pass. All 12 journeys have zero broader-after-narrower inversions after including transitive taxonomy ancestors. |
 
-Data engineer after verification was requested, before confirmation: Relational databases, SQL, Primary keys, Foreign keys, Data modeling, SQL joins, SQL aggregations, SQL subqueries.
+| Career | Beginner steps | Hard incident | Advisory only | Foundation flags | Eligible audit edges | Review rows |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AI Engineer | 64 | 6 | 34 | 2 | 265 | 150 |
+| Full-Stack Developer | 33 | 18 | 12 | 1 | 294 | 150 |
 
-Data engineer after confirmation: Relational databases, Primary keys, Foreign keys, Data modeling, SQL joins, SQL aggregations, SQL subqueries, Database transactions.
+The 12 journeys had zero hard-order violations and zero omitted essential gaps. The expanded 485-case sweep scheduled all 11,700 unmet essentials and exercised 850 hard edges with zero violations, blocker mismatches, or stage reversals. An initial checker run reported five false mismatches because the comparator omitted scoped prerequisites. The corrected comparison models that scope independently. The audited review projections are acyclic. Root flags can overlap the incident counts. The exact flagged steps and confirmed-CV diffs are written to `.work/two-track-graph-audit.json`. The review rows are evidence-ranked, machine-authored candidates. Human verdict fields are blank.
 
-The scan found 0 broader-after-narrower taxonomy inversions across the five full beginner curricula. Additive metadata carries quick checks in both recommendation responses, and Gradio displays them before study steps.
+## Linking and local MiniLM
 
-## Prerequisite evidence
+- Round 2 development fixture has 200 positives and 40 negatives. Round 2 linked 69 positives. Generic normalization alone linked 174. With the reviewed aliases the replay linked 185 with zero wrong IDs and zero false accepts. Development misses went from 121 normalization and 10 missing alias to 11 normalization and 4 missing alias. Both per-miss files were emitted under `.work/`.
+- The separate two-track held-out set froze at `8583857` before integrating the resolver updates. The lexical resolver linked 156/200 (78.0%). The local MiniLM candidate recovered 21 more, for 177/200 (88.5%). Both had one wrong ID and zero false accepts on 40 negatives. The 10 recovered excerpts are authored examples from the earlier checkout. Extraction matched 25 of 26 expected IDs, emitted two extra IDs, and matched seven excerpts exactly.
+- The external sentence-ID F1 was 0.271733 before and after, across 826 mapped sentences. Subset F1 was 0.3636 TECH, 0.2351 HOUSE, and 0.2134 TECHWOLF. The existing build floor is 0.2717.
+- Local MiniLM candidate p95 was 28.878 ms. With suggestions enabled, 240 warm single-claim recommendation requests returned 21 suggestions and had p95 of 83.768 ms through FastAPI TestClient. Suggestions require confirmation. Model bytes and tokenizer are local files from the separately pinned ONNX revision.
 
-| Career | Curriculum steps | Hard incident | Advisory only | Foundation roots |
-| --- | ---: | ---: | ---: | ---: |
-| software developer | 47 | 11 | 34 | 3 |
-| web developer | 48 | 16 | 28 | 1 |
-| data engineer | 48 | 8 | 37 | 2 |
-| ethical hacker | 57 | 13 | 43 | 3 |
-| ICT system administrator | 56 | 16 | 40 | 1 |
+## Offline resources
 
-1,761 unique prerequisite edges, 38 direct hard edges, and zero cycles. One direct edge qualified for promotion, using the ESCO definition and an independent Linux platform signal. Two hard language groups offer the same four choices for implementation practice.
-
-Counts use edges shown to the learner and the selected member of each option group. A root can have outgoing edges. Root flags require foundation-level concepts with no incoming hard, advisory, taxonomy or plausible curriculum dependency. The flagged steps are listed in `.work/round3-graph-audit.json`.
-
-The 480-case sweep scheduled 11,490/11,490 unmet essentials, with zero ordering violations, blocker mismatches or stage reversals. Warm p95 was 20.27 ms. The checks establish plan invariants.
-
-## Linking and external regression
-
-- Round 2 development set: 69/200 at baseline, 174/200 after generic rules, 185/200 after aliases. Baseline misses were normalisation 121, missing alias 10. Final misses were normalisation 11, missing alias 4. The development diagnostics record every missed phrase. There were zero ambiguity or outside-overlay misses in that fixture.
-- Round 3 held-out set frozen in `979a03d`: 135/200 (67.5%), 0 wrong IDs, 0/40 false accepts. Ten excerpts were authored because `real_text/` had no examples. Extraction matched 25/26 expected IDs, added 2 unexpected IDs, and matched all annotations in 7/10 excerpts.
-- External test: 0.271733 → 0.271733 over 826 mapped sentences. Paired improvement 95% CI [0.0000, 0.0000]. CI rejects aggregate F1 below 0.2717 on the pinned test members.
-- External subset F1: TECH 0.3636, HOUSE 0.2351, TECHWOLF 0.2134. Exact NIL accepts stayed at 15.
-- Legacy vocabulary regression: 151/151 exact links and 0/30 false accepts.
-
-## Offline resources and MiniLM
-
-- 620 candidate mappings across 113 official URLs. The promoted catalogue accepts verified entries only. Built-in links remain available. Across the original 12 journeys, existing study-next links covered 14/60 cards before and 19/60 after.
-- The verifier fetches each distinct candidate once, captures the HTTP 200 HTML title and date, and writes successful rows to the serving catalogue. A failed page stays pending.
-- The local MiniLM loader pins the revision and supports CPU ONNX inference, lexical fallback and unserved dense suggestions. The fake-encoder checks passed. The actual model was absent and embedding gain remains unmeasured.
-- The MDN network probe returned DNS exit 6. Live promotion and model acquisition remain unverified.
-
-Full suite: **556 passed**. Golden output hashes matched across three hash seeds.
+The candidate catalogue contains 620 unique skill–URL mappings across 113 URLs. Expanded career scope contains 349 AI Engineer and 387 Full-Stack Developer mappings, including common foundations. The checked-in verified catalogue is empty. Existing packaged recommendations preserve legacy career coverage. Local live promotion remains pending after the MDN shell probe returned DNS exit 6.
 
 ## Reproduce from ai/
 
-Place the external benchmark ZIP under `references/archives/`, and put `ai/src` and `ai` on `PYTHONPATH` for local script runs.
+Run `python -m pytest -q tests lab/tests`. Replay the golden CLI at `PYTHONHASHSEED=1`, `7`, and `42` with `python -m tests.golden.two_track --write .work/current.json --expected tests/golden/two_track_snapshot.json`. Add `--audit .work/two-track-graph-audit.json` for the roots and ordering diff. Legacy replay uses `python -m tests.golden.run --write .work/legacy.json` and `python -m tests.golden.metrics`.
 
-1. `python -m tests.golden.check_round3`
-2. `python -m tests.golden.run --write .work/current.json --instructor-review`
-3. `python -m scripts.compare_baselines`
-4. `python -m tests.golden.link_quality development --misses .work/development-misses.json`
-5. `python -m tests.golden.link_quality held-out`
-6. `python scripts/compare_external_skills.py references/archives/Skill-Extraction-benchmark-main.zip test`
-7. `python -m tests.golden.metrics`
-8. `python scripts/verify_catalog.py` or `python scripts/verify_catalog.py --fetch` to promote live results.
-9. `python -m pytest -q tests lab/tests`
-10. Repeat the golden snapshot with `PYTHONHASHSEED` values 1, 7, and 42 and compare SHA-256.
+Run `python -m tests.golden.link_quality development --misses .work/development-misses.json`, `python -m tests.golden.link_quality two-track --compare-local --measure-serving`, and `python scripts/compare_external_skills.py references/archives/Skill-Extraction-benchmark-main.zip test`. The model comparison uses the local files in the release specification. Offline catalogue validation uses `python scripts/verify_catalog.py`.

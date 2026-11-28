@@ -22,6 +22,7 @@ from pathgraph_ai.api.routes.v1_endpoints import router as v1_router
 from pathgraph_ai.api.schemas import ErrorDetail, ErrorResponse
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
 from pathgraph_ai.domain.computing import esco_extraction_view
+from pathgraph_ai.embeddings.local_minilm import ExperimentalSkillLinker, load_local_minilm
 from pathgraph_ai.recommenders.path_engine import (
     InvalidTargetOccupationError,
     PathEngine,
@@ -83,6 +84,8 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     # Attach to application state for zero-cost per-request access
     app.state.graph = graph
     app.state.resolver = resolver
+    encoder = load_local_minilm() if settings.local_minilm_enabled else None
+    app.state.skill_suggester = ExperimentalSkillLinker(resolver, encoder) if encoder is not None else None
     generic_resolver = LexicalResolver(esco_extraction_view(graph.skills))
     app.state.skill_extractor = SkillExtractor(generic_resolver, max_text_length=settings.max_cv_chars)
     app.state.cv_skill_extractor = SkillExtractor(resolver, max_text_length=settings.max_cv_chars)

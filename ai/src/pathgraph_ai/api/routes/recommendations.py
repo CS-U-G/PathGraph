@@ -15,8 +15,10 @@ from pathgraph_ai.api.schemas import (
     RecommendationPlan,
     RecommendationRequest,
     RecommendationResponse,
+    SkillSuggestion,
 )
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
+from pathgraph_ai.domain.computing import RELEASE_CAREERS
 from pathgraph_ai.recommenders.path_engine import PathEngine
 from pathgraph_ai.settings import settings
 
@@ -72,6 +74,10 @@ def generate_recommendation_plan(
     resolver: LexicalResolver = request.app.state.resolver
     path_engine: PathEngine = request.app.state.path_engine
 
+    suggester = getattr(request.app.state, "skill_suggester", None)
+    if payload.learner.target.occupation_id.strip() not in RELEASE_CAREERS.values():
+        suggester = None
+    suggestions = []
     unresolved_skills: list[str] = []
     seen_unresolved: set[str] = set()
     resolved_skills: list[LearnerSkill] = []
@@ -111,6 +117,13 @@ def generate_recommendation_plan(
         if unresolved and unresolved not in seen_unresolved:
             seen_unresolved.add(unresolved)
             unresolved_skills.append(unresolved)
+            if suggester is not None and clean_label:
+                candidate = suggester.suggest(clean_label, res)
+                if candidate is not None:
+                    suggestions.append(SkillSuggestion(
+                        input_label=clean_label, skill_id=candidate.uri, label=candidate.label,
+                        similarity=round(candidate.score, 4),
+                    ))
 
     # Form resolved recommendation request for the path engine
     resolved_request = RecommendationRequest(
@@ -124,6 +137,7 @@ def generate_recommendation_plan(
         request=resolved_request,
         unresolved_skills=unresolved_skills,
     )
+    response.curriculum.meta.skill_suggestions = suggestions
     logger.info(
         "recommendation_generated",
         extra={"submitted_skill_count": len(payload.learner.skills),

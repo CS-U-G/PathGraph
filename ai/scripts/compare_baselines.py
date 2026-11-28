@@ -50,9 +50,13 @@ def main():
             for members in groups.values() for u in members
         )
         assert nx.is_directed_acyclic_graph(structural)
+        for scoped in graph.scoped_prerequisites.values():
+            assert nx.is_directed_acyclic_graph(nx.compose(nx.DiGraph(hard.edges()), scoped))
         incident = {node for node, degree in structural.degree() if degree}
         for occupation, row in graph.occupations.items():
             target = row["preferredLabel"]
+            track = graph.occupation_tracks.get(occupation, "")
+            scope = graph.scoped_prerequisites.get(track)
             essential = {r.skill_uri for r in graph.get_occupation_requirements(occupation)
                          if r.relation_type == "essential"}
             for claims in profiles(graph, occupation):
@@ -83,10 +87,12 @@ def main():
                 satisfied = {uri for uri, value in levels.items() if value >= engine.prereq_satisfaction_threshold}
                 for target_id in rank:
                     required = set(hard.predecessors(target_id))
-                    for group, members in graph.alternative_prerequisites.get(target_id, {}).items():
+                    if scope is not None and target_id in scope and "T1" <= settings.edge_min_tier:
+                        required.update(scope.predecessors(target_id))
+                    for group in graph.alternative_prerequisites.get(target_id, {}):
+                        members = graph.alternative_members(target_id, group, track)
                         evidence = next(iter(members.values()))
                         if evidence["edge_tier"] <= settings.edge_min_tier and not (members.keys() & satisfied):
-                            track = graph.occupation_tracks.get(occupation, "")
                             default = graph.first_language_defaults.get(track) if group.startswith("first-language-") else None
                             required.add(default if default in members else min(members))
                     unmet = required - satisfied
@@ -149,6 +155,8 @@ def main():
         "seed_declared_plan_changes": sensitive, "startup_s": round(startup, 3),
         "warm_plan_p95_ms": round(quantiles(durations, n=100, method="inclusive")[94], 2),
     }, indent=2))
+    if current["violations"] or current["blocker_mismatches"] or current["stage_reversals"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

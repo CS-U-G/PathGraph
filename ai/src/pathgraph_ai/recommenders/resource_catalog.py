@@ -128,6 +128,8 @@ if _catalog.is_file():
         RESOURCES.setdefault(uri, entries[0])
 
 
-def resources_for(uri):
+def resources_for(uri, *, verified_only=False):
+    if verified_only:
+        return list(VERIFIED_RESOURCES.get(uri, ()))
     legacy = [RESOURCES[uri]] if uri in RESOURCES else []
     return list({entry[1]: entry for entry in legacy + VERIFIED_RESOURCES.get(uri, [])}.values())

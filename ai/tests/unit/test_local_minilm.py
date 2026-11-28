@@ -15,7 +15,7 @@ class FakeEncoder:
 
 
 def test_pinned_loader_and_lexical_fallback(tmp_path):
-    config = {"model": "sentence-transformers/all-MiniLM-L6-v2", "revision": settings.model_revision,
+    config = {"model": "sentence-transformers/all-MiniLM-L6-v2", "revision": settings.local_model_revision,
               "onnx": "onnx/model.onnx", "tokenizer": "tokenizer.json", "max_tokens": 256, "dimension": 384}
     (tmp_path / "pathgraph-model.json").write_text(json.dumps(config), encoding="utf-8")
     fake = FakeEncoder()

@@ -9,3 +9,28 @@ web,Node.js,Authentication
 web,REST API,Authentication
 web,Relational databases,Authentication
 software,Problem decomposition,Git
+ai,computer programming,Python
+ai,Linear algebra,Neural networks
+ai,Probability,Model evaluation
+ai,Statistics,Model evaluation
+ai,Machine learning,Model evaluation
+ai,Model evaluation,Model deployment
+ai,Neural networks,Deep learning
+ai,Model serving,Model deployment
+full-stack,computer programming,JavaScript
+full-stack,computer programming,Python
+full-stack,computer programming,Java
+full-stack,HTTP,Server-side development
+full-stack,Server-side development,REST API
+full-stack,Server-side development,Authentication
+full-stack,REST API,Authentication
+full-stack,HTTP,Authentication
+full-stack,Relational databases,Authentication
+full-stack,Server-side development,Web deployment
+full-stack,Software testing,Web deployment
+full-stack,Server-side development,Node.js
+full-stack,Python,Django
+full-stack,Server-side development,Django
+ai,machine learning,Supervised learning
+ai,machine learning,Regression
+ai,machine learning,Classification

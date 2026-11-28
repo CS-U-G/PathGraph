@@ -12,6 +12,7 @@ from starlette.routing import Route
 from starlette.testclient import TestClient
 
 from lab.app import MAX_UPLOAD_BYTES, _DisableFileDownloads, create_app, read_cv
+from pathgraph_ai.domain.computing import FULL_STACK
 from pathgraph_ai.learner.assessment import DEMO_ASSESSMENT_ITEMS, SOFTWARE_DEVELOPER_OCCUPATION_URI
 from pathgraph_ai.settings import settings
 
@@ -66,8 +67,8 @@ def test_native_gradio_recommendation_renders_candidate_and_prerequisites(tmp_pa
     monkeypatch.setattr(settings, "next_step_policy", "occupation-gap-v1")
     app = create_app(tmp_path)
     event = next(event for event in app.fns.values() if event.api_name == "run_recommendation")
-    args = [SOFTWARE_DEVELOPER_OCCUPATION_URI, "", None, "gap_first",
-            None, None, True, False, 0.85, True, "sequence", None, None]
+    args = [FULL_STACK, "", None, "gap_first",
+            None, None, True, False, 0.85, True, "sequence", None, None, "javascript-node"]
     state = SessionState(app)
     load_roles = next(event for event in app.fns.values() if event.name == "load_roles")
 
@@ -81,6 +82,10 @@ def test_native_gradio_recommendation_renders_candidate_and_prerequisites(tmp_pa
     options = result["data"][details_idx].root["study_options"]
     assert options["policy"] == "occupation-gap-v1"
     assert options["prerequisite_edges_checked"] > 0
+    graph_index = next(i for i, output in enumerate(event.outputs) if output.label == "Graph diagnostics")
+    edges = result["data"][graph_index].root["edges"]
+    assert any(edge["prerequisite_label"] == "Server-side development" and
+               edge["dependent_label"] == "Authentication" for edge in edges)
     assert options["blocked_by"]
     assert options["next_steps"][0]["label"] in result["data"][0]
     assert "Study now" in result["data"][0]

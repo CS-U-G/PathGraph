@@ -201,6 +201,15 @@ components:
             - custom_goal
           description: Type of target goal. Defaults to occupation. Reserved for future custom goal extensions.
           example: occupation
+        stack:
+          type:
+            - string
+            - "null"
+          enum:
+            - javascript-node
+            - python-django
+            - null
+          description: Optional technology stack for Full-Stack Developer.
         custom_goal:
           type:
             - string
@@ -345,6 +354,19 @@ components:
           - type: 'null'
           title: Estimated Effort Hours
 
+    SkillSuggestion:
+      type: object
+      required: [input_label, skill_id, label, similarity]
+      properties:
+        input_label:
+          type: string
+        skill_id:
+          type: string
+        label:
+          type: string
+        similarity:
+          type: number
+
     RecommendationMetadata:
       type: object
       description: Contextual metadata about the generated recommendation run.
@@ -357,6 +379,11 @@ components:
           type: string
           description: Canonical target occupation identifier that grounded this recommendation calculation.
           example: "http://data.europa.eu/esco/occupation/2512.1"
+        skill_suggestions:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillSuggestion'
+          description: Candidates that require learner confirmation.
         unresolved_skills:
           type: array
           description: Input skill labels that the semantic resolver could not map to canonical ESCO skills, enabling client UI to inform the user.
