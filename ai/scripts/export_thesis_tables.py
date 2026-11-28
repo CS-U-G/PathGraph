@@ -8,7 +8,9 @@ from fastapi.testclient import TestClient
 
 from pathgraph_ai.api.service import create_app
 from pathgraph_ai.domain.computing import RELEASE_CAREERS
+from pathgraph_ai.domain.prerequisite_review import evidence_label_for
 from pathgraph_ai.settings import settings
+from scripts.audit_hard_edge_signals import hard_pairs
 from tests.golden.two_track import collect, ordering_checks
 
 
@@ -31,7 +33,7 @@ def effective_edges(graph, track):
 def provenance_bucket(edge):
     if edge.get("provenance") == "machine_authored":
         return "machine"
-    if edge.get("provenance") == "human_reviewed":
+    if edge.get("provenance") in {"human_reviewed", "author_reviewed", "externally_reviewed"}:
         return "human"
     return "other"
 
@@ -44,9 +46,13 @@ def live_tables(client):
     graph = client.app.state.graph
     journeys, metrics, _, _ = collect(client)
     tiers = {}
-    provenance_rows, coverage_rows = [], []
+    provenance_rows, attribution_rows, coverage_rows = [], [], []
+    labels = ("machine_authored", "author_reviewed", "externally_reviewed")
     for career, occupation in RELEASE_CAREERS.items():
-        edges = effective_edges(graph, graph.occupation_tracks[occupation])
+        track = graph.occupation_tracks[occupation]
+        edges = effective_edges(graph, track)
+        attribution = Counter(map(evidence_label_for, hard_pairs(graph, track).values()))
+        attribution_rows.append((career, *(attribution[label] for label in labels)))
         tiers[career] = Counter(edge["edge_tier"] for edge in edges)
         provenance = Counter(provenance_bucket(edge) for edge in edges)
         provenance_rows.append((career, len(edges), *(count_and_share(provenance[k], len(edges))
@@ -66,6 +72,8 @@ def live_tables(client):
           "Foundations", "Uncovered (extras stage)"), coverage_rows),
         ("Effective graph edge provenance",
          ("Career", "Pairs", "Machine-authored", "Human-reviewed", "Other"), provenance_rows),
+        ("Hard prerequisite evidence labels",
+         ("Career", *labels), attribution_rows),
         ("Golden-journey ordering checks",
          ("Journey", "Applicable pairs", "Reversals"), ordering_rows),
     ]

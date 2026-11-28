@@ -12,7 +12,6 @@ from typing import Any, Self
 import networkx as nx
 
 from pathgraph_ai.api.schemas import (
-    EvidenceLabel,
     LearnerQuickCheck,
     LearningPathResponse,
     LearningPathStepResponse,
@@ -27,6 +26,7 @@ from pathgraph_ai.api.schemas import (
 )
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
 from pathgraph_ai.domain.computing import AI_ENGINEER, LEVELS, RELEASE_TRACKS
+from pathgraph_ai.domain.prerequisite_review import evidence_label_for
 from pathgraph_ai.explain.reasoning import generate_skill_explanation
 from pathgraph_ai.recommenders.gap_analyser import GapAnalyser, LearnerCompetency
 from pathgraph_ai.recommenders.hybrid_rank import load_career_similarity
@@ -541,7 +541,7 @@ class PathEngine:
             why_now = (f"Builds on {self.graph.skills[first_requirement]['preferredLabel']}."
                        if first_requirement else "Foundation.")
             hard_predecessors = self.graph.hard_predecessors(s_uri, track)
-            explanation_provenance = hard_predecessors.get(first_requirement, {}).get("provenance")
+            explanation_evidence = hard_predecessors.get(first_requirement, {})
             advisory = self.graph.advisory_predecessors(s_uri, track)
             for predecessors, hard in ((hard_predecessors, True), (advisory, False)):
                 for u, evidence in sorted(predecessors.items()):
@@ -552,12 +552,13 @@ class PathEngine:
                             prerequisite_skill_id=u, target_skill_id=s_uri, hard=hard,
                             prerequisite_label=self.graph.skills[u]["preferredLabel"],
                             edge_tier=evidence.get("edge_tier", "T3"), provenance=evidence.get("provenance"),
+                            evidence_label=evidence_label_for(evidence),
                             rationale=(evidence.get("notes") or "")[:140] or None,
                         ))
 
             for group, selected, selected_evidence in self.graph.select_alternatives(s_uri, satisfied_skill_uris, track):
                 if selected == first_requirement and selected not in hard_predecessors:
-                    explanation_provenance = selected_evidence.get("provenance")
+                    explanation_evidence = selected_evidence
                 members = self.graph.alternative_members(s_uri, group, track)
                 for member, evidence in sorted(members.items()):
                     edges.append(PathPrerequisite(
@@ -565,15 +566,9 @@ class PathEngine:
                         selected=member == selected, group_satisfied=selected in satisfied_skill_uris,
                         prerequisite_label=self.graph.skills[member]["preferredLabel"],
                         hard=evidence["edge_tier"] <= settings.edge_min_tier, edge_tier=evidence["edge_tier"],
-                        provenance=evidence["provenance"], rationale=evidence["notes"],
+                        provenance=evidence["provenance"], evidence_label=evidence_label_for(evidence),
+                        rationale=evidence["notes"],
                     ))
-
-            # Only explicit review provenance classifies a reviewer as an author or an outsider.
-            evidence_label: EvidenceLabel = "machine_authored"
-            if explanation_provenance == "author_reviewed":
-                evidence_label = "author_reviewed"
-            elif explanation_provenance == "externally_reviewed":
-                evidence_label = "externally_reviewed"
 
             item = PathSkillRecommendation(
                 skill_id=s_uri,
@@ -598,7 +593,7 @@ class PathEngine:
                     and not induced_subgraph.in_degree(s_uri)
                 ),
                 why_now=why_now,
-                evidence_label=evidence_label,
+                evidence_label=evidence_label_for(explanation_evidence),
                 unlocks_skill_ids=dependents,
                 estimated_effort_hours=round(max(0.5, _BASE_HOURS[min(stage, len(_BASE_HOURS) - 1)] * gap_val), 1) if stage is not None else None,
                 reason_codes=codes,

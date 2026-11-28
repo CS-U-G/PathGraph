@@ -182,11 +182,12 @@ def test_readable_sheet_covers_all_hard_and_demoted_pairs(tmp_path):
             assert (row["restored_to_hard_review"] == "true") == ((u, v) in hard_pairs)
 
 
-def test_filled_workbook_ingests_verdicts_from_both_tabs(tmp_path):
+def test_filled_workbook_ingests_author_verdicts_from_both_tabs(tmp_path, monkeypatch, capsys):
     from openpyxl import load_workbook
     from openpyxl.utils import get_column_letter
 
-    from scripts.ingest_review_verdicts import WORKBOOK_FIELDS, WORKBOOK_TABS, read_sheet
+    from scripts.ingest_review_verdicts import WORKBOOK_FIELDS, WORKBOOK_TABS, main, read_sheet
+    from tests.golden.two_track import plan
 
     directory = tmp_path / "computing"
     copytree(settings.computing_data_dir, directory)
@@ -217,6 +218,9 @@ def test_filled_workbook_ingests_verdicts_from_both_tabs(tmp_path):
         for index, record in enumerate(tab.iter_rows(min_row=2, values_only=True), 2):
             row = dict(zip(WORKBOOK_FIELDS, record, strict=True))
             pair = row["prerequisite_id"], row["dependent_id"]
+            assert not row["verdict"]
+            if tab is hard:
+                assert row["check_hint"] and "\n" not in row["check_hint"]
             if pair in changes:
                 expected_tab, verdict = changes[pair]
                 assert tab is expected_tab and row["tracks"] == "ai"
@@ -233,7 +237,44 @@ def test_filled_workbook_ingests_verdicts_from_both_tabs(tmp_path):
     }
     priority = {(row["learn_FIRST"], row["THEN_learn"]) for row in rows if row["review_priority"] == "1"}
     assert {("Data validation", "Feature engineering"), ("statistics", "Data drift")} <= priority
-    assert ingest(sheet, "Fake reviewer", directory) == 2
+    monkeypatch.setattr(settings, "computing_data_dir", directory)
+    monkeypatch.setattr("sys.argv", ["ingest_review_verdicts.py", str(sheet),
+                                    "--reviewer", "Fake reviewer", "--reviewer-role", "author"])
+    main()
+    assert capsys.readouterr().out.strip() == "applied=2 reviewer=Fake reviewer"
     with (directory / "review_verdicts.csv").open(encoding="utf-8", newline="") as stream:
-        decisions = {(row["prerequisite_id"], row["dependent_id"]): row["verdict"] for row in csv.DictReader(stream)}
-    assert decisions == {pair: verdict for pair, (_, verdict) in changes.items()}
+        decisions = {(row["prerequisite_id"], row["dependent_id"]): (row["verdict"], row["reviewer_role"])
+                     for row in csv.DictReader(stream)}
+    assert decisions == {pair: (verdict, "author") for pair, (_, verdict) in changes.items()}
+
+    with TestClient(create_app()) as client:
+        response = plan(client, AI_ENGINEER)
+        approved = next(edge for edge in response["prerequisite_edges"]
+                        if edge["target_skill_id"] == "pg:skill/model-deployment"
+                        and edge["prerequisite_skill_id"] == "pg:skill/model-evaluation")
+        assert approved["edge_tier"] == "T0"
+        assert approved["evidence_label"] == "author_reviewed"
+        step = next(row for row in response["curriculum"]["learning_path"]
+                    if row["skill_id"] == approved["target_skill_id"])
+        assert step["evidence_label"] == "author_reviewed"
+        assert all(edge["evidence_label"] != "externally_reviewed" for edge in response["prerequisite_edges"])
+
+
+def test_independent_signal_audit_covers_hard_pairs_and_rejects_reused_sources():
+    from scripts.audit_hard_edge_signals import CORROBORATED, audit_counts, hard_pairs, read_audit
+
+    with TestClient(create_app()) as client:
+        graph = client.app.state.graph
+        entries = read_audit(settings.computing_data_dir / "hard-edge-independent-audit.csv")
+        assert entries.keys() == hard_pairs(graph, "ai").keys() | hard_pairs(graph, "full-stack").keys()
+        counts = audit_counts(graph, entries, require_complete=True)
+        assert all(0 < totals[CORROBORATED] < totals.total() for totals in counts.values())
+
+        edge = next((u, v, data) for (u, v), data in hard_pairs(graph, "ai").items()
+                    if entries[u, v]["status"] == CORROBORATED
+                    and any(url.startswith("https://") for url in data.get("evidence_sources", ())))
+        u, v, data = edge
+        previously_used = next(url for url in data["evidence_sources"] if url.startswith("https://"))
+        entries[u, v] = {**entries[u, v], "source_url": previously_used}
+        with pytest.raises(ValueError, match="Reused construction source"):
+            audit_counts(graph, entries, require_complete=True)

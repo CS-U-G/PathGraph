@@ -1,5 +1,22 @@
 # PathGraph AI evaluation delta
 
+## Round 9 author review
+
+Baseline `598e2e2` on `ai-improvements`. Ingesting an author approval or eligible reversal records `author_reviewed` on the T0 edge and on roadmap explanations grounded in that edge. The direction, evidence, product and cycle checks still apply. A rejected edge is removed. The first workbook sheet has 76 check hints and blank verdicts.
+
+The [independent signal audit](../../knowledge/computing/hard-edge-independent-audit.csv) contains one entry per existing hard pair. Counts use each career’s live hard prerequisites. It found a separate published signal for 20 of 29 AI Engineer pairs and 22 of 32 Full-Stack Developer pairs. Entries distinguish observed course order, explicit prerequisites, and worked dependencies from the absence of a corroborating source. These observations leave edge labels and tiers intact. The thesis export reports machine-authored, author-reviewed and externally reviewed totals from the graph.
+
+All 568 tests passed. All 12 golden journeys matched the Round 8 snapshot on hash seeds 1, 7 and 42. The legacy snapshot matched byte for byte. The comparator scheduled all 11,720 essential steps across 485 plans and reported zero prerequisite violations, blocker mismatches or stage reversals.
+
+```powershell
+python -m scripts.ingest_review_verdicts ../knowledge/computing/REVIEW_SHEET.xlsx --generate
+python -m scripts.ingest_review_verdicts completed-review.xlsx --reviewer "Project author" --reviewer-role author
+python -m scripts.audit_hard_edge_signals --require-complete
+python -m scripts.export_thesis_tables --format markdown
+python -m pytest -q -p no:cacheprovider tests lab/tests
+python -m tests.golden.two_track --write .work/r9-replay.json --expected tests/golden/two_track_snapshot.json
+```
+
 ## Round 8 learner roadmap
 
 Baseline `870721e` on `ai-improvements`. The recommendation response now gives every roadmap step a prerequisite-based `why_now` and an `evidence_label`. Today the served labels are machine-authored. In the absence of a hard prerequisite, the explanation reads “Foundation.”

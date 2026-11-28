@@ -635,6 +635,9 @@ components:
           - type: string
           - type: 'null'
           title: Provenance
+        evidence_label:
+          $ref: '#/components/schemas/EvidenceLabel'
+          default: machine_authored
         rationale:
           type: [string, 'null']
           maxLength: 140

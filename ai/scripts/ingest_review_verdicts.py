@@ -21,7 +21,8 @@ LEGACY_READABLE_FIELDS = ("row", "tracks", "learn_FIRST", "THEN_learn", "tier", 
 READABLE_FIELDS = ("row", "tracks", "serving", "learn_FIRST", "THEN_learn", "tier", "why",
                    "verdict", "prerequisite_id", "dependent_id", "demoted_reason")
 
-WORKBOOK_FIELDS = (*READABLE_FIELDS, "review_priority")
+LEGACY_WORKBOOK_FIELDS = (*READABLE_FIELDS, "review_priority")
+WORKBOOK_FIELDS = (*LEGACY_WORKBOOK_FIELDS, "check_hint")
 WORKBOOK_TABS = ("Hard + demoted", "Other advisory")
 # These dependencies require a second look at the scope of the served exercise.
 HARD_REVIEW_PRIORITY = {
@@ -45,7 +46,7 @@ def read_workbook(path):
         for tab in book:
             cells = tab.iter_rows()
             header = tuple(cell.value for cell in next(cells, ()))
-            if header != WORKBOOK_FIELDS:
+            if header not in (LEGACY_WORKBOOK_FIELDS, WORKBOOK_FIELDS):
                 raise ValueError(f"Unexpected review workbook columns in {tab.title}.")
             for record in cells:
                 if all(cell.value is None for cell in record):
@@ -82,6 +83,20 @@ def write_csv(path, fields, rows, *, bom=False):
         writer.writerows(rows)
 
 
+def check_hint(row):
+    before, after = row["learn_FIRST"], row["THEN_learn"]
+    if row["serving"] == "hard":
+        return f"Would a beginner get stuck on {after} without knowing {before}?"
+    reason = row["demoted_reason"]
+    if not reason:
+        return ""
+    if "Implementation-language choice" in reason:
+        return f"Could a beginner practise {after} in a language other than {before}?"
+    if "tool or platform" in reason:
+        return f"Can the learner practise {after} without the tool or platform {before}?"
+    return f"Does {before} unblock a specific task in {after}, or just provide useful background?"
+
+
 def write_workbook(path, rows):
     from openpyxl import Workbook
     from openpyxl.formatting.rule import FormulaRule
@@ -92,7 +107,7 @@ def write_workbook(path, rows):
     book = Workbook()
     book.remove(book.active)
     verdict = get_column_letter(WORKBOOK_FIELDS.index("verdict") + 1)
-    why = WORKBOOK_FIELDS.index("why") + 1
+    wrapped = [WORKBOOK_FIELDS.index(name) + 1 for name in ("why", "check_hint")]
     for tab_name, priority_tab in zip(WORKBOOK_TABS, (True, False), strict=True):
         tab = book.create_sheet(tab_name)
         tab.append(WORKBOOK_FIELDS)
@@ -103,14 +118,15 @@ def write_workbook(path, rows):
             for cell in tab[tab.max_row]:
                 if isinstance(cell.value, str):
                     cell.data_type = "s"
-            tab.cell(tab.max_row, why).alignment = Alignment(wrap_text=True, vertical="center")
-            tab.row_dimensions[tab.max_row].height = 34
+            for column in wrapped:
+                tab.cell(tab.max_row, column).alignment = Alignment(wrap_text=True, vertical="center")
+            tab.row_dimensions[tab.max_row].height = 42
         tab.freeze_panes = "A2"
         tab.auto_filter.ref = tab.dimensions
         for cell in tab[1]:
             cell.font = Font(color="FFFFFF", bold=True)
             cell.fill = PatternFill(fill_type="solid", fgColor="214B5A")
-        for column, width in enumerate((8, 20, 12, 33, 33, 8, 64, 24, 27, 27, 50, 17), 1):
+        for column, width in enumerate((8, 20, 12, 33, 33, 8, 64, 24, 27, 27, 50, 17, 62), 1):
             tab.column_dimensions[get_column_letter(column)].width = width
         if tab.max_row > 1:
             verdict_cells = f"{verdict}2:{verdict}{tab.max_row}"
@@ -208,6 +224,7 @@ def generate(path):
         for row in rows:
             pair = row["learn_FIRST"], row["THEN_learn"]
             row["review_priority"] = 1 if row["serving"] == "hard" and pair in HARD_REVIEW_PRIORITY else ""
+            row["check_hint"] = check_hint(row)
         rows.sort(key=lambda row: (row["serving"] == "advisory", not row["review_priority"], row["row"]))
         for index, row in enumerate(rows, 1):
             row["row"] = index
@@ -255,7 +272,9 @@ def validate_and_resolve(source):
         settings.edge_min_tier = previous_tier
 
 
-def ingest(sheet, reviewer, directory):
+def ingest(sheet, reviewer, directory, *, reviewer_role=""):
+    if reviewer_role not in {"", "author"}:
+        raise ValueError("The supported reviewer role is author.")
     reviewer = reviewer.strip()
     if not reviewer or any(character in reviewer for character in "\r\n"):
         raise ValueError("Reviewer name is required.")
@@ -269,12 +288,12 @@ def ingest(sheet, reviewer, directory):
     except FileExistsError as exc:
         raise ValueError("Review ingestion is already in progress.") from exc
     try:
-        return _ingest_locked(rows, reviewer, directory)
+        return _ingest_locked(rows, reviewer, directory, reviewer_role)
     finally:
         lock.unlink()
 
 
-def _ingest_locked(rows, reviewer, directory):
+def _ingest_locked(rows, reviewer, directory, reviewer_role):
     sink = directory / "review_verdicts.csv"
     with TemporaryDirectory(prefix=".review-", dir=directory.parent) as tmp:
         staged = Path(tmp) / "computing"
@@ -284,7 +303,9 @@ def _ingest_locked(rows, reviewer, directory):
         if trial_file.exists():
             with trial_file.open(encoding="utf-8", newline="") as stream:
                 for row in csv.DictReader(stream):
-                    original[(row["track"], row["prerequisite_id"], row["dependent_id"])] = row
+                    original[(row["track"], row["prerequisite_id"], row["dependent_id"])] = {
+                        **row, "reviewer_role": row.get("reviewer_role", ""),
+                    }
             trial_file.unlink()
         graph = validate_and_resolve(staged)
         updates = {}
@@ -304,7 +325,8 @@ def _ingest_locked(rows, reviewer, directory):
                     raise ValueError(f"Invalid or duplicate decision for {key}.")
                 if u not in graph.hard_predecessors(v, track) and u not in graph.advisory_predecessors(v, track):
                     raise ValueError(f"Unknown prerequisite in {track}: {u} -> {v}.")
-                updates[key] = dict(track=track, prerequisite_id=u, dependent_id=v, verdict=verdict, reviewer=reviewer)
+                updates[key] = dict(track=track, prerequisite_id=u, dependent_id=v, verdict=verdict,
+                                    reviewer=reviewer, reviewer_role=reviewer_role)
         merged = {**original, **updates}
         write_csv(trial_file, REVIEW_FIELDS, [merged[key] for key in sorted(merged)])
         validate_and_resolve(staged)
@@ -317,6 +339,7 @@ def main():
     parser.add_argument("sheet", type=Path, nargs="?",
                         default=settings.computing_data_dir / "REVIEW_SHEET_readable.csv")
     parser.add_argument("--reviewer")
+    parser.add_argument("--reviewer-role", choices=("author",), default="", help="Attribute the decisions to a project author.")
     parser.add_argument("--generate", action="store_true")
     args = parser.parse_args()
     try:
@@ -325,7 +348,9 @@ def main():
         else:
             if not args.reviewer:
                 parser.error("--reviewer is required when ingesting decisions.")
-            print(f"applied={ingest(args.sheet, args.reviewer, settings.computing_data_dir)} reviewer={args.reviewer.strip()}")
+            applied = ingest(args.sheet, args.reviewer, settings.computing_data_dir,
+                             reviewer_role=args.reviewer_role)
+            print(f"applied={applied} reviewer={args.reviewer.strip()}")
     except (ImportError, OSError, ValueError) as exc:
         parser.exit(1, f"refused: {exc}\n")
 

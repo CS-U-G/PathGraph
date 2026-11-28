@@ -145,11 +145,11 @@ def collect(client):
             hard = {}
             for edge in sorted(reply["prerequisite_edges"], key=lambda row: row["prerequisite_skill_id"]):
                 if edge["hard"] and (not edge["group_id"] or edge["selected"]):
-                    hard.setdefault(edge["target_skill_id"], edge["prerequisite_label"])
+                    hard.setdefault(edge["target_skill_id"], (edge["prerequisite_label"], edge["evidence_label"]))
             for row in source:
-                prerequisite = hard.get(row["skill_id"])
+                prerequisite, provenance = hard.get(row["skill_id"], (None, "machine_authored"))
                 assert row["why_now"] == (f"Builds on {prerequisite}." if prerequisite else "Foundation.")
-                assert row["evidence_label"] == "machine_authored"
+                assert row["evidence_label"] == provenance
             positions = {row["skill_id"]: index for index, row in enumerate(source)}
             assert len(positions) == len(source)
             assert not curriculum["meta"]["omitted_essential_skill_ids"]

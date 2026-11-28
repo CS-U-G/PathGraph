@@ -487,6 +487,7 @@ class PathPrerequisite(BaseModel):
     edge_tier: Literal["T0", "T1", "T2", "T3"]
     hard: bool
     provenance: str | None = None
+    evidence_label: EvidenceLabel = "machine_authored"
     rationale: str | None = Field(default=None, max_length=140)
     group_id: str | None = None
     prerequisite_label: str | None = None

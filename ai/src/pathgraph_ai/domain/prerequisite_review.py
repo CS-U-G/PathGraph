@@ -4,7 +4,7 @@ from __future__ import annotations
 import csv
 from datetime import datetime
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 from urllib.parse import urlsplit
 
 import networkx as nx
@@ -13,9 +13,11 @@ from pathgraph_ai.domain.computing import advisory_only_relationship, load_rows,
 from pathgraph_ai.domain.prerequisites import PrerequisiteValidationError
 
 if TYPE_CHECKING:
+    from pathgraph_ai.api.schemas import EvidenceLabel
     from pathgraph_ai.domain.competency_graph import CompetencyGraph
 
-REVIEW_FIELDS = ("track", "prerequisite_id", "dependent_id", "verdict", "reviewer")
+LEGACY_REVIEW_FIELDS = ("track", "prerequisite_id", "dependent_id", "verdict", "reviewer")
+REVIEW_FIELDS = (*LEGACY_REVIEW_FIELDS, "reviewer_role")
 VERDICTS = {"OK", "WRONG_DIRECTION", "NOT_NEEDED"}
 TRACKS = {"ai", "full-stack"}
 
@@ -85,20 +87,30 @@ def has_independent_signals(signals) -> bool:
     return len(non_citation) >= 2 or bool(non_citation and verified)
 
 
+def evidence_label_for(edge: dict[str, Any]) -> EvidenceLabel:
+    attribution = edge.get("evidence_label") or edge.get("provenance")
+    if attribution == "author_reviewed":
+        return "author_reviewed"
+    if attribution == "externally_reviewed":
+        return "externally_reviewed"
+    return "machine_authored"
+
+
 def apply_reviews(graph: CompetencyGraph, path: Path) -> None:
     if not path.is_file():
         return
     with path.open(encoding="utf-8", newline="") as stream:
-        if tuple(csv.DictReader(stream).fieldnames or ()) != REVIEW_FIELDS:
+        if tuple(csv.DictReader(stream).fieldnames or ()) not in (LEGACY_REVIEW_FIELDS, REVIEW_FIELDS):
             raise PrerequisiteValidationError("Invalid review verdict file columns")
     handled = set()
     for row in load_rows(path, graph.input_sha256):
         if None in row or any(value is None for value in row.values()):
             raise PrerequisiteValidationError("Invalid review verdict row shape")
-        track, u, v, verdict, reviewer = (row[key] for key in REVIEW_FIELDS)
+        track, u, v, verdict, reviewer = (row[key] for key in LEGACY_REVIEW_FIELDS)
+        role = row.get("reviewer_role", "")
         key = (track, frozenset((u, v)))
         if (track not in TRACKS or u == v or u not in graph.skills or v not in graph.skills
-                or verdict not in VERDICTS or not reviewer.strip() or key in handled):
+                or verdict not in VERDICTS or not reviewer.strip() or role not in {"", "author"} or key in handled):
             raise PrerequisiteValidationError(f"Invalid or duplicate review decision: {key}")
         handled.add(key)
         scope_hard = graph.scoped_prerequisites.setdefault(track, nx.DiGraph())
@@ -121,8 +133,10 @@ def apply_reviews(graph: CompetencyGraph, path: Path) -> None:
                 raise PrerequisiteValidationError(f"A hard edge requires independent signals for its direction: {key}")
             if scope_hard.has_edge(source, target):
                 raise PrerequisiteValidationError(f"Review would duplicate a scoped edge: {key}")
+            attribution = "author_reviewed" if role == "author" else "human_reviewed"
             scope_hard.add_edge(source, target, **{
-                **original, "edge_tier": "T0", "provenance": "human_reviewed", "reviewer": reviewer,
+                **original, "edge_tier": "T0", "provenance": attribution, "reviewer": reviewer,
+                "evidence_label": evidence_label_for({"provenance": attribution}),
                 "notes": "Reviewer confirmed the reversed instructional order."
                 if verdict == "WRONG_DIRECTION" else original.get("notes"),
             })

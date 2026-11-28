@@ -354,6 +354,8 @@ export interface components {
             hard: boolean;
             /** Provenance */
             provenance?: string | null;
+            /** @default machine_authored */
+            evidence_label: components["schemas"]["EvidenceLabel"];
             rationale?: string | null;
             group_id?: string | null;
             prerequisite_label?: string | null;
