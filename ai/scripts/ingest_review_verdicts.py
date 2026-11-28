@@ -5,7 +5,7 @@ import argparse
 import csv
 from pathlib import Path
 from shutil import copytree, ignore_patterns
-from tempfile import TemporaryDirectory
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 from fastapi.testclient import TestClient
 
@@ -21,7 +21,48 @@ LEGACY_READABLE_FIELDS = ("row", "tracks", "learn_FIRST", "THEN_learn", "tier", 
 READABLE_FIELDS = ("row", "tracks", "serving", "learn_FIRST", "THEN_learn", "tier", "why",
                    "verdict", "prerequisite_id", "dependent_id", "demoted_reason")
 
+WORKBOOK_FIELDS = (*READABLE_FIELDS, "review_priority")
+WORKBOOK_TABS = ("Hard + demoted", "Other advisory")
+# These dependencies require a second look at the scope of the served exercise.
+HARD_REVIEW_PRIORITY = {
+    ("Data validation", "Feature engineering"),
+    ("statistics", "Data drift"),
+    ("Linear algebra", "machine learning"),
+    ("Probability", "machine learning"),
+    ("Probability", "Model evaluation"),
+    ("HTTP", "Web deployment"),
+}
+
+
+def read_workbook(path):
+    from openpyxl import load_workbook
+
+    book = load_workbook(path, read_only=True)
+    try:
+        if tuple(book.sheetnames) != WORKBOOK_TABS:
+            raise ValueError("Unexpected review workbook tabs.")
+        rows = []
+        for tab in book:
+            cells = tab.iter_rows()
+            header = tuple(cell.value for cell in next(cells, ()))
+            if header != WORKBOOK_FIELDS:
+                raise ValueError(f"Unexpected review workbook columns in {tab.title}.")
+            for record in cells:
+                if all(cell.value is None for cell in record):
+                    continue
+                if any(cell.data_type == "f" for cell in record) or len(record) != len(header):
+                    raise ValueError(f"Use plain values for review workbook rows in {tab.title}.")
+                rows.append({name: "" if cell.value is None else str(cell.value)
+                             for name, cell in zip(header, record, strict=True)})
+        return rows
+    finally:
+        book.close()
+
+
 def read_sheet(path):
+    if path.suffix.lower() == ".xlsx":
+        return read_workbook(path)
+
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         columns = set(reader.fieldnames or ())
@@ -41,69 +82,138 @@ def write_csv(path, fields, rows, *, bom=False):
         writer.writerows(rows)
 
 
-def generate(path):
+def write_workbook(path, rows):
+    from openpyxl import Workbook
+    from openpyxl.formatting.rule import FormulaRule
+    from openpyxl.styles import Alignment, Font, PatternFill
+    from openpyxl.utils import get_column_letter
+    from openpyxl.worksheet.datavalidation import DataValidation
+
+    book = Workbook()
+    book.remove(book.active)
+    verdict = get_column_letter(WORKBOOK_FIELDS.index("verdict") + 1)
+    why = WORKBOOK_FIELDS.index("why") + 1
+    for tab_name, priority_tab in zip(WORKBOOK_TABS, (True, False), strict=True):
+        tab = book.create_sheet(tab_name)
+        tab.append(WORKBOOK_FIELDS)
+        for row in rows:
+            if (row["serving"] == "hard" or bool(row["demoted_reason"])) != priority_tab:
+                continue
+            tab.append([row[name] for name in WORKBOOK_FIELDS])
+            for cell in tab[tab.max_row]:
+                if isinstance(cell.value, str):
+                    cell.data_type = "s"
+            tab.cell(tab.max_row, why).alignment = Alignment(wrap_text=True, vertical="center")
+            tab.row_dimensions[tab.max_row].height = 34
+        tab.freeze_panes = "A2"
+        tab.auto_filter.ref = tab.dimensions
+        for cell in tab[1]:
+            cell.font = Font(color="FFFFFF", bold=True)
+            cell.fill = PatternFill(fill_type="solid", fgColor="214B5A")
+        for column, width in enumerate((8, 20, 12, 33, 33, 8, 64, 24, 27, 27, 50, 17), 1):
+            tab.column_dimensions[get_column_letter(column)].width = width
+        if tab.max_row > 1:
+            verdict_cells = f"{verdict}2:{verdict}{tab.max_row}"
+            dropdown = DataValidation(type="list", formula1='"OK,WRONG_DIRECTION,NOT_NEEDED"',
+                                      allow_blank=True, showErrorMessage=True)
+            dropdown.error = "Select a verdict from the list."
+            tab.add_data_validation(dropdown)
+            dropdown.add(verdict_cells)
+            tab.conditional_formatting.add(
+                verdict_cells,
+                FormulaRule(formula=[f'${verdict}2=""'],
+                            fill=PatternFill(fill_type="solid", fgColor="FFF0BB")),
+            )
+    with NamedTemporaryFile(dir=path.parent, suffix=".xlsx", delete=False) as staged:
+        staged_path = Path(staged.name)
+    try:
+        book.save(staged_path)
+        staged_path.replace(path)
+    finally:
+        book.close()
+        staged_path.unlink(missing_ok=True)
+
+
+def build_review_rows(client):
     from tests.golden.two_track import audited_edges, plan
 
-    if path.exists():
-        with path.open(encoding="utf-8-sig", newline="") as stream:
-            existing = csv.DictReader(stream)
-            verdict_field = "reviewer_verdict" if "reviewer_verdict" in (existing.fieldnames or ()) else "verdict"
-            if verdict_field not in (existing.fieldnames or ()) or any(
-                (row.get(verdict_field) or "").strip() for row in existing
-            ):
-                raise ValueError("Save the new sheet to another path. This file may contain reviewer decisions.")
-    with TestClient(create_app()) as client:
-        graph = client.app.state.graph
-        pairs = {}
-        for occupation in RELEASE_CAREERS.values():
-            track = graph.occupation_tracks[occupation]
-            curated, _, _ = audited_edges(graph, occupation, plan(client, occupation))
-            for u, v, _, _, _ in curated:
-                advisory = graph.advisory_predecessors(v, track).get(u)
-                if advisory:
-                    pairs.setdefault((u, v), {})[track] = advisory
-            for v in graph.skills:
-                for u, hard in graph.hard_predecessors(v, track).items():
-                    pairs.setdefault((u, v), {})[track] = hard
-                for group in graph.alternative_prerequisites.get(v, {}):
-                    for u, member in graph.alternative_members(v, group, track).items():
-                        if member["edge_tier"] <= settings.edge_min_tier:
-                            pairs.setdefault((u, v), {})[track] = member
-        for (u, v), (tracks, _) in graph.r6a_demotions.items():
-            for track in tracks:
-                evidence = graph.advisory_predecessors(v, track).get(u)
-                if evidence is None:
-                    options = graph.alternative_prerequisites.get(v, {})
-                    evidence = next(
-                        (members[u] for group in options
-                         if u in (members := graph.alternative_members(v, group, track))),
-                        None,
-                    )
-                if evidence is not None:
-                    pairs.setdefault((u, v), {}).setdefault(track, evidence)
+    graph = client.app.state.graph
+    pairs = {}
+    for occupation in RELEASE_CAREERS.values():
+        track = graph.occupation_tracks[occupation]
+        curated, _, _ = audited_edges(graph, occupation, plan(client, occupation))
+        for u, v, _, _, _ in curated:
+            advisory = graph.advisory_predecessors(v, track).get(u)
+            if advisory:
+                pairs.setdefault((u, v), {})[track] = advisory
+        for v in graph.skills:
+            for u, hard in graph.hard_predecessors(v, track).items():
+                pairs.setdefault((u, v), {})[track] = hard
+            for group in graph.alternative_prerequisites.get(v, {}):
+                for u, member in graph.alternative_members(v, group, track).items():
+                    if member["edge_tier"] <= settings.edge_min_tier:
+                        pairs.setdefault((u, v), {})[track] = member
+    for (u, v), (tracks, _) in graph.r6a_demotions.items():
+        for track in tracks:
+            evidence = graph.advisory_predecessors(v, track).get(u)
+            if evidence is None:
+                options = graph.alternative_prerequisites.get(v, {})
+                evidence = next(
+                    (members[u] for group in options
+                     if u in (members := graph.alternative_members(v, group, track))),
+                    None,
+                )
+            if evidence is not None:
+                pairs.setdefault((u, v), {}).setdefault(track, evidence)
 
-        rows = []
-        for (u, v), edges in pairs.items():
-            hard = {track: edge for track, edge in edges.items()
-                    if edge["edge_tier"] <= settings.edge_min_tier}
-            serving = "hard" if hard else "advisory"
-            reviewed_tracks = hard or edges
-            if serving == "advisory" and (u, v) in graph.r6a_demotions:
-                demoted_tracks, _ = graph.r6a_demotions[u, v]
-                reviewed_tracks = {track: edges[track] for track in demoted_tracks & edges.keys()}
-            tier, why = min((edge["edge_tier"], edge.get("notes") or "")
-                            for edge in reviewed_tracks.values())
-            _, reason = graph.r6a_demotions.get((u, v), (set(), ""))
-            rows.append(dict(tracks="|".join(sorted(reviewed_tracks)), serving=serving,
-                             learn_FIRST=graph.skills[u]["preferredLabel"],
-                             THEN_learn=graph.skills[v]["preferredLabel"], tier=tier, why=why,
-                             verdict="", prerequisite_id=u, dependent_id=v, demoted_reason=reason))
-        rows.sort(key=lambda row: (row["serving"] == "advisory", not row["demoted_reason"],
-                                   row["learn_FIRST"].casefold(), row["THEN_learn"].casefold(),
-                                   row["prerequisite_id"], row["dependent_id"]))
+    rows = []
+    for (u, v), edges in pairs.items():
+        hard = {track: edge for track, edge in edges.items()
+                if edge["edge_tier"] <= settings.edge_min_tier}
+        serving = "hard" if hard else "advisory"
+        reviewed_tracks = hard or edges
+        if serving == "advisory" and (u, v) in graph.r6a_demotions:
+            demoted_tracks, _ = graph.r6a_demotions[u, v]
+            reviewed_tracks = {track: edges[track] for track in demoted_tracks & edges.keys()}
+        tier, why = min((edge["edge_tier"], edge.get("notes") or "")
+                        for edge in reviewed_tracks.values())
+        _, reason = graph.r6a_demotions.get((u, v), (set(), ""))
+        rows.append(dict(tracks="|".join(sorted(reviewed_tracks)), serving=serving,
+                         learn_FIRST=graph.skills[u]["preferredLabel"],
+                         THEN_learn=graph.skills[v]["preferredLabel"], tier=tier, why=why,
+                         verdict="", prerequisite_id=u, dependent_id=v, demoted_reason=reason))
+    rows.sort(key=lambda row: (row["serving"] == "advisory", not row["demoted_reason"],
+                               row["learn_FIRST"].casefold(), row["THEN_learn"].casefold(),
+                               row["prerequisite_id"], row["dependent_id"]))
+    for index, row in enumerate(rows, 1):
+        row["row"] = index
+    return rows
+
+
+def generate(path):
+    if path.exists():
+        if path.suffix.lower() == ".xlsx":
+            existing = read_workbook(path)
+        else:
+            with path.open(encoding="utf-8-sig", newline="") as stream:
+                reader = csv.DictReader(stream)
+                if not {"verdict", "reviewer_verdict"}.intersection(reader.fieldnames or ()):
+                    raise ValueError("Invalid review sheet header.")
+                existing = list(reader)
+        if any((row.get("verdict") or row.get("reviewer_verdict") or "").strip() for row in existing):
+            raise ValueError("Save the new sheet to another path. This file may contain reviewer decisions.")
+    with TestClient(create_app()) as client:
+        rows = build_review_rows(client)
+    if path.suffix.lower() == ".xlsx":
+        for row in rows:
+            pair = row["learn_FIRST"], row["THEN_learn"]
+            row["review_priority"] = 1 if row["serving"] == "hard" and pair in HARD_REVIEW_PRIORITY else ""
+        rows.sort(key=lambda row: (row["serving"] == "advisory", not row["review_priority"], row["row"]))
         for index, row in enumerate(rows, 1):
             row["row"] = index
-    write_csv(path, READABLE_FIELDS, rows, bom=True)
+        write_workbook(path, rows)
+    else:
+        write_csv(path, READABLE_FIELDS, rows, bom=True)
     return len(rows)
 
 
@@ -216,7 +326,7 @@ def main():
             if not args.reviewer:
                 parser.error("--reviewer is required when ingesting decisions.")
             print(f"applied={ingest(args.sheet, args.reviewer, settings.computing_data_dir)} reviewer={args.reviewer.strip()}")
-    except ValueError as exc:
+    except (ImportError, OSError, ValueError) as exc:
         parser.exit(1, f"refused: {exc}\n")
 
 

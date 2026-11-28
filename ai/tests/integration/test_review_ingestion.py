@@ -180,3 +180,60 @@ def test_readable_sheet_covers_all_hard_and_demoted_pairs(tmp_path):
                     status = "advisory"
                 assert row[column] == status
             assert (row["restored_to_hard_review"] == "true") == ((u, v) in hard_pairs)
+
+
+def test_filled_workbook_ingests_verdicts_from_both_tabs(tmp_path):
+    from openpyxl import load_workbook
+    from openpyxl.utils import get_column_letter
+
+    from scripts.ingest_review_verdicts import WORKBOOK_FIELDS, WORKBOOK_TABS, read_sheet
+
+    directory = tmp_path / "computing"
+    copytree(settings.computing_data_dir, directory)
+    sheet = directory / "REVIEW_SHEET.xlsx"
+    book = load_workbook(sheet)
+    assert tuple(book.sheetnames) == WORKBOOK_TABS
+    hard, advisory = book.worksheets
+    assert hard.max_row - 1 == 76
+    assert advisory.max_row > 1
+    verdict_column = WORKBOOK_FIELDS.index("verdict") + 1
+    why_column = WORKBOOK_FIELDS.index("why") + 1
+    verdict_letter = get_column_letter(verdict_column)
+    for tab in book:
+        assert tab.freeze_panes == "A2"
+        assert tab.cell(2, why_column).alignment.wrap_text
+        validation, = tab.data_validations.dataValidation
+        assert validation.formula1 == '"OK,WRONG_DIRECTION,NOT_NEEDED"'
+        assert f"{verdict_letter}{tab.max_row}" in validation
+        blanks, = tab.conditional_formatting
+        assert blanks.sqref == validation.sqref
+
+    changes = {
+        ("pg:skill/model-evaluation", "pg:skill/model-deployment"): (hard, "OK"),
+        ("pg:skill/embeddings", "pg:skill/vector-search"): (advisory, "NOT_NEEDED"),
+    }
+    filled = set()
+    for tab in book:
+        for index, record in enumerate(tab.iter_rows(min_row=2, values_only=True), 2):
+            row = dict(zip(WORKBOOK_FIELDS, record, strict=True))
+            pair = row["prerequisite_id"], row["dependent_id"]
+            if pair in changes:
+                expected_tab, verdict = changes[pair]
+                assert tab is expected_tab and row["tracks"] == "ai"
+                tab.cell(index, verdict_column).value = verdict
+                filled.add(pair)
+    assert filled == changes.keys()
+    book.save(sheet)
+    book.close()
+
+    rows = read_sheet(sheet)
+    csv_rows = read_sheet(directory / "REVIEW_SHEET_readable.csv")
+    assert {(row["prerequisite_id"], row["dependent_id"]) for row in rows} == {
+        (row["prerequisite_id"], row["dependent_id"]) for row in csv_rows
+    }
+    priority = {(row["learn_FIRST"], row["THEN_learn"]) for row in rows if row["review_priority"] == "1"}
+    assert {("Data validation", "Feature engineering"), ("statistics", "Data drift")} <= priority
+    assert ingest(sheet, "Fake reviewer", directory) == 2
+    with (directory / "review_verdicts.csv").open(encoding="utf-8", newline="") as stream:
+        decisions = {(row["prerequisite_id"], row["dependent_id"]): row["verdict"] for row in csv.DictReader(stream)}
+    assert decisions == {pair: verdict for pair, (_, verdict) in changes.items()}

@@ -4,7 +4,7 @@ from pathgraph_ai.api import service
 from pathgraph_ai.domain.computing import AI_ENGINEER
 from pathgraph_ai.embeddings.local_minilm import DenseCandidate
 from pathgraph_ai.settings import settings
-from tests.golden.two_track import collect, plan
+from tests.golden.two_track import collect, ordering_checks, plan
 
 
 def test_two_track_golden_invariants():
@@ -15,26 +15,12 @@ def test_two_track_golden_invariants():
     assert len(journeys) == 12
     assert len(sheet) == 300
     assert len(graph.r6a_demotions) == 23
-    preferred_labels = {
-        "Python (computer programming)": ("pandas", "NumPy", "scikit-learn", "PyTorch"),
-        "JavaScript": ("React", "Node.js"),
-        "Neural networks": ("Keras",),
-        "HTML": ("Responsive web design",),
-        "CSS": ("Responsive web design",),
-    }
-    labels = {row["preferredLabel"]: uri for uri, row in graph.skills.items()}
-    preferred_pairs = {(labels[u], labels[v]) for u, targets in preferred_labels.items() for v in targets}
-    pairs = preferred_pairs | graph.r6a_demotions.keys()
-    exercised = set()
-    for scenario, journey in journeys.items():
-        positions = {uri: index for index, (uri, _) in enumerate(journey["steps"])}
-        for u, v in pairs:
-            if u in positions and v in positions:
-                assert positions[u] < positions[v], (scenario, graph.skills[u]["preferredLabel"],
-                                                     graph.skills[v]["preferredLabel"])
-                exercised.add((u, v))
-    assert (labels["HTML"], labels["Responsive web design"]) in exercised
-    assert (labels["pandas"], labels["Data validation"]) in exercised
+    checks = ordering_checks(graph, journeys)
+    assert all(not failures for _, failures in checks.values()), checks
+    assert all(count > 0 for count, _ in checks.values())
+    step_labels = [{label for _, label in journey["steps"]} for journey in journeys.values()]
+    assert any({"HTML", "Responsive web design"} <= labels for labels in step_labels)
+    assert any({"pandas", "Data validation"} <= labels for labels in step_labels)
 
 
 def test_dense_suggestion_needs_confirmation(monkeypatch):

@@ -249,6 +249,28 @@ def collect(client):
     return result, metrics, sheet, timings
 
 
+def ordering_checks(graph, journeys):
+    """Count comparable curriculum-order pairs and keep any reversals for diagnosis."""
+    preferred_labels = {
+        "Python (computer programming)": ("pandas", "NumPy", "scikit-learn", "PyTorch"),
+        "JavaScript": ("React", "Node.js"),
+        "Neural networks": ("Keras",),
+        "HTML": ("Responsive web design",),
+        "CSS": ("Responsive web design",),
+    }
+    labels = {row["preferredLabel"]: uri for uri, row in graph.skills.items()}
+    pairs = {(labels[u], labels[v]) for u, targets in preferred_labels.items() for v in targets}
+    pairs.update(graph.r6a_demotions)
+    results = {}
+    for scenario, journey in journeys.items():
+        positions = {uri: rank for rank, (uri, _) in enumerate(journey["steps"])}
+        comparable = sorted((u, v) for u, v in pairs if u in positions and v in positions)
+        failures = [(graph.skills[u]["preferredLabel"], graph.skills[v]["preferredLabel"])
+                    for u, v in comparable if positions[u] >= positions[v]]
+        results[scenario] = len(comparable), failures
+    return results
+
+
 def hard_edge_signals(client):
     graph = client.app.state.graph
     records = []
@@ -277,6 +299,8 @@ def main():
     args = parser.parse_args()
     with TestClient(create_app()) as client:
         result, metrics, sheet, timings = collect(client)
+        order = ordering_checks(client.app.state.graph, result)
+        assert all(not failures for _, failures in order.values()), order
         signals = hard_edge_signals(client)
         assert len({row[:3] for row in signals}) == sum(row["hard_edges_exercised"] for row in metrics.values())
     if args.hard_edge_signals:

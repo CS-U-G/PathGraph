@@ -1,5 +1,23 @@
 # PathGraph AI evaluation delta
 
+## Round 7 tooling
+
+Baseline `801ab09` on `ai-improvements`. The reviewer workbook has 76 hard or demoted pairs and 198 other advisory pairs. Six hard pairs have priority 1. The filled-workbook test applied one hard verdict and one advisory verdict using the existing ingestion rules.
+
+The text harness found no `.txt` excerpts. Its smoke check uses the existing CV fixture in memory. Unresolved candidates are entries in explicit skill lists, and the scores describe lexical confidence. Thesis exports use live counts and treat undocumented manual or source-backed provenance as other.
+
+The MDN probe failed DNS with curl exit 6. The PowerShell verifier exited 1 and reported the catalogue check as skipped. Both cached MiniLM files matched the pinned manifest. All 566 tests, the legacy golden checks and the prerequisite comparator passed. The 12 golden journeys retained the Round 6B snapshot across three hash seeds, with zero reversals in 92 applicable checks. The Windows sandbox blocked the Bash launch. Both launchers use the same Python program.
+
+```powershell
+python -m scripts.ingest_review_verdicts ../knowledge/computing/REVIEW_SHEET.xlsx --generate
+./scripts/run_local_verification.ps1
+python -m scripts.eval_real_text
+python -m scripts.export_thesis_tables --format markdown
+python -m scripts.export_thesis_tables --format latex
+```
+
+On Bash, run `./scripts/run_local_verification.sh` from `ai/`. Use the project environment with the serving, development and lab dependencies installed. The verification summary includes catalogue and MiniLM outcomes alongside the offline checks.
+
 ## Round 6B
 
 Baseline `399d1ee` on `ai-improvements`. The two featured tracks use the same hard-edge evidence policy.
