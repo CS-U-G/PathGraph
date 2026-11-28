@@ -1,0 +1,301 @@
+﻿learn_FIRST,THEN_learn,verdict,prerequisite_id,dependent_id,track
+computer programming,Python (computer programming),,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,ai
+machine learning,Supervised learning,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/supervised-learning,ai
+statistics,Data drift,,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/data-drift,ai
+statistics,Model evaluation,,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/model-evaluation,ai
+Python (computer programming),NumPy,,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/numpy,ai
+Python (computer programming),pandas,,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/pandas,ai
+Calculus,Backpropagation,,pg:skill/calculus,pg:skill/backpropagation,ai
+Calculus,Gradient descent,,pg:skill/calculus,pg:skill/gradient-descent,ai
+Classification,Confusion matrix,,pg:skill/classification,pg:skill/confusion-matrix,ai
+Confusion matrix,Precision and recall,,pg:skill/confusion-matrix,pg:skill/precision-and-recall,ai
+Data validation,Feature engineering,,pg:skill/data-validation,pg:skill/feature-engineering,ai
+Feature engineering,scikit-learn,,pg:skill/feature-engineering,pg:skill/scikit-learn,ai
+Linear algebra,machine learning,,pg:skill/linear-algebra,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,ai
+Linear algebra,Embeddings,,pg:skill/linear-algebra,pg:skill/embeddings,ai
+Linear algebra,Neural networks,,pg:skill/linear-algebra,pg:skill/neural-networks,ai
+Model deployment,Model monitoring,,pg:skill/model-deployment,pg:skill/model-monitoring,ai
+Model evaluation,MLflow,,pg:skill/model-evaluation,pg:skill/mlflow,ai
+Model evaluation,Model deployment,,pg:skill/model-evaluation,pg:skill/model-deployment,ai
+Model evaluation,Model monitoring,,pg:skill/model-evaluation,pg:skill/model-monitoring,ai
+Neural networks,deep learning,,pg:skill/neural-networks,http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080,ai
+Neural networks,Backpropagation,,pg:skill/neural-networks,pg:skill/backpropagation,ai
+Neural networks,PyTorch,,pg:skill/neural-networks,pg:skill/pytorch,ai
+Neural networks,TensorFlow,,pg:skill/neural-networks,pg:skill/tensorflow,ai
+pandas,Data validation,,pg:skill/pandas,pg:skill/data-validation,ai
+pandas,Exploratory data analysis,,pg:skill/pandas,pg:skill/exploratory-data-analysis,ai
+Precision and recall,F1 score,,pg:skill/precision-and-recall,pg:skill/f1-score,ai
+Probability,machine learning,,pg:skill/probability,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,ai
+Probability,Model evaluation,,pg:skill/probability,pg:skill/model-evaluation,ai
+Supervised learning,Classification,,pg:skill/supervised-learning,pg:skill/classification,ai
+Supervised learning,Regression,,pg:skill/supervised-learning,pg:skill/regression,ai
+Supervised learning,Train-validation-test split,,pg:skill/supervised-learning,pg:skill/train-validation-test-split,ai
+Train-validation-test split,Cross-validation,,pg:skill/train-validation-test-split,pg:skill/cross-validation,ai
+Train-validation-test split,Model evaluation,,pg:skill/train-validation-test-split,pg:skill/model-evaluation,ai
+computer programming,Functions,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/functions,ai
+computer programming,debug software,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1,ai
+computer programming,perform software unit testing,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,ai
+computer programming,Control flow,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/control-flow,ai
+computer programming,Variables,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/variables,ai
+Relational databases,SQL,,pg:skill/relational-databases,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,ai
+SQL,Database transactions,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-transactions,ai
+SQL,SQL aggregations,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sql-aggregations,ai
+SQL,SQL joins,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sql-joins,ai
+SQL,SQL subqueries,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sql-subqueries,ai
+Functions,perform software unit testing,,pg:skill/functions,http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,ai
+Relational databases,Foreign keys,,pg:skill/relational-databases,pg:skill/foreign-keys,ai
+Relational databases,Primary keys,,pg:skill/relational-databases,pg:skill/primary-keys,ai
+use data processing techniques,analyse big data,,http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522,http://data.europa.eu/esco/skill/47a49cd6-097d-457a-9f7b-c290c14930d5,ai
+computer programming,digital data processing,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/629685b8-5f9e-4522-8cff-b3e2c4ec625a,ai
+computer programming,Data structures,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/data-structures,ai
+computer programming,Object-oriented programming,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/object-oriented-programming,ai
+computer programming,Software testing,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/software-testing,ai
+visual presentation techniques,deliver visual presentation of data,,http://data.europa.eu/esco/skill/348b74cd-49ce-4844-8bdf-ec188b497213,http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389,ai
+machine learning,Classification,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/classification,ai
+machine learning,Gradient descent,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/gradient-descent,ai
+machine learning,Model deployment,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-deployment,ai
+machine learning,Model monitoring,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-monitoring,ai
+machine learning,Model serving,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-serving,ai
+machine learning,Neural networks,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/neural-networks,ai
+machine learning,Regression,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/regression,ai
+machine learning,scikit-learn,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/scikit-learn,ai
+machine learning,Train-validation-test split,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/train-validation-test-split,ai
+algorithms,machine learning,,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,ai
+statistics,develop statistical software,,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,http://data.europa.eu/esco/skill/bb165899-d95f-4433-95f2-173fefd716d2,ai
+statistics,Exploratory data analysis,,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/exploratory-data-analysis,ai
+statistics,Precision and recall,,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/precision-and-recall,ai
+Python (computer programming),Exploratory data analysis,,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/exploratory-data-analysis,ai
+Python (computer programming),PyTorch,,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/pytorch,ai
+Python (computer programming),scikit-learn,,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/scikit-learn,ai
+Python (computer programming),TensorFlow,,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/tensorflow,ai
+principles of artificial intelligence,machine learning,,http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,ai
+principles of artificial intelligence,artificial neural networks,,http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2,http://data.europa.eu/esco/skill/5608d5a0-6d5e-43b7-be37-616501729bb4,ai
+Backpropagation,deep learning,,pg:skill/backpropagation,http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080,ai
+Data validation,Train-validation-test split,,pg:skill/data-validation,pg:skill/train-validation-test-split,ai
+Docker,Model deployment,,pg:skill/docker,pg:skill/model-deployment,ai
+Git,MLflow,,pg:skill/git,pg:skill/mlflow,ai
+Gradient descent,Backpropagation,,pg:skill/gradient-descent,pg:skill/backpropagation,ai
+Model monitoring,MLflow,,pg:skill/model-monitoring,pg:skill/mlflow,ai
+Model serving,Model deployment,,pg:skill/model-serving,pg:skill/model-deployment,ai
+Supervised learning,Cross-validation,,pg:skill/supervised-learning,pg:skill/cross-validation,ai
+Supervised learning,F1 score,,pg:skill/supervised-learning,pg:skill/f1-score,ai
+resource description framework query language,SPARQL,,http://data.europa.eu/esco/skill/99207709-d076-4cce-ba38-e90d3bb28806,http://data.europa.eu/esco/skill/5da8018b-ae85-4cde-ad93-0394369018f3,ai
+data models,manage ICT semantic integration,,http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5,http://data.europa.eu/esco/skill/fda917eb-0d6a-4371-8c93-2a10bf950966,ai
+computer programming,Lock-free programming,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/lock-free-programming,ai
+computer programming,Pair programming,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/pair-programming,ai
+computer programming,Performance profiling,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/performance-profiling,ai
+machine learning,Clustering,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/clustering,ai
+machine learning,Document classification,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/document-classification,ai
+machine learning,Gradient boosting,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/gradient-boosting,ai
+machine learning,Large language models,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/large-language-models,ai
+machine learning,Learning to rank,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/learning-to-rank,ai
+machine learning,Linear regression,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/linear-regression,ai
+machine learning,Logistic regression,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/logistic-regression,ai
+machine learning,Machine learning operations,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/machine-learning-operations,ai
+machine learning,Model calibration,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-calibration,ai
+machine learning,Model distillation,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-distillation,ai
+machine learning,Model fairness,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/model-fairness,ai
+machine learning,Multimodal learning,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/multimodal-learning,ai
+machine learning,Reinforcement learning,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/reinforcement-learning,ai
+machine learning,Transfer learning,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/transfer-learning,ai
+machine learning,Unsupervised learning,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/unsupervised-learning,ai
+algorithms,Binary search,,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/binary-search,ai
+algorithms,Sorting algorithms,,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/sorting-algorithms,ai
+algorithms,Space complexity,,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/space-complexity,ai
+algorithms,Time complexity,,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/time-complexity,ai
+statistics,Prompt evaluation,,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/prompt-evaluation,ai
+statistics,Retrieval evaluation,,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/retrieval-evaluation,ai
+Python (computer programming),Jupyter Notebook,,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/jupyter-notebook,ai
+Python (computer programming),JupyterLab,,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/jupyterlab,ai
+Python (computer programming),Matplotlib,,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/matplotlib,ai
+Python (computer programming),Model calibration,,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/model-calibration,ai
+Python (computer programming),Plotly,,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/plotly,ai
+Python (computer programming),SciPy,,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/scipy,ai
+Control flow,algorithms,,pg:skill/control-flow,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,ai
+Data structures,Arrays,,pg:skill/data-structures,pg:skill/arrays,ai
+Data structures,Binary search,,pg:skill/data-structures,pg:skill/binary-search,ai
+Data structures,Hash tables,,pg:skill/data-structures,pg:skill/hash-tables,ai
+Data structures,Linked lists,,pg:skill/data-structures,pg:skill/linked-lists,ai
+Data structures,Queues,,pg:skill/data-structures,pg:skill/queues,ai
+Data structures,Sorting algorithms,,pg:skill/data-structures,pg:skill/sorting-algorithms,ai
+Data structures,Space complexity,,pg:skill/data-structures,pg:skill/space-complexity,ai
+Data structures,Stacks,,pg:skill/data-structures,pg:skill/stacks,ai
+Data structures,Time complexity,,pg:skill/data-structures,pg:skill/time-complexity,ai
+Data structures,Trees,,pg:skill/data-structures,pg:skill/trees,ai
+Data validation,Data contracts,,pg:skill/data-validation,pg:skill/data-contracts,ai
+Data validation,Data quality,,pg:skill/data-validation,pg:skill/data-quality,ai
+Data validation,Great Expectations,,pg:skill/data-validation,pg:skill/great-expectations,ai
+Data validation,Pydantic,,pg:skill/data-validation,pg:skill/pydantic,ai
+Data validation,Schema evolution,,pg:skill/data-validation,pg:skill/schema-evolution,ai
+Embeddings,Approximate nearest neighbors,,pg:skill/embeddings,pg:skill/approximate-nearest-neighbors,ai
+Embeddings,Chroma vector database,,pg:skill/embeddings,pg:skill/chroma-vector-database,ai
+Embeddings,Cosine similarity,,pg:skill/embeddings,pg:skill/cosine-similarity,ai
+Embeddings,FAISS,,pg:skill/embeddings,pg:skill/faiss,ai
+Embeddings,Qdrant,,pg:skill/embeddings,pg:skill/qdrant,ai
+Embeddings,Retrieval-augmented generation,,pg:skill/embeddings,pg:skill/retrieval-augmented-generation,ai
+Embeddings,Retrieval evaluation,,pg:skill/embeddings,pg:skill/retrieval-evaluation,ai
+Embeddings,Semantic search,,pg:skill/embeddings,pg:skill/semantic-search,ai
+Embeddings,Vectors,,pg:skill/embeddings,pg:skill/vectors,ai
+Git,Code review,,pg:skill/git,pg:skill/code-review,ai
+Git,GitHub,,pg:skill/git,pg:skill/github,ai
+Linear algebra,Matrix multiplication,,pg:skill/linear-algebra,pg:skill/matrix-multiplication,ai
+Linear algebra,Optimization,,pg:skill/linear-algebra,pg:skill/optimization,ai
+Linear algebra,Principal component analysis,,pg:skill/linear-algebra,pg:skill/principal-component-analysis,ai
+Neural networks,Attention mechanism,,pg:skill/neural-networks,pg:skill/attention-mechanism,ai
+Neural networks,Hugging Face Transformers,,pg:skill/neural-networks,pg:skill/hugging-face-transformers,ai
+Neural networks,Keras,,pg:skill/neural-networks,pg:skill/keras,ai
+Neural networks,Quantization,,pg:skill/neural-networks,pg:skill/quantization,ai
+Neural networks,Transformers architecture,,pg:skill/neural-networks,pg:skill/transformers-architecture,ai
+Object-oriented programming,Design patterns,,pg:skill/object-oriented-programming,pg:skill/design-patterns,ai
+Relational databases,Data validation,,pg:skill/relational-databases,pg:skill/data-validation,ai
+Software testing,Contract testing,,pg:skill/software-testing,pg:skill/contract-testing,ai
+use markup languages,style sheet languages,,http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26,http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794,full-stack
+Relational databases,SQL,,pg:skill/relational-databases,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,full-stack
+HTML,CSS,,pg:skill/html,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,full-stack
+computer programming,perform software unit testing,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,full-stack
+JavaScript,Node.js,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/node-js,full-stack
+JavaScript,React,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/react,full-stack
+HTML,DOM,,pg:skill/html,pg:skill/dom,full-stack
+HTML,Web forms,,pg:skill/html,pg:skill/web-forms,full-stack
+HTTP,Authentication,,pg:skill/http,pg:skill/authentication,full-stack
+HTTP,REST API,,pg:skill/http,pg:skill/rest-api,full-stack
+Server-side development,Authentication,,pg:skill/server-side-development,pg:skill/authentication,full-stack
+computer programming,Functions,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/functions,full-stack
+Functions,perform software unit testing,,pg:skill/functions,http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,full-stack
+computer programming,debug software,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1,full-stack
+computer programming,Control flow,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/control-flow,full-stack
+computer programming,Variables,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/variables,full-stack
+SQL,Database transactions,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-transactions,full-stack
+SQL,SQL aggregations,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sql-aggregations,full-stack
+SQL,SQL joins,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sql-joins,full-stack
+SQL,SQL subqueries,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sql-subqueries,full-stack
+CSS,CSS Flexbox,,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/css-flexbox,full-stack
+Relational databases,Foreign keys,,pg:skill/relational-databases,pg:skill/foreign-keys,full-stack
+Relational databases,Primary keys,,pg:skill/relational-databases,pg:skill/primary-keys,full-stack
+computer programming,Data structures,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/data-structures,full-stack
+computer programming,Object-oriented programming,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/object-oriented-programming,full-stack
+computer programming,Software testing,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/software-testing,full-stack
+JavaScript,TypeScript,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68,full-stack
+JavaScript,DOM,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/dom,full-stack
+JavaScript,Express.js,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/express-js,full-stack
+SQL,PostgreSQL,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996,full-stack
+CSS,Responsive web design,,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/responsive-web-design,full-stack
+Client-server architecture,REST API,,pg:skill/client-server-architecture,pg:skill/rest-api,full-stack
+Client-server architecture,Session management,,pg:skill/client-server-architecture,pg:skill/session-management,full-stack
+DOM,Playwright,,pg:skill/dom,pg:skill/playwright,full-stack
+DOM,Responsive web design,,pg:skill/dom,pg:skill/responsive-web-design,full-stack
+DOM,Web accessibility,,pg:skill/dom,pg:skill/web-accessibility,full-stack
+DOM,Web forms,,pg:skill/dom,pg:skill/web-forms,full-stack
+HTTP,Client-server architecture,,pg:skill/http,pg:skill/client-server-architecture,full-stack
+HTTP,HTTPS,,pg:skill/http,pg:skill/https,full-stack
+Relational databases,Data modeling,,pg:skill/relational-databases,pg:skill/data-modeling,full-stack
+web programming,JavaScript,,http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,full-stack
+style sheet languages,CSS,,http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,full-stack
+computer programming,tools for software configuration management,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/9d2e926f-53d9-41f5-98f3-19dfaa687f3f,full-stack
+computer programming,Python (computer programming),,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,full-stack
+HTML,Sass,,pg:skill/html,http://data.europa.eu/esco/skill/1110c92f-3059-445a-9436-0f4200d365f5,full-stack
+computer programming,Lock-free programming,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/lock-free-programming,full-stack
+computer programming,Pair programming,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/pair-programming,full-stack
+computer programming,Performance profiling,,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,pg:skill/performance-profiling,full-stack
+JavaScript,Angular,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,http://data.europa.eu/esco/skill/1ffac4ac-fda7-407d-8ed1-ca8f4a8dc146,full-stack
+JavaScript,Babel JavaScript compiler,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/babel-javascript-compiler,full-stack
+JavaScript,Bun JavaScript runtime,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/bun-javascript-runtime,full-stack
+JavaScript,NestJS,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/nestjs,full-stack
+JavaScript,Next.js,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/next-js,full-stack
+JavaScript,npm,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/npm,full-stack
+JavaScript,pnpm,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/pnpm,full-stack
+JavaScript,SolidJS,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/solidjs,full-stack
+JavaScript,Svelte,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/svelte,full-stack
+JavaScript,SvelteKit,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/sveltekit,full-stack
+JavaScript,Vite,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/vite,full-stack
+JavaScript,Vitest,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/vitest,full-stack
+JavaScript,Vue.js,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/vue-js,full-stack
+JavaScript,webpack,,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/webpack,full-stack
+SQL,MySQL,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,http://data.europa.eu/esco/skill/4da171e5-779c-4983-a76f-91c16751e99f,full-stack
+SQL,BigQuery,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/bigquery,full-stack
+SQL,Data warehousing,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/data-warehousing,full-stack
+SQL,Database constraints,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-constraints,full-stack
+SQL,Database indexing,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-indexing,full-stack
+SQL,Database schemas,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-schemas,full-stack
+SQL,Database views,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-views,full-stack
+SQL,MariaDB,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/mariadb,full-stack
+SQL,Materialized views,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/materialized-views,full-stack
+SQL,Oracle Database,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/oracle-database,full-stack
+SQL,Query optimization,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/query-optimization,full-stack
+SQL,Query plans,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/query-plans,full-stack
+SQL,Snowflake,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/snowflake,full-stack
+SQL,SQLAlchemy,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sqlalchemy,full-stack
+SQL,Stored procedures,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/stored-procedures,full-stack
+SQL,Window functions,,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/window-functions,full-stack
+perform software unit testing,Continuous integration and delivery,,http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,pg:skill/continuous-integration-and-delivery,full-stack
+perform software unit testing,Test-driven development,,http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,pg:skill/test-driven-development,full-stack
+CSS,Bootstrap,,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/bootstrap,full-stack
+CSS,CSS box model,,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/css-box-model,full-stack
+CSS,CSS custom properties,,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/css-custom-properties,full-stack
+CSS,CSS Grid,,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/css-grid,full-stack
+CSS,CSS specificity,,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/css-specificity,full-stack
+CSS,Tailwind CSS,,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,pg:skill/tailwind-css,full-stack
+Client-server architecture,GraphQL,,pg:skill/client-server-architecture,pg:skill/graphql,full-stack
+Client-server architecture,Microservices,,pg:skill/client-server-architecture,pg:skill/microservices,full-stack
+Client-server architecture,Server-side rendering,,pg:skill/client-server-architecture,pg:skill/server-side-rendering,full-stack
+Client-server architecture,Serverless functions,,pg:skill/client-server-architecture,pg:skill/serverless-functions,full-stack
+Client-server architecture,WebSocket,,pg:skill/client-server-architecture,pg:skill/websocket,full-stack
+Data modeling,Data catalogues,,pg:skill/data-modeling,pg:skill/data-catalogues,full-stack
+Data modeling,Data contracts,,pg:skill/data-modeling,pg:skill/data-contracts,full-stack
+Data modeling,Data lineage,,pg:skill/data-modeling,pg:skill/data-lineage,full-stack
+Data modeling,Database normalization,,pg:skill/data-modeling,pg:skill/database-normalization,full-stack
+Data modeling,Database schemas,,pg:skill/data-modeling,pg:skill/database-schemas,full-stack
+Data modeling,Dimension tables,,pg:skill/data-modeling,pg:skill/dimension-tables,full-stack
+Data modeling,Dimensional modeling,,pg:skill/data-modeling,pg:skill/dimensional-modeling,full-stack
+Data modeling,Fact tables,,pg:skill/data-modeling,pg:skill/fact-tables,full-stack
+Data modeling,Schema evolution,,pg:skill/data-modeling,pg:skill/schema-evolution,full-stack
+Data modeling,Slowly changing dimensions,,pg:skill/data-modeling,pg:skill/slowly-changing-dimensions,full-stack
+Data modeling,Star schema,,pg:skill/data-modeling,pg:skill/star-schema,full-stack
+Data structures,Arrays,,pg:skill/data-structures,pg:skill/arrays,full-stack
+Data structures,Binary search,,pg:skill/data-structures,pg:skill/binary-search,full-stack
+Data structures,Hash tables,,pg:skill/data-structures,pg:skill/hash-tables,full-stack
+Data structures,Linked lists,,pg:skill/data-structures,pg:skill/linked-lists,full-stack
+Data structures,Queues,,pg:skill/data-structures,pg:skill/queues,full-stack
+Data structures,Sorting algorithms,,pg:skill/data-structures,pg:skill/sorting-algorithms,full-stack
+Data structures,Space complexity,,pg:skill/data-structures,pg:skill/space-complexity,full-stack
+Data structures,Stacks,,pg:skill/data-structures,pg:skill/stacks,full-stack
+Data structures,Time complexity,,pg:skill/data-structures,pg:skill/time-complexity,full-stack
+Data structures,Trees,,pg:skill/data-structures,pg:skill/trees,full-stack
+DOM,Browser compatibility testing,,pg:skill/dom,pg:skill/browser-compatibility-testing,full-stack
+DOM,Cross-browser testing,,pg:skill/dom,pg:skill/cross-browser-testing,full-stack
+DOM,Cypress,,pg:skill/dom,pg:skill/cypress,full-stack
+DOM,Selenium,,pg:skill/dom,pg:skill/selenium,full-stack
+DOM,Web Components,,pg:skill/dom,pg:skill/web-components,full-stack
+Git,Code review,,pg:skill/git,pg:skill/code-review,full-stack
+Git,GitHub,,pg:skill/git,pg:skill/github,full-stack
+HTML,Less CSS,,pg:skill/html,pg:skill/less-css,full-stack
+HTML,Progressive web apps,,pg:skill/html,pg:skill/progressive-web-apps,full-stack
+HTML,Template rendering,,pg:skill/html,pg:skill/template-rendering,full-stack
+HTML,Web performance,,pg:skill/html,pg:skill/web-performance,full-stack
+HTML,Web standards,,pg:skill/html,pg:skill/web-standards,full-stack
+HTTP,Cookies,,pg:skill/http,pg:skill/cookies,full-stack
+HTTP,Cross-origin resource sharing,,pg:skill/http,pg:skill/cross-origin-resource-sharing,full-stack
+HTTP,HTTP caching,,pg:skill/http,pg:skill/http-caching,full-stack
+HTTP,HTTP headers,,pg:skill/http,pg:skill/http-headers,full-stack
+HTTP,HTTP methods,,pg:skill/http,pg:skill/http-methods,full-stack
+HTTP,HTTP status codes,,pg:skill/http,pg:skill/http-status-codes,full-stack
+HTTP,Postman,,pg:skill/http,pg:skill/postman,full-stack
+HTTP,Rate limiting,,pg:skill/http,pg:skill/rate-limiting,full-stack
+HTTP,URLs,,pg:skill/http,pg:skill/urls,full-stack
+Object-oriented programming,Design patterns,,pg:skill/object-oriented-programming,pg:skill/design-patterns,full-stack
+Problem decomposition,Git,,pg:skill/problem-decomposition,pg:skill/git,full-stack
+Relational databases,Change data capture,,pg:skill/relational-databases,pg:skill/change-data-capture,full-stack
+Relational databases,Data lakehouses,,pg:skill/relational-databases,pg:skill/data-lakehouses,full-stack
+Relational databases,Data lakes,,pg:skill/relational-databases,pg:skill/data-lakes,full-stack
+Relational databases,Data observability,,pg:skill/relational-databases,pg:skill/data-observability,full-stack
+Relational databases,Data partitioning,,pg:skill/relational-databases,pg:skill/data-partitioning,full-stack
+Relational databases,Data pipelines,,pg:skill/relational-databases,pg:skill/data-pipelines,full-stack
+Relational databases,Data provenance,,pg:skill/relational-databases,pg:skill/data-provenance,full-stack
+Relational databases,Data serialization,,pg:skill/relational-databases,pg:skill/data-serialization,full-stack
+Relational databases,Data types,,pg:skill/relational-databases,pg:skill/data-types,full-stack
+Relational databases,Data validation,,pg:skill/relational-databases,pg:skill/data-validation,full-stack
+Relational databases,PL/SQL,,pg:skill/relational-databases,pg:skill/pl-sql,full-stack
+Relational databases,Transact-SQL,,pg:skill/relational-databases,pg:skill/transact-sql,full-stack
+REST API,API pagination,,pg:skill/rest-api,pg:skill/api-pagination,full-stack
+REST API,OpenAPI,,pg:skill/rest-api,pg:skill/openapi,full-stack
+Software testing,Contract testing,,pg:skill/software-testing,pg:skill/contract-testing,full-stack

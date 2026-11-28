@@ -54,11 +54,19 @@ def audited_edges(graph, uri, plan_body):
         sid for sid, row in graph.skills.items()
         if supporting.intersection(row.get("computing_tracks", ()))
     }
+    exclusions_file = settings.computing_data_dir / "review_sheet_exclusions.csv"
+    exclusions = set()
+    if exclusions_file.is_file():
+        with exclusions_file.open(encoding="utf-8", newline="") as stream:
+            exclusions = {(row["prerequisite_id"], row["dependent_id"])
+                          for row in csv.DictReader(stream) if row["track"] == track}
     ranked = {}
     displayed = {row["skill_id"] for row in plan_body["curriculum"]["learning_path"]}
     graphs = [graph.prerequisite_graph, graph.advisory_prerequisites]
     if track in graph.scoped_prerequisites:
         graphs.append(graph.scoped_prerequisites[track])
+    if track in graph.scoped_advisory:
+        graphs.append(graph.scoped_advisory[track])
     for relation_graph in graphs:
         for u, v, edge in relation_graph.subgraph(scoped).edges(data=True):
             tier, rationale = edge.get("edge_tier"), edge.get("notes") or ""
@@ -69,6 +77,10 @@ def audited_edges(graph, uri, plan_body):
             if source.startswith("esco_taxonomy_group:"):
                 continue
             key = (u, v)
+            if key in exclusions or (
+                key in graph.scoped_exclusions.get(track, ()) and edge.get("provenance") != "human_reviewed"
+            ):
+                continue
             entry = (tier, -(u in displayed) - (v in displayed), -(u in direct) - (v in direct),
                      -graph.transitive_descendant_counts.get(v, 0), u, v, rationale)
             if key not in ranked or entry < ranked[key]:
@@ -171,6 +183,7 @@ def collect(client):
         ids = {row["skill_id"] for row in steps}
         roots = [row for row in steps if row["root_foundation"]]
         hard, advisory = set(), set()
+        hard_edges = set()
         topology = nx.DiGraph()
         topology.add_nodes_from(ids)
         for edge in beginner["prerequisite_edges"]:
@@ -179,6 +192,7 @@ def collect(client):
             pair = edge["prerequisite_skill_id"], edge["target_skill_id"]
             if edge["hard"]:
                 topology.add_edge(*pair)
+                hard_edges.add(pair)
                 hard.update(pair)
             else:
                 advisory.update(pair)
@@ -187,12 +201,20 @@ def collect(client):
             assert row["level"] == "foundation"
             skill = row["skill_id"]
             assert not graph.effective_prerequisites(skill, set(), graph.occupation_tracks[uri])
-            assert not graph.advisory_prerequisites.pred.get(skill)
+            assert not graph.advisory_predecessors(skill, graph.occupation_tracks[uri])
             assert skill not in graph.foundation_predecessors
+        root_ids = {row["skill_id"] for row in roots}
+        no_edge = [{"id": row["skill_id"], "label": row["label"], "step": index}
+                   for index, row in enumerate(steps, 1)
+                   if row["skill_id"] not in hard | advisory | root_ids]
+        if uri == AI_ENGINEER:
+            assert not [row for row in no_edge if row["step"] <= 40], no_edge
+            assert len(hard_edges) >= 25
         review, candidates, resource_count = audited_edges(graph, uri, beginner)
         sheet.extend(review)
         metrics[title] = {
             "steps": len(steps), "hard_incident": len(ids & hard), "advisory_only": len((ids & advisory) - hard),
+            "hard_edges_exercised": len(hard_edges), "no_edge": no_edge,
             "root_foundation": [{"id": row["skill_id"], "label": row["label"]} for row in roots],
             "eligible_review_edges": candidates, "unverified_resource_candidates": resource_count,
             "order": {label: positions[label] for label in sorted(positions) if label in

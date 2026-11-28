@@ -49,7 +49,13 @@ def build_graph_view(
     # Preserve the graph's real edges between visible competencies, including satisfied context.
     visible = nx.DiGraph()
     visible.add_nodes_from(sorted(focus | prerequisites | learner_by_id.keys()))
-    visible.add_edges_from(graph.prerequisite_graph.subgraph(visible.nodes).edges(data=True))
+    if track is None:
+        visible.add_edges_from(graph.prerequisite_graph.subgraph(visible.nodes).edges(data=True))
+    else:
+        visible.add_edges_from(
+            (source, target, data) for target in visible
+            for source, data in graph.hard_predecessors(target, track).items() if source in visible
+        )
 
     if track is not None:
         for target, predecessors in sorted(direct.items()):

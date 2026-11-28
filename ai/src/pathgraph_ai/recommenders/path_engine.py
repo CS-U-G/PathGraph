@@ -530,9 +530,8 @@ class PathEngine:
                 why_now = f"Part of the computing profile for {self.graph.occupations[occ_uri]['preferredLabel']}."
             else:
                 why_now = "Included in the occupation’s ESCO skill requirements."
-            scoped = self.graph.scoped_predecessors(s_uri, track)
-            hard_predecessors = {**self.graph.prerequisite_graph.pred.get(s_uri, {}), **scoped}
-            advisory = self.graph.advisory_prerequisites.pred.get(s_uri, {})
+            hard_predecessors = self.graph.hard_predecessors(s_uri, track)
+            advisory = self.graph.advisory_predecessors(s_uri, track)
             for predecessors, hard in ((hard_predecessors, True), (advisory, False)):
                 for u, evidence in sorted(predecessors.items()):
                     if not hard and u in hard_predecessors:
@@ -570,7 +569,7 @@ class PathEngine:
                 level=skill_info.get("computing_level", _LEVEL_LABELS[stage]) if stage is not None else None,
                 root_foundation=(
                     skill_info.get("computing_level") == "foundation" and not direct_prereqs
-                    and not self.graph.advisory_prerequisites.pred.get(s_uri)
+                    and not advisory
                     and not self.graph.alternative_prerequisites.get(s_uri)
                     and s_uri not in self.graph.foundation_predecessors
                     and not induced_subgraph.in_degree(s_uri)

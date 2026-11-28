@@ -997,3 +997,7 @@ pg:career/full-stack-developer,full-stack,pg:skill/python,optional,0.50,32,machi
 pg:career/full-stack-developer,full-stack,pg:skill/django,optional,0.50,33,machine_authored
 pg:career/full-stack-developer,full-stack,pg:skill/fastapi,optional,0.50,34,machine_authored
 pg:career/full-stack-developer,full-stack,pg:skill/typescript,optional,0.50,35,machine_authored
+http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8,ai,pg:skill/calculus,essential,0.75,8,machine_authored
+http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8,ai,pg:skill/feature-engineering,essential,0.75,9,machine_authored
+http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8,ai,pg:skill/confusion-matrix,essential,0.75,10,machine_authored
+http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8,ai,pg:skill/backpropagation,essential,0.75,11,machine_authored

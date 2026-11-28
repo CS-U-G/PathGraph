@@ -3,6 +3,72 @@
     "blocked_by": {
       "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43": [
         "pg:skill/probability"
+      ],
+      "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/backpropagation": [
+        "pg:skill/calculus",
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/classification": [
+        "pg:skill/supervised-learning"
+      ],
+      "pg:skill/confusion-matrix": [
+        "pg:skill/classification"
+      ],
+      "pg:skill/cross-validation": [
+        "pg:skill/train-validation-test-split"
+      ],
+      "pg:skill/data-validation": [
+        "pg:skill/pandas"
+      ],
+      "pg:skill/exploratory-data-analysis": [
+        "pg:skill/pandas"
+      ],
+      "pg:skill/f1-score": [
+        "pg:skill/precision-and-recall"
+      ],
+      "pg:skill/feature-engineering": [
+        "pg:skill/data-validation"
+      ],
+      "pg:skill/gradient-descent": [
+        "pg:skill/calculus"
+      ],
+      "pg:skill/mlflow": [
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/model-deployment": [
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/model-evaluation": [
+        "pg:skill/probability",
+        "pg:skill/train-validation-test-split"
+      ],
+      "pg:skill/model-monitoring": [
+        "pg:skill/model-deployment",
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/precision-and-recall": [
+        "pg:skill/confusion-matrix"
+      ],
+      "pg:skill/pytorch": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/regression": [
+        "pg:skill/supervised-learning"
+      ],
+      "pg:skill/scikit-learn": [
+        "pg:skill/feature-engineering"
+      ],
+      "pg:skill/supervised-learning": [
+        "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+      ],
+      "pg:skill/tensorflow": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/train-validation-test-split": [
+        "pg:skill/supervised-learning"
       ]
     },
     "next_steps": [
@@ -10,7 +76,7 @@
       "pg:skill/probability",
       "pg:skill/numpy",
       "pg:skill/pandas",
-      "pg:skill/data-validation"
+      "pg:skill/calculus"
     ],
     "quick_checks": [],
     "steps": [
@@ -31,6 +97,10 @@
         "pandas"
       ],
       [
+        "pg:skill/calculus",
+        "Calculus"
+      ],
+      [
         "pg:skill/data-validation",
         "Data validation"
       ],
@@ -41,10 +111,6 @@
       [
         "http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2",
         "principles of artificial intelligence"
-      ],
-      [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
       ],
       [
         "pg:skill/software-testing",
@@ -67,12 +133,20 @@
         "algorithms"
       ],
       [
+        "pg:skill/feature-engineering",
+        "Feature engineering"
+      ],
+      [
         "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
         "machine learning"
       ],
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -85,6 +159,10 @@
       [
         "pg:skill/classification",
         "Classification"
+      ],
+      [
+        "pg:skill/confusion-matrix",
+        "Confusion matrix"
       ],
       [
         "pg:skill/cross-validation",
@@ -103,6 +181,10 @@
         "Neural networks"
       ],
       [
+        "pg:skill/backpropagation",
+        "Backpropagation"
+      ],
+      [
         "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
         "deep learning"
       ],
@@ -113,10 +195,6 @@
       [
         "pg:skill/docker",
         "Docker"
-      ],
-      [
-        "pg:skill/model-monitoring",
-        "Model monitoring"
       ],
       [
         "pg:skill/tensorflow",
@@ -145,6 +223,10 @@
       [
         "pg:skill/model-deployment",
         "Model deployment"
+      ],
+      [
+        "pg:skill/model-monitoring",
+        "Model monitoring"
       ],
       [
         "pg:skill/mlflow",
@@ -266,19 +348,104 @@
         "pg:skill/linear-algebra",
         "pg:skill/probability"
       ],
+      "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
+      "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/backpropagation": [
+        "pg:skill/calculus",
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/classification": [
+        "pg:skill/supervised-learning"
+      ],
+      "pg:skill/confusion-matrix": [
+        "pg:skill/classification"
+      ],
+      "pg:skill/cross-validation": [
+        "pg:skill/train-validation-test-split"
+      ],
+      "pg:skill/data-drift": [
+        "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      ],
       "pg:skill/data-structures": [
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      ],
+      "pg:skill/data-validation": [
+        "pg:skill/pandas"
+      ],
+      "pg:skill/embeddings": [
+        "pg:skill/linear-algebra"
+      ],
+      "pg:skill/exploratory-data-analysis": [
+        "pg:skill/pandas"
+      ],
+      "pg:skill/f1-score": [
+        "pg:skill/precision-and-recall"
+      ],
+      "pg:skill/feature-engineering": [
+        "pg:skill/data-validation"
+      ],
+      "pg:skill/gradient-descent": [
+        "pg:skill/calculus"
+      ],
+      "pg:skill/mlflow": [
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/model-deployment": [
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/model-evaluation": [
+        "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+        "pg:skill/probability",
+        "pg:skill/train-validation-test-split"
+      ],
+      "pg:skill/model-monitoring": [
+        "pg:skill/model-deployment",
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/neural-networks": [
+        "pg:skill/linear-algebra"
+      ],
+      "pg:skill/numpy": [
         "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
       ],
       "pg:skill/object-oriented-programming": [
         "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      ],
+      "pg:skill/pandas": [
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      ],
+      "pg:skill/precision-and-recall": [
+        "pg:skill/confusion-matrix"
+      ],
+      "pg:skill/pytorch": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/regression": [
+        "pg:skill/supervised-learning"
+      ],
+      "pg:skill/scikit-learn": [
+        "pg:skill/feature-engineering"
+      ],
+      "pg:skill/supervised-learning": [
+        "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+      ],
+      "pg:skill/tensorflow": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/train-validation-test-split": [
+        "pg:skill/supervised-learning"
       ]
     },
     "next_steps": [
       "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
       "pg:skill/linear-algebra",
-      "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
       "pg:skill/probability",
-      "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+      "pg:skill/calculus"
     ],
     "quick_checks": [],
     "steps": [
@@ -311,6 +478,10 @@
         "pandas"
       ],
       [
+        "pg:skill/calculus",
+        "Calculus"
+      ],
+      [
         "pg:skill/data-validation",
         "Data validation"
       ],
@@ -321,10 +492,6 @@
       [
         "http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2",
         "principles of artificial intelligence"
-      ],
-      [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
       ],
       [
         "pg:skill/software-testing",
@@ -347,12 +514,20 @@
         "algorithms"
       ],
       [
+        "pg:skill/feature-engineering",
+        "Feature engineering"
+      ],
+      [
         "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
         "machine learning"
       ],
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -365,6 +540,10 @@
       [
         "pg:skill/classification",
         "Classification"
+      ],
+      [
+        "pg:skill/confusion-matrix",
+        "Confusion matrix"
       ],
       [
         "pg:skill/cross-validation",
@@ -383,6 +562,10 @@
         "Neural networks"
       ],
       [
+        "pg:skill/backpropagation",
+        "Backpropagation"
+      ],
+      [
         "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
         "deep learning"
       ],
@@ -393,10 +576,6 @@
       [
         "pg:skill/docker",
         "Docker"
-      ],
-      [
-        "pg:skill/model-monitoring",
-        "Model monitoring"
       ],
       [
         "pg:skill/tensorflow",
@@ -425,6 +604,10 @@
       [
         "pg:skill/model-deployment",
         "Model deployment"
+      ],
+      [
+        "pg:skill/model-monitoring",
+        "Model monitoring"
       ],
       [
         "pg:skill/mlflow",
@@ -545,14 +728,99 @@
       "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43": [
         "pg:skill/linear-algebra",
         "pg:skill/probability"
+      ],
+      "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
+      "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/backpropagation": [
+        "pg:skill/calculus",
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/classification": [
+        "pg:skill/supervised-learning"
+      ],
+      "pg:skill/confusion-matrix": [
+        "pg:skill/classification"
+      ],
+      "pg:skill/cross-validation": [
+        "pg:skill/train-validation-test-split"
+      ],
+      "pg:skill/data-drift": [
+        "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      ],
+      "pg:skill/data-validation": [
+        "pg:skill/pandas"
+      ],
+      "pg:skill/embeddings": [
+        "pg:skill/linear-algebra"
+      ],
+      "pg:skill/exploratory-data-analysis": [
+        "pg:skill/pandas"
+      ],
+      "pg:skill/f1-score": [
+        "pg:skill/precision-and-recall"
+      ],
+      "pg:skill/feature-engineering": [
+        "pg:skill/data-validation"
+      ],
+      "pg:skill/gradient-descent": [
+        "pg:skill/calculus"
+      ],
+      "pg:skill/mlflow": [
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/model-deployment": [
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/model-evaluation": [
+        "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+        "pg:skill/probability",
+        "pg:skill/train-validation-test-split"
+      ],
+      "pg:skill/model-monitoring": [
+        "pg:skill/model-deployment",
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/neural-networks": [
+        "pg:skill/linear-algebra"
+      ],
+      "pg:skill/numpy": [
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      ],
+      "pg:skill/pandas": [
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      ],
+      "pg:skill/precision-and-recall": [
+        "pg:skill/confusion-matrix"
+      ],
+      "pg:skill/pytorch": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/regression": [
+        "pg:skill/supervised-learning"
+      ],
+      "pg:skill/scikit-learn": [
+        "pg:skill/feature-engineering"
+      ],
+      "pg:skill/supervised-learning": [
+        "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+      ],
+      "pg:skill/tensorflow": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/train-validation-test-split": [
+        "pg:skill/supervised-learning"
       ]
     },
     "next_steps": [
       "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
-      "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
       "pg:skill/linear-algebra",
       "pg:skill/probability",
-      "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+      "pg:skill/calculus"
     ],
     "quick_checks": [],
     "steps": [
@@ -585,6 +853,10 @@
         "pandas"
       ],
       [
+        "pg:skill/calculus",
+        "Calculus"
+      ],
+      [
         "pg:skill/data-validation",
         "Data validation"
       ],
@@ -595,10 +867,6 @@
       [
         "http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2",
         "principles of artificial intelligence"
-      ],
-      [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
       ],
       [
         "pg:skill/software-testing",
@@ -621,12 +889,20 @@
         "algorithms"
       ],
       [
+        "pg:skill/feature-engineering",
+        "Feature engineering"
+      ],
+      [
         "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
         "machine learning"
       ],
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -639,6 +915,10 @@
       [
         "pg:skill/classification",
         "Classification"
+      ],
+      [
+        "pg:skill/confusion-matrix",
+        "Confusion matrix"
       ],
       [
         "pg:skill/cross-validation",
@@ -657,6 +937,10 @@
         "Neural networks"
       ],
       [
+        "pg:skill/backpropagation",
+        "Backpropagation"
+      ],
+      [
         "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
         "deep learning"
       ],
@@ -667,10 +951,6 @@
       [
         "pg:skill/docker",
         "Docker"
-      ],
-      [
-        "pg:skill/model-monitoring",
-        "Model monitoring"
       ],
       [
         "pg:skill/tensorflow",
@@ -699,6 +979,10 @@
       [
         "pg:skill/model-deployment",
         "Model deployment"
+      ],
+      [
+        "pg:skill/model-monitoring",
+        "Model monitoring"
       ],
       [
         "pg:skill/mlflow",
@@ -819,6 +1103,82 @@
       "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43": [
         "pg:skill/linear-algebra",
         "pg:skill/probability"
+      ],
+      "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/backpropagation": [
+        "pg:skill/calculus",
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/classification": [
+        "pg:skill/supervised-learning"
+      ],
+      "pg:skill/confusion-matrix": [
+        "pg:skill/classification"
+      ],
+      "pg:skill/cross-validation": [
+        "pg:skill/train-validation-test-split"
+      ],
+      "pg:skill/data-drift": [
+        "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      ],
+      "pg:skill/data-validation": [
+        "pg:skill/pandas"
+      ],
+      "pg:skill/embeddings": [
+        "pg:skill/linear-algebra"
+      ],
+      "pg:skill/exploratory-data-analysis": [
+        "pg:skill/pandas"
+      ],
+      "pg:skill/f1-score": [
+        "pg:skill/precision-and-recall"
+      ],
+      "pg:skill/feature-engineering": [
+        "pg:skill/data-validation"
+      ],
+      "pg:skill/gradient-descent": [
+        "pg:skill/calculus"
+      ],
+      "pg:skill/mlflow": [
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/model-deployment": [
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/model-evaluation": [
+        "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+        "pg:skill/probability",
+        "pg:skill/train-validation-test-split"
+      ],
+      "pg:skill/model-monitoring": [
+        "pg:skill/model-deployment",
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/neural-networks": [
+        "pg:skill/linear-algebra"
+      ],
+      "pg:skill/precision-and-recall": [
+        "pg:skill/confusion-matrix"
+      ],
+      "pg:skill/pytorch": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/regression": [
+        "pg:skill/supervised-learning"
+      ],
+      "pg:skill/scikit-learn": [
+        "pg:skill/feature-engineering"
+      ],
+      "pg:skill/supervised-learning": [
+        "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+      ],
+      "pg:skill/tensorflow": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/train-validation-test-split": [
+        "pg:skill/supervised-learning"
       ]
     },
     "next_steps": [
@@ -855,6 +1215,10 @@
         "pandas"
       ],
       [
+        "pg:skill/calculus",
+        "Calculus"
+      ],
+      [
         "pg:skill/data-validation",
         "Data validation"
       ],
@@ -865,10 +1229,6 @@
       [
         "http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2",
         "principles of artificial intelligence"
-      ],
-      [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
       ],
       [
         "pg:skill/software-testing",
@@ -891,12 +1251,20 @@
         "algorithms"
       ],
       [
+        "pg:skill/feature-engineering",
+        "Feature engineering"
+      ],
+      [
         "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
         "machine learning"
       ],
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -909,6 +1277,10 @@
       [
         "pg:skill/classification",
         "Classification"
+      ],
+      [
+        "pg:skill/confusion-matrix",
+        "Confusion matrix"
       ],
       [
         "pg:skill/cross-validation",
@@ -927,6 +1299,10 @@
         "Neural networks"
       ],
       [
+        "pg:skill/backpropagation",
+        "Backpropagation"
+      ],
+      [
         "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
         "deep learning"
       ],
@@ -937,10 +1313,6 @@
       [
         "pg:skill/docker",
         "Docker"
-      ],
-      [
-        "pg:skill/model-monitoring",
-        "Model monitoring"
       ],
       [
         "pg:skill/tensorflow",
@@ -969,6 +1341,10 @@
       [
         "pg:skill/model-deployment",
         "Model deployment"
+      ],
+      [
+        "pg:skill/model-monitoring",
+        "Model monitoring"
       ],
       [
         "pg:skill/mlflow",
@@ -1090,26 +1466,113 @@
         "pg:skill/linear-algebra",
         "pg:skill/probability"
       ],
+      "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
+      "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/backpropagation": [
+        "pg:skill/calculus",
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/classification": [
+        "pg:skill/supervised-learning"
+      ],
+      "pg:skill/confusion-matrix": [
+        "pg:skill/classification"
+      ],
+      "pg:skill/cross-validation": [
+        "pg:skill/train-validation-test-split"
+      ],
+      "pg:skill/data-drift": [
+        "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      ],
       "pg:skill/data-structures": [
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      ],
+      "pg:skill/data-validation": [
+        "pg:skill/pandas"
+      ],
+      "pg:skill/embeddings": [
+        "pg:skill/linear-algebra"
+      ],
+      "pg:skill/exploratory-data-analysis": [
+        "pg:skill/pandas"
+      ],
+      "pg:skill/f1-score": [
+        "pg:skill/precision-and-recall"
+      ],
+      "pg:skill/feature-engineering": [
+        "pg:skill/data-validation"
+      ],
+      "pg:skill/gradient-descent": [
+        "pg:skill/calculus"
+      ],
+      "pg:skill/mlflow": [
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/model-deployment": [
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/model-evaluation": [
+        "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+        "pg:skill/probability",
+        "pg:skill/train-validation-test-split"
+      ],
+      "pg:skill/model-monitoring": [
+        "pg:skill/model-deployment",
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/neural-networks": [
+        "pg:skill/linear-algebra"
+      ],
+      "pg:skill/numpy": [
         "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
       ],
       "pg:skill/object-oriented-programming": [
         "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      ],
+      "pg:skill/pandas": [
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      ],
+      "pg:skill/precision-and-recall": [
+        "pg:skill/confusion-matrix"
+      ],
+      "pg:skill/pytorch": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/regression": [
+        "pg:skill/supervised-learning"
+      ],
+      "pg:skill/scikit-learn": [
+        "pg:skill/feature-engineering"
+      ],
+      "pg:skill/supervised-learning": [
+        "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+      ],
+      "pg:skill/tensorflow": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/train-validation-test-split": [
+        "pg:skill/supervised-learning"
       ]
     },
     "next_steps": [
       "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
       "pg:skill/linear-algebra",
-      "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
       "pg:skill/probability",
-      "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+      "pg:skill/calculus"
     ],
     "quick_checks": [
       {
         "action": "verify_cv",
         "dependent_skill_ids": [
           "pg:skill/data-structures",
-          "pg:skill/object-oriented-programming"
+          "pg:skill/numpy",
+          "pg:skill/object-oriented-programming",
+          "pg:skill/pandas"
         ],
         "instruction": "Confirm this CV mention and enter your current level to update the plan.",
         "label": "Python (computer programming)",
@@ -1146,6 +1609,10 @@
         "pandas"
       ],
       [
+        "pg:skill/calculus",
+        "Calculus"
+      ],
+      [
         "pg:skill/data-validation",
         "Data validation"
       ],
@@ -1156,10 +1623,6 @@
       [
         "http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2",
         "principles of artificial intelligence"
-      ],
-      [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
       ],
       [
         "pg:skill/software-testing",
@@ -1182,12 +1645,20 @@
         "algorithms"
       ],
       [
+        "pg:skill/feature-engineering",
+        "Feature engineering"
+      ],
+      [
         "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
         "machine learning"
       ],
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -1200,6 +1671,10 @@
       [
         "pg:skill/classification",
         "Classification"
+      ],
+      [
+        "pg:skill/confusion-matrix",
+        "Confusion matrix"
       ],
       [
         "pg:skill/cross-validation",
@@ -1218,6 +1693,10 @@
         "Neural networks"
       ],
       [
+        "pg:skill/backpropagation",
+        "Backpropagation"
+      ],
+      [
         "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
         "deep learning"
       ],
@@ -1228,10 +1707,6 @@
       [
         "pg:skill/docker",
         "Docker"
-      ],
-      [
-        "pg:skill/model-monitoring",
-        "Model monitoring"
       ],
       [
         "pg:skill/tensorflow",
@@ -1260,6 +1735,10 @@
       [
         "pg:skill/model-deployment",
         "Model deployment"
+      ],
+      [
+        "pg:skill/model-monitoring",
+        "Model monitoring"
       ],
       [
         "pg:skill/mlflow",
@@ -1379,6 +1858,75 @@
     "blocked_by": {
       "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43": [
         "pg:skill/probability"
+      ],
+      "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
+      "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/backpropagation": [
+        "pg:skill/calculus",
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/classification": [
+        "pg:skill/supervised-learning"
+      ],
+      "pg:skill/confusion-matrix": [
+        "pg:skill/classification"
+      ],
+      "pg:skill/cross-validation": [
+        "pg:skill/train-validation-test-split"
+      ],
+      "pg:skill/data-validation": [
+        "pg:skill/pandas"
+      ],
+      "pg:skill/exploratory-data-analysis": [
+        "pg:skill/pandas"
+      ],
+      "pg:skill/f1-score": [
+        "pg:skill/precision-and-recall"
+      ],
+      "pg:skill/feature-engineering": [
+        "pg:skill/data-validation"
+      ],
+      "pg:skill/gradient-descent": [
+        "pg:skill/calculus"
+      ],
+      "pg:skill/mlflow": [
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/model-deployment": [
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/model-evaluation": [
+        "pg:skill/probability",
+        "pg:skill/train-validation-test-split"
+      ],
+      "pg:skill/model-monitoring": [
+        "pg:skill/model-deployment",
+        "pg:skill/model-evaluation"
+      ],
+      "pg:skill/precision-and-recall": [
+        "pg:skill/confusion-matrix"
+      ],
+      "pg:skill/pytorch": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/regression": [
+        "pg:skill/supervised-learning"
+      ],
+      "pg:skill/scikit-learn": [
+        "pg:skill/feature-engineering"
+      ],
+      "pg:skill/supervised-learning": [
+        "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+      ],
+      "pg:skill/tensorflow": [
+        "pg:skill/neural-networks"
+      ],
+      "pg:skill/train-validation-test-split": [
+        "pg:skill/supervised-learning"
       ]
     },
     "next_steps": [
@@ -1386,12 +1934,15 @@
       "pg:skill/probability",
       "pg:skill/numpy",
       "pg:skill/pandas",
-      "pg:skill/data-validation"
+      "pg:skill/calculus"
     ],
     "quick_checks": [
       {
         "action": "confirm_first",
-        "dependent_skill_ids": [],
+        "dependent_skill_ids": [
+          "pg:skill/data-drift",
+          "pg:skill/model-evaluation"
+        ],
         "instruction": "Confirm your current level before following the dependent steps.",
         "label": "statistics",
         "skill_id": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
@@ -1400,7 +1951,9 @@
         "action": "confirm_first",
         "dependent_skill_ids": [
           "pg:skill/data-structures",
-          "pg:skill/object-oriented-programming"
+          "pg:skill/numpy",
+          "pg:skill/object-oriented-programming",
+          "pg:skill/pandas"
         ],
         "instruction": "Confirm your current level before following the dependent steps.",
         "label": "Python (computer programming)",
@@ -1409,7 +1962,9 @@
       {
         "action": "confirm_first",
         "dependent_skill_ids": [
-          "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+          "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
+          "pg:skill/embeddings",
+          "pg:skill/neural-networks"
         ],
         "instruction": "Confirm your current level before following the dependent steps.",
         "label": "Linear algebra",
@@ -1434,6 +1989,10 @@
         "pandas"
       ],
       [
+        "pg:skill/calculus",
+        "Calculus"
+      ],
+      [
         "pg:skill/data-validation",
         "Data validation"
       ],
@@ -1444,10 +2003,6 @@
       [
         "http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2",
         "principles of artificial intelligence"
-      ],
-      [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
       ],
       [
         "pg:skill/software-testing",
@@ -1482,12 +2037,20 @@
         "algorithms"
       ],
       [
+        "pg:skill/feature-engineering",
+        "Feature engineering"
+      ],
+      [
         "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
         "machine learning"
       ],
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -1500,6 +2063,10 @@
       [
         "pg:skill/classification",
         "Classification"
+      ],
+      [
+        "pg:skill/confusion-matrix",
+        "Confusion matrix"
       ],
       [
         "pg:skill/cross-validation",
@@ -1518,6 +2085,10 @@
         "Neural networks"
       ],
       [
+        "pg:skill/backpropagation",
+        "Backpropagation"
+      ],
+      [
         "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
         "deep learning"
       ],
@@ -1528,10 +2099,6 @@
       [
         "pg:skill/docker",
         "Docker"
-      ],
-      [
-        "pg:skill/model-monitoring",
-        "Model monitoring"
       ],
       [
         "pg:skill/tensorflow",
@@ -1560,6 +2127,10 @@
       [
         "pg:skill/model-deployment",
         "Model deployment"
+      ],
+      [
+        "pg:skill/model-monitoring",
+        "Model monitoring"
       ],
       [
         "pg:skill/mlflow",

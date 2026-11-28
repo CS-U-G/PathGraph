@@ -28,12 +28,37 @@ def profiles(graph, occupation):
                for skill in samples for value in levels]
 
 
+
+def check_plan_dependencies(graph, track, rank, satisfied, blocked_by):
+    """Independently reconstruct blockers from shared, scoped and alternative data."""
+    scope_name = "full-stack" if track == "full-stack-django" else track
+    scope = graph.scoped_prerequisites.get(scope_name)
+    excluded = graph.scoped_exclusions.get(scope_name, set())
+    counts = Counter(violations=0, blocker_mismatches=0)
+    for target_id in rank:
+        required = {u for u in graph.prerequisite_graph.predecessors(target_id)
+                    if (u, target_id) not in excluded}
+        if scope is not None and target_id in scope:
+            required.update(u for u, evidence in scope.pred[target_id].items()
+                            if evidence["edge_tier"] <= settings.edge_min_tier)
+        for group in graph.alternative_prerequisites.get(target_id, {}):
+            members = graph.alternative_members(target_id, group, track)
+            evidence = next(iter(members.values()))
+            if evidence["edge_tier"] <= settings.edge_min_tier and not (members.keys() & satisfied):
+                default = graph.first_language_defaults.get(track) if group.startswith("first-language-") else None
+                required.add(default if default in members else min(members))
+        unmet = required - satisfied
+        counts["violations"] += sum(u not in rank or rank[u] >= rank[target_id] for u in unmet)
+        counts["blocker_mismatches"] += unmet != set(blocked_by.get(target_id, []))
+    return counts
+
 def main():
     baseline = json.loads(Path("tests/golden/baseline.json").read_text(encoding="utf-8"))
     b0 = Counter()
     current = Counter()
     static = Counter()
     by_track = {}
+    by_career_edges = Counter()
     durations = []
     started = perf_counter()
     with TestClient(create_app()) as client:
@@ -56,7 +81,6 @@ def main():
         for occupation, row in graph.occupations.items():
             target = row["preferredLabel"]
             track = graph.occupation_tracks.get(occupation, "")
-            scope = graph.scoped_prerequisites.get(track)
             essential = {r.skill_uri for r in graph.get_occupation_requirements(occupation)
                          if r.relation_type == "essential"}
             for claims in profiles(graph, occupation):
@@ -85,21 +109,8 @@ def main():
                         value = settings.provisional_proficiency
                     levels[skill] = min(value, levels.get(skill, 1.0))
                 satisfied = {uri for uri, value in levels.items() if value >= engine.prereq_satisfaction_threshold}
-                for target_id in rank:
-                    required = set(hard.predecessors(target_id))
-                    if scope is not None and target_id in scope and "T1" <= settings.edge_min_tier:
-                        required.update(scope.predecessors(target_id))
-                    for group in graph.alternative_prerequisites.get(target_id, {}):
-                        members = graph.alternative_members(target_id, group, track)
-                        evidence = next(iter(members.values()))
-                        if evidence["edge_tier"] <= settings.edge_min_tier and not (members.keys() & satisfied):
-                            default = graph.first_language_defaults.get(track) if group.startswith("first-language-") else None
-                            required.add(default if default in members else min(members))
-                    unmet = required - satisfied
-                    current["violations"] += sum(
-                        u not in rank or rank[u] >= rank[target_id] for u in unmet
-                    )
-                    current["blocker_mismatches"] += unmet != set(plan["blocked_by"].get(target_id, []))
+                current.update(check_plan_dependencies(graph, track, rank, satisfied, plan["blocked_by"]))
+                by_career_edges[target] += plan["prerequisite_edges_checked"]
                 current["edges_checked"] += plan["prerequisite_edges_checked"]
                 current["stage_reversals"] += sum(
                     STAGE[a["stage"]] > STAGE[b["stage"]] for a, b in zip(steps, steps[1:])
@@ -151,6 +162,7 @@ def main():
         "advisory_edges": graph.advisory_prerequisites.number_of_edges(),
         "structural_edges": structural.number_of_edges(), "cycles": 0,
         "B0_seed_beginner": b0, "B1_seed_beginner": static,
+        "hard_edges_exercised_by_career": dict(sorted(by_career_edges.items())),
         "B2_seed_beginner": by_track, "B2_all_cases": current,
         "seed_declared_plan_changes": sensitive, "startup_s": round(startup, 3),
         "warm_plan_p95_ms": round(quantiles(durations, n=100, method="inclusive")[94], 2),

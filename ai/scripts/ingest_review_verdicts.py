@@ -1,0 +1,173 @@
+"""Generate a readable prerequisite sheet or atomically apply its decisions."""
+from __future__ import annotations
+
+import argparse
+import csv
+from pathlib import Path
+from shutil import copytree, ignore_patterns
+from tempfile import TemporaryDirectory
+
+from fastapi.testclient import TestClient
+
+from pathgraph_ai.api.service import create_app
+from pathgraph_ai.domain.computing import RELEASE_CAREERS
+from pathgraph_ai.domain.prerequisite_review import REVIEW_FIELDS, TRACKS, VERDICTS
+from pathgraph_ai.settings import settings
+from scripts.compare_baselines import check_plan_dependencies
+
+SHEET_FIELDS = ("learn_FIRST", "THEN_learn", "verdict", "prerequisite_id", "dependent_id")
+
+
+def read_sheet(path):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        columns = set(reader.fieldnames or ())
+        if columns not in (set(SHEET_FIELDS), set(SHEET_FIELDS) | {"track"}):
+            raise ValueError("Unexpected readable-sheet columns.")
+        rows = list(reader)
+        if any(None in row or None in row.values() for row in rows):
+            raise ValueError("A readable-sheet row has missing or extra fields.")
+        return rows
+
+
+def write_csv(path, fields, rows, *, bom=False):
+    with path.open("w", encoding="utf-8-sig" if bom else "utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def generate(path):
+    from tests.golden.two_track import audited_edges, plan
+
+    if path.exists() and any(row["verdict"].strip() for row in read_sheet(path)):
+        raise ValueError("The existing sheet has verdicts. Save the new sheet to another path.")
+    with TestClient(create_app()) as client:
+        graph = client.app.state.graph
+        rows = []
+        for title, occupation in RELEASE_CAREERS.items():
+            edges, _, _ = audited_edges(graph, occupation, plan(client, occupation))
+            for u, v, _, _, _ in edges:
+                rows.append(dict(track=graph.occupation_tracks[occupation],
+                                 learn_FIRST=graph.skills[u]["preferredLabel"],
+                                 THEN_learn=graph.skills[v]["preferredLabel"],
+                                 verdict="", prerequisite_id=u, dependent_id=v))
+    write_csv(path, (*SHEET_FIELDS, "track"), rows, bom=True)
+    return len(rows)
+
+
+def validate_and_resolve(source):
+    """Check tier/cycle validity at startup, then check affected plans against independent blockers."""
+    previous = settings.computing_data_dir
+    previous_tier = settings.edge_min_tier
+    settings.computing_data_dir = source
+    settings.edge_min_tier = max(previous_tier, "T1")
+    try:
+        with TestClient(create_app()) as client:
+            graph = client.app.state.graph
+            for occupation in RELEASE_CAREERS.values():
+                track = graph.occupation_tracks[occupation]
+                requirements = graph.get_occupation_requirements(occupation)
+                essentials = {r.skill_uri for r in requirements if r.relation_type == "essential"}
+                first = sorted(essentials)[:5]
+                profiles = (
+                    ([], set(), set()),
+                    ([{"label": uri, "skill_id": uri, "proficiency": 0.9} for uri in first], set(first), set(first)),
+                    ([{"label": uri, "skill_id": uri, "proficiency": 0.1} for uri in first], set(), set()),
+                )
+                for claims, satisfied, mastered in profiles:
+                    response = client.post("/v1/recommendation-plan", json={"learner": {
+                        "skills": claims, "target": {"occupation_id": occupation},
+                    }})
+                    response.raise_for_status()
+                    plan = response.json()
+                    steps = plan["curriculum"]["learning_path"]
+                    positions = {step["skill_id"]: i for i, step in enumerate(steps)}
+                    counts = check_plan_dependencies(graph, track, positions, satisfied, plan["blocked_by"])
+                    if (len(positions) != len(steps) or essentials - mastered - positions.keys()
+                            or any(counts.values()) or plan["curriculum"]["meta"]["omitted_essential_skill_ids"]
+                            or plan["blocked_by"].keys() & {row["skill_id"] for row in plan["next_steps"]}):
+                        raise ValueError(f"Review invalidates planning invariants for {track}: {dict(counts)}")
+            return graph
+    finally:
+        settings.computing_data_dir = previous
+        settings.edge_min_tier = previous_tier
+
+
+def ingest(sheet, reviewer, directory):
+    reviewer = reviewer.strip()
+    if not reviewer or any(character in reviewer for character in "\r\n"):
+        raise ValueError("Reviewer name is required.")
+    rows = [row for row in read_sheet(sheet) if row["verdict"].strip()]
+    if not rows:
+        return 0
+    lock = directory / ".review.lock"
+    try:
+        with lock.open("x", encoding="utf-8"):
+            pass
+    except FileExistsError as exc:
+        raise ValueError("Review ingestion is already in progress.") from exc
+    try:
+        return _ingest_locked(rows, reviewer, directory)
+    finally:
+        lock.unlink()
+
+
+def _ingest_locked(rows, reviewer, directory):
+    sink = directory / "review_verdicts.csv"
+    with TemporaryDirectory(prefix=".review-", dir=directory.parent) as tmp:
+        staged = Path(tmp) / "computing"
+        copytree(directory, staged, ignore=ignore_patterns('.review.lock'))
+        trial_file = staged / sink.name
+        original = {}
+        if trial_file.exists():
+            with trial_file.open(encoding="utf-8", newline="") as stream:
+                for row in csv.DictReader(stream):
+                    original[(row["track"], row["prerequisite_id"], row["dependent_id"])] = row
+            trial_file.unlink()
+        graph = validate_and_resolve(staged)
+        updates = {}
+        for row in rows:
+            u, v = row["prerequisite_id"].strip(), row["dependent_id"].strip()
+            verdict = row["verdict"].strip().upper()
+            track = row.get("track", "").strip()
+            if not track:
+                possible = [key for key in sorted(TRACKS) if
+                            (u in graph.hard_predecessors(v, key) or u in graph.advisory_predecessors(v, key))
+                            and graph.skills[v].get("computing_tracks") and key in graph.skills[v]["computing_tracks"]]
+                if len(possible) != 1:
+                    raise ValueError(f"Missing or ambiguous track for {u} -> {v}. Use the generated sheet.")
+                track, = possible
+            key = (track, u, v)
+            if track not in TRACKS or verdict not in VERDICTS or key in updates:
+                raise ValueError(f"Invalid or duplicate decision for {key}.")
+            if u not in graph.hard_predecessors(v, track) and u not in graph.advisory_predecessors(v, track):
+                raise ValueError(f"Unknown prerequisite in {track}: {u} -> {v}.")
+            updates[key] = dict(track=track, prerequisite_id=u, dependent_id=v, verdict=verdict, reviewer=reviewer)
+        merged = {**original, **updates}
+        write_csv(trial_file, REVIEW_FIELDS, [merged[key] for key in sorted(merged)])
+        validate_and_resolve(staged)
+        trial_file.replace(sink)
+    return len(updates)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("sheet", type=Path, nargs="?",
+                        default=settings.computing_data_dir / "REVIEW_SHEET_readable.csv")
+    parser.add_argument("--reviewer")
+    parser.add_argument("--generate", action="store_true")
+    args = parser.parse_args()
+    try:
+        if args.generate:
+            print(f"rows={generate(args.sheet)}")
+        else:
+            if not args.reviewer:
+                parser.error("--reviewer is required when ingesting decisions.")
+            print(f"applied={ingest(args.sheet, args.reviewer, settings.computing_data_dir)} reviewer={args.reviewer.strip()}")
+    except ValueError as exc:
+        parser.exit(1, f"refused: {exc}\n")
+
+
+if __name__ == "__main__":
+    main()

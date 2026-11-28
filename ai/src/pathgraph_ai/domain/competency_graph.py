@@ -70,6 +70,8 @@ class CompetencyGraph:
         self.input_sha256: dict[str, str] = {}
         self.computing_aliases: dict[str, str] = {}
         self.scoped_prerequisites: dict[str, nx.DiGraph] = {}
+        self.scoped_advisory: dict[str, nx.DiGraph] = {}
+        self.scoped_exclusions: dict[str, set[tuple[str, str]]] = {}
         self.source_track_skills: dict[str, set[str]] = {}
         self.computing_profiles: dict[str, dict[str, int]] = {}
         self.occupation_tracks: dict[str, str] = {}
@@ -548,30 +550,46 @@ class CompetencyGraph:
         from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
 
         source = directory / "two_track_prerequisites.csv"
-        if not source.is_file():
-            return
-        resolver = LexicalResolver(self.skills)
-        for row in load_rows(source, self.input_sha256):
-            track = row["track"]
-            u, v = (resolver.resolve(row[key], allow_fuzzy=False).skill_uri
-                    for key in ("prerequisite", "dependent"))
-            sources = (row["source_1"], row["source_2"])
-            urls = [urlsplit(url) for url in sources]
-            scoped = self.scoped_prerequisites.setdefault(track, nx.DiGraph())
-            rationale = row["rationale"]
-            if (
-                track not in {"ai", "full-stack"} or not u or not v or u == v
-                or scoped.has_edge(u, v) or self.prerequisite_graph.has_edge(u, v)
-                or not 0 < len(rationale) <= 140
-                or any(url.scheme != "https" or not url.hostname for url in urls)
-                or urls[0].hostname == urls[1].hostname
-            ):
-                raise PrerequisiteValidationError(f"Invalid scoped prerequisite: {row}")
-            scoped.add_edge(u, v, edge_tier="T1", provenance="machine_authored",
-                            notes=rationale, evidence_sources=sources, evidence_source=sources[0])
-        for track, scoped in self.scoped_prerequisites.items():
-            topology = nx.DiGraph(self.prerequisite_graph.edges())
-            topology.add_edges_from(scoped.edges())
+        if source.is_file():
+            resolver = LexicalResolver(self.skills)
+            for row in load_rows(source, self.input_sha256):
+                track = row["track"]
+                u, v = (resolver.resolve(row[key], allow_fuzzy=False).skill_uri
+                        for key in ("prerequisite", "dependent"))
+                sources = tuple(filter(None, (row["source_1"], row["source_2"])))
+                urls = [urlsplit(url) for url in sources]
+                rationale, tier = row["rationale"], row.get("tier") or "T1"
+                if (
+                    track not in {"ai", "full-stack"} or not u or not v or u == v
+                    or tier not in {"T1", "T2"} or not 0 < len(rationale) <= 140
+                    or not urls or any(url.scheme != "https" or not url.hostname for url in urls)
+                    or tier == "T1" and len({url.hostname for url in urls}) < 2
+                ):
+                    raise PrerequisiteValidationError(f"Invalid scoped prerequisite: {row}")
+                hard = self.scoped_prerequisites.setdefault(track, nx.DiGraph())
+                advisory = self.scoped_advisory.setdefault(track, nx.DiGraph())
+                if any(graph.has_edge(u, v) for graph in (hard, advisory, self.prerequisite_graph)):
+                    raise PrerequisiteValidationError(f"Duplicate scoped prerequisite: {track}: {u} -> {v}")
+                graph = hard if tier == "T1" else advisory
+                graph.add_edge(u, v, edge_tier=tier, provenance="machine_authored",
+                               notes=rationale, evidence_sources=sources, evidence_source=sources[0])
+
+        from pathgraph_ai.domain.prerequisite_review import apply_reviews
+
+        audit = directory / "review_sheet_exclusions.csv"
+        if audit.is_file():
+            for row in load_rows(audit, self.input_sha256):
+                if row["track"] == "ai":
+                    u, v = row["prerequisite_id"], row["dependent_id"]
+                    if u not in self.skills or v not in self.skills or not row["reason"].strip():
+                        raise PrerequisiteValidationError(f"Invalid AI review exclusion: {u} -> {v}")
+                    self.scoped_exclusions.setdefault("ai", set()).add((u, v))
+        apply_reviews(self, directory / "review_verdicts.csv")
+        for track in sorted(self.scoped_prerequisites.keys() | self.scoped_exclusions.keys()):
+            topology = nx.DiGraph()
+            topology.add_edges_from(
+                (u, v) for v in self.skills for u in self.hard_predecessors(v, track)
+            )
             topology.add_edges_from(
                 (u, v) for v, groups in self.alternative_prerequisites.items()
                 for group in groups for u in self.alternative_members(v, group, track)
@@ -580,9 +598,30 @@ class CompetencyGraph:
             if not nx.is_directed_acyclic_graph(topology):
                 raise PrerequisiteValidationError(f"Scoped prerequisites introduce a cycle: {track}")
 
+    @staticmethod
+    def _scope(track: str) -> str:
+        return "full-stack" if track == "full-stack-django" else track
+
     def scoped_predecessors(self, skill: str, track: str) -> dict[str, dict[str, Any]]:
-        scoped = self.scoped_prerequisites.get("full-stack" if track == "full-stack-django" else track)
-        return scoped.pred.get(skill, {}) if scoped is not None and "T1" <= settings.edge_min_tier else {}
+        scoped = self.scoped_prerequisites.get(self._scope(track))
+        return {
+            u: edge for u, edge in scoped.pred.get(skill, {}).items()
+            if edge["edge_tier"] <= settings.edge_min_tier
+        } if scoped is not None else {}
+
+    def hard_predecessors(self, skill: str, track: str) -> dict[str, dict[str, Any]]:
+        excluded = self.scoped_exclusions.get(self._scope(track), ())
+        shared = {u: edge for u, edge in self.prerequisite_graph.pred.get(skill, {}).items()
+                  if (u, skill) not in excluded}
+        return {**shared, **self.scoped_predecessors(skill, track)}
+
+    def advisory_predecessors(self, skill: str, track: str) -> dict[str, dict[str, Any]]:
+        scope = self._scope(track)
+        scoped = self.scoped_advisory.get(scope)
+        excluded = self.scoped_exclusions.get(scope, ())
+        shared = {u: edge for u, edge in self.advisory_prerequisites.pred.get(skill, {}).items()
+                  if (u, skill) not in excluded}
+        return {**shared, **(scoped.pred.get(skill, {}) if scoped is not None else {})}
 
     def alternative_members(self, target: str, group: str, track: str) -> dict[str, dict[str, Any]]:
         members = self.alternative_prerequisites[target][group]
@@ -605,7 +644,7 @@ class CompetencyGraph:
         return result
 
     def effective_prerequisites(self, target: str, known: set[str], track: str = "") -> set[str]:
-        return self.get_prerequisites(target) | self.scoped_predecessors(target, track).keys() | {
+        return self.hard_predecessors(target, track).keys() | {
             member for _, member, evidence in self.select_alternatives(target, known, track)
             if evidence["edge_tier"] <= settings.edge_min_tier
         }
