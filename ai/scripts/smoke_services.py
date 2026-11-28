@@ -16,6 +16,7 @@ from urllib.request import Request, urlopen
 
 AI_DIR = Path(__file__).resolve().parents[1]
 OCCUPATION = "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1"
+EXPECTED_GRAPH_SKILL_COUNT = 14629  # Pinned ESCO plus the computing overlay.
 
 
 def _port() -> int:
@@ -75,7 +76,7 @@ def smoke_api() -> None:
     base = f"http://127.0.0.1:{port}"
     with _service([sys.executable, "-m", "pathgraph_ai.api"], port, f"{base}/health") as health_body:
         health = json.loads(health_body)
-        assert health["status"] == "healthy" and health["skills_count"] == 13939, health
+        assert health["status"] == "healthy" and health["skills_count"] == EXPECTED_GRAPH_SKILL_COUNT, health
 
         status, extraction = _request(
             f"{base}/api/v1/skills/extract", {"text": "Technical skills: Python, SQL"},

@@ -8,7 +8,7 @@ import re
 from statistics import fmean
 
 DEFAULT_DIRECTORY = Path(__file__).resolve().parents[1] / "tests" / "golden" / "real_text"
-SKILL_SECTION = re.compile(r"^\s*(?:technical\s+)?(?:skills|competencies|tools|technologies)\s*:\s*(.*)$", re.I)
+SKILL_SECTION = re.compile(r"^(?:technical\s+)?(?:skills|competencies|tools|technologies)\s*:", re.I)
 NEXT_SECTION = re.compile(r"^\s*[A-Za-z][\w /&-]{0,50}:")
 LIST_MARKER = re.compile(r"^\s*(?:[•*-]|\d+[.)])\s+")
 
@@ -17,10 +17,11 @@ def listed_phrases(text):
     """Only treat entries in explicit skill sections as unresolved candidates."""
     active = False
     for line in text.splitlines():
+        line = line.lstrip()
         heading = SKILL_SECTION.match(line)
         if heading:
             active = True
-            line = heading[1]
+            line = line[heading.end():]
         elif not line.strip() or NEXT_SECTION.match(line):
             active = False
         if active:

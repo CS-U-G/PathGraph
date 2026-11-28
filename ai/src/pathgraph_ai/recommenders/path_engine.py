@@ -403,22 +403,19 @@ class PathEngine:
             for uri in needed_skills if uri not in ranks
         }
 
-        def make_priority_key(skill_uri: str) -> tuple[Any, ...]:
-            return (skill_uri in extras, *strategy_priority(skill_uri))
+        def serving_priority(skill_uri: str) -> tuple[Any, ...]:
+            tier_flag, p_weight, _, _ = priority_components(skill_uri)
+            return (
+                stages[skill_uri], skill_uri not in inherited_rank and skill_uri not in early_language,
+                skill_uri in learner_competencies
+                and learner_competencies[skill_uri].evidence_source == "assumed_known_confirm",
+                3.5 if skill_uri in early_language else inherited_rank.get(skill_uri, float("inf")),
+                depths[skill_uri],
+                advisory_penalty.get(skill_uri, 0), -tier_flag, -p_weight, skill_uri,
+            )
 
         def strategy_priority(skill_uri: str) -> tuple[Any, ...]:
             tier_flag, p_weight, unlocked, vers = priority_components(skill_uri)
-            if ranks and active_strategy == OrderingStrategy.GAP_FIRST and not self.enable_soft_fallback:
-                return (
-                    stages[skill_uri], skill_uri not in inherited_rank and skill_uri not in early_language,
-                    skill_uri in learner_competencies
-                    and learner_competencies[skill_uri].evidence_source == "assumed_known_confirm",
-                    3.5 if skill_uri in early_language else inherited_rank.get(skill_uri, float("inf")),
-                    depths[skill_uri],
-                    advisory_penalty.get(skill_uri, 0), -tier_flag, -p_weight, skill_uri,
-                )
-
-
             if active_strategy == OrderingStrategy.UNLOCK_FIRST:
                 return (-tier_flag, -unlocked, -p_weight, -vers, skill_uri)
             if active_strategy == OrderingStrategy.VERSATILITY_FIRST:
@@ -428,6 +425,13 @@ class PathEngine:
                 penalty = not same_cluster if active_strategy == OrderingStrategy.BLOCKING else same_cluster
                 return (-tier_flag, penalty, -p_weight, -unlocked, skill_uri)
             return (-tier_flag, -p_weight, -unlocked, -vers, skill_uri)
+
+        priority = strategy_priority
+        if ranks and active_strategy == OrderingStrategy.GAP_FIRST and not self.enable_soft_fallback:
+            priority = serving_priority
+
+        def make_priority_key(skill_uri: str) -> tuple[Any, ...]:
+            return (skill_uri in extras, priority(skill_uri))
 
         # Initial available skills (in-degree == 0)
         for n, deg in in_degrees.items():

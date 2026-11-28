@@ -1,5 +1,30 @@
 # PathGraph AI evaluation delta
 
+## Round 9.5 local verification
+
+- Integration baseline `889ba92830aa071ec396adae6753509b76b79eb0`. The GitHub Actions localhost smoke check failed because it expected 13,939 skills and `/health` reported 14,629 for the graph with the computing overlay. The same script failed locally before the fix. After updating the exact expected count, the FastAPI and Gradio subprocess smoke checks passed.
+- The full local suite collected 568 tests, with 568 passing and 0 failing. Default pytest discovers the 530 tests under `tests/`. The combined command includes another 38 under `lab/tests/`.
+- A clean ESCO rebuild into temporary processed and interim directories produced 13,939 unique ESCO skills and 96 core computing occupations. Both localhost smoke checks also passed against the freshly built artifacts.
+- Split the planner's serving and experimental priority keys into fixed-length tuples and simplified the real-text skill-heading parser. The 12 golden journeys still match the committed snapshot across seeds 1, 7, and 42. The five-persona serving benchmark stayed at Precision@5 0.0800 and nDCG@5 0.0980 with 0 violations across 18 graph checks. The 485-plan comparator scheduled all 11,720 essential skills with 0 violations across 960 prerequisite checks.
+- The 13 legacy journeys differ from the historical fixture and match the current `HEAD` planner output byte for byte. The AI Engineer beginner and experienced examples returned 68 and 65 steps. The Full-Stack Developer examples returned 34 and 30.
+- The local external extraction archive scored 826 test sentences at unchanged F1 0.2717334721. The optional MiniLM runtime could not be exercised because the local model and tokenizer artifacts were unavailable.
+- Updated the OpenTelemetry API pin to 1.45.2 for CVE-2026-126360. Python checks used the installed 1.45.1 because the shell could not fetch the patched package.
+
+Reproduce from `ai/` with the project Python environment active.
+
+```powershell
+python -m pytest tests lab/tests -p no:cacheprovider
+python scripts/smoke_services.py
+foreach ($seed in 1, 7, 42) {
+    $env:PYTHONHASHSEED = "$seed"
+    python -m tests.golden.two_track --write (Join-Path $env:TEMP "pathgraph-pr7-$seed.json") --expected tests/golden/two_track_snapshot.json
+}
+python -m tests.golden.check_round3
+python -m scripts.compare_baselines
+python run_benchmarks.py --output-dir $env:TEMP
+python scripts/compare_external_skills.py references/archives/Skill-Extraction-benchmark-main.zip test
+```
+
 ## Round 9 author review
 
 Baseline `598e2e2` on `ai-improvements`. Ingesting an author approval or eligible reversal records `author_reviewed` on the T0 edge and on roadmap explanations grounded in that edge. The direction, evidence, product and cycle checks still apply. A rejected edge is removed. The first workbook sheet has 76 check hints and blank verdicts.
