@@ -12,6 +12,7 @@ from typing import Any, Self
 import networkx as nx
 
 from pathgraph_ai.api.schemas import (
+    EvidenceLabel,
     LearnerQuickCheck,
     LearningPathResponse,
     LearningPathStepResponse,
@@ -21,6 +22,7 @@ from pathgraph_ai.api.schemas import (
     RecommendationPlan,
     RecommendationRequest,
     RecommendationResponse,
+    RoadmapStage,
     TargetType,
 )
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
@@ -535,16 +537,11 @@ class PathEngine:
 
             stage = stages.get(s_uri)
             dependents = unlocked_targets.get(s_uri, [])
-            if direct_prereqs:
-                first_requirement = self.graph.skills[min(direct_prereqs)]["preferredLabel"]
-                why_now = f"Builds on {first_requirement}."
-            elif dep_lbl:
-                why_now = f"Prepares you for {dep_lbl}."
-            elif s_uri in ranks:
-                why_now = f"Part of the computing profile for {self.graph.occupations[occ_uri]['preferredLabel']}."
-            else:
-                why_now = "Included in the occupation’s ESCO skill requirements."
+            first_requirement = min(direct_prereqs, default=None)
+            why_now = (f"Builds on {self.graph.skills[first_requirement]['preferredLabel']}."
+                       if first_requirement else "Foundation.")
             hard_predecessors = self.graph.hard_predecessors(s_uri, track)
+            explanation_provenance = hard_predecessors.get(first_requirement, {}).get("provenance")
             advisory = self.graph.advisory_predecessors(s_uri, track)
             for predecessors, hard in ((hard_predecessors, True), (advisory, False)):
                 for u, evidence in sorted(predecessors.items()):
@@ -553,11 +550,14 @@ class PathEngine:
                     if hard or u in scheduled_set or u in satisfied_skill_uris:
                         edges.append(PathPrerequisite(
                             prerequisite_skill_id=u, target_skill_id=s_uri, hard=hard,
+                            prerequisite_label=self.graph.skills[u]["preferredLabel"],
                             edge_tier=evidence.get("edge_tier", "T3"), provenance=evidence.get("provenance"),
                             rationale=(evidence.get("notes") or "")[:140] or None,
                         ))
 
-            for group, selected, _ in self.graph.select_alternatives(s_uri, satisfied_skill_uris, track):
+            for group, selected, selected_evidence in self.graph.select_alternatives(s_uri, satisfied_skill_uris, track):
+                if selected == first_requirement and selected not in hard_predecessors:
+                    explanation_provenance = selected_evidence.get("provenance")
                 members = self.graph.alternative_members(s_uri, group, track)
                 for member, evidence in sorted(members.items()):
                     edges.append(PathPrerequisite(
@@ -567,6 +567,13 @@ class PathEngine:
                         hard=evidence["edge_tier"] <= settings.edge_min_tier, edge_tier=evidence["edge_tier"],
                         provenance=evidence["provenance"], rationale=evidence["notes"],
                     ))
+
+            # Only explicit review provenance classifies a reviewer as an author or an outsider.
+            evidence_label: EvidenceLabel = "machine_authored"
+            if explanation_provenance == "author_reviewed":
+                evidence_label = "author_reviewed"
+            elif explanation_provenance == "externally_reviewed":
+                evidence_label = "externally_reviewed"
 
             item = PathSkillRecommendation(
                 skill_id=s_uri,
@@ -590,7 +597,8 @@ class PathEngine:
                          or track in {"full-stack", "full-stack-django"} and s_uri == "pg:skill/git")
                     and not induced_subgraph.in_degree(s_uri)
                 ),
-                why_now=" ".join(why_now.split()[:25]) if stage is not None else None,
+                why_now=why_now,
+                evidence_label=evidence_label,
                 unlocks_skill_ids=dependents,
                 estimated_effort_hours=round(max(0.5, _BASE_HOURS[min(stage, len(_BASE_HOURS) - 1)] * gap_val), 1) if stage is not None else None,
                 reason_codes=codes,
@@ -613,6 +621,12 @@ class PathEngine:
             ))
         meta = RecommendationMetadata(
             quick_checks=checks,
+            roadmap_stages=[
+                RoadmapStage(label="Confirm first", skill_ids=[check.skill_id for check in checks]),
+                RoadmapStage(label="Core path", skill_ids=[step.skill_id for step in recommendation_items if not step.extra]),
+                RoadmapStage(label="Additional ESCO requirements",
+                             skill_ids=[step.skill_id for step in recommendation_items if step.extra]),
+            ],
             target_occupation_id=occ_uri,
             unresolved_skills=sorted(unresolved),
             estimated_effort_hours=round(sum(item.estimated_effort_hours or 0 for item in recommendation_items), 1)

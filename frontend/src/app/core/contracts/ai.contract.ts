@@ -133,6 +133,13 @@ export interface components {
         RecommendationRequest: {
             learner: components["schemas"]["LearnerProfile"];
         };
+        /** @enum {string} */
+        EvidenceLabel: "machine_authored" | "author_reviewed" | "externally_reviewed";
+        RoadmapStage: {
+            /** @enum {string} */
+            label: "Confirm first" | "Core path" | "Additional ESCO requirements";
+            skill_ids: string[];
+        };
         /** @description An individual recommended skill milestone within the ordered learning path. */
         PathSkillRecommendation: {
             /**
@@ -195,8 +202,9 @@ export interface components {
             extra: boolean;
             /** Root Foundation */
             root_foundation?: boolean;
-            /** Why Now */
-            why_now?: string | null;
+            /** @description The hard prerequisite behind the suggested order, or Foundation. */
+            why_now: string;
+            evidence_label: components["schemas"]["EvidenceLabel"];
             /** Unlocks Skill Ids */
             unlocks_skill_ids?: string[];
             /** Estimated Effort Hours */
@@ -232,6 +240,8 @@ export interface components {
             generated_at: string;
             /** @description Evidence checks to present before the learning path. */
             quick_checks?: components["schemas"]["LearnerQuickCheck"][];
+            /** @description Display groups for quick checks, core steps and ESCO-only extras, in that order. */
+            roadmap_stages: components["schemas"]["RoadmapStage"][];
             /** Assumed Known Confirm */
             assumed_known_confirm?: string[];
             /** Omitted Essential Skill Ids */

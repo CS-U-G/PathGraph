@@ -242,6 +242,22 @@ components:
         learner:
           $ref: '#/components/schemas/LearnerProfile'
 
+    EvidenceLabel:
+      type: string
+      enum: [machine_authored, author_reviewed, externally_reviewed]
+
+    RoadmapStage:
+      type: object
+      required: [label, skill_ids]
+      properties:
+        label:
+          type: string
+          enum: [Confirm first, Core path, Additional ESCO requirements]
+        skill_ids:
+          type: array
+          items:
+            type: string
+
     PathSkillRecommendation:
       type: object
       description: An individual recommended skill milestone within the ordered learning path.
@@ -255,6 +271,8 @@ components:
         - demand
         - reason
         - reason_codes
+        - why_now
+        - evidence_label
       properties:
         skill_id:
           type: string
@@ -342,10 +360,10 @@ components:
           type: boolean
           title: Root Foundation
         why_now:
-          anyOf:
-          - type: string
-          - type: 'null'
-          title: Why Now
+          type: string
+          description: The hard prerequisite behind the suggested order, or Foundation.
+        evidence_label:
+          $ref: '#/components/schemas/EvidenceLabel'
         unlocks_skill_ids:
           items:
             type: string
@@ -378,6 +396,7 @@ components:
         - target_occupation_id
         - unresolved_skills
         - generated_at
+        - roadmap_stages
       properties:
         target_occupation_id:
           type: string
@@ -406,6 +425,11 @@ components:
           items:
             $ref: '#/components/schemas/LearnerQuickCheck'
           description: Evidence checks to present before the learning path.
+        roadmap_stages:
+          type: array
+          description: Display groups for quick checks, core steps and ESCO-only extras, in that order.
+          items:
+            $ref: '#/components/schemas/RoadmapStage'
         assumed_known_confirm:
           items:
             type: string

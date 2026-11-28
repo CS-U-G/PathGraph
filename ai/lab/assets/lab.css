@@ -27,3 +27,27 @@
     background: var(--background-fill-secondary);
 }
 .lab-status.error { border-left-color: #dc614d; }
+
+.lab-roadmap-path {
+    border-inline-start: 2px solid var(--border-color-primary);
+    list-style: decimal;
+    margin: .75rem 0 1.5rem .75rem;
+    padding-inline-start: 2.25rem;
+}
+.lab-roadmap-path li {
+    display: list-item;
+    padding: .65rem .85rem;
+    margin: .5rem 0;
+    border-radius: .6rem;
+    background: var(--background-fill-secondary);
+}
+.lab-roadmap-path li::marker { color: var(--body-text-color-subdued); font-weight: 600; }
+.lab-roadmap-path p { margin: .3rem 0 0; color: var(--body-text-color-subdued); }
+.lab-prerequisite-chip {
+    display: inline-block;
+    margin: .2rem .45rem;
+    padding: .12rem .55rem;
+    border: 1px solid var(--border-color-primary);
+    border-radius: 1rem;
+    font-size: .82rem;
+}

@@ -137,6 +137,19 @@ def collect(client):
             all_outputs[scenario] = reply
             curriculum = reply["curriculum"]
             source = curriculum["learning_path"]
+            assert curriculum["meta"]["roadmap_stages"] == [
+                {"label": "Confirm first", "skill_ids": [check["skill_id"] for check in curriculum["meta"]["quick_checks"]]},
+                {"label": "Core path", "skill_ids": [row["skill_id"] for row in source if not row["extra"]]},
+                {"label": "Additional ESCO requirements", "skill_ids": [row["skill_id"] for row in source if row["extra"]]},
+            ]
+            hard = {}
+            for edge in sorted(reply["prerequisite_edges"], key=lambda row: row["prerequisite_skill_id"]):
+                if edge["hard"] and (not edge["group_id"] or edge["selected"]):
+                    hard.setdefault(edge["target_skill_id"], edge["prerequisite_label"])
+            for row in source:
+                prerequisite = hard.get(row["skill_id"])
+                assert row["why_now"] == (f"Builds on {prerequisite}." if prerequisite else "Foundation.")
+                assert row["evidence_label"] == "machine_authored"
             positions = {row["skill_id"]: index for index, row in enumerate(source)}
             assert len(positions) == len(source)
             assert not curriculum["meta"]["omitted_essential_skill_ids"]

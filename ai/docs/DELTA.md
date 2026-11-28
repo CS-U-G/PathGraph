@@ -1,5 +1,23 @@
 # PathGraph AI evaluation delta
 
+## Round 8 learner roadmap
+
+Baseline `870721e` on `ai-improvements`. The recommendation response now gives every roadmap step a prerequisite-based `why_now` and an `evidence_label`. Today the served labels are machine-authored. In the absence of a hard prerequisite, the explanation reads “Foundation.”
+
+The API groups skill IDs for Confirm first, Core path and Additional ESCO requirements in `roadmap_stages`. The Gradio roadmap keeps the server order, shows prerequisite chips and uses “Suggested order” for machine-authored evidence. Confirmation adds the learner’s own proficiency to the plan inputs. Skip removes the pending claim while preserving lessons still required by the goal. The learner-panel smoke test exercises both actions and renders the beginner AI Engineer plan. The thesis coverage table labels the 20 AI Engineer uncovered steps as extras-stage steps.
+
+All 567 tests passed. The 12 golden journeys matched the Round 7 snapshot across hash seeds 1, 7 and 42. The legacy snapshot matched byte for byte. The 485-plan comparator scheduled all 11,720 essential steps and found zero violations, blocker mismatches or stage reversals.
+
+```powershell
+python -m pytest -q -p no:cacheprovider tests lab/tests
+python -m tests.golden.two_track --write .work/r8-replay.json --expected tests/golden/two_track_snapshot.json
+python -m tests.golden.run --write .work/r8-legacy.json
+python scripts/compare_baselines.py
+python -m scripts.export_thesis_tables --format markdown
+```
+
+Regenerate both TypeScript copies from `contracts/` with `npm run codegen` and `npm run codegen:frontend`.
+
 ## Round 7 tooling
 
 Baseline `801ab09` on `ai-improvements`. The reviewer workbook has 76 hard or demoted pairs and 198 other advisory pairs. Six hard pairs have priority 1. The filled-workbook test applied one hard verdict and one advisory verdict using the existing ingestion rules.

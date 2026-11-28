@@ -138,6 +138,14 @@ class RecommendationRequest(BaseModel):
 Stage = Literal["Foundations", "Core", "Specialisation", "Professional practice", "Additional ESCO requirements"]
 
 
+EvidenceLabel = Literal["machine_authored", "author_reviewed", "externally_reviewed"]
+
+
+class RoadmapStage(BaseModel):
+    label: Literal["Confirm first", "Core path", "Additional ESCO requirements"]
+    skill_ids: list[str]
+
+
 class PathSkillRecommendation(BaseModel):
     """An individual recommended skill milestone within the ordered learning path."""
 
@@ -219,7 +227,8 @@ class PathSkillRecommendation(BaseModel):
     level: Literal["foundation", "core", "advanced", "practice"] | None = None
     root_foundation: bool = False
     extra: bool = False
-    why_now: str | None = None
+    why_now: str = Field(description="The hard prerequisite behind the order, or Foundation.")
+    evidence_label: EvidenceLabel
     unlocks_skill_ids: list[str] = Field(default_factory=list)
     estimated_effort_hours: float | None = Field(default=None, ge=0)
     reason_codes: list[ReasonCode] = Field(
@@ -268,6 +277,9 @@ class RecommendationMetadata(BaseModel):
     estimated_effort_hours: float | None = Field(default=None, ge=0)
     quick_checks: list[LearnerQuickCheck] = Field(
         default_factory=list, description="Evidence checks to present before the learning path."
+    )
+    roadmap_stages: list[RoadmapStage] = Field(
+        description="Display groups for quick checks, core steps and ESCO-only extras, in that order."
     )
     assumed_known_confirm: list[str] = Field(default_factory=list)
     omitted_essential_skill_ids: list[str] = Field(default_factory=list)

@@ -63,7 +63,7 @@ def live_tables(client):
          [(career, *(counts[tier] for tier in tier_columns), counts.total()) for career, counts in tiers.items()]),
         ("Beginner plan coverage (foundation flags can overlap incident steps)",
          ("Career", "Steps", "Hard edges", "Hard incident", "Advisory only",
-          "Foundations", "Uncovered"), coverage_rows),
+          "Foundations", "Uncovered (extras stage)"), coverage_rows),
         ("Effective graph edge provenance",
          ("Career", "Pairs", "Machine-authored", "Human-reviewed", "Other"), provenance_rows),
         ("Golden-journey ordering checks",

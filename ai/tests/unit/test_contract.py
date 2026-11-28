@@ -136,11 +136,13 @@ class TestOpenApiContractParity:
             "demand",
             "reason",
             "reason_codes",
+            "why_now",
+            "evidence_label",
         }
         assert set(schemas["PathSkillRecommendation"]["required"]) == expected_path_required
 
         # RecommendationMetadata
-        expected_meta_required = {"target_occupation_id", "unresolved_skills", "generated_at"}
+        expected_meta_required = {"target_occupation_id", "unresolved_skills", "generated_at", "roadmap_stages"}
         assert set(schemas["RecommendationMetadata"]["required"]) == expected_meta_required
 
 
