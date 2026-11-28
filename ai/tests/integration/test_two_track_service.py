@@ -10,8 +10,31 @@ from tests.golden.two_track import collect, plan
 def test_two_track_golden_invariants():
     with TestClient(service.create_app()) as client:
         journeys, _, sheet, _ = collect(client)
+        graph = client.app.state.graph
+
     assert len(journeys) == 12
     assert len(sheet) == 300
+    assert len(graph.r6a_demotions) == 23
+    preferred_labels = {
+        "Python (computer programming)": ("pandas", "NumPy", "scikit-learn", "PyTorch"),
+        "JavaScript": ("React", "Node.js"),
+        "Neural networks": ("Keras",),
+        "HTML": ("Responsive web design",),
+        "CSS": ("Responsive web design",),
+    }
+    labels = {row["preferredLabel"]: uri for uri, row in graph.skills.items()}
+    preferred_pairs = {(labels[u], labels[v]) for u, targets in preferred_labels.items() for v in targets}
+    pairs = preferred_pairs | graph.r6a_demotions.keys()
+    exercised = set()
+    for scenario, journey in journeys.items():
+        positions = {uri: index for index, (uri, _) in enumerate(journey["steps"])}
+        for u, v in pairs:
+            if u in positions and v in positions:
+                assert positions[u] < positions[v], (scenario, graph.skills[u]["preferredLabel"],
+                                                     graph.skills[v]["preferredLabel"])
+                exercised.add((u, v))
+    assert (labels["HTML"], labels["Responsive web design"]) in exercised
+    assert (labels["pandas"], labels["Data validation"]) in exercised
 
 
 def test_dense_suggestion_needs_confirmation(monkeypatch):
@@ -66,10 +89,15 @@ def test_featured_hard_prerequisites_require_evidence_and_exclude_products():
 def test_unverified_citations_and_repeated_bases_do_not_corroborate():
     from pathgraph_ai.domain.prerequisite_review import has_independent_signals
 
-    lesson = {"basis": "instructional_logic", "citation_verified": "false"}
+    lesson = {"basis": "machine_authored_instructional_logic", "citation_verified": "false"}
     citation = {"basis": "external_citation", "citation_verified": "false"}
-    verified = {**citation, "citation_verified": "true"}
+    unproven = {**citation, "citation_verified": "true", "citation": "https://example.org"}
+    verified = {**unproven, "fetched_at": "2026-11-28T12:00:00+00:00",
+                "http_status": "200", "page_title": "Test page"}
+    for field in ("fetched_at", "http_status", "page_title"):
+        assert not has_independent_signals([lesson, {**verified, field: ""}])
+    assert not has_independent_signals([lesson, unproven])
     assert not has_independent_signals([lesson, lesson, citation])
     assert not has_independent_signals([verified, verified])
     assert has_independent_signals([lesson, verified])
-    assert has_independent_signals([lesson, {"basis": "definition", "citation_verified": "false"}])
+    assert has_independent_signals([lesson, {"basis": "machine_authored_definition", "citation_verified": "false"}])

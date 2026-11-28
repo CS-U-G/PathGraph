@@ -73,6 +73,7 @@ class CompetencyGraph:
         self.scoped_advisory: dict[str, nx.DiGraph] = {}
         self.scoped_exclusions: dict[str, set[tuple[str, str]]] = {}
         self.scoped_demotions: dict[str, set[tuple[str, str]]] = {}
+        self.r6a_demotions: dict[tuple[str, str], tuple[set[str], str]] = {}
         self.hard_edge_signals: dict[tuple[str, str, str], list[dict[str, str]]] = {}
         self.source_track_skills: dict[str, set[str]] = {}
         self.computing_profiles: dict[str, dict[str, int]] = {}
@@ -535,6 +536,20 @@ class CompetencyGraph:
             if not earlier or not later or earlier == later:
                 raise PrerequisiteValidationError("Invalid curriculum ordering pair.")
             self.curriculum_order.setdefault(row["track"], set()).add((earlier, later))
+        # Historical demotions retain teaching order when both endpoints are already in the plan.
+        demotions = directory / "r6a_demotions.csv"
+        if demotions.is_file():
+            for row in load_rows(demotions, self.input_sha256):
+                pair = row["prerequisite_id"], row["dependent_id"]
+                tracks = set(row["tracks"].split("|"))
+                if (pair[0] == pair[1] or not all(uri in self.skills for uri in pair)
+                        or pair in self.r6a_demotions or not tracks <= {"ai", "full-stack"}
+                        or not row["reason"].strip()):
+                    raise PrerequisiteValidationError(f"Invalid R6A demotion: {row}")
+                self.r6a_demotions[pair] = tracks, row["reason"]
+        shared_order = self.curriculum_order.pop("featured", set()) | self.r6a_demotions.keys()
+        for track in RELEASE_TRACKS:
+            self.curriculum_order.setdefault(track, set()).update(shared_order)
         full_stack_order = self.curriculum_order.get("full-stack", set())
         self.curriculum_order["full-stack-django"] = full_stack_order | self.curriculum_order.get("full-stack-django", set())
         self.taxonomy_order = {

@@ -1,4 +1,5 @@
 """Review decisions and the independent comparison of scoped blockers."""
+import csv
 from pathlib import Path
 from shutil import copytree
 
@@ -51,7 +52,7 @@ def test_fake_review_sheet_applies_all_verdicts_and_rejects_cycles(tmp_path):
     decisions = [(*accept, "OK", "ai"), (*reverse, "WRONG_DIRECTION", "ai"),
                  (*remove, "NOT_NEEDED", "ai"), (*shared, "OK", "ai|full-stack")]
     write_csv(sheet, READABLE_FIELDS, [
-        dict(row=i, tracks=tracks, learn_FIRST=u, THEN_learn=v, tier="T1", why="Test evidence",
+        dict(row=i, tracks=tracks, learn_FIRST=u, THEN_learn=v, tier="T1", why="Test evidence", serving="hard", demoted_reason="",
              verdict=verdict, prerequisite_id=u, dependent_id=v)
         for i, (u, v, verdict, tracks) in enumerate(decisions, 1)
     ], bom=True)
@@ -64,8 +65,8 @@ def test_fake_review_sheet_applies_all_verdicts_and_rejects_cycles(tmp_path):
     cycle = (src+"model-monitoring", src+"model-evaluation")
     with signals.open("a", encoding="utf-8") as stream:
         for u, v in (reverse[::-1], cycle):
-            for basis in ("definition", "instructional_logic"):
-                stream.write(f"ai,{u},{v},Test prerequisite,Test dependent,{basis},Test evidence.,,false\n")
+            for basis in ("machine_authored_definition", "machine_authored_instructional_logic"):
+                stream.write(f"ai,{u},{v},Test prerequisite,Test dependent,{basis},Test evidence.,,false,,,\n")
     assert ingest(sheet, "supervisor", directory) == 5
     graph = validate_and_resolve(directory)
     assert all(graph.hard_predecessors(shared[1], track)[shared[0]]["reviewer"] == "supervisor"
@@ -95,8 +96,6 @@ def test_candidate_catalogue_limits_each_url_to_four_skills():
 
 
 def test_exclusions_and_blockers_are_scoped_per_track():
-    import csv
-
     from tests.golden.two_track import plan
 
     with TestClient(create_app()) as client:
@@ -122,19 +121,62 @@ def test_exclusions_and_blockers_are_scoped_per_track():
         assert (u, v) not in graph.scoped_exclusions["full-stack"]
 
 
-def test_readable_sheet_deduplicates_pairs_and_keeps_vector_search():
-    from scripts.ingest_review_verdicts import read_sheet
+def test_readable_sheet_covers_all_hard_and_demoted_pairs(tmp_path):
+    from scripts.ingest_review_verdicts import generate, read_sheet
 
     sheet = settings.computing_data_dir / "REVIEW_SHEET_readable.csv"
     rows = read_sheet(sheet)
+    generated = tmp_path / sheet.name
+    assert generate(generated) == len(rows)
+    assert read_sheet(generated) == rows
     assert tuple(rows[0]) == READABLE_FIELDS
     assert [int(row["row"]) for row in rows] == list(range(1, len(rows) + 1))
-    pairs = {(row["prerequisite_id"], row["dependent_id"]) for row in rows}
+    pairs = {(row["prerequisite_id"], row["dependent_id"]): row for row in rows}
     assert len(pairs) == len(rows)
     assert ("pg:skill/embeddings", "pg:skill/vector-search") in pairs
-    assert any(row["tracks"] == "ai|full-stack" for row in rows)
+    assert all(row["serving"] in {"hard", "advisory"} and row["why"] and not row["verdict"] for row in rows)
+    sections = [(row["serving"] == "advisory", not row["demoted_reason"]) for row in rows]
+    assert sections == sorted(sections)
+
     with TestClient(create_app()) as client:
         graph = client.app.state.graph
+        hard_pairs = {}
+        for track in ("ai", "full-stack"):
+            for v in graph.skills:
+                required = set(graph.hard_predecessors(v, track))
+                for group in graph.alternative_prerequisites.get(v, {}):
+                    members = graph.alternative_members(v, group, track)
+                    required.update(u for u, edge in members.items() if edge["edge_tier"] <= settings.edge_min_tier)
+                for u in required:
+                    hard_pairs.setdefault((u, v), set()).add(track)
+        assert {pair for pair, row in pairs.items() if row["serving"] == "hard"} == hard_pairs.keys()
+        assert len(graph.r6a_demotions) == 23
+        assert {pair for pair, row in pairs.items() if row["demoted_reason"]} == graph.r6a_demotions.keys()
+        for pair, tracks in hard_pairs.items():
+            assert set(pairs[pair]["tracks"].split("|")) == tracks
+        for pair, (tracks, reason) in graph.r6a_demotions.items():
+            row = pairs[pair]
+            assert row["serving"] == "advisory"
+            assert set(row["tracks"].split("|")) == tracks
+            assert row["demoted_reason"] == reason
         excluded = set().union(*graph.scoped_exclusions.values())
-        assert not pairs & excluded
-        assert not any(advisory_only_relationship(graph.skills[u], graph.skills[v]) for u, v in pairs)
+        for (u, v), row in pairs.items():
+            if row["serving"] == "advisory" and not row["demoted_reason"]:
+                assert (u, v) not in excluded
+                assert not advisory_only_relationship(graph.skills[u], graph.skills[v])
+
+        audit_file = settings.computing_data_dir / "round5_review_exclusion_audit.csv"
+        with audit_file.open(encoding="utf-8", newline="") as stream:
+            audit = list(csv.DictReader(stream))
+        assert len({row["round4_row"] for row in audit}) == len(audit) == 28
+        for row in audit:
+            u, v = row["prerequisite_id"], row["dependent_id"]
+            assert row["round5_drop_reason"]
+            for track, column in (("ai", "ai_serving"), ("full-stack", "full_stack_serving")):
+                status = "absent"
+                if u in graph.hard_predecessors(v, track):
+                    status = "hard"
+                elif u in graph.advisory_predecessors(v, track):
+                    status = "advisory"
+                assert row[column] == status
+            assert (row["restored_to_hard_review"] == "true") == ((u, v) in hard_pairs)

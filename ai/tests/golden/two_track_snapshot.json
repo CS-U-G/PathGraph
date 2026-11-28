@@ -91,10 +91,6 @@
         "Exploratory data analysis"
       ],
       [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
-      ],
-      [
         "pg:skill/software-testing",
         "Software testing"
       ],
@@ -125,6 +121,10 @@
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -442,10 +442,6 @@
         "Exploratory data analysis"
       ],
       [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
-      ],
-      [
         "pg:skill/software-testing",
         "Software testing"
       ],
@@ -476,6 +472,10 @@
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -793,10 +793,6 @@
         "Exploratory data analysis"
       ],
       [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
-      ],
-      [
         "pg:skill/software-testing",
         "Software testing"
       ],
@@ -827,6 +823,10 @@
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -1137,10 +1137,6 @@
         "Exploratory data analysis"
       ],
       [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
-      ],
-      [
         "pg:skill/software-testing",
         "Software testing"
       ],
@@ -1171,6 +1167,10 @@
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -1496,10 +1496,6 @@
         "Exploratory data analysis"
       ],
       [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
-      ],
-      [
         "pg:skill/software-testing",
         "Software testing"
       ],
@@ -1530,6 +1526,10 @@
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -1789,9 +1789,9 @@
     "next_steps": [
       "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
       "pg:skill/probability",
-      "pg:skill/numpy",
-      "pg:skill/pandas",
-      "pg:skill/calculus"
+      "pg:skill/calculus",
+      "pg:skill/software-testing",
+      "pg:skill/git"
     ],
     "quick_checks": [
       {
@@ -1833,28 +1833,8 @@
         "Probability"
       ],
       [
-        "pg:skill/numpy",
-        "NumPy"
-      ],
-      [
-        "pg:skill/pandas",
-        "pandas"
-      ],
-      [
         "pg:skill/calculus",
         "Calculus"
-      ],
-      [
-        "pg:skill/data-validation",
-        "Data validation"
-      ],
-      [
-        "pg:skill/exploratory-data-analysis",
-        "Exploratory data analysis"
-      ],
-      [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
       ],
       [
         "pg:skill/software-testing",
@@ -1865,16 +1845,32 @@
         "Git"
       ],
       [
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+        "Python (computer programming)"
+      ],
+      [
+        "pg:skill/numpy",
+        "NumPy"
+      ],
+      [
+        "pg:skill/pandas",
+        "pandas"
+      ],
+      [
+        "pg:skill/data-validation",
+        "Data validation"
+      ],
+      [
+        "pg:skill/exploratory-data-analysis",
+        "Exploratory data analysis"
+      ],
+      [
         "pg:skill/data-structures",
         "Data structures"
       ],
       [
         "pg:skill/object-oriented-programming",
         "Object-oriented programming"
-      ],
-      [
-        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
-        "Python (computer programming)"
       ],
       [
         "pg:skill/linear-algebra",
@@ -1899,6 +1895,10 @@
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
+      ],
+      [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -3156,14 +3156,6 @@
         "perform software unit testing"
       ],
       [
-        "pg:skill/data-structures",
-        "Data structures"
-      ],
-      [
-        "pg:skill/object-oriented-programming",
-        "Object-oriented programming"
-      ],
-      [
         "pg:skill/command-line",
         "Command line"
       ],
@@ -3178,6 +3170,14 @@
       [
         "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
         "JavaScript"
+      ],
+      [
+        "pg:skill/data-structures",
+        "Data structures"
+      ],
+      [
+        "pg:skill/object-oriented-programming",
+        "Object-oriented programming"
       ],
       [
         "pg:skill/http",

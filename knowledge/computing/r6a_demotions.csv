@@ -1,0 +1,24 @@
+tracks,prerequisite_id,dependent_id,reason
+full-stack,pg:skill/docker,pg:skill/web-deployment,The prerequisite is a tool or platform.
+full-stack,pg:skill/git,pg:skill/web-deployment,The prerequisite is a tool or platform.
+full-stack,pg:skill/http,pg:skill/docker,The available evidence supplies only one qualifying basis.
+ai|full-stack,pg:skill/java,pg:skill/data-structures,Implementation-language choice retained for practice and computer programming is the hard prerequisite.
+ai|full-stack,pg:skill/java,pg:skill/object-oriented-programming,Implementation-language choice retained for practice and computer programming is the hard prerequisite.
+ai|full-stack,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/data-structures,Implementation-language choice retained for practice and computer programming is the hard prerequisite.
+ai|full-stack,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/object-oriented-programming,Implementation-language choice retained for practice and computer programming is the hard prerequisite.
+full-stack,pg:skill/linux,pg:skill/docker,The prerequisite is a tool or platform.
+ai|full-stack,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/data-structures,Implementation-language choice retained for practice and computer programming is the hard prerequisite.
+ai|full-stack,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/object-oriented-programming,Implementation-language choice retained for practice and computer programming is the hard prerequisite.
+full-stack,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-transactions,The available evidence supplies only one qualifying basis.
+ai,pg:skill/supervised-learning,pg:skill/train-validation-test-split,The available evidence supplies only one qualifying basis.
+full-stack,pg:skill/system-logging,pg:skill/monitoring-fundamentals,The available evidence supplies only one qualifying basis.
+ai|full-stack,pg:skill/tcp-ip,pg:skill/dns,The available evidence supplies only one qualifying basis.
+ai|full-stack,pg:skill/tcp-ip,pg:skill/network-traffic-analysis,The available evidence supplies only one qualifying basis.
+ai,pg:skill/train-validation-test-split,pg:skill/cross-validation,The available evidence supplies only one qualifying basis.
+full-stack,http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,The available evidence supplies only one qualifying basis.
+full-stack,http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248,http://data.europa.eu/esco/skill/2a3a96a3-709e-4d60-81f6-d247d6933f13,The available evidence supplies only one qualifying basis.
+full-stack,http://data.europa.eu/esco/skill/11eebd42-44ab-401d-8a2c-bdb9fc9beb50,http://data.europa.eu/esco/skill/69cfc5ed-6569-4aca-a4cc-fd782ba51d9c,The available evidence supplies only one qualifying basis.
+ai,pg:skill/pandas,pg:skill/data-validation,The prerequisite is a tool or platform.
+ai,pg:skill/pandas,pg:skill/exploratory-data-analysis,The prerequisite is a tool or platform.
+full-stack,http://data.europa.eu/esco/skill/47ca0da1-cae5-4395-ae6b-fd97b9ff48d3,http://data.europa.eu/esco/skill/cf3e976d-2c3e-495c-a874-f9e8a66d3b48,The available evidence supplies only one qualifying basis.
+full-stack,http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26,http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794,The available evidence supplies only one qualifying basis.

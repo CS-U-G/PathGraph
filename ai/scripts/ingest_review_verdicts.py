@@ -16,15 +16,17 @@ from pathgraph_ai.settings import settings
 from scripts.compare_baselines import check_plan_dependencies
 
 SHEET_FIELDS = ("learn_FIRST", "THEN_learn", "verdict", "prerequisite_id", "dependent_id")
-READABLE_FIELDS = ("row", "tracks", "learn_FIRST", "THEN_learn", "tier", "why",
-                   "verdict", "prerequisite_id", "dependent_id")
-
+LEGACY_READABLE_FIELDS = ("row", "tracks", "learn_FIRST", "THEN_learn", "tier", "why",
+                          "verdict", "prerequisite_id", "dependent_id")
+READABLE_FIELDS = ("row", "tracks", "serving", "learn_FIRST", "THEN_learn", "tier", "why",
+                   "verdict", "prerequisite_id", "dependent_id", "demoted_reason")
 
 def read_sheet(path):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         columns = set(reader.fieldnames or ())
-        if columns not in (set(SHEET_FIELDS), set(SHEET_FIELDS) | {"track"}, set(READABLE_FIELDS)):
+        if columns not in (set(SHEET_FIELDS), set(SHEET_FIELDS) | {"track"}, set(LEGACY_READABLE_FIELDS),
+                           set(READABLE_FIELDS)):
             raise ValueError("Unexpected readable-sheet columns.")
         rows = list(reader)
         if any(None in row or None in row.values() for row in rows):
@@ -55,17 +57,52 @@ def generate(path):
         pairs = {}
         for occupation in RELEASE_CAREERS.values():
             track = graph.occupation_tracks[occupation]
-            edges, _, _ = audited_edges(graph, occupation, plan(client, occupation))
-            for u, v, tier, why, _ in edges:
-                pair = pairs.setdefault((u, v), {"tracks": set(), "evidence": (tier, why)})
-                pair["tracks"].add(track)
-                pair["evidence"] = min(pair["evidence"], (tier, why))
-        rows = [
-            dict(row=index, tracks="|".join(sorted(item["tracks"])), tier=item["evidence"][0],
-                 why=item["evidence"][1], learn_FIRST=graph.skills[u]["preferredLabel"],
-                 THEN_learn=graph.skills[v]["preferredLabel"], verdict="", prerequisite_id=u, dependent_id=v)
-            for index, ((u, v), item) in enumerate(pairs.items(), 1)
-        ]
+            curated, _, _ = audited_edges(graph, occupation, plan(client, occupation))
+            for u, v, _, _, _ in curated:
+                advisory = graph.advisory_predecessors(v, track).get(u)
+                if advisory:
+                    pairs.setdefault((u, v), {})[track] = advisory
+            for v in graph.skills:
+                for u, hard in graph.hard_predecessors(v, track).items():
+                    pairs.setdefault((u, v), {})[track] = hard
+                for group in graph.alternative_prerequisites.get(v, {}):
+                    for u, member in graph.alternative_members(v, group, track).items():
+                        if member["edge_tier"] <= settings.edge_min_tier:
+                            pairs.setdefault((u, v), {})[track] = member
+        for (u, v), (tracks, _) in graph.r6a_demotions.items():
+            for track in tracks:
+                evidence = graph.advisory_predecessors(v, track).get(u)
+                if evidence is None:
+                    options = graph.alternative_prerequisites.get(v, {})
+                    evidence = next(
+                        (members[u] for group in options
+                         if u in (members := graph.alternative_members(v, group, track))),
+                        None,
+                    )
+                if evidence is not None:
+                    pairs.setdefault((u, v), {}).setdefault(track, evidence)
+
+        rows = []
+        for (u, v), edges in pairs.items():
+            hard = {track: edge for track, edge in edges.items()
+                    if edge["edge_tier"] <= settings.edge_min_tier}
+            serving = "hard" if hard else "advisory"
+            reviewed_tracks = hard or edges
+            if serving == "advisory" and (u, v) in graph.r6a_demotions:
+                demoted_tracks, _ = graph.r6a_demotions[u, v]
+                reviewed_tracks = {track: edges[track] for track in demoted_tracks & edges.keys()}
+            tier, why = min((edge["edge_tier"], edge.get("notes") or "")
+                            for edge in reviewed_tracks.values())
+            _, reason = graph.r6a_demotions.get((u, v), (set(), ""))
+            rows.append(dict(tracks="|".join(sorted(reviewed_tracks)), serving=serving,
+                             learn_FIRST=graph.skills[u]["preferredLabel"],
+                             THEN_learn=graph.skills[v]["preferredLabel"], tier=tier, why=why,
+                             verdict="", prerequisite_id=u, dependent_id=v, demoted_reason=reason))
+        rows.sort(key=lambda row: (row["serving"] == "advisory", not row["demoted_reason"],
+                                   row["learn_FIRST"].casefold(), row["THEN_learn"].casefold(),
+                                   row["prerequisite_id"], row["dependent_id"]))
+        for index, row in enumerate(rows, 1):
+            row["row"] = index
     write_csv(path, READABLE_FIELDS, rows, bom=True)
     return len(rows)
 

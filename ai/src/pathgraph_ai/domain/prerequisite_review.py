@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+from datetime import datetime
 from pathlib import Path
 from typing import TYPE_CHECKING
 from urllib.parse import urlsplit
@@ -19,8 +20,27 @@ VERDICTS = {"OK", "WRONG_DIRECTION", "NOT_NEEDED"}
 TRACKS = {"ai", "full-stack"}
 
 
-NON_CITATION_BASES = {"instructional_logic", "taxonomy", "definition", "occupational_depth"}
+NON_CITATION_BASES = {
+    "machine_authored_instructional_logic", "machine_authored_taxonomy",
+    "machine_authored_definition", "machine_authored_occupational_depth",
+}
 CITATION_BASIS = "external_citation"
+
+
+CITATION_FIELDS = ("fetched_at", "http_status", "page_title")
+
+
+def citation_is_verified(row) -> bool:
+    if row.get("basis") != CITATION_BASIS or row.get("citation_verified") != "true":
+        return False
+    if row.get("http_status") != "200" or not (row.get("page_title") or "").strip():
+        return False
+    try:
+        fetched_at = datetime.fromisoformat(row.get("fetched_at") or "")
+        url = urlsplit(row.get("citation") or "")
+    except ValueError:
+        return False
+    return fetched_at.tzinfo is not None and url.scheme == "https" and bool(url.hostname)
 
 
 def load_hard_edge_signals(graph: CompetencyGraph, path: Path) -> None:
@@ -33,13 +53,14 @@ def load_hard_edge_signals(graph: CompetencyGraph, path: Path) -> None:
             u, v = row["prerequisite_id"], row["dependent_id"]
             basis, rationale = row["basis"], row["rationale"]
             citation, verified = row["citation"], row["citation_verified"]
+            provenance = tuple(row[key] for key in CITATION_FIELDS)
             url = urlsplit(citation)
             valid = (
                 set(tracks) <= TRACKS and len(tracks) == len(set(tracks))
                 and u in graph.skills and v in graph.skills and u != v
                 and basis in NON_CITATION_BASES | {CITATION_BASIS}
                 and rationale.strip() and verified in {"true", "false"}
-                and (basis == CITATION_BASIS or (not citation and verified == "false"))
+                and (basis == CITATION_BASIS or (not citation and verified == "false" and not any(provenance)))
                 and (not citation or (url.scheme == "https" and url.hostname))
                 and (verified == "false" or citation)
             )
@@ -47,6 +68,8 @@ def load_hard_edge_signals(graph: CompetencyGraph, path: Path) -> None:
             raise PrerequisiteValidationError(f"Invalid hard-edge signal: {row}") from exc
         if not valid:
             raise PrerequisiteValidationError(f"Invalid hard-edge signal: {row}")
+        if basis == CITATION_BASIS and not citation_is_verified(row):
+            continue
         for track in tracks:
             key = (track, u, v)
             identity = (*key, basis, citation)
@@ -58,7 +81,7 @@ def load_hard_edge_signals(graph: CompetencyGraph, path: Path) -> None:
 
 def has_independent_signals(signals) -> bool:
     non_citation = {row["basis"] for row in signals if row["basis"] in NON_CITATION_BASES}
-    verified = any(row["basis"] == CITATION_BASIS and row["citation_verified"] == "true" for row in signals)
+    verified = any(citation_is_verified(row) for row in signals)
     return len(non_citation) >= 2 or bool(non_citation and verified)
 
 

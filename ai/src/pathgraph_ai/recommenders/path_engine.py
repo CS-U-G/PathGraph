@@ -307,7 +307,8 @@ class PathEngine:
             extras.difference_update(nx.ancestors(induced_subgraph, target_skill))
         if ranks and active_strategy == OrderingStrategy.GAP_FIRST:
             # Taxonomy order guides teaching without treating a broader label as a hard dependency.
-            preferred_order = self.graph.curriculum_order.get(track, set()) | self.graph.taxonomy_order
+            track_order = self.graph.curriculum_order.get(track, set())
+            preferred_order = track_order | self.graph.taxonomy_order
             if track in RELEASE_TRACKS:
                 taxonomy = self.graph.taxonomy_graph
                 preferred_order |= {
@@ -316,7 +317,9 @@ class PathEngine:
                 }
             local_order = {
                 (u, v) for u, v in preferred_order
-                if u in needed_skills and v in needed_skills and u not in satisfied_skill_uris
+                if u in needed_skills and v in needed_skills
+                # A planned refresher can satisfy eligibility and still precede its related lesson.
+                and (u not in satisfied_skill_uris or (track in RELEASE_TRACKS and (u, v) in track_order))
                 and (u not in extras or v in extras)
             }
             for u, v in sorted(local_order):

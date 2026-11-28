@@ -14,7 +14,7 @@ import networkx as nx
 
 from pathgraph_ai.api.service import create_app
 from pathgraph_ai.domain.computing import AI_ENGINEER, FULL_STACK, RELEASE_CAREERS, advisory_only_relationship
-from pathgraph_ai.domain.prerequisite_review import has_independent_signals
+from pathgraph_ai.domain.prerequisite_review import CITATION_FIELDS, has_independent_signals
 from pathgraph_ai.recommenders.resource_csv import load_resources
 from pathgraph_ai.settings import settings
 from tests.golden.check_round3 import LOW_VALUE
@@ -261,7 +261,8 @@ def hard_edge_signals(client):
             signals = graph.hard_edge_signals.get((track, u, v), ())
             assert has_independent_signals(signals), (track, u, v)
             records.extend((track, u, v, graph.skills[u]["preferredLabel"], graph.skills[v]["preferredLabel"],
-                            row["basis"], row["rationale"], row["citation"], row["citation_verified"])
+                            row["basis"], row["rationale"], row["citation"], row["citation_verified"],
+                            *(row[field] for field in CITATION_FIELDS))
                            for row in signals)
     return records
 
@@ -282,7 +283,7 @@ def main():
         with args.hard_edge_signals.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream, lineterminator="\n")
             writer.writerow(("track", "prerequisite_id", "dependent_id", "learn_FIRST", "THEN_learn",
-                             "basis", "rationale", "citation", "citation_verified"))
+                             "basis", "rationale", "citation", "citation_verified", *CITATION_FIELDS))
             writer.writerows(signals)
     snapshot = (json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
     if args.expected:
