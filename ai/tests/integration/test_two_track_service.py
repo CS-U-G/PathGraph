@@ -39,3 +39,37 @@ def test_dense_suggestion_needs_confirmation(monkeypatch):
                                               "proficiency": 0.9}])["curriculum"]
         assert not confirmed["meta"]["skill_suggestions"]
         assert expected_skill not in {step["skill_id"] for step in confirmed["learning_path"]}
+
+
+def test_featured_hard_prerequisites_require_evidence_and_exclude_products():
+    from pathgraph_ai.domain.computing import RELEASE_TRACKS, product_prerequisite
+    from pathgraph_ai.domain.prerequisite_review import has_independent_signals
+    from tests.golden.two_track import hard_edge_signals
+
+    with TestClient(service.create_app()) as client:
+        graph = client.app.state.graph
+        for track in RELEASE_TRACKS:
+            for dependent in graph.skills:
+                hard = set(graph.hard_predecessors(dependent, track))
+                for group in graph.alternative_prerequisites.get(dependent, {}):
+                    members = graph.alternative_members(dependent, group, track)
+                    hard.update(u for u, edge in members.items() if edge["edge_tier"] <= settings.edge_min_tier)
+                for prerequisite in hard:
+                    skill = graph.skills[prerequisite]
+                    assert skill.get("computing_type") not in {"tool", "framework", "library"}
+                    assert not product_prerequisite(skill)
+                    key = (graph._scope(track), prerequisite, dependent)
+                    assert has_independent_signals(graph.hard_edge_signals.get(key, ())), key
+        assert {row[0] for row in hard_edge_signals(client)} == {"ai", "full-stack"}
+
+
+def test_unverified_citations_and_repeated_bases_do_not_corroborate():
+    from pathgraph_ai.domain.prerequisite_review import has_independent_signals
+
+    lesson = {"basis": "instructional_logic", "citation_verified": "false"}
+    citation = {"basis": "external_citation", "citation_verified": "false"}
+    verified = {**citation, "citation_verified": "true"}
+    assert not has_independent_signals([lesson, lesson, citation])
+    assert not has_independent_signals([verified, verified])
+    assert has_independent_signals([lesson, verified])
+    assert has_independent_signals([lesson, {"basis": "definition", "citation_verified": "false"}])

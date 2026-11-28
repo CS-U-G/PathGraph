@@ -33,7 +33,7 @@ def check_plan_dependencies(graph, track, rank, satisfied, blocked_by):
     """Independently reconstruct blockers from shared, scoped and alternative data."""
     scope_name = "full-stack" if track == "full-stack-django" else track
     scope = graph.scoped_prerequisites.get(scope_name)
-    excluded = graph.scoped_exclusions.get(scope_name, set())
+    excluded = graph.scoped_exclusions.get(scope_name, set()) | graph.scoped_demotions.get(scope_name, set())
     counts = Counter(violations=0, blocker_mismatches=0)
     for target_id in rank:
         required = {u for u in graph.prerequisite_graph.predecessors(target_id)

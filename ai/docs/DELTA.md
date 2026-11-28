@@ -1,5 +1,55 @@
 # PathGraph AI evaluation delta
 
+## Round 6A · Hard-edge evidence
+
+Baseline `ed9ce03` replayed through FastAPI TestClient. Hard counts below distinguish the edges exercised in the beginner journeys from all effective track pairs, including alternative members.
+
+| Career | Beginner hard edges | Effective track hard pairs | Beginner curriculum steps |
+| --- | ---: | ---: | ---: |
+| AI Engineer | 29 → 25 | 39 → 29 | 68 → 68 |
+| Full-Stack Developer | 18 → 14 | 49 → 32 | 35 → 34 |
+
+Programming fundamentals now gate Data structures and Object-oriented programming. Python, JavaScript and Java remain choices for practice. Full-Stack no longer pulls Linux into the plan solely as a prerequisite for Docker. CV checks still appear before the plan and confirmation still changes both paths. The fixture skills now have advisory associations where they previously blocked study.
+
+The [signal CSV](../../knowledge/computing/hard-edge-signals.csv) records one row per basis. A verified citation can corroborate one non-citation basis. The existing scoped reviewer command checks the same evidence for the accepted direction.
+
+The full suite passed 565 tests. The 12 journeys replayed with seeds 1, 7 and 42 at SHA-256 `601ef1f07b0e1faa7d772f74db5904125f8742c5342ce930e68513e626da9ba3`. The legacy replay matched its Round 5 snapshot byte for byte. The comparator replayed 485 plans with 11,720 of 11,720 essential steps scheduled, zero prerequisite violations, zero blocker mismatches and zero stage reversals. External test F1 stayed at 0.2717334721 across 826 scored sentences.
+
+```powershell
+python -m tests.golden.two_track --write .work/r6a-after.json --expected tests/golden/two_track_snapshot.json --audit .work/r6a-after-audit.json --hard-edge-signals .work/hard-edge-signals.csv
+python -m tests.golden.run --write .work/r6a-legacy.json
+python scripts/compare_baselines.py
+python scripts/compare_external_skills.py references/archives/Skill-Extraction-benchmark-main.zip test
+python -m pytest -q -p no:cacheprovider tests lab/tests
+```
+
+### Hard edges moved to advisory
+
+- Docker → Web deployment (full-stack) · The prerequisite is a named tool or platform.
+- Git → Web deployment (full-stack) · The prerequisite is a named tool or platform.
+- HTTP → Docker (full-stack) · The available evidence supplies only one qualifying basis.
+- Java → Data structures (ai, full-stack) · Implementation-language choice retained for practice and computer programming is the hard prerequisite.
+- Java → Object-oriented programming (ai, full-stack) · Implementation-language choice retained for practice and computer programming is the hard prerequisite.
+- JavaScript → Data structures (ai, full-stack) · Implementation-language choice retained for practice and computer programming is the hard prerequisite.
+- JavaScript → Object-oriented programming (ai, full-stack) · Implementation-language choice retained for practice and computer programming is the hard prerequisite.
+- Linux → Docker (full-stack) · The prerequisite is a named tool or platform.
+- Python (computer programming) → Data structures (ai, full-stack) · Implementation-language choice retained for practice and computer programming is the hard prerequisite.
+- Python (computer programming) → Object-oriented programming (ai, full-stack) · Implementation-language choice retained for practice and computer programming is the hard prerequisite.
+- SQL → Database transactions (full-stack) · The available evidence supplies only one qualifying basis.
+- Supervised learning → Train-validation-test split (ai) · The available evidence supplies only one qualifying basis.
+- System logging → Monitoring fundamentals (full-stack) · The available evidence supplies only one qualifying basis.
+- TCP/IP → DNS (ai, full-stack) · The available evidence supplies only one qualifying basis.
+- TCP/IP → Network traffic analysis (ai, full-stack) · The available evidence supplies only one qualifying basis.
+- Train-validation-test split → Cross-validation (ai) · The available evidence supplies only one qualifying basis.
+- cyber attack counter-measures → cyber security (full-stack) · The available evidence supplies only one qualifying basis.
+- cyber attack counter-measures → manage system security (full-stack) · The available evidence supplies only one qualifying basis.
+- information security strategy → implement ICT risk management (full-stack) · The available evidence supplies only one qualifying basis.
+- pandas → Data validation (ai) · The prerequisite is a named tool or platform.
+- pandas → Exploratory data analysis (ai) · The prerequisite is a named tool or platform.
+- system backup best practice → perform backups (full-stack) · The available evidence supplies only one qualifying basis.
+- use markup languages → style sheet languages (full-stack) · The available evidence supplies only one qualifying basis.
+
+
 ## Round 5 · Graph and review cleanup
 
 28 November 2026 · Windows FastAPI TestClient · Before: `b1a70d9`.

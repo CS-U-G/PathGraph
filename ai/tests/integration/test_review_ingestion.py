@@ -55,6 +55,17 @@ def test_fake_review_sheet_applies_all_verdicts_and_rejects_cycles(tmp_path):
              verdict=verdict, prerequisite_id=u, dependent_id=v)
         for i, (u, v, verdict, tracks) in enumerate(decisions, 1)
     ], bom=True)
+    signals = directory / "hard-edge-signals.csv"
+    with pytest.raises(ValueError, match="requires independent signals for its direction"):
+        ingest(sheet, "supervisor", directory)
+    assert not (directory / "review_verdicts.csv").exists()
+
+    # Synthetic corroboration in the test copy lets the ingestion test exercise reversal and cycle detection.
+    cycle = (src+"model-monitoring", src+"model-evaluation")
+    with signals.open("a", encoding="utf-8") as stream:
+        for u, v in (reverse[::-1], cycle):
+            for basis in ("definition", "instructional_logic"):
+                stream.write(f"ai,{u},{v},Test prerequisite,Test dependent,{basis},Test evidence.,,false\n")
     assert ingest(sheet, "supervisor", directory) == 5
     graph = validate_and_resolve(directory)
     assert all(graph.hard_predecessors(shared[1], track)[shared[0]]["reviewer"] == "supervisor"

@@ -85,7 +85,7 @@ def esco_extraction_view(skills: dict[str, dict]) -> dict[str, dict]:
     return catalogue
 
 
-_PRODUCT_TYPES = {"platform", "tool", "framework"}
+_PRODUCT_TYPES = {"platform", "tool", "framework", "library", "vendor_product"}
 _PRODUCT_LANGUAGES = {"pl sql", "transact sql", "sass", "less css"}
 _NON_REQUIRED_FORMAT_EDGES = {
     ("client-server architecture", "graphql"),
@@ -96,6 +96,13 @@ _NON_REQUIRED_FORMAT_EDGES = {
     ("rest api", "openapi"),
     ("relational databases", "data serialization"),
 }
+
+
+def product_prerequisite(skill: dict) -> bool:
+    return (
+        skill.get("computing_type") in _PRODUCT_TYPES
+        or normalize_text(skill["preferredLabel"]) in _PRODUCT_LANGUAGES
+    )
 
 
 def advisory_only_relationship(source: dict, dependent: dict) -> bool:

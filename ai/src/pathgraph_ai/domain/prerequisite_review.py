@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 import networkx as nx
 
-from pathgraph_ai.domain.computing import advisory_only_relationship, load_rows
+from pathgraph_ai.domain.computing import advisory_only_relationship, load_rows, product_prerequisite
 from pathgraph_ai.domain.prerequisites import PrerequisiteValidationError
 
 if TYPE_CHECKING:
@@ -19,15 +19,47 @@ VERDICTS = {"OK", "WRONG_DIRECTION", "NOT_NEEDED"}
 TRACKS = {"ai", "full-stack"}
 
 
-def independent_signals(evidence):
-    """Require two distinct publishers. Local checks are supporting context."""
-    sources = evidence.get("evidence_sources", ())
-    by_host = {}
-    for source in sources:
-        url = urlsplit(source)
-        if url.scheme == "https" and url.hostname:
-            by_host.setdefault(url.hostname.removeprefix("www."), source)
-    return tuple(by_host.values())[:2] if len(by_host) >= 2 else None
+NON_CITATION_BASES = {"instructional_logic", "taxonomy", "definition", "occupational_depth"}
+CITATION_BASIS = "external_citation"
+
+
+def load_hard_edge_signals(graph: CompetencyGraph, path: Path) -> None:
+    if not path.is_file():
+        return
+    seen = set()
+    for row in load_rows(path, graph.input_sha256):
+        try:
+            tracks = row["tracks"].split("|")
+            u, v = row["prerequisite_id"], row["dependent_id"]
+            basis, rationale = row["basis"], row["rationale"]
+            citation, verified = row["citation"], row["citation_verified"]
+            url = urlsplit(citation)
+            valid = (
+                set(tracks) <= TRACKS and len(tracks) == len(set(tracks))
+                and u in graph.skills and v in graph.skills and u != v
+                and basis in NON_CITATION_BASES | {CITATION_BASIS}
+                and rationale.strip() and verified in {"true", "false"}
+                and (basis == CITATION_BASIS or (not citation and verified == "false"))
+                and (not citation or (url.scheme == "https" and url.hostname))
+                and (verified == "false" or citation)
+            )
+        except (AttributeError, KeyError, ValueError) as exc:
+            raise PrerequisiteValidationError(f"Invalid hard-edge signal: {row}") from exc
+        if not valid:
+            raise PrerequisiteValidationError(f"Invalid hard-edge signal: {row}")
+        for track in tracks:
+            key = (track, u, v)
+            identity = (*key, basis, citation)
+            if identity in seen:
+                raise PrerequisiteValidationError(f"Duplicate hard-edge signal: {identity}")
+            seen.add(identity)
+            graph.hard_edge_signals.setdefault(key, []).append(row)
+
+
+def has_independent_signals(signals) -> bool:
+    non_citation = {row["basis"] for row in signals if row["basis"] in NON_CITATION_BASES}
+    verified = any(row["basis"] == CITATION_BASIS and row["citation_verified"] == "true" for row in signals)
+    return len(non_citation) >= 2 or bool(non_citation and verified)
 
 
 def apply_reviews(graph: CompetencyGraph, path: Path) -> None:
@@ -59,10 +91,11 @@ def apply_reviews(graph: CompetencyGraph, path: Path) -> None:
         graph.scoped_exclusions.setdefault(track, set()).add((u, v))
         if verdict != "NOT_NEEDED":
             source, target = (v, u) if verdict == "WRONG_DIRECTION" else (u, v)
-            if advisory_only_relationship(graph.skills[source], graph.skills[target]):
+            if (product_prerequisite(graph.skills[source])
+                    or advisory_only_relationship(graph.skills[source], graph.skills[target])):
                 raise PrerequisiteValidationError(f"Review cannot make a product or format association hard: {key}")
-            if track == "ai" and independent_signals(original) is None:
-                raise PrerequisiteValidationError(f"An AI hard edge requires two independent sources: {key}")
+            if not has_independent_signals(graph.hard_edge_signals.get((track, source, target), ())):
+                raise PrerequisiteValidationError(f"A hard edge requires independent signals for its direction: {key}")
             if scope_hard.has_edge(source, target):
                 raise PrerequisiteValidationError(f"Review would duplicate a scoped edge: {key}")
             scope_hard.add_edge(source, target, **{

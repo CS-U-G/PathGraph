@@ -17,14 +17,8 @@
       "pg:skill/confusion-matrix": [
         "pg:skill/classification"
       ],
-      "pg:skill/cross-validation": [
-        "pg:skill/train-validation-test-split"
-      ],
-      "pg:skill/data-validation": [
-        "pg:skill/pandas"
-      ],
-      "pg:skill/exploratory-data-analysis": [
-        "pg:skill/pandas"
+      "pg:skill/data-structures": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/f1-score": [
         "pg:skill/precision-and-recall"
@@ -46,6 +40,9 @@
         "pg:skill/model-deployment",
         "pg:skill/model-evaluation"
       ],
+      "pg:skill/object-oriented-programming": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
       "pg:skill/precision-and-recall": [
         "pg:skill/confusion-matrix"
       ],
@@ -54,9 +51,6 @@
       ],
       "pg:skill/supervised-learning": [
         "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
-      ],
-      "pg:skill/train-validation-test-split": [
-        "pg:skill/supervised-learning"
       ]
     },
     "next_steps": [
@@ -97,6 +91,10 @@
         "Exploratory data analysis"
       ],
       [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
+      ],
+      [
         "pg:skill/software-testing",
         "Software testing"
       ],
@@ -127,10 +125,6 @@
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
-      ],
-      [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -352,23 +346,14 @@
       "pg:skill/confusion-matrix": [
         "pg:skill/classification"
       ],
-      "pg:skill/cross-validation": [
-        "pg:skill/train-validation-test-split"
-      ],
       "pg:skill/data-drift": [
         "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
       ],
       "pg:skill/data-structures": [
-        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
-      ],
-      "pg:skill/data-validation": [
-        "pg:skill/pandas"
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/embeddings": [
         "pg:skill/linear-algebra"
-      ],
-      "pg:skill/exploratory-data-analysis": [
-        "pg:skill/pandas"
       ],
       "pg:skill/f1-score": [
         "pg:skill/precision-and-recall"
@@ -395,7 +380,7 @@
         "pg:skill/linear-algebra"
       ],
       "pg:skill/object-oriented-programming": [
-        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/precision-and-recall": [
         "pg:skill/confusion-matrix"
@@ -405,9 +390,6 @@
       ],
       "pg:skill/supervised-learning": [
         "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
-      ],
-      "pg:skill/train-validation-test-split": [
-        "pg:skill/supervised-learning"
       ]
     },
     "next_steps": [
@@ -460,6 +442,10 @@
         "Exploratory data analysis"
       ],
       [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
+      ],
+      [
         "pg:skill/software-testing",
         "Software testing"
       ],
@@ -490,10 +476,6 @@
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
-      ],
-      [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -715,20 +697,14 @@
       "pg:skill/confusion-matrix": [
         "pg:skill/classification"
       ],
-      "pg:skill/cross-validation": [
-        "pg:skill/train-validation-test-split"
-      ],
       "pg:skill/data-drift": [
         "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
       ],
-      "pg:skill/data-validation": [
-        "pg:skill/pandas"
+      "pg:skill/data-structures": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/embeddings": [
         "pg:skill/linear-algebra"
-      ],
-      "pg:skill/exploratory-data-analysis": [
-        "pg:skill/pandas"
       ],
       "pg:skill/f1-score": [
         "pg:skill/precision-and-recall"
@@ -754,6 +730,9 @@
       "pg:skill/neural-networks": [
         "pg:skill/linear-algebra"
       ],
+      "pg:skill/object-oriented-programming": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
       "pg:skill/precision-and-recall": [
         "pg:skill/confusion-matrix"
       ],
@@ -762,9 +741,6 @@
       ],
       "pg:skill/supervised-learning": [
         "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
-      ],
-      "pg:skill/train-validation-test-split": [
-        "pg:skill/supervised-learning"
       ]
     },
     "next_steps": [
@@ -817,6 +793,10 @@
         "Exploratory data analysis"
       ],
       [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
+      ],
+      [
         "pg:skill/software-testing",
         "Software testing"
       ],
@@ -847,10 +827,6 @@
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
-      ],
-      [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -1069,20 +1045,14 @@
       "pg:skill/confusion-matrix": [
         "pg:skill/classification"
       ],
-      "pg:skill/cross-validation": [
-        "pg:skill/train-validation-test-split"
-      ],
       "pg:skill/data-drift": [
         "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
       ],
-      "pg:skill/data-validation": [
-        "pg:skill/pandas"
+      "pg:skill/data-structures": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/embeddings": [
         "pg:skill/linear-algebra"
-      ],
-      "pg:skill/exploratory-data-analysis": [
-        "pg:skill/pandas"
       ],
       "pg:skill/f1-score": [
         "pg:skill/precision-and-recall"
@@ -1108,6 +1078,9 @@
       "pg:skill/neural-networks": [
         "pg:skill/linear-algebra"
       ],
+      "pg:skill/object-oriented-programming": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
       "pg:skill/precision-and-recall": [
         "pg:skill/confusion-matrix"
       ],
@@ -1116,9 +1089,6 @@
       ],
       "pg:skill/supervised-learning": [
         "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
-      ],
-      "pg:skill/train-validation-test-split": [
-        "pg:skill/supervised-learning"
       ]
     },
     "next_steps": [
@@ -1167,6 +1137,10 @@
         "Exploratory data analysis"
       ],
       [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
+      ],
+      [
         "pg:skill/software-testing",
         "Software testing"
       ],
@@ -1197,10 +1171,6 @@
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
-      ],
-      [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -1422,23 +1392,14 @@
       "pg:skill/confusion-matrix": [
         "pg:skill/classification"
       ],
-      "pg:skill/cross-validation": [
-        "pg:skill/train-validation-test-split"
-      ],
       "pg:skill/data-drift": [
         "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
       ],
       "pg:skill/data-structures": [
-        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
-      ],
-      "pg:skill/data-validation": [
-        "pg:skill/pandas"
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/embeddings": [
         "pg:skill/linear-algebra"
-      ],
-      "pg:skill/exploratory-data-analysis": [
-        "pg:skill/pandas"
       ],
       "pg:skill/f1-score": [
         "pg:skill/precision-and-recall"
@@ -1465,7 +1426,7 @@
         "pg:skill/linear-algebra"
       ],
       "pg:skill/object-oriented-programming": [
-        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/precision-and-recall": [
         "pg:skill/confusion-matrix"
@@ -1475,9 +1436,6 @@
       ],
       "pg:skill/supervised-learning": [
         "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
-      ],
-      "pg:skill/train-validation-test-split": [
-        "pg:skill/supervised-learning"
       ]
     },
     "next_steps": [
@@ -1490,10 +1448,7 @@
     "quick_checks": [
       {
         "action": "verify_cv",
-        "dependent_skill_ids": [
-          "pg:skill/data-structures",
-          "pg:skill/object-oriented-programming"
-        ],
+        "dependent_skill_ids": [],
         "instruction": "Confirm this CV mention and enter your current level to update the plan.",
         "label": "Python (computer programming)",
         "skill_id": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
@@ -1541,6 +1496,10 @@
         "Exploratory data analysis"
       ],
       [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
+      ],
+      [
         "pg:skill/software-testing",
         "Software testing"
       ],
@@ -1571,10 +1530,6 @@
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
-      ],
-      [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -1795,14 +1750,8 @@
       "pg:skill/confusion-matrix": [
         "pg:skill/classification"
       ],
-      "pg:skill/cross-validation": [
-        "pg:skill/train-validation-test-split"
-      ],
-      "pg:skill/data-validation": [
-        "pg:skill/pandas"
-      ],
-      "pg:skill/exploratory-data-analysis": [
-        "pg:skill/pandas"
+      "pg:skill/data-structures": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/f1-score": [
         "pg:skill/precision-and-recall"
@@ -1824,6 +1773,9 @@
         "pg:skill/model-deployment",
         "pg:skill/model-evaluation"
       ],
+      "pg:skill/object-oriented-programming": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
       "pg:skill/precision-and-recall": [
         "pg:skill/confusion-matrix"
       ],
@@ -1832,9 +1784,6 @@
       ],
       "pg:skill/supervised-learning": [
         "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
-      ],
-      "pg:skill/train-validation-test-split": [
-        "pg:skill/supervised-learning"
       ]
     },
     "next_steps": [
@@ -1857,10 +1806,7 @@
       },
       {
         "action": "confirm_first",
-        "dependent_skill_ids": [
-          "pg:skill/data-structures",
-          "pg:skill/object-oriented-programming"
-        ],
+        "dependent_skill_ids": [],
         "instruction": "Confirm your current level before following the dependent steps.",
         "label": "Python (computer programming)",
         "skill_id": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
@@ -1907,6 +1853,10 @@
         "Exploratory data analysis"
       ],
       [
+        "pg:skill/train-validation-test-split",
+        "Train-validation-test split"
+      ],
+      [
         "pg:skill/software-testing",
         "Software testing"
       ],
@@ -1949,10 +1899,6 @@
       [
         "pg:skill/supervised-learning",
         "Supervised learning"
-      ],
-      [
-        "pg:skill/train-validation-test-split",
-        "Train-validation-test split"
       ],
       [
         "pg:skill/model-evaluation",
@@ -2167,9 +2113,11 @@
       "pg:skill/authentication": [
         "pg:skill/server-side-development"
       ],
+      "pg:skill/data-structures": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
       "pg:skill/docker": [
-        "pg:skill/command-line",
-        "pg:skill/linux"
+        "pg:skill/command-line"
       ],
       "pg:skill/dom": [
         "pg:skill/html"
@@ -2177,9 +2125,8 @@
       "pg:skill/functions": [
         "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
-      "pg:skill/web-deployment": [
-        "pg:skill/docker",
-        "pg:skill/git"
+      "pg:skill/object-oriented-programming": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/web-forms": [
         "pg:skill/html"
@@ -2267,10 +2214,6 @@
         "Command line"
       ],
       [
-        "pg:skill/linux",
-        "Linux"
-      ],
-      [
         "pg:skill/web-accessibility",
         "Web accessibility"
       ],
@@ -2341,12 +2284,10 @@
         "pg:skill/server-side-development"
       ],
       "pg:skill/data-structures": [
-        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/docker": [
-        "pg:skill/command-line",
-        "pg:skill/http",
-        "pg:skill/linux"
+        "pg:skill/command-line"
       ],
       "pg:skill/dom": [
         "pg:skill/html"
@@ -2355,14 +2296,12 @@
         "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/object-oriented-programming": [
-        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/rest-api": [
         "pg:skill/http"
       ],
       "pg:skill/web-deployment": [
-        "pg:skill/docker",
-        "pg:skill/git",
         "pg:skill/http"
       ],
       "pg:skill/web-forms": [
@@ -2457,10 +2396,6 @@
       [
         "pg:skill/command-line",
         "Command line"
-      ],
-      [
-        "pg:skill/linux",
-        "Linux"
       ],
       [
         "pg:skill/web-accessibility",
@@ -2536,10 +2471,11 @@
         "pg:skill/http",
         "pg:skill/server-side-development"
       ],
+      "pg:skill/data-structures": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
       "pg:skill/docker": [
-        "pg:skill/command-line",
-        "pg:skill/http",
-        "pg:skill/linux"
+        "pg:skill/command-line"
       ],
       "pg:skill/dom": [
         "pg:skill/html"
@@ -2547,12 +2483,13 @@
       "pg:skill/functions": [
         "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
+      "pg:skill/object-oriented-programming": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
       "pg:skill/rest-api": [
         "pg:skill/http"
       ],
       "pg:skill/web-deployment": [
-        "pg:skill/docker",
-        "pg:skill/git",
         "pg:skill/http"
       ],
       "pg:skill/web-forms": [
@@ -2649,10 +2586,6 @@
         "Command line"
       ],
       [
-        "pg:skill/linux",
-        "Linux"
-      ],
-      [
         "pg:skill/web-accessibility",
         "Web accessibility"
       ],
@@ -2723,10 +2656,11 @@
         "pg:skill/http",
         "pg:skill/server-side-development"
       ],
+      "pg:skill/data-structures": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
       "pg:skill/docker": [
-        "pg:skill/command-line",
-        "pg:skill/http",
-        "pg:skill/linux"
+        "pg:skill/command-line"
       ],
       "pg:skill/dom": [
         "pg:skill/html"
@@ -2734,12 +2668,13 @@
       "pg:skill/functions": [
         "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
+      "pg:skill/object-oriented-programming": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
       "pg:skill/rest-api": [
         "pg:skill/http"
       ],
       "pg:skill/web-deployment": [
-        "pg:skill/docker",
-        "pg:skill/git",
         "pg:skill/http"
       ],
       "pg:skill/web-forms": [
@@ -2828,10 +2763,6 @@
         "Command line"
       ],
       [
-        "pg:skill/linux",
-        "Linux"
-      ],
-      [
         "pg:skill/web-accessibility",
         "Web accessibility"
       ],
@@ -2902,12 +2833,10 @@
         "pg:skill/server-side-development"
       ],
       "pg:skill/data-structures": [
-        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/docker": [
-        "pg:skill/command-line",
-        "pg:skill/http",
-        "pg:skill/linux"
+        "pg:skill/command-line"
       ],
       "pg:skill/dom": [
         "pg:skill/html"
@@ -2916,14 +2845,12 @@
         "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/object-oriented-programming": [
-        "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/rest-api": [
         "pg:skill/http"
       ],
       "pg:skill/web-deployment": [
-        "pg:skill/docker",
-        "pg:skill/git",
         "pg:skill/http"
       ],
       "pg:skill/web-forms": [
@@ -2940,10 +2867,7 @@
     "quick_checks": [
       {
         "action": "verify_cv",
-        "dependent_skill_ids": [
-          "pg:skill/data-structures",
-          "pg:skill/object-oriented-programming"
-        ],
+        "dependent_skill_ids": [],
         "instruction": "Confirm this CV mention and enter your current level to update the plan.",
         "label": "JavaScript",
         "skill_id": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
@@ -3045,10 +2969,6 @@
         "Command line"
       ],
       [
-        "pg:skill/linux",
-        "Linux"
-      ],
-      [
         "pg:skill/web-accessibility",
         "Web accessibility"
       ],
@@ -3121,9 +3041,11 @@
       "pg:skill/authentication": [
         "pg:skill/server-side-development"
       ],
+      "pg:skill/data-structures": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+      ],
       "pg:skill/docker": [
-        "pg:skill/command-line",
-        "pg:skill/linux"
+        "pg:skill/command-line"
       ],
       "pg:skill/dom": [
         "pg:skill/html"
@@ -3131,9 +3053,8 @@
       "pg:skill/functions": [
         "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
-      "pg:skill/web-deployment": [
-        "pg:skill/docker",
-        "pg:skill/git"
+      "pg:skill/object-oriented-programming": [
+        "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
       ],
       "pg:skill/web-forms": [
         "pg:skill/html"
@@ -3149,10 +3070,7 @@
     "quick_checks": [
       {
         "action": "confirm_first",
-        "dependent_skill_ids": [
-          "pg:skill/data-structures",
-          "pg:skill/object-oriented-programming"
-        ],
+        "dependent_skill_ids": [],
         "instruction": "Confirm your current level before following the dependent steps.",
         "label": "JavaScript",
         "skill_id": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
@@ -3161,7 +3079,6 @@
         "action": "confirm_first",
         "dependent_skill_ids": [
           "pg:skill/authentication",
-          "pg:skill/docker",
           "pg:skill/rest-api",
           "pg:skill/web-deployment"
         ],
@@ -3249,10 +3166,6 @@
       [
         "pg:skill/command-line",
         "Command line"
-      ],
-      [
-        "pg:skill/linux",
-        "Linux"
       ],
       [
         "pg:skill/web-accessibility",

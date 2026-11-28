@@ -9,7 +9,7 @@ The learner chooses **AI Engineer** or **Full-Stack Developer** in the Gradio wo
 
 The two source records contribute a union of 157 canonical concepts alongside the existing computing overlay. Web Developer supplies source links for the full-stack profile. The profile defines which competencies are essential. The base ESCO occupation and its relations remain available.
 
-The planner keeps ESCO requirements, skill associations and instructional prerequisites distinct. Hard edges constrain eligibility. Advisory edges carry provenance and a rationale. The two added authentication edges cite independent specification or curriculum and framework signals. The first implementation language is a hard alternative group of Python, JavaScript, and Java for the two featured tracks. The target and stack supply the default, and confirmed learner evidence can satisfy an alternative.
+The planner keeps ESCO requirements, skill associations and instructional prerequisites distinct. Hard edges constrain eligibility. Advisory edges carry provenance and a rationale. Hard edges need two distinct evidence bases and a language- or concept-level prerequisite. Only verified citations count toward that threshold. Programming fundamentals gate Data structures and Object-oriented programming. The first-language group presents Python, JavaScript, and Java as practice choices. The target and stack supply the default, and confirmed learner evidence can select a different option.
 
 The plan begins with provisional or CV verification prompts when applicable. A CV mention and a vector suggestion leave proficiency unresolved. A confirmed skill can remove a gap or unlock its dependents. The graph shows selected hard prerequisites for the chosen stack alongside the ordered plan.
 

@@ -14,7 +14,7 @@ import networkx as nx
 
 from pathgraph_ai.api.service import create_app
 from pathgraph_ai.domain.computing import AI_ENGINEER, FULL_STACK, RELEASE_CAREERS, advisory_only_relationship
-from pathgraph_ai.domain.prerequisite_review import independent_signals
+from pathgraph_ai.domain.prerequisite_review import has_independent_signals
 from pathgraph_ai.recommenders.resource_csv import load_resources
 from pathgraph_ai.settings import settings
 from tests.golden.check_round3 import LOW_VALUE
@@ -70,6 +70,8 @@ def audited_edges(graph, uri, plan_body):
         graphs.append(graph.scoped_advisory[track])
     for relation_graph in graphs:
         for u, v, edge in relation_graph.subgraph(scoped).edges(data=True):
+            if (u, v) in graph.scoped_demotions.get(track, ()) and relation_graph is graph.prerequisite_graph:
+                continue
             tier, rationale = edge.get("edge_tier"), edge.get("notes") or ""
             source = edge.get("evidence_source", "")
             if tier not in {"T0", "T1", "T2"} or not 0 < len(rationale) <= 140 or not edge.get("provenance") or not source:
@@ -161,7 +163,10 @@ def collect(client):
         assert positions["computer programming"] < min(positions[lang] for lang in LANGUAGES & positions.keys())
         alternatives = [edge for edge in beginner["prerequisite_edges"]
                         if (edge["group_id"] or "").startswith("first-language-")]
-        assert alternatives and all(edge["hard"] for edge in alternatives)
+        assert alternatives and all(not edge["hard"] for edge in alternatives)
+        programming, = [row["skill_id"] for row in steps if row["label"] == "computer programming"]
+        for target in ("pg:skill/data-structures", "pg:skill/object-oriented-programming"):
+            assert programming in graph.hard_predecessors(target, graph.occupation_tracks[uri])
         assert {edge["prerequisite_label"] for edge in alternatives} == LANGUAGES
         default = "Python (computer programming)" if uri == AI_ENGINEER else "JavaScript"
         assert {edge["prerequisite_label"] for edge in alternatives if edge["selected"]} == {default}
@@ -183,7 +188,11 @@ def collect(client):
         confirmed = all_outputs["confirmed-cv"]["curriculum"]
         assert declared and all(row["action"] == "confirm_first" for row in declared)
         assert len(exposed) == len(cv) and all(row["action"] == "verify_cv" for row in exposed)
-        assert any(row["dependent_skill_ids"] for row in exposed)
+        cv_output = all_outputs["cv"]
+        for check in exposed:
+            expected = {target for target, prerequisites in cv_output["blocked_by"].items()
+                        if check["skill_id"] in prerequisites}
+            assert set(check["dependent_skill_ids"]) == expected
         assert not confirmed["meta"]["quick_checks"]
         remaining = {row["skill_id"] for row in confirmed["learning_path"]}
         removed = [label for sid, label in result[f"{title}/cv"]["steps"] if sid not in remaining]
@@ -243,16 +252,17 @@ def collect(client):
 def hard_edge_signals(client):
     graph = client.app.state.graph
     records = []
-    for edge in plan(client, AI_ENGINEER)["prerequisite_edges"]:
-        group = edge["group_id"]
-        if not edge["hard"] or group and not edge["selected"]:
-            continue
-        u, v = edge["prerequisite_skill_id"], edge["target_skill_id"]
-        evidence = (graph.alternative_members(v, group, "ai")[u] if group
-                    else graph.hard_predecessors(v, "ai")[u])
-        signals = independent_signals(evidence)
-        assert signals is not None, (u, v)
-        records.append((u, v, graph.skills[u]["preferredLabel"], graph.skills[v]["preferredLabel"], *signals))
+    for uri in RELEASE_CAREERS.values():
+        track = graph.occupation_tracks[uri]
+        for edge in plan(client, uri)["prerequisite_edges"]:
+            if not edge["hard"] or edge["group_id"] and not edge["selected"]:
+                continue
+            u, v = edge["prerequisite_skill_id"], edge["target_skill_id"]
+            signals = graph.hard_edge_signals.get((track, u, v), ())
+            assert has_independent_signals(signals), (track, u, v)
+            records.extend((track, u, v, graph.skills[u]["preferredLabel"], graph.skills[v]["preferredLabel"],
+                            row["basis"], row["rationale"], row["citation"], row["citation_verified"])
+                           for row in signals)
     return records
 
 
@@ -267,11 +277,12 @@ def main():
     with TestClient(create_app()) as client:
         result, metrics, sheet, timings = collect(client)
         signals = hard_edge_signals(client)
-        assert len(signals) == metrics["AI Engineer"]["hard_edges_exercised"]
+        assert len({row[:3] for row in signals}) == sum(row["hard_edges_exercised"] for row in metrics.values())
     if args.hard_edge_signals:
         with args.hard_edge_signals.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream, lineterminator="\n")
-            writer.writerow(("prerequisite_id", "dependent_id", "learn_FIRST", "THEN_learn", "signal_1", "signal_2"))
+            writer.writerow(("track", "prerequisite_id", "dependent_id", "learn_FIRST", "THEN_learn",
+                             "basis", "rationale", "citation", "citation_verified"))
             writer.writerows(signals)
     snapshot = (json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
     if args.expected:
