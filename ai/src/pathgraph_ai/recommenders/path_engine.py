@@ -30,7 +30,9 @@ from pathgraph_ai.domain.prerequisite_review import evidence_label_for
 from pathgraph_ai.explain.reasoning import generate_skill_explanation
 from pathgraph_ai.recommenders.gap_analyser import GapAnalyser, LearnerCompetency
 from pathgraph_ai.recommenders.hybrid_rank import load_career_similarity
-from pathgraph_ai.recommenders.next_steps import PROGRESSION_SIGNALS, RankingSignals, rank_next_steps
+from pathgraph_ai.recommenders.next_steps import (
+    CONFIRMATION_SOURCES, PROGRESSION_SIGNALS, STUDY_POLICIES, RankingSignals, StudyRankingWeights, rank_next_steps,
+)
 from pathgraph_ai.settings import settings
 
 
@@ -114,6 +116,7 @@ class PathEngine:
         self.ranking_signals = ranking_signals or (
             PROGRESSION_SIGNALS if next_step_policy == "progression-v1" else RankingSignals()
         )
+        self.study_ranking_weights = StudyRankingWeights()
         self.max_optional_skills = (
             max_optional_skills if max_optional_skills is not None else settings.max_optional_skills
         )
@@ -637,12 +640,29 @@ class PathEngine:
             generated_at=datetime.now(timezone.utc),
         )
 
+        study_prerequisites = prerequisites
+        study_blockers = blocked_by
+        confirmed = satisfied_skill_uris
+        if self.next_step_policy in STUDY_POLICIES:
+            # The roadmap can be conditional on a level-free claim. Study Now requires evidence.
+            unconfirmed = {uri for uri in satisfied_skill_uris
+                           if learner_competencies[uri].evidence_source in CONFIRMATION_SOURCES}
+            if unconfirmed:
+                confirmed = satisfied_skill_uris - unconfirmed
+                study_prerequisites = {
+                    uri: self.graph.effective_prerequisites(uri, confirmed, track) if required & unconfirmed else required
+                    for uri, required in prerequisites.items()
+                }
+                study_blockers = {uri: sorted(required - confirmed) for uri, required in study_prerequisites.items()
+                                  if required - confirmed}
+
         return RecommendationPlan(
             policy=self.next_step_policy,
             curriculum=RecommendationResponse(learning_path=recommendation_items, meta=meta),
             next_steps=rank_next_steps(
-                self.graph, occ_uri, recommendation_items, prerequisites, blocked_by,
+                self.graph, occ_uri, recommendation_items, study_prerequisites, study_blockers,
                 essential_needed, learner_competencies, self.next_step_policy, self.ranking_signals,
+                study_weights=self.study_ranking_weights, profile=ranks, track=track, confirmed=confirmed,
             ),
             blocked_by=blocked_by,
             prerequisite_edges=edges,

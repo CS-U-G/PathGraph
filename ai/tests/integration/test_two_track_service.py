@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
 from pathgraph_ai.api import service
-from pathgraph_ai.domain.computing import AI_ENGINEER
+from pathgraph_ai.domain.computing import AI_ENGINEER, FULL_STACK
 from pathgraph_ai.embeddings.local_minilm import DenseCandidate
 from pathgraph_ai.settings import settings
 from tests.golden.two_track import collect, ordering_checks, plan
@@ -48,6 +48,24 @@ def test_dense_suggestion_needs_confirmation(monkeypatch):
                                               "proficiency": 0.9}])["curriculum"]
         assert not confirmed["meta"]["skill_suggestions"]
         assert expected_skill not in {step["skill_id"] for step in confirmed["learning_path"]}
+
+
+def test_study_now_uses_different_ready_work_for_frontend_and_backend_learners(monkeypatch):
+    monkeypatch.setattr(settings, "next_step_policy", "prerequisite-v2")
+    with TestClient(service.create_app()) as client:
+        frontend = plan(client, FULL_STACK, [{"label": label, "proficiency": 0.9}
+                                             for label in ("HTML", "CSS", "JavaScript", "React")])
+        backend = plan(client, FULL_STACK, [{"label": label, "proficiency": 0.9}
+                                            for label in ("computer programming", "Node.js", "SQL", "REST API")])
+    frontend_labels = {step["label"] for step in frontend["next_steps"]}
+    backend_labels = {step["label"] for step in backend["next_steps"]}
+    assert not frontend_labels.intersection({"HTML", "CSS", "JavaScript", "React"})
+    assert "HTML" in backend_labels
+    assert len(frontend_labels ^ backend_labels) >= 4
+    for response in (frontend, backend):
+        assert response["policy"] == "prerequisite-v2"
+        assert not response["curriculum"]["meta"]["omitted_essential_skill_ids"]
+        assert all("Prioritized for study now because" in step["reason"] for step in response["next_steps"])
 
 
 def test_featured_hard_prerequisites_require_evidence_and_exclude_products():

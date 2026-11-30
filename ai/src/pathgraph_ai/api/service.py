@@ -85,6 +85,8 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     app.state.graph = graph
     app.state.resolver = resolver
     encoder = load_local_minilm() if settings.local_minilm_enabled else None
+    if settings.local_minilm_enabled and encoder is None:
+        logger.warning("MiniLM artifacts or runtime unavailable. Skill suggestions are using lexical resolution.")
     app.state.skill_suggester = ExperimentalSkillLinker(resolver, encoder) if encoder is not None else None
     generic_resolver = LexicalResolver(esco_extraction_view(graph.skills))
     app.state.skill_extractor = SkillExtractor(generic_resolver, max_text_length=settings.max_cv_chars)

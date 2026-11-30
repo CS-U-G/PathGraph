@@ -1,5 +1,26 @@
 # PathGraph AI evaluation delta
 
+## Round 10 Study Now ranking
+
+- Base `bf7744a`. FastAPI and Gradio serve `prerequisite-v2` by default. The ranker uses the selected computing profile, observed gaps, foundations, learner evidence, scoped preparation order and essential competencies reached through hard prerequisite paths. Level-free and CV claims produce confirmation actions. They cannot authorize immediate study. The full roadmap and its conditional blocker contract are preserved.
+- Five authored legacy personas, matched candidate sets. Study Now Precision@3/5/10 changed from `0.1333/0.1600/0.2600` to `0.2667/0.3600/0.2600`. nDCG@5/10 changed from `0.1623/0.3584` to `0.3681/0.4369`. MRR changed from `0.3583` to `0.5022`. Warm in-process API p50/p95 was `17.1/26.0 ms` before and `17.9/27.8 ms` after. Curriculum-prefix Precision@5 and nDCG@5 stayed at `0.0800` and `0.0980`. The older `0.2800/0.2581` curriculum scores used a different candidate graph.
+- On the 36 synthetic development cases, the strict-ready curriculum baseline, competency-only ranker and prerequisite-aware ranker scored `0.1167/0.1948`, `0.2222/0.3791` and `0.2222/0.3588` for Precision@5/nDCG@5. On the 24 frozen synthetic holdout cases those scores were `0.1500/0.1994`, `0.2583/0.4650` and `0.2417/0.4391`. Holdout replay allowed its unmodified inputs of up to 62 claims in process. The serving request limit is unchanged. The label sets are incomplete, so Recall@5 was omitted.
+- Development ablations of career fit, observed gap, learner evidence, readiness score and downstream value produced Precision@5/nDCG@5 of `0.1833/0.3136`, `0.2222/0.3526`, `0.2167/0.3303`, `0.2278/0.3628` and `0.2167/0.3751`. Ablations retain the hard eligibility gate and candidate set. The prerequisite-aware policy removed four infeasible development recommendations and three on the holdout compared with the original serving policy.
+- All 12 two-track baseline snapshots still replay with `serving-v1`. The new policy changes Study Now and retains the roadmap, quick checks and conditional blockers. Its snapshots matched across hash seeds 1, 7 and 42. The 485-plan sweep kept all 11,720 essential steps and had zero violations in 960 active prerequisite checks.
+- Full Python and Gradio suite collected and passed 573 tests. FastAPI and Gradio localhost smoke passed with the real service configuration. Both featured careers returned the same complete path through the plan and curriculum API routes in live HTTP checks.
+
+Reproduce from `ai/` with the project Python environment active.
+
+```powershell
+python scripts/evaluate_study_ranking.py development --policies serving-v1 curriculum-ready-v2 competency-v2 prerequisite-v2 prerequisite-v2:career prerequisite-v2:gap prerequisite-v2:learner prerequisite-v2:readiness prerequisite-v2:downstream
+python scripts/evaluate_study_ranking.py regression --policies serving-v1 curriculum-ready-v2 competency-v2 prerequisite-v2
+python scripts/evaluate_study_ranking.py holdout --policies serving-v1 curriculum-ready-v2 competency-v2 prerequisite-v2
+python scripts/evaluate_study_ranking.py diagnostics --policies serving-v1 prerequisite-v2 --output .work/r10-profiles.json
+python -m pytest tests lab/tests -q
+python scripts/smoke_services.py
+python -m scripts.compare_baselines
+```
+
 ## Round 9.5B merge verification
 
 - `integrate/codex-ai` at `6d3c81c` was already merging `ac46029`. The working resolutions preserve the two featured tracks and their explanation and evidence fields, the main-side assessment and CV flows, and the archived benchmark outputs. A duplicate declaration without a level previously displaced an explicit `0.90` and scheduled `foundation`, `goal`. With explicit evidence taking precedence, that example schedules neither. Conflicting explicit scores still use the lower value.

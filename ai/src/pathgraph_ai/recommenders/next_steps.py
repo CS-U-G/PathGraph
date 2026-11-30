@@ -7,6 +7,8 @@ import re
 from dataclasses import dataclass, replace
 from functools import lru_cache
 
+import networkx as nx
+
 from pathgraph_ai.api.schemas import NextStudyStep, PathSkillRecommendation, SkillResource
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
 from pathgraph_ai.recommenders.gap_analyser import LearnerCompetency
@@ -32,6 +34,20 @@ class RankingSignals:
 # over the smaller gaps of learners already making progress.
 PROGRESSION_SIGNALS = RankingSignals(gap=0.0)
 HYBRID_POLICIES = frozenset({"hybrid-rrf-v1", "hybrid-lexical-only", "hybrid-semantic-only", "hybrid-without-readiness"})
+STUDY_POLICIES = frozenset({"curriculum-ready-v2", "competency-v2", "prerequisite-v2"})
+CONFIRMATION_SOURCES = frozenset({"assumed_known_confirm", "cv", "cv_mention"})
+
+
+@dataclass(frozen=True)
+class StudyRankingWeights:
+    """Heuristic weights for Study Now. Setting a weight to zero supports ablation."""
+
+    career: float = 0.40
+    foundation: float = 0.10
+    gap: float = 0.10
+    learner: float = 0.10
+    readiness: float = 0.10
+    downstream: float = 0.25
 
 
 _REUSE = {"occupation-specific": 1.0, "sector-specific": 0.8, "cross-sector": 0.5, "transversal": 0.0}
@@ -67,6 +83,86 @@ def _partial_mastery(evidence: LearnerCompetency | None) -> float:
     if evidence is None or evidence.proficiency is None:
         return 0.0
     return 4 * evidence.proficiency * (1 - evidence.proficiency) * evidence.evidence_confidence
+
+
+def _career_fit(
+    graph: CompetencyGraph, step: PathSkillRecommendation, profile: dict[str, int],
+    profile_scale: int, role_terms: frozenset[str],
+) -> tuple[float, str]:
+    rank = profile.get(step.skill_id)
+    if rank is not None:
+        return 1.0 - 0.25 * (rank - 1) / profile_scale, "it is in the selected career's computing profile"
+
+    skill = graph.skills[step.skill_id]
+    label = content_terms(step.label)
+    description = content_terms(skill.get("description") or "")
+    overlap = 0.75 * len(label & role_terms) / max(1, len(label))
+    overlap += 0.25 * len(description & role_terms) / max(1, len(description))
+    specificity = _REUSE.get(skill.get("reuseLevel"), 0.5)
+    score = 0.50 * step.relevance + 0.35 * overlap + 0.15 * specificity
+    reason = "its competency description matches the selected career" if overlap else "it contributes to the selected career's curriculum"
+    return score, reason
+
+
+def _rank_study_options(
+    graph: CompetencyGraph,
+    occupation: str,
+    ready: list[PathSkillRecommendation],
+    prerequisites: dict[str, set[str]],
+    blocked_by: dict[str, list[str]],
+    essential: set[str],
+    learner: dict[str, LearnerCompetency],
+    weights: StudyRankingWeights,
+    profile: dict[str, int],
+    track: str,
+    confirmed: set[str],
+) -> tuple[list[PathSkillRecommendation], dict[str, str]]:
+    role = graph.occupations[occupation]
+    role_terms = content_terms(f"{role.get('preferredLabel', '')} {role.get('description') or ''}")
+    profile_scale = max(profile.values(), default=1)
+    pending_preparation: dict[str, set[str]] = {}
+    for earlier, later in graph.curriculum_order.get(track, ()):
+        if earlier not in confirmed and earlier in prerequisites:
+            pending_preparation.setdefault(later, set()).add(earlier)
+    dependencies = nx.DiGraph()
+    dependencies.add_nodes_from(prerequisites)
+    if weights.downstream:
+        dependencies.add_edges_from((uri, target) for target, missing in blocked_by.items() for uri in missing)
+
+    scores = {}
+    reasons = {}
+    for step in ready:
+        uri = step.skill_id
+        career, career_reason = _career_fit(graph, step, profile, profile_scale, role_terms)
+        evidence = learner.get(uri)
+        assessed = evidence is not None and evidence.proficiency is not None
+        # Unknown skills can still rank on curriculum relevance and dependency value.
+        gap = step.gap * evidence.evidence_confidence if assessed else 0.0
+        affected = nx.single_source_shortest_path_length(dependencies, uri)
+        downstream = sorted((distance, target) for target, distance in affected.items() if distance and target in essential)
+        # Credit shared blockers fractionally and discount dependencies farther into the roadmap.
+        leverage = sum(0.65 ** (distance - 1) / len(blocked_by[target]) for distance, target in downstream)
+        dependents = ", ".join(graph.skills[target]["preferredLabel"] for _, target in downstream[:2])
+        required = sorted(graph.skills[required]["preferredLabel"] for required in prerequisites[uri])
+        pending = len(pending_preparation.get(uri, ()))
+        readiness = len(required) / (1 + len(required)) - pending / (1 + pending)
+        contributions = (
+            (weights.career * career, career_reason),
+            (weights.foundation * (step.root_foundation or step.level == "foundation"),
+             "it is a foundation in this career roadmap"),
+            (weights.gap * gap, "it addresses a proficiency gap in your supplied evidence"),
+            (weights.learner * _partial_mastery(evidence), "it builds on your existing proficiency in this competency"),
+            (weights.readiness * readiness,
+             f"your evidence meets its prerequisite threshold for {', '.join(required[:2])}"),
+            (weights.downstream * leverage / (1 + leverage),
+             f"it is on the hard-prerequisite path to {len(downstream)} essential competencies ({dependents}{', …' if len(downstream) > 2 else ''})"),
+        )
+        scores[uri] = sum(value for value, _ in contributions)
+        selected = sorted(contributions, key=lambda item: -item[0])
+        reasons[uri] = " and ".join(reason for value, reason in selected[:2] if value > 0)
+
+    return sorted(ready, key=lambda step: (step.skill_id not in essential, -round(scores[step.skill_id], 8),
+                                          step.priority, step.skill_id)), reasons
 
 
 def _rank_hybrid(
@@ -125,6 +221,7 @@ def _rank_progression(
     essential: set[str],
     learner: dict[str, LearnerCompetency],
     signals: RankingSignals,
+    limit: int,
 ) -> tuple[list[PathSkillRecommendation], dict[str, str]]:
     role = graph.occupations[occupation]
     title = content_terms(role.get("preferredLabel") or "")
@@ -177,11 +274,22 @@ def _rank_progression(
         )
         return uri not in essential, -round(scores[uri] - signals.diversity * redundancy, 8), uri
 
-    while ready and len(selected) < 5:
+    while ready and len(selected) < limit:
         best = min(ready, key=priority)
         ready.remove(best)
         selected.append(best)
     return selected, reasons
+
+
+def eligible_study_options(
+    path: list[PathSkillRecommendation], blocked_by: dict[str, list[str]],
+    learner: dict[str, LearnerCompetency], policy: str,
+) -> list[PathSkillRecommendation]:
+    """Select the ready slice of the curriculum, keeping confirmation out of study tasks."""
+    return [step for step in path if step.skill_id not in blocked_by and (
+        policy not in STUDY_POLICIES or step.skill_id not in learner
+        or learner[step.skill_id].evidence_source not in CONFIRMATION_SOURCES
+    )]
 
 
 def rank_next_steps(
@@ -194,20 +302,31 @@ def rank_next_steps(
     learner: dict[str, LearnerCompetency],
     policy: str,
     signals: RankingSignals,
+    *,
+    study_weights: StudyRankingWeights = StudyRankingWeights(),
+    profile: dict[str, int] | None = None,
+    track: str = "",
+    confirmed: set[str] | None = None,
+    limit: int = 5,
 ) -> list[NextStudyStep]:
-    ready = [step for step in path if step.skill_id not in blocked_by]
+    ready = eligible_study_options(path, blocked_by, learner, policy)
     unlocks: dict[str, list[str]] = {}
     for dependent, missing in blocked_by.items():
         if len(missing) == 1:
             unlocks.setdefault(missing[0], []).append(dependent)
 
     reasons: dict[str, str] = {}
-    if policy == "alphabetical-v1":
+    if policy in {"competency-v2", "prerequisite-v2"}:
+        if policy == "competency-v2":
+            study_weights = replace(study_weights, readiness=0.0, downstream=0.0)
+        ready, reasons = _rank_study_options(graph, occupation, ready, prerequisites, blocked_by,
+                                             essential, learner, study_weights, profile or {}, track, confirmed or set())
+    elif policy == "alphabetical-v1":
         ready.sort(key=lambda step: (step.skill_id not in essential, step.label.casefold(), step.skill_id))
     elif policy == "gap-only":
         ready.sort(key=lambda step: (step.skill_id not in essential, -step.gap, step.skill_id))
     elif policy == "progression-v1":
-        ready, reasons = _rank_progression(graph, occupation, ready, blocked_by, essential, learner, signals)
+        ready, reasons = _rank_progression(graph, occupation, ready, blocked_by, essential, learner, signals, limit)
     elif policy in HYBRID_POLICIES:
         ready, reasons = _rank_hybrid(graph, occupation, ready, blocked_by, essential, learner, policy)
     elif policy in {"occupation-gap-v1", "occupation-text-gap-v1"}:
@@ -245,14 +364,16 @@ def rank_next_steps(
             return uri not in essential, -round(sum(value for value, _ in contributions), 8), uri
 
         ready.sort(key=priority)
-    elif policy != "serving-v1":
+    elif policy not in {"serving-v1", "curriculum-ready-v2"}:
         raise ValueError(f"Unsupported next-step policy: {policy}")
 
     next_steps = []
-    for step in ready[:5]:
+    for step in ready[:limit]:
         uri = step.skill_id
         reason = step.reason
-        if uri in reasons:
+        if policy in STUDY_POLICIES and reasons.get(uri):
+            reason += f" Prioritized for study now because {reasons[uri]}."
+        elif uri in reasons:
             reason += f" Its strongest next-step ranking signal is that {reasons[uri]}."
         entry = next(iter(resources_for(uri, verified_only=occupation in RELEASE_CAREERS.values())), None)
         resource = None

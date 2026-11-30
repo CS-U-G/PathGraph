@@ -70,8 +70,9 @@ class Settings(BaseSettings):
     include_inferred_prerequisites: bool = False
     edge_min_tier: Literal["T0", "T1"] = "T1"
     next_step_policy: Literal[
-        "serving-v1", "occupation-gap-v1", "occupation-text-gap-v1", "progression-v1", "hybrid-rrf-v1",
-    ] = "serving-v1"
+        "serving-v1", "curriculum-ready-v2", "competency-v2", "prerequisite-v2", "occupation-gap-v1", "occupation-text-gap-v1",
+        "progression-v1", "hybrid-rrf-v1",
+    ] = "prerequisite-v2"
 
     # Gap Analyser & Competency Target Thresholds (Configurable Project Conventions)
     # Target proficiencies on the contract's [0.0, 1.0] scale:

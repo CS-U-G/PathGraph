@@ -85,6 +85,30 @@ def test_explicit_proficiency_takes_precedence_over_a_level_free_declaration(lev
     assert _recommend(PathEngine(graph), *(("goal", level) for level in levels)) == []
 
 
+@pytest.mark.parametrize("source", ["declared", "cv_mention"])
+def test_study_now_requires_confirmation_but_preserves_the_roadmap(source):
+    graph = _graph("foundation", "goal", "parallel", required=("goal", "parallel"))
+    graph.prerequisite_graph.add_edge("foundation", "goal")
+    engine = PathEngine(graph, next_step_policy="prerequisite-v2")
+    request = RecommendationRequest(learner=LearnerProfile(
+        target=RecommendationTarget(occupation_id="occupation"),
+        skills=[LearnerSkill(skill_id="foundation", label="foundation", source=source,
+                             proficiency=0.9 if source == "cv_mention" else None)],
+    ))
+    uncertain = engine.recommend_plan(request)
+    assert {step.skill_id for step in uncertain.next_steps} == {"parallel"}
+    check, = uncertain.curriculum.meta.quick_checks
+    assert check.skill_id == "foundation" and check.dependent_skill_ids == ["goal"]
+    assert {step.skill_id for step in uncertain.curriculum.learning_path} >= {"goal", "parallel"}
+
+    request.learner.skills = [LearnerSkill(skill_id="foundation", label="foundation", proficiency=0.9)]
+    confirmed = engine.recommend_plan(request)
+    assert {step.skill_id for step in confirmed.next_steps} == {"goal", "parallel"}
+    assert not confirmed.curriculum.meta.quick_checks
+    goal = next(step for step in confirmed.next_steps if step.skill_id == "goal")
+    assert "your evidence meets its prerequisite threshold for foundation" in goal.reason
+
+
 def test_prerequisite_gap_accounts_for_existing_proficiency():
     graph = _graph("foundation", "goal", required=("goal",))
     graph.prerequisite_graph.add_edge("foundation", "goal")

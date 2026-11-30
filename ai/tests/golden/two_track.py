@@ -310,12 +310,22 @@ def main():
     parser.add_argument("--expected", type=Path)
     parser.add_argument("--hard-edge-signals", type=Path)
     args = parser.parse_args()
+    reference = args.expected and args.expected.resolve() == Path(__file__).with_name("two_track_snapshot.json").resolve()
+    expected_result = None
     with TestClient(create_app()) as client:
         result, metrics, sheet, timings = collect(client)
         order = ordering_checks(client.app.state.graph, result)
         assert all(not failures for _, failures in order.values()), order
         signals = hard_edge_signals(client)
         assert len({row[:3] for row in signals}) == sum(row["hard_edges_exercised"] for row in metrics.values())
+        if reference and client.app.state.path_engine.next_step_policy != "serving-v1":
+            # Preserve the old end-to-end baseline while validating the new serving policy.
+            client.app.state.path_engine.next_step_policy = "serving-v1"
+            expected_result, _, _, _ = collect(client)
+            assert result.keys() == expected_result.keys()
+            for case, journey in result.items():
+                for field in ("steps", "quick_checks", "blocked_by"):
+                    assert journey[field] == expected_result[case][field], (case, field)
     if args.hard_edge_signals:
         with args.hard_edge_signals.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream, lineterminator="\n")
@@ -324,7 +334,9 @@ def main():
             writer.writerows(signals)
     snapshot = (json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
     if args.expected:
-        assert snapshot.decode("utf-8") == args.expected.read_text(encoding="utf-8")
+        comparison = (json.dumps(expected_result, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+                      if expected_result is not None else snapshot.decode("utf-8"))
+        assert comparison == args.expected.read_text(encoding="utf-8")
     args.write.write_bytes(snapshot)
     print(f"journeys={len(result)} sha256={sha256(snapshot).hexdigest()} p95_ms={quantiles(timings, n=100)[94]:.2f}")
     print(json.dumps(metrics, indent=2))
