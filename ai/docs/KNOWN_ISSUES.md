@@ -2,9 +2,11 @@
 
 | Severity | Issue | Status |
 | --- | --- | --- |
-| Blocker | PR #7 has merge conflicts and the local `origin/main` is stale. | GitHub shows `ac46029` as the main tip. The local tracking ref is at `1e6cc69`. Checkout metadata writes and the GitHub shell connection were blocked. |
-| High | SonarCloud quality gate failed on security E and 4.5% new-code duplication. | `githubactions:S6506` flags unrestricted download redirects, and both duplicated TypeScript contract files are outside the writable AI subtree. `json:S6418` flags a tokenizer file digest and `python:S5332` flags the two canonical ESCO occupation IDs. Final classification and a fresh analysis are pending. |
-| Medium | Dependabot reports CVE-2026-126360 in `opentelemetry-api`. | The requirements pin is locally updated to 1.45.2. Package installation and remote verification are pending. |
+| Blocker | PR #7 merge and remote checks are pending. | The local merge head is `ac46029`. Working files are resolved, with the original branch unchanged at `6d3c81c`. Git index writes were denied. The owner must stage the resolutions and push the merge commit. |
+| High | SonarCloud rerun and issue review are pending. | The handoff patch restricts curl downloads and redirects to HTTPS for `githubactions:S6506` and replaces the duplicate frontend types with shared re-exports. Outside-AI writes were denied. GitHub Actions, SonarCloud, and the Docker smoke result remain unverified. |
+| Medium | Two Sonar findings need project-side review. | `json:S6418` points to `sha256.tokenizer`, a public file-integrity digest checked with `hashlib.file_digest` before loading MiniLM. `python:S5332` points to two canonical ESCO strings read from the published occupation data and used as graph keys. Sonar's individual issue status was inaccessible. Use False positive for a mistaken code issue or Safe when reviewing the corresponding Security Hotspot. |
+| Medium | OpenTelemetry API CVE-2026-126360 remains unverified at runtime. | Requirements pin the patched 1.45.2. The environment still has 1.45.1 because PyPI and wheel downloads failed. The full suite needs a rerun on the patched version. |
+| Low | Imported historical reports contain existing whitespace diagnostics. | The engineering diff passes `git diff --check` with the archived report tree omitted. |
 | High | The featured plans have zero verified catalogue rows in this checkout. | Offline resource candidates and the promotion command are present. The MDN shell probe returned DNS exit 6. |
 | High | Relevance and learning outcomes are unmeasured on independent learners. | Current golden journeys and linking phrases are authored evidence. The deduplicated readable sheet has blank reviewer verdicts. |
 | Medium | The new phrase set contains one wrong canonical assignment. | The lexical and opt-in dense suggestion variants had the same wrong-ID count. Dense suggestions require confirmation. |

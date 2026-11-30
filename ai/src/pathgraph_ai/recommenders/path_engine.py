@@ -212,9 +212,8 @@ class PathEngine:
             provisional = s.proficiency is None
             proficiency = settings.provisional_proficiency if provisional else s.proficiency
             if previous is not None and previous.proficiency is not None:
-                if (previous.proficiency, previous.evidence_source != "assumed_known_confirm") <= (
-                    proficiency, not provisional,
-                ):
+                previous_provisional = previous.evidence_source == "assumed_known_confirm"
+                if provisional or (not previous_provisional and previous.proficiency <= proficiency):
                     continue
             learner_competencies[uri] = LearnerCompetency(
                 uri, proficiency, "assumed_known_confirm" if provisional else "self_reported",

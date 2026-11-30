@@ -78,6 +78,13 @@ def test_duplicate_proficiency_is_conservative_and_order_independent():
     assert first[-1].gap == pytest.approx(0.55)
 
 
+@pytest.mark.parametrize("levels", [(None, 0.9), (0.9, None)])
+def test_explicit_proficiency_takes_precedence_over_a_level_free_declaration(levels):
+    graph = _graph("foundation", "goal", required=("goal",))
+    graph.prerequisite_graph.add_edge("foundation", "goal")
+    assert _recommend(PathEngine(graph), *(("goal", level) for level in levels)) == []
+
+
 def test_prerequisite_gap_accounts_for_existing_proficiency():
     graph = _graph("foundation", "goal", required=("goal",))
     graph.prerequisite_graph.add_edge("foundation", "goal")

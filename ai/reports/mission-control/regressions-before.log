@@ -1,0 +1,92 @@
+FFFFFFFFFFFFFFFFFFFFFF                                                   [100%]
+================================== FAILURES ===================================
+E   AssertionError: assert ['python', 'sql'] == ['sql']
+      
+      At index 0 diff: 'python' != 'sql'
+      Left contains one more item: 'sql'
+      Use -v to get more diff
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_skill_extractor.py:95: AssertionError: assert ['python', 'sql'] == ['sql']
+E   AssertionError: assert ['python', 'sql'] == ['sql']
+      
+      At index 0 diff: 'python' != 'sql'
+      Left contains one more item: 'sql'
+      Use -v to get more diff
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_skill_extractor.py:95: AssertionError: assert ['python', 'sql'] == ['sql']
+E   AssertionError: assert ['python', 'sql'] == ['sql']
+      
+      At index 0 diff: 'python' != 'sql'
+      Left contains one more item: 'sql'
+      Use -v to get more diff
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_skill_extractor.py:95: AssertionError: assert ['python', 'sql'] == ['sql']
+E   AssertionError: assert ['python', 'sql'] == ['sql']
+      
+      At index 0 diff: 'python' != 'sql'
+      Left contains one more item: 'sql'
+      Use -v to get more diff
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_skill_extractor.py:95: AssertionError: assert ['python', 'sql'] == ['sql']
+E   AssertionError: assert ['python', 'sql'] == ['sql']
+      
+      At index 0 diff: 'python' != 'sql'
+      Left contains one more item: 'sql'
+      Use -v to get more diff
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_skill_extractor.py:95: AssertionError: assert ['python', 'sql'] == ['sql']
+E   AssertionError: assert not True
+     +  where True = CheckResult(check_id='V1', name='No dangling edges', description='All edges in all layers connect existing registered ...unt=0, details={'dangling_requirement_edges': [], 'dangling_association_edges': [], 'dangling_prerequisite_edges': []}).passed
+D:\Center\Github_Profile\PathGraph\ai\tests\graph\test_graph_validation.py:193: AssertionError: assert not True
+E   Failed: DID NOT RAISE PrerequisiteValidationError
+D:\Center\Github_Profile\PathGraph\ai\tests\graph\test_graph_validation.py:206: Failed: DID NOT RAISE PrerequisiteValidationError
+E   Failed: DID NOT RAISE ValueError
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_path_safety.py:238: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_path_safety.py:238: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_path_safety.py:238: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_path_safety.py:238: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_path_safety.py:250: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_path_safety.py:250: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_path_safety.py:250: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_path_safety.py:250: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_path_safety.py:250: Failed: DID NOT RAISE ValueError
+E   assert not True
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_path_safety.py:263: assert not True
+E   Failed: DID NOT RAISE ValueError
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_bkt.py:128: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_bkt.py:128: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_bkt.py:128: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+D:\Center\Github_Profile\PathGraph\ai\tests\unit\test_bkt.py:128: Failed: DID NOT RAISE ValueError
+E   assert False
+     +  where False = any(<generator object test_capped_curriculum_explains_incomplete_essential_coverage.<locals>.<genexpr> at 0x0000025456B3B4C0>)
+D:\Center\Github_Profile\PathGraph\ai\lab\tests\test_pipeline.py:150: assert False
+=========================== short test summary info ===========================
+FAILED tests/unit/test_skill_extractor.py::test_ongoing_or_planned_study_does_not_supply_skill_evidence[I am learning Python but use SQL.]
+FAILED tests/unit/test_skill_extractor.py::test_ongoing_or_planned_study_does_not_supply_skill_evidence[I'm still learning Python; I use SQL.]
+FAILED tests/unit/test_skill_extractor.py::test_ongoing_or_planned_study_does_not_supply_skill_evidence[I plan to learn Python but use SQL.]
+FAILED tests/unit/test_skill_extractor.py::test_ongoing_or_planned_study_does_not_supply_skill_evidence[Skills: Python (still learning), SQL.]
+FAILED tests/unit/test_skill_extractor.py::test_ongoing_or_planned_study_does_not_supply_skill_evidence[Learning: Python. Skills: SQL.]
+FAILED tests/graph/test_graph_validation.py::test_v1_checks_taxonomy_and_advisory_endpoints
+FAILED tests/graph/test_graph_validation.py::test_prerequisite_csv_rejects_duplicate_endpoint_header
+FAILED tests/unit/test_path_safety.py::test_invalid_entity_identity_cannot_enter_graph[occupations.json-occupation-Duplicate canonical identifier]
+FAILED tests/unit/test_path_safety.py::test_invalid_entity_identity_cannot_enter_graph[skills.json-a-Duplicate canonical identifier]
+FAILED tests/unit/test_path_safety.py::test_invalid_entity_identity_cannot_enter_graph[skills.json-occupation-Duplicate canonical identifier]
+FAILED tests/unit/test_path_safety.py::test_invalid_entity_identity_cannot_enter_graph[skills.json--Invalid canonical identifier]
+FAILED tests/unit/test_path_safety.py::test_invalid_competency_cannot_supply_readiness_or_gap_evidence[inf-0.8-proficiency]
+FAILED tests/unit/test_path_safety.py::test_invalid_competency_cannot_supply_readiness_or_gap_evidence[nan-0.8-proficiency]
+FAILED tests/unit/test_path_safety.py::test_invalid_competency_cannot_supply_readiness_or_gap_evidence[True-0.8-proficiency]
+FAILED tests/unit/test_path_safety.py::test_invalid_competency_cannot_supply_readiness_or_gap_evidence[0.8--0.1-confidence]
+FAILED tests/unit/test_path_safety.py::test_invalid_competency_cannot_supply_readiness_or_gap_evidence[None-nan-confidence]
+FAILED tests/unit/test_path_safety.py::test_explanation_verification_requires_occupation_relation_and_strict_path
+FAILED tests/unit/test_bkt.py::test_invalid_assessment_is_rejected_before_state_or_persistence[nan]
+FAILED tests/unit/test_bkt.py::test_invalid_assessment_is_rejected_before_state_or_persistence[inf]
+FAILED tests/unit/test_bkt.py::test_invalid_assessment_is_rejected_before_state_or_persistence[-0.01]
+FAILED tests/unit/test_bkt.py::test_invalid_assessment_is_rejected_before_state_or_persistence[1.01]
+FAILED lab/tests/test_pipeline.py::test_capped_curriculum_explains_incomplete_essential_coverage
+22 failed, 66 deselected in 2.74s

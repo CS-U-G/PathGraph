@@ -1,5 +1,33 @@
 # PathGraph AI evaluation delta
 
+## Round 9.5B merge verification
+
+- `integrate/codex-ai` at `6d3c81c` was already merging `ac46029`. The working resolutions preserve the two featured tracks and their explanation and evidence fields, the main-side assessment and CV flows, and the archived benchmark outputs. A duplicate declaration without a level previously displaced an explicit `0.90` and scheduled `foundation`, `goal`. With explicit evidence taking precedence, that example schedules neither. Conflicting explicit scores still use the lower value.
+- Six test setup errors came from a working CSV with invalid UTF-8. The index and both parents contained identical clean bytes. All 126,051 occupation-skill records had the same relationship keys in the corrupted and clean files. After repairing the working CSV, the clean dataset build and both real HTTP smoke checks passed.
+- The smoke check derives the expected count from the generated ESCO manifest and the versioned overlay, and verifies the service's loaded input hashes. It verified 14,629 skills and 96 ESCO occupations. Full suite: 570 collected and passed, including 38 Gradio tests. CI groups: 455 unit and graph, 8 property, 69 integration, and 38 Gradio tests.
+- All 12 two-track snapshots matched on seeds 1, 7, and 42. All 13 legacy outputs matched the pre-merge planner in the same checkout. The older legacy fixture differs for all 13. Across 485 serving plans, coverage was 11,720/11,720 essential steps, with zero violations across 960 prerequisite checks.
+- Serving benchmark replay: Precision@5 0.0800 and nDCG@5 0.0980, with zero violations across 18 prerequisite checks. The historical 0.2800 and 0.2581 curriculum-prefix run used the same five personas, authored relevance labels, metric formulas, and base ESCO artifact hashes. Its candidate graph had 13,939 skills, 96 occupations, and 2 active hard edges in the comparable v1.2 report. This run has 14,629 skills, 97 occupations, and 38 active hard edges. The overlay, prerequisites, and ordering changed together. The separate historical study-now evaluation scored the API `next_steps` list.
+- The local external extraction archive scored 826 sentences with unchanged F1 of 0.2717334721. The pinned archive URL and package download were unavailable from this session. `pip check` passed with OpenTelemetry API 1.45.1 installed. The repository pins 1.45.2, the fixed release in [GHSA-mf5v-w3w3-f6cg](https://github.com/open-telemetry/opentelemetry-python/security/advisories/GHSA-mf5v-w3w3-f6cg).
+
+Reproduce from `ai/` with the project Python environment active.
+
+```powershell
+python scripts/build_dataset.py
+python -m pytest tests lab/tests -q
+python scripts/smoke_services.py
+python -m tests.golden.check_round3
+foreach ($seed in 1, 7, 42) {
+    $env:PYTHONHASHSEED = "$seed"
+    python -m tests.golden.two_track --write ".work/two-track-$seed.json" --expected tests/golden/two_track_snapshot.json
+}
+Get-FileHash .work/two-track-1.json, .work/two-track-7.json, .work/two-track-42.json
+python -m tests.golden.run --write .work/legacy-journeys.json
+python -m scripts.compare_baselines
+python run_benchmarks.py --output-dir .work/round95b-benchmark
+python scripts/compare_external_skills.py references/archives/Skill-Extraction-benchmark-main.zip test
+python -m pip check
+```
+
 ## Round 9.5 local verification
 
 - Integration baseline `889ba92830aa071ec396adae6753509b76b79eb0`. The GitHub Actions localhost smoke check failed because it expected 13,939 skills and `/health` reported 14,629 for the graph with the computing overlay. The same script failed locally before the fix. After updating the exact expected count, the FastAPI and Gradio subprocess smoke checks passed.

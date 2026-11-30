@@ -62,7 +62,7 @@ jobs:
         working-directory: ai
         run: |
           mkdir -p .work
-          curl --fail --silent --show-error --location https://github.com/jensjorisdecorte/Skill-Extraction-benchmark/archive/19305c85e35a74fb2a5128d8ee3798b06470b596.zip -o .work/external.zip
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' https://github.com/jensjorisdecorte/Skill-Extraction-benchmark/archive/19305c85e35a74fb2a5128d8ee3798b06470b596.zip -o .work/external.zip
           python scripts/compare_external_skills.py .work/external.zip test
       - name: Integration and FastAPI endpoint tests
         working-directory: ai

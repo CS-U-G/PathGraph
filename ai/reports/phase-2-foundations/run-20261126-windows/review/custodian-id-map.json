@@ -1,0 +1,1490 @@
+{
+  "05551313e55a75": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+    "options": {
+      "035aa7f20d7117": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5"
+      },
+      "0b4139669cb9f2": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      },
+      "13a8a6bbb8dfb2": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      },
+      "2bff344349aa5a": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "450b33f3325ca9": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "567a9ba55c3741": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+      },
+      "728848a05480ca": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/68ef0e4d-5542-4e64-84f4-752cce5a3c22"
+      },
+      "8ccc5bab37ee19": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "bb629df913ae70": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522"
+      },
+      "d1d9d47e445b19": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "d755a7519f43ba": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033"
+      },
+      "d814af4c27bcad": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1"
+      },
+      "f1a587e4384dd9": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f"
+      },
+      "f496dd98e8ef81": {
+        "action": "defer",
+        "skill_uri": null
+      }
+    },
+    "sampling_stratum": "novice"
+  },
+  "12c16d5c6f597b": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/349ee6f6-c295-4c38-9b98-48765b55280e",
+    "options": {
+      "13c18b0d3ed7d9": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ae4f0cc6-e0b9-47f5-bdca-2fc2e6316dce"
+      },
+      "23284619342b77": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ce8ae6ca-61d8-4174-b457-641de96cbff4"
+      },
+      "23b87f1fc63c1f": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "2663205a7d2b35": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/8efa6a7a-6556-4cb8-908d-59d3b5c58d2f"
+      },
+      "2e85aaad21c0d6": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "3f74e55ba40e3b": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0a52bed5-fd29-45fb-aba6-e32bccfda1c1"
+      },
+      "4bb2bf7fe353cc": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "4cb81c75d79790": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c13fb093-5ffb-491a-b8b7-fa2d42a57e2e"
+      },
+      "611964066df295": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "85235933db66bc": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      "ad5fe2e5681cf0": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1c2978b8-bb0d-4249-9c23-877571a4dffa"
+      },
+      "b735fd91fa69fd": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/6195c5f7-a4fb-425d-a3dd-c4467c4471a3"
+      },
+      "d4ced8d9dc8c0a": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9190d87f-9792-42e0-bb7f-64294a656bcd"
+      },
+      "de599992c88f41": {
+        "action": "defer",
+        "skill_uri": null
+      }
+    },
+    "sampling_stratum": "transition"
+  },
+  "12ebeef19c3924": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+    "options": {
+      "142d0411f3b058": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "16e455fb1f3316": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+      },
+      "1f97724bffa398": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      },
+      "3bb33a452aa8f2": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/68ef0e4d-5542-4e64-84f4-752cce5a3c22"
+      },
+      "44d5e2d12a81be": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1"
+      },
+      "485694a64896dc": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      },
+      "4d2e15a17498bb": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "58e7c808a99780": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "8d14a0d7cc0fce": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033"
+      },
+      "c1f72d467c0020": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5"
+      },
+      "d3f7cef140d3e5": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "d48bb1a36e907a": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f"
+      },
+      "ddf7b5ced5fa90": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522"
+      },
+      "f340203849abd0": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      }
+    },
+    "sampling_stratum": "constraint"
+  },
+  "3d8430d4b8107b": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+    "options": {
+      "2931684dc1e79e": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1"
+      },
+      "3a1cbc1a3eccc3": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522"
+      },
+      "60677a5dcaf858": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f"
+      },
+      "650af9ffc6471d": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/8369c2d6-c100-4cf6-bd83-9668d8678433"
+      },
+      "73296336da9731": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "73ba792389073a": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/68ef0e4d-5542-4e64-84f4-752cce5a3c22"
+      },
+      "9361c2ddf2f837": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "9f0a3b7517e137": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      },
+      "a192a5cc67281a": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0760bfac-9a03-427a-ad84-ccd33a2f2ae8"
+      },
+      "d7ffc8ca95cd6d": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "e3ce2bd7f61748": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      },
+      "e527f53809dd04": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "ed839d708cb121": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "f0d0cf9d6d4913": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+      }
+    },
+    "sampling_stratum": "constraint"
+  },
+  "3e9273b2fa5578": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c",
+    "options": {
+      "162921965367d4": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1"
+      },
+      "2c87e23f31bd69": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "328fe5f4098695": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28"
+      },
+      "38f38e0b5a6fcf": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9b9de2a4-d8af-4a7b-933a-a8334ae60067"
+      },
+      "5704297d61ce42": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26"
+      },
+      "7389d683cc5478": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      "7d197903006c29": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/fd33c66c-70c4-40e6-b87c-5495bd3bf26e"
+      },
+      "8599bc01fff9c5": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "8d1de862c531b1": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c"
+      },
+      "95c8ccc0111dfe": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "d99ad91b2a9e45": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "ee06eab6d4cc5f": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794"
+      },
+      "f2cad94689fe4b": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033"
+      },
+      "f803869773ef86": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1"
+      }
+    },
+    "sampling_stratum": "transition"
+  },
+  "474cbda115eda3": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+    "options": {
+      "06e28ff6b5ffed": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/fd33c66c-70c4-40e6-b87c-5495bd3bf26e"
+      },
+      "10597cc993b717": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1"
+      },
+      "4573e24c3c2824": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28"
+      },
+      "7b10498d8cbe79": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794"
+      },
+      "86820db359dd7e": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "872a21285fd611": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      },
+      "89084e7f53598e": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "9070ed2816872d": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "a328176444f7ba": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "aa0943c8def254": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c"
+      },
+      "c1a6f7b320fb9b": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      "d94971ab100dc6": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9b9de2a4-d8af-4a7b-933a-a8334ae60067"
+      },
+      "ecffa1e7be193b": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033"
+      },
+      "fadcab444564f3": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26"
+      }
+    },
+    "sampling_stratum": "transition"
+  },
+  "4930f1cde2fb65": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/349ee6f6-c295-4c38-9b98-48765b55280e",
+    "options": {
+      "04f2a777b241ea": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "15c8f38078ad8b": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9190d87f-9792-42e0-bb7f-64294a656bcd"
+      },
+      "1ad8bc32c5201b": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0a52bed5-fd29-45fb-aba6-e32bccfda1c1"
+      },
+      "2607e85e6a238a": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "66d95ce3db6d3b": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/8efa6a7a-6556-4cb8-908d-59d3b5c58d2f"
+      },
+      "8e890e1fbec205": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c13fb093-5ffb-491a-b8b7-fa2d42a57e2e"
+      },
+      "9b36920026890b": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ae4f0cc6-e0b9-47f5-bdca-2fc2e6316dce"
+      },
+      "a67bf3c4794884": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1c2978b8-bb0d-4249-9c23-877571a4dffa"
+      },
+      "c4cd55a6a981b4": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "dcdcfced756c4e": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/6195c5f7-a4fb-425d-a3dd-c4467c4471a3"
+      },
+      "e63531d4ab3d7d": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "e6e4400fa456c5": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      "e9f87e61987589": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ce8ae6ca-61d8-4174-b457-641de96cbff4"
+      },
+      "fecdf0462ff6ef": {
+        "action": "fallback",
+        "skill_uri": null
+      }
+    },
+    "sampling_stratum": "developing"
+  },
+  "6b09557f443ad4": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+    "options": {
+      "493f3ba3d1aeb0": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      },
+      "65f49652ec97f1": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1"
+      },
+      "70424e51850041": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+      },
+      "812554b0cc6574": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "8ac20fd0562ff7": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0760bfac-9a03-427a-ad84-ccd33a2f2ae8"
+      },
+      "8d10b733e33b85": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "8dc8fc9243f7d4": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "9d4026635888e3": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/68ef0e4d-5542-4e64-84f4-752cce5a3c22"
+      },
+      "a11d77c02eaa5a": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/8369c2d6-c100-4cf6-bd83-9668d8678433"
+      },
+      "a383b927804761": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "abcb5a2a4185c3": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      },
+      "af5291437a2544": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f"
+      },
+      "c2c8b73fe92a2d": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "d7ddafab89ec4e": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522"
+      }
+    },
+    "sampling_stratum": "transition"
+  },
+  "734bc0ccddc776": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/349ee6f6-c295-4c38-9b98-48765b55280e",
+    "options": {
+      "23a8eefc7bd071": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      "23f192f1b0a2a5": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "3ceae901242ab4": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ae4f0cc6-e0b9-47f5-bdca-2fc2e6316dce"
+      },
+      "52dc74e20b39f6": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/6195c5f7-a4fb-425d-a3dd-c4467c4471a3"
+      },
+      "678b43766fb03c": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/8efa6a7a-6556-4cb8-908d-59d3b5c58d2f"
+      },
+      "8238a6250e9fc2": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "9bdbf9aa3b0ff7": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "a1f77034fbffdd": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ce8ae6ca-61d8-4174-b457-641de96cbff4"
+      },
+      "b83c02d459694a": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "cd5ada6004c48c": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1c2978b8-bb0d-4249-9c23-877571a4dffa"
+      },
+      "e0d2fd8ab17829": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c13fb093-5ffb-491a-b8b7-fa2d42a57e2e"
+      },
+      "e189794f0e7419": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9190d87f-9792-42e0-bb7f-64294a656bcd"
+      },
+      "e98d749cb11fe9": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0a52bed5-fd29-45fb-aba6-e32bccfda1c1"
+      },
+      "ff1050485d957b": {
+        "action": "assess",
+        "skill_uri": null
+      }
+    },
+    "sampling_stratum": "constraint"
+  },
+  "7841ea97696b05": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+    "options": {
+      "0d361cc525983a": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1"
+      },
+      "1329f5dd451d93": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9b9de2a4-d8af-4a7b-933a-a8334ae60067"
+      },
+      "2ee8867e4d862e": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      },
+      "374c2c7a1ccbb2": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "3934dda8a5cf11": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c"
+      },
+      "6510e115513c8b": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033"
+      },
+      "7089c896d220e9": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794"
+      },
+      "729f65512778ca": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26"
+      },
+      "73b74b3dc05f95": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "aac46074314215": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      "aeb0b70e027a9d": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28"
+      },
+      "cfdb163329c05d": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "e742512cf43fbe": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/fd33c66c-70c4-40e6-b87c-5495bd3bf26e"
+      },
+      "f0fa0c31f14d3e": {
+        "action": "assess",
+        "skill_uri": null
+      }
+    },
+    "sampling_stratum": "constraint"
+  },
+  "838421289cfedb": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/cc867bee-ab5c-427f-9244-f7a204d9574b",
+    "options": {
+      "02b740194cf2d6": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/6195c5f7-a4fb-425d-a3dd-c4467c4471a3"
+      },
+      "06768330527f1f": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      "09aa4d037931b0": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c13fb093-5ffb-491a-b8b7-fa2d42a57e2e"
+      },
+      "1a0486211115fc": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1c2978b8-bb0d-4249-9c23-877571a4dffa"
+      },
+      "2aac0d5ad107a3": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ce8ae6ca-61d8-4174-b457-641de96cbff4"
+      },
+      "2b0a3e51f791cf": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "6e835d71b54532": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "80de625ff6c929": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9190d87f-9792-42e0-bb7f-64294a656bcd"
+      },
+      "90ba6ac69cb9ca": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ae4f0cc6-e0b9-47f5-bdca-2fc2e6316dce"
+      },
+      "bb6748c207b200": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "c585dac6d55340": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "cd4aebdd742977": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "ce3888305530f1": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/8efa6a7a-6556-4cb8-908d-59d3b5c58d2f"
+      },
+      "e66190508f086d": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0a52bed5-fd29-45fb-aba6-e32bccfda1c1"
+      }
+    },
+    "sampling_stratum": "developing"
+  },
+  "86bc40e9dd4c12": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+    "options": {
+      "15ab9725c7f8a8": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      },
+      "3fe047d6d21b59": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "44e0685c05d0b7": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+      },
+      "4dc4cd30732bd7": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "7520000dd55363": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1"
+      },
+      "93e81e1a86f6f6": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "98f8cedce288b8": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f"
+      },
+      "a57ab15124d0e0": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/68ef0e4d-5542-4e64-84f4-752cce5a3c22"
+      },
+      "c9bf3ddb332ced": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "df99df1a7a3c8d": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      },
+      "ea75b77ab279c2": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "fa1f81aed8946b": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522"
+      },
+      "fee6691982e650": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033"
+      },
+      "ff3d8c2c88691f": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5"
+      }
+    },
+    "sampling_stratum": "transition"
+  },
+  "9a46a4d0da1075": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c",
+    "options": {
+      "014a51a73c48a5": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28"
+      },
+      "01febdbcf2d9ef": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/fd33c66c-70c4-40e6-b87c-5495bd3bf26e"
+      },
+      "27ebc9ce267dc3": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "2e9ca215a09dba": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      "6c2f26550a6be2": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "734b8dcb24bcb6": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c"
+      },
+      "988abc261dfa22": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033"
+      },
+      "a135132f6a1d7d": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "a6e99e2bbbb7e5": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1"
+      },
+      "d97046e332d6b0": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9b9de2a4-d8af-4a7b-933a-a8334ae60067"
+      },
+      "ed4ac460092bd2": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "ef2aae049dfe95": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26"
+      },
+      "ef9b8bcc056767": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1"
+      },
+      "fbab6c743fd4b8": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794"
+      }
+    },
+    "sampling_stratum": "developing"
+  },
+  "a00be525996845": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c",
+    "options": {
+      "038655202e2cc8": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "12e4ac8c5b1ff9": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      "17af28a39d20ff": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/fd33c66c-70c4-40e6-b87c-5495bd3bf26e"
+      },
+      "2be0dc6c2b7d4a": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9b9de2a4-d8af-4a7b-933a-a8334ae60067"
+      },
+      "2d1aca3a19c974": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26"
+      },
+      "48707196e30fe9": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1"
+      },
+      "8db421c8074a6c": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794"
+      },
+      "ab1f87ddc68d5d": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "b35f3e1f9c1f8b": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "b94b4f1eb6b6ee": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28"
+      },
+      "c4adacbaed9177": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "d5ac2a7bfda377": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1"
+      },
+      "d9a59fa283ea16": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c"
+      },
+      "e9192d36caa206": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033"
+      }
+    },
+    "sampling_stratum": "constraint"
+  },
+  "a2dc3123db2c94": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/cc867bee-ab5c-427f-9244-f7a204d9574b",
+    "options": {
+      "01b77a5c51c142": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0a52bed5-fd29-45fb-aba6-e32bccfda1c1"
+      },
+      "12212f0262d2ae": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1c2978b8-bb0d-4249-9c23-877571a4dffa"
+      },
+      "24f2098fe7ee9a": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ce8ae6ca-61d8-4174-b457-641de96cbff4"
+      },
+      "7a2999ab232253": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c13fb093-5ffb-491a-b8b7-fa2d42a57e2e"
+      },
+      "861bfc4c026d77": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "8c726c6e85dfe7": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "8f5c12d66d7baf": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "af604f1349eb60": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "bcaebca0e426d2": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/6195c5f7-a4fb-425d-a3dd-c4467c4471a3"
+      },
+      "c1328efc3b81e2": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9190d87f-9792-42e0-bb7f-64294a656bcd"
+      },
+      "d30df5db198f7d": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "ee27fa818a8de9": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/8efa6a7a-6556-4cb8-908d-59d3b5c58d2f"
+      },
+      "f5ef9b06cb44b6": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ae4f0cc6-e0b9-47f5-bdca-2fc2e6316dce"
+      },
+      "f883dde5efb6d7": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      }
+    },
+    "sampling_stratum": "constraint"
+  },
+  "a82eb13346cfa0": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+    "options": {
+      "03076acea4d21b": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1"
+      },
+      "0c6ff9da30750b": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+      },
+      "14f59078cf85a0": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/68ef0e4d-5542-4e64-84f4-752cce5a3c22"
+      },
+      "72ddcd994648ff": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "7715fe17e6aebd": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f"
+      },
+      "77dd5ece643058": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "a393cf02695cec": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033"
+      },
+      "aedb8fb83f9e00": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      },
+      "b2ab988a5781c8": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "b98d7f650ebfbf": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "caa251d43ee4aa": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "e924931e997dcd": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      },
+      "efe09d4fc52d6e": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5"
+      },
+      "f0fb8473bc09e7": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522"
+      }
+    },
+    "sampling_stratum": "developing"
+  },
+  "abbd918440bb8d": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/cc867bee-ab5c-427f-9244-f7a204d9574b",
+    "options": {
+      "19d7d27b423048": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "44299fd69d11ce": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9190d87f-9792-42e0-bb7f-64294a656bcd"
+      },
+      "455495a5e40deb": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c13fb093-5ffb-491a-b8b7-fa2d42a57e2e"
+      },
+      "508016962844ec": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      "52aa0ef99aa7b7": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "65588b15b5da58": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "77370553e1b607": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/8efa6a7a-6556-4cb8-908d-59d3b5c58d2f"
+      },
+      "78b8c66368a46e": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ae4f0cc6-e0b9-47f5-bdca-2fc2e6316dce"
+      },
+      "8482c80b380114": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ce8ae6ca-61d8-4174-b457-641de96cbff4"
+      },
+      "a13d760817b27b": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "ab181a0e106540": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0a52bed5-fd29-45fb-aba6-e32bccfda1c1"
+      },
+      "d962102be1fe04": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "e1e172980b8b1c": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/6195c5f7-a4fb-425d-a3dd-c4467c4471a3"
+      },
+      "f114a9dd34c66e": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1c2978b8-bb0d-4249-9c23-877571a4dffa"
+      }
+    },
+    "sampling_stratum": "transition"
+  },
+  "abe940ec9a5db0": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+    "options": {
+      "069549e2537e2e": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "1a24ccd6822c4b": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "1c88d000e83067": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f"
+      },
+      "2864247bfe83a2": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/8369c2d6-c100-4cf6-bd83-9668d8678433"
+      },
+      "3afffde8518670": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      },
+      "48505dc619d7b1": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522"
+      },
+      "5bd06ab16a0b73": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "6079693a4f57af": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0760bfac-9a03-427a-ad84-ccd33a2f2ae8"
+      },
+      "8d9236e2032d32": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+      },
+      "b5c7b0c4132047": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/68ef0e4d-5542-4e64-84f4-752cce5a3c22"
+      },
+      "be5518cb430d1b": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "bf8cf2dbdc2493": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      },
+      "c912c8f495a588": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "e221430c770ed4": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1"
+      }
+    },
+    "sampling_stratum": "novice"
+  },
+  "af8b3177bf9982": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+    "options": {
+      "25385a3d10cf37": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "4ae96fcd9cb0b3": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+      },
+      "5e2bb28e4426fa": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "6b091d35b6075b": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "7460f3791874ff": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+      },
+      "86f3143b93d526": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0760bfac-9a03-427a-ad84-ccd33a2f2ae8"
+      },
+      "8e9f6e541352bd": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "9f64ae80339c4d": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      },
+      "a190be16774e1b": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/68ef0e4d-5542-4e64-84f4-752cce5a3c22"
+      },
+      "a3059a675c60db": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f"
+      },
+      "c706adfa743622": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1"
+      },
+      "e5924c7d243239": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "f729d07136aafc": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/8369c2d6-c100-4cf6-bd83-9668d8678433"
+      },
+      "f89d42b24fc59e": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522"
+      }
+    },
+    "sampling_stratum": "developing"
+  },
+  "b1265ffb0e1106": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+    "options": {
+      "03e22bcb2f83ad": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794"
+      },
+      "2cce6de04637f9": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1"
+      },
+      "3f87cc7d60c14a": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c"
+      },
+      "6785a4738571d3": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      "6d8dfe84617f3b": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "7144fa142a912a": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28"
+      },
+      "91075f5615c4bb": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033"
+      },
+      "9f5487eda901f1": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "a160a3003e79de": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      },
+      "a8bd0bc3ddbd67": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/fd33c66c-70c4-40e6-b87c-5495bd3bf26e"
+      },
+      "b5ddcf6f14e073": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26"
+      },
+      "c7c7eed9ed589c": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "d17a39e25e5e3d": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9b9de2a4-d8af-4a7b-933a-a8334ae60067"
+      },
+      "e004315e16a6df": {
+        "action": "assess",
+        "skill_uri": null
+      }
+    },
+    "sampling_stratum": "novice"
+  },
+  "bf90b2cb4a56d7": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+    "options": {
+      "12d96be69ba54a": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28"
+      },
+      "1b09c476cbd0ec": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1"
+      },
+      "20bd262dd4667d": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "3c1673826ebee7": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+      },
+      "43d2be8b888524": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794"
+      },
+      "4cee43704603fd": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9b9de2a4-d8af-4a7b-933a-a8334ae60067"
+      },
+      "534799b25f53e3": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/fd33c66c-70c4-40e6-b87c-5495bd3bf26e"
+      },
+      "57f3f2e8a4237a": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      "58332e565f9ec0": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26"
+      },
+      "65f715d96fd131": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033"
+      },
+      "85037ba44eb583": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c"
+      },
+      "ae46287f50d759": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "cba71c522aaf23": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "edcfd29ed2f33f": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      }
+    },
+    "sampling_stratum": "developing"
+  },
+  "c9539946df701b": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/cc867bee-ab5c-427f-9244-f7a204d9574b",
+    "options": {
+      "06ee2e7cba0777": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "0ef9f2ae416ce9": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "14f3707e2fcba4": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ce8ae6ca-61d8-4174-b457-641de96cbff4"
+      },
+      "36196b99629377": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "36a0bb1cae219f": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1c2978b8-bb0d-4249-9c23-877571a4dffa"
+      },
+      "4abc85d21ac4b0": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "6541878518df66": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      "8ebd63688dd4eb": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c13fb093-5ffb-491a-b8b7-fa2d42a57e2e"
+      },
+      "992065ccf016c3": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/8efa6a7a-6556-4cb8-908d-59d3b5c58d2f"
+      },
+      "b0bb783c352d1d": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/6195c5f7-a4fb-425d-a3dd-c4467c4471a3"
+      },
+      "b4fa4513733063": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "b60b345c3d5b25": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0a52bed5-fd29-45fb-aba6-e32bccfda1c1"
+      },
+      "cee3c81094414c": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9190d87f-9792-42e0-bb7f-64294a656bcd"
+      },
+      "e4da98d1b5257d": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ae4f0cc6-e0b9-47f5-bdca-2fc2e6316dce"
+      }
+    },
+    "sampling_stratum": "novice"
+  },
+  "cbb685e0277651": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c",
+    "options": {
+      "022d55b31b0421": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794"
+      },
+      "096d63db72685a": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26"
+      },
+      "2aa46956494207": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      "2b6de1e64675fb": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "3aeb88ec4f50ef": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/fd33c66c-70c4-40e6-b87c-5495bd3bf26e"
+      },
+      "46229eafd0ed87": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1"
+      },
+      "7de2dcf151fd3d": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "8171e029e3994e": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033"
+      },
+      "9a8f0500760b1d": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28"
+      },
+      "ab7aa583d1dafb": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "c07e33c9c1a658": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "cf346c983efb03": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9b9de2a4-d8af-4a7b-933a-a8334ae60067"
+      },
+      "dcf141e06be67f": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c"
+      },
+      "ec115b5855fe71": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1"
+      }
+    },
+    "sampling_stratum": "novice"
+  },
+  "cd4ad4fae29a64": {
+    "occupational_uri": "http://data.europa.eu/esco/occupation/349ee6f6-c295-4c38-9b98-48765b55280e",
+    "options": {
+      "1eb6397522adcb": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ae4f0cc6-e0b9-47f5-bdca-2fc2e6316dce"
+      },
+      "2ca2f667adba3c": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/1c2978b8-bb0d-4249-9c23-877571a4dffa"
+      },
+      "58d7f6733c97f4": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/9190d87f-9792-42e0-bb7f-64294a656bcd"
+      },
+      "6568aa412a28d7": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/c13fb093-5ffb-491a-b8b7-fa2d42a57e2e"
+      },
+      "7e5bb18ba43767": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+      },
+      "7ed5abb5047efc": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/8efa6a7a-6556-4cb8-908d-59d3b5c58d2f"
+      },
+      "81e2fd169e7bae": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/ce8ae6ca-61d8-4174-b457-641de96cbff4"
+      },
+      "87ce9a641d1478": {
+        "action": "fallback",
+        "skill_uri": null
+      },
+      "9d1760cf9e4b25": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0"
+      },
+      "bdc1cd43279dca": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+      },
+      "dc568bb52fb4c7": {
+        "action": "defer",
+        "skill_uri": null
+      },
+      "e7a46f29e04ddb": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/0a52bed5-fd29-45fb-aba6-e32bccfda1c1"
+      },
+      "f1b9c90e57980c": {
+        "action": "assess",
+        "skill_uri": null
+      },
+      "f6a953f3e757a1": {
+        "action": null,
+        "skill_uri": "http://data.europa.eu/esco/skill/6195c5f7-a4fb-425d-a3dd-c4467c4471a3"
+      }
+    },
+    "sampling_stratum": "novice"
+  }
+}

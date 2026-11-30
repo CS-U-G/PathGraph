@@ -1,0 +1,397 @@
+{
+  "version": "study-now-dry-run-v1",
+  "provenance": "Agent-authored synthetic cases and pools, no relevance or readiness judgments; for rubric calibration only.",
+  "roles": [
+    {
+      "role": "web developer",
+      "track": "Frontend behaviour and forms",
+      "pool": [
+        "markup",
+        "css",
+        "js",
+        "framework",
+        "web",
+        "access",
+        "debug",
+        "webservices",
+        "sql",
+        "ux",
+        "python"
+      ],
+      "cases": [
+        [
+          "novice",
+          "Build a reachable feedback form for a community site this week.",
+          "Can edit plain text, has never built a page or form. No coding or CSS assessment.",
+          "90 minutes, free tools, local browser and editor."
+        ],
+        [
+          "developing",
+          "Make an existing form respond when options change.",
+          "Can write semantic HTML with labels and basic CSS. Independently changed one short JavaScript function with examples.",
+          "Two hours, free tools, local project only."
+        ],
+        [
+          "transition",
+          "Connect a status panel to sample JSON and show an error state.",
+          "Can use JavaScript objects and functions. Claims to know APIs, but only remembers hitting a URL manually. No past DOM or fetch demonstration.",
+          "Two hours, browser and example responses available; no live service access."
+        ],
+        [
+          "constraint",
+          "Publish a live form that sends email by tomorrow.",
+          "Can build static HTML and CSS. Required host blocks server calls and the learner has no service account.",
+          "One hour, free offline editor, no email provider, no permission to change hosting."
+        ]
+      ]
+    },
+    {
+      "role": "user interface developer",
+      "track": "Accessible interface implementation",
+      "pool": [
+        "markup",
+        "css",
+        "js",
+        "access",
+        "framework",
+        "ux",
+        "debug",
+        "web",
+        "visual",
+        "sql",
+        "webservices"
+      ],
+      "cases": [
+        [
+          "novice",
+          "Create the first accessible screen for a small web application.",
+          "Has made still mockups. Can identify keyboard focus in a screenshot but has never implemented HTML.",
+          "Two hours, local editor and browser, free materials."
+        ],
+        [
+          "developing",
+          "Make a modal navigable by keyboard and verify focus order.",
+          "Can use HTML and CSS and write short event handlers. A portfolio claim says 'accessible'; no keyboard checks were shown.",
+          "Two hours, browser and keyboard available."
+        ],
+        [
+          "transition",
+          "Turn a layout prototype into a resilient responsive screen.",
+          "Can write semantic HTML, run basic accessibility checks and implement CSS grids. Has only tutorial knowledge of JavaScript frameworks.",
+          "Three hours, local browser, plain tools preferred."
+        ],
+        [
+          "constraint",
+          "Run a vendor assistive-technology certification today.",
+          "Has implemented a basic client interface. The named test environment is locked to a vendor lab and there is no account or device access.",
+          "Forty minutes, local browser only; a mock exercise is allowed but certification is required for the goal."
+        ]
+      ]
+    },
+    {
+      "role": "data scientist",
+      "track": "Applied statistical modelling",
+      "pool": [
+        "stats",
+        "model",
+        "math",
+        "python",
+        "ml",
+        "applyml",
+        "analysis",
+        "visual",
+        "sql",
+        "cloud",
+        "processing"
+      ],
+      "cases": [
+        [
+          "novice",
+          "Prepare to build a first model for numeric delivery times.",
+          "Can read spreadsheet totals. Cannot explain variation or use a notebook independently.",
+          "Two hours, local spreadsheet and free notebook environment; public sample only."
+        ],
+        [
+          "developing",
+          "Build an interpretable model for numeric delivery time and check assumptions.",
+          "Can write Python functions and read averages. Misinterprets residuals and completed no course on inference.",
+          "Three hours, local notebook and a small de-identified sample."
+        ],
+        [
+          "transition",
+          "Check whether the predictors in a baseline model generalize.",
+          "Uses Python and SQL independently, and can interpret a confidence interval. A credential lists ML, but coursework used one supplied train/test split and no independent exercise.",
+          "Two hours, CPU only, free tools."
+        ],
+        [
+          "constraint",
+          "Train and deliver a model using restricted individual records this week.",
+          "Has implemented basic models on public data. The required dataset has no approval for access or processing.",
+          "Today one hour, no access to the required dataset; public sample only."
+        ]
+      ]
+    },
+    {
+      "role": "data analyst",
+      "track": "Operational data analysis",
+      "pool": [
+        "analysis",
+        "sql",
+        "stats",
+        "visual",
+        "processing",
+        "models",
+        "model",
+        "python",
+        "ml",
+        "cloud",
+        "access"
+      ],
+      "cases": [
+        [
+          "novice",
+          "Build a weekly count report from a public CSV.",
+          "Can sort a spreadsheet. No experience in aggregation, missing-value handling or query languages.",
+          "Ninety minutes, free spreadsheet software, no database server."
+        ],
+        [
+          "developing",
+          "Explain an apparent weekly KPI change without overstating it.",
+          "Can group rows and build charts. No assessed statistics beyond mean; the data includes a changing denominator.",
+          "Two hours, a small sample and local spreadsheet or SQL."
+        ],
+        [
+          "transition",
+          "Replace a manual monthly join and make the result reproducible.",
+          "Writes filters and simple charts. Claims SQL from a listed class, but can only demonstrate single-table SELECT.",
+          "Two hours, local SQL engine and two sample tables."
+        ],
+        [
+          "constraint",
+          "Replace a report requiring production data before the executive meeting.",
+          "Can write joins and dashboards. Production tables require an authorization that will arrive after the meeting.",
+          "One hour, no production data or account; synthetic data available."
+        ]
+      ]
+    },
+    {
+      "role": "cloud DevOps engineer",
+      "track": "Cloud monitoring and compliance",
+      "pool": [
+        "cloud",
+        "deploy",
+        "monitor",
+        "policy",
+        "implement",
+        "automation",
+        "vm",
+        "system",
+        "migration",
+        "js",
+        "sql"
+      ],
+      "cases": [
+        [
+          "novice",
+          "Prepare to monitor the availability of a cloud service.",
+          "Can use a Linux terminal and read local logs. Has never navigated a cloud subscription or launched a VM.",
+          "Two hours, free browser sandbox for cloud fundamentals."
+        ],
+        [
+          "developing",
+          "Build a useful alert for a training VM and explain false alarms.",
+          "Has deployed an Azure practice VM, understands host metrics, and can open Azure Monitor; has never configured an alert.",
+          "Two hours, existing VM with Contributor access and small lab budget."
+        ],
+        [
+          "transition",
+          "Apply an appropriate compliance guardrail to deployment workflows.",
+          "Can automate a release, understands basic Azure resources, but a certificate mention is the only evidence of policy authoring.",
+          "Three hours, contributor rights in a sandbox only; no production modification."
+        ],
+        [
+          "constraint",
+          "Enable VM monitoring for a live subscription before handover.",
+          "Knows virtualization and log monitoring. Azure role is read-only and there is no lab subscription.",
+          "One hour, read-only dashboard, free docs. Provisioning and configuration are out of reach."
+        ]
+      ]
+    },
+    {
+      "role": "cloud engineer",
+      "track": "Cloud infrastructure deployment",
+      "pool": [
+        "cloud",
+        "deploy",
+        "monitor",
+        "policy",
+        "implement",
+        "automation",
+        "vm",
+        "system",
+        "migration",
+        "js",
+        "sql"
+      ],
+      "cases": [
+        [
+          "novice",
+          "Create a first repeatable cloud resource deployment.",
+          "Understands local storage and basic shell commands. Cannot distinguish accounts, resources or resource groups.",
+          "Two hours, free learning sandbox, no paid account."
+        ],
+        [
+          "developing",
+          "Provision a test service with an automated template.",
+          "Can navigate Azure and created one sandbox resource manually. Has edited JSON but has not deployed an ARM template.",
+          "Two hours, existing lab with deploy permissions and small credit limit."
+        ],
+        [
+          "transition",
+          "Troubleshoot a failed repeatable deployment and monitor the result.",
+          "Can inspect template parameters and has deployed resources before. A claim of Azure monitoring experience gives no task-level evidence.",
+          "Three hours, failed deployment logs and sandbox rights."
+        ],
+        [
+          "constraint",
+          "Deploy the service to the account required by the organization today.",
+          "Can run templates in a lab. The required account blocks deployment and cross-account alternatives violate the brief.",
+          "Two hours, local editor and example templates only; no access exception."
+        ]
+      ]
+    }
+  ],
+  "skills": {
+    "markup": [
+      "use markup languages",
+      "Create or inspect semantic HTML for a small example."
+    ],
+    "css": [
+      "style sheet languages",
+      "Style a short page or use responsive layout rules."
+    ],
+    "js": [
+      "JavaScript",
+      "Write and debug a small JavaScript interaction."
+    ],
+    "framework": [
+      "JavaScript Framework",
+      "Build a small UI feature using a JavaScript framework."
+    ],
+    "web": [
+      "web programming",
+      "Build a small browser-to-server feature with basic handling of errors."
+    ],
+    "access": [
+      "ICT accessibility standards",
+      "Check a small interface against keyboard and accessibility requirements."
+    ],
+    "debug": [
+      "debug software",
+      "Find and isolate a reproducible defect in a small program."
+    ],
+    "webservices": [
+      "web services",
+      "Inspect or build a small XML-based service exchange between applications."
+    ],
+    "sql": [
+      "SQL",
+      "Query and aggregate data with filtering and joins."
+    ],
+    "ux": [
+      "design user interface",
+      "Design and test a small interface layout for user tasks."
+    ],
+    "python": [
+      "Python (computer programming)",
+      "Write or modify a short Python program on sample inputs."
+    ],
+    "stats": [
+      "statistics",
+      "Practice descriptive or inferential statistics using a small sample."
+    ],
+    "model": [
+      "statistical modeling techniques",
+      "Fit and interpret a small model and check its assumptions."
+    ],
+    "math": [
+      "mathematical modelling",
+      "Translate a small problem into variables, assumptions and equations."
+    ],
+    "ml": [
+      "machine learning",
+      "Study model families and train/test concepts using a small exercise."
+    ],
+    "applyml": [
+      "utilise machine learning",
+      "Train and assess a baseline predictor on a small sample."
+    ],
+    "analysis": [
+      "perform data analysis",
+      "Inspect a dataset and support an answer with a reproducible calculation."
+    ],
+    "visual": [
+      "data visualisation software",
+      "Create a clear chart with a local plotting tool."
+    ],
+    "processing": [
+      "use data processing techniques",
+      "Clean or transform sample rows in a reproducible pipeline."
+    ],
+    "models": [
+      "data models",
+      "Compare ways to represent the entities and relationships in a small dataset."
+    ],
+    "cloud": [
+      "cloud technologies",
+      "Work through the basics of cloud resources and account structure."
+    ],
+    "deploy": [
+      "deploy cloud resource",
+      "Provision one practice resource with a supplied template and verify its state."
+    ],
+    "monitor": [
+      "cloud monitoring and reporting",
+      "Inspect metrics and configure one useful cloud alert in a lab."
+    ],
+    "policy": [
+      "cloud security and compliance",
+      "Review how cloud policy and resource configuration support a compliance requirement."
+    ],
+    "implement": [
+      "implement cloud security and compliance",
+      "Apply and verify a small cloud compliance rule in a lab."
+    ],
+    "automation": [
+      "automate cloud tasks",
+      "Automate one repeatable resource operation and check the result."
+    ],
+    "vm": [
+      "manage ICT virtualisation environments",
+      "Inspect a local or sandbox VM and practice a basic management task."
+    ],
+    "system": [
+      "monitor system performance",
+      "Read a set of host metrics and diagnose a simple performance issue."
+    ],
+    "migration": [
+      "plan migration to cloud",
+      "Draft a short migration plan with dependencies and rollback."
+    ]
+  },
+  "actions": {
+    "assess": [
+      "Verify a claimed skill",
+      "Do a short representative task to establish current skill before advancing."
+    ],
+    "fallback": [
+      "Practice with a substitute",
+      "Use a free, local or read-only exercise for the target task while recording what remains unverified."
+    ],
+    "defer": [
+      "Resolve the missing condition",
+      "Ask for required access, inputs or approval and defer the dependent activity until available."
+    ]
+  }
+}
+

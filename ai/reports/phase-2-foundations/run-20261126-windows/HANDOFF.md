@@ -1,0 +1,7 @@
+# Next phase handoff
+
+1. Assign an evaluation custodian. Send one [calibration packet](review/reviewer-A/PACKET.md) to each of two independently qualified reviewers using their separately shuffled forms. Keep the [rubric](REVIEWER_RUBRIC.md) and [adjudication process](ADJUDICATION.md) with both. Packet B is [here](review/reviewer-B/PACKET.md). Collect consented scenarios and finalize grouped development, validation and locked test IDs before any training or tuning. Preserve raw ratings privately and publish only approved receipts and adjudication artifacts.
+2. Assign the [prerequisite reviewer packet](prerequisites/reviewer-evidence.json) and [blank decision form](prerequisites/reviewer-decisions.csv). Resolve the two uncertain mappings, the two out-of-pool target skills and all course scope questions. Retain provider-specific access constraints separately from skill requirements. Build role-level boundary cases for unknown, passed, below-threshold, chained and alternative preparation before proposing any serving graph change.
+3. Once judged development data is frozen, compare the existing policies using the proposed [evaluation specification](BENCHMARK_SPEC.md). Keep the independent locked test inaccessible to model selection. Until then, keep the default ranker and graph as baselines.
+4. Use the [filtered external evaluation view](OVERLAP_AUDIT.md) for disclosed job-text replay. Preserve the original archive. Track the separate [API request-limit defect](API_LIMIT_DEFECT.md) outside ranking work.
+

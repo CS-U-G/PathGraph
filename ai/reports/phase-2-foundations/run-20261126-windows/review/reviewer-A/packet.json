@@ -1,0 +1,1926 @@
+{
+  "cases": [
+    {
+      "case_id": "12ebeef19c3924",
+      "constraints": "One hour, no production data or account; synthetic data available.",
+      "evidence": "Can write joins and dashboards. Production tables require an authorization that will arrive after the meeting.",
+      "goal": "Replace a report requiring production data before the executive meeting.",
+      "occupation": "data analyst",
+      "options": [
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "58e7c808a99780",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "4d2e15a17498bb",
+          "title": "cloud technologies"
+        },
+        {
+          "activity": "Study model families and train/test concepts using a small exercise.",
+          "option_id": "16e455fb1f3316",
+          "title": "machine learning"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "142d0411f3b058",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Create a clear chart with a local plotting tool.",
+          "option_id": "44d5e2d12a81be",
+          "title": "data visualisation software"
+        },
+        {
+          "activity": "Check a small interface against keyboard and accessibility requirements.",
+          "option_id": "8d14a0d7cc0fce",
+          "title": "ICT accessibility standards"
+        },
+        {
+          "activity": "Clean or transform sample rows in a reproducible pipeline.",
+          "option_id": "ddf7b5ced5fa90",
+          "title": "use data processing techniques"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "d3f7cef140d3e5",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Write or modify a short Python program on sample inputs.",
+          "option_id": "485694a64896dc",
+          "title": "Python (computer programming)"
+        },
+        {
+          "activity": "Inspect a dataset and support an answer with a reproducible calculation.",
+          "option_id": "d48bb1a36e907a",
+          "title": "perform data analysis"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "f340203849abd0",
+          "title": "SQL"
+        },
+        {
+          "activity": "Practice descriptive or inferential statistics using a small sample.",
+          "option_id": "1f97724bffa398",
+          "title": "statistics"
+        },
+        {
+          "activity": "Fit and interpret a small model and check its assumptions.",
+          "option_id": "3bb33a452aa8f2",
+          "title": "statistical modeling techniques"
+        },
+        {
+          "activity": "Compare ways to represent the entities and relationships in a small dataset.",
+          "option_id": "c1f72d467c0020",
+          "title": "data models"
+        }
+      ],
+      "target_track": "Operational data analysis"
+    },
+    {
+      "case_id": "b1265ffb0e1106",
+      "constraints": "90 minutes, free tools, local browser and editor.",
+      "evidence": "Can edit plain text, has never built a page or form. No coding or CSS assessment.",
+      "goal": "Build a reachable feedback form for a community site this week.",
+      "occupation": "web developer",
+      "options": [
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "e004315e16a6df",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "9f5487eda901f1",
+          "title": "SQL"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "6785a4738571d3",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "c7c7eed9ed589c",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Create or inspect semantic HTML for a small example.",
+          "option_id": "b5ddcf6f14e073",
+          "title": "use markup languages"
+        },
+        {
+          "activity": "Write or modify a short Python program on sample inputs.",
+          "option_id": "a160a3003e79de",
+          "title": "Python (computer programming)"
+        },
+        {
+          "activity": "Check a small interface against keyboard and accessibility requirements.",
+          "option_id": "91075f5615c4bb",
+          "title": "ICT accessibility standards"
+        },
+        {
+          "activity": "Build a small UI feature using a JavaScript framework.",
+          "option_id": "d17a39e25e5e3d",
+          "title": "JavaScript Framework"
+        },
+        {
+          "activity": "Style a short page or use responsive layout rules.",
+          "option_id": "03e22bcb2f83ad",
+          "title": "style sheet languages"
+        },
+        {
+          "activity": "Find and isolate a reproducible defect in a small program.",
+          "option_id": "2cce6de04637f9",
+          "title": "debug software"
+        },
+        {
+          "activity": "Build a small browser-to-server feature with basic handling of errors.",
+          "option_id": "7144fa142a912a",
+          "title": "web programming"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "6d8dfe84617f3b",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Inspect or build a small XML-based service exchange between applications.",
+          "option_id": "3f87cc7d60c14a",
+          "title": "web services"
+        },
+        {
+          "activity": "Design and test a small interface layout for user tasks.",
+          "option_id": "a8bd0bc3ddbd67",
+          "title": "design user interface"
+        }
+      ],
+      "target_track": "Frontend behaviour and forms"
+    },
+    {
+      "case_id": "bf90b2cb4a56d7",
+      "constraints": "Two hours, free tools, local project only.",
+      "evidence": "Can write semantic HTML with labels and basic CSS. Independently changed one short JavaScript function with examples.",
+      "goal": "Make an existing form respond when options change.",
+      "occupation": "web developer",
+      "options": [
+        {
+          "activity": "Find and isolate a reproducible defect in a small program.",
+          "option_id": "1b09c476cbd0ec",
+          "title": "debug software"
+        },
+        {
+          "activity": "Inspect or build a small XML-based service exchange between applications.",
+          "option_id": "85037ba44eb583",
+          "title": "web services"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "ae46287f50d759",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "edcfd29ed2f33f",
+          "title": "SQL"
+        },
+        {
+          "activity": "Style a short page or use responsive layout rules.",
+          "option_id": "43d2be8b888524",
+          "title": "style sheet languages"
+        },
+        {
+          "activity": "Design and test a small interface layout for user tasks.",
+          "option_id": "534799b25f53e3",
+          "title": "design user interface"
+        },
+        {
+          "activity": "Create or inspect semantic HTML for a small example.",
+          "option_id": "58332e565f9ec0",
+          "title": "use markup languages"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "cba71c522aaf23",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Write or modify a short Python program on sample inputs.",
+          "option_id": "3c1673826ebee7",
+          "title": "Python (computer programming)"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "20bd262dd4667d",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Check a small interface against keyboard and accessibility requirements.",
+          "option_id": "65f715d96fd131",
+          "title": "ICT accessibility standards"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "57f3f2e8a4237a",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Build a small UI feature using a JavaScript framework.",
+          "option_id": "4cee43704603fd",
+          "title": "JavaScript Framework"
+        },
+        {
+          "activity": "Build a small browser-to-server feature with basic handling of errors.",
+          "option_id": "12d96be69ba54a",
+          "title": "web programming"
+        }
+      ],
+      "target_track": "Frontend behaviour and forms"
+    },
+    {
+      "case_id": "86bc40e9dd4c12",
+      "constraints": "Two hours, local SQL engine and two sample tables.",
+      "evidence": "Writes filters and simple charts. Claims SQL from a listed class, but can only demonstrate single-table SELECT.",
+      "goal": "Replace a manual monthly join and make the result reproducible.",
+      "occupation": "data analyst",
+      "options": [
+        {
+          "activity": "Fit and interpret a small model and check its assumptions.",
+          "option_id": "a57ab15124d0e0",
+          "title": "statistical modeling techniques"
+        },
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "c9bf3ddb332ced",
+          "title": "cloud technologies"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "4dc4cd30732bd7",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Inspect a dataset and support an answer with a reproducible calculation.",
+          "option_id": "98f8cedce288b8",
+          "title": "perform data analysis"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "93e81e1a86f6f6",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Study model families and train/test concepts using a small exercise.",
+          "option_id": "44e0685c05d0b7",
+          "title": "machine learning"
+        },
+        {
+          "activity": "Create a clear chart with a local plotting tool.",
+          "option_id": "7520000dd55363",
+          "title": "data visualisation software"
+        },
+        {
+          "activity": "Practice descriptive or inferential statistics using a small sample.",
+          "option_id": "15ab9725c7f8a8",
+          "title": "statistics"
+        },
+        {
+          "activity": "Write or modify a short Python program on sample inputs.",
+          "option_id": "df99df1a7a3c8d",
+          "title": "Python (computer programming)"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "ea75b77ab279c2",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Check a small interface against keyboard and accessibility requirements.",
+          "option_id": "fee6691982e650",
+          "title": "ICT accessibility standards"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "3fe047d6d21b59",
+          "title": "SQL"
+        },
+        {
+          "activity": "Compare ways to represent the entities and relationships in a small dataset.",
+          "option_id": "ff3d8c2c88691f",
+          "title": "data models"
+        },
+        {
+          "activity": "Clean or transform sample rows in a reproducible pipeline.",
+          "option_id": "fa1f81aed8946b",
+          "title": "use data processing techniques"
+        }
+      ],
+      "target_track": "Operational data analysis"
+    },
+    {
+      "case_id": "a00be525996845",
+      "constraints": "Forty minutes, local browser only; a mock exercise is allowed but certification is required for the goal.",
+      "evidence": "Has implemented a basic client interface. The named test environment is locked to a vendor lab and there is no account or device access.",
+      "goal": "Run a vendor assistive-technology certification today.",
+      "occupation": "user interface developer",
+      "options": [
+        {
+          "activity": "Build a small UI feature using a JavaScript framework.",
+          "option_id": "2be0dc6c2b7d4a",
+          "title": "JavaScript Framework"
+        },
+        {
+          "activity": "Check a small interface against keyboard and accessibility requirements.",
+          "option_id": "e9192d36caa206",
+          "title": "ICT accessibility standards"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "b35f3e1f9c1f8b",
+          "title": "SQL"
+        },
+        {
+          "activity": "Design and test a small interface layout for user tasks.",
+          "option_id": "17af28a39d20ff",
+          "title": "design user interface"
+        },
+        {
+          "activity": "Inspect or build a small XML-based service exchange between applications.",
+          "option_id": "d9a59fa283ea16",
+          "title": "web services"
+        },
+        {
+          "activity": "Find and isolate a reproducible defect in a small program.",
+          "option_id": "48707196e30fe9",
+          "title": "debug software"
+        },
+        {
+          "activity": "Build a small browser-to-server feature with basic handling of errors.",
+          "option_id": "b94b4f1eb6b6ee",
+          "title": "web programming"
+        },
+        {
+          "activity": "Style a short page or use responsive layout rules.",
+          "option_id": "8db421c8074a6c",
+          "title": "style sheet languages"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "c4adacbaed9177",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Create a clear chart with a local plotting tool.",
+          "option_id": "d5ac2a7bfda377",
+          "title": "data visualisation software"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "12e4ac8c5b1ff9",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Create or inspect semantic HTML for a small example.",
+          "option_id": "2d1aca3a19c974",
+          "title": "use markup languages"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "ab1f87ddc68d5d",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "038655202e2cc8",
+          "title": "Practice with a substitute"
+        }
+      ],
+      "target_track": "Accessible interface implementation"
+    },
+    {
+      "case_id": "838421289cfedb",
+      "constraints": "Two hours, existing VM with Contributor access and small lab budget.",
+      "evidence": "Has deployed an Azure practice VM, understands host metrics, and can open Azure Monitor; has never configured an alert.",
+      "goal": "Build a useful alert for a training VM and explain false alarms.",
+      "occupation": "cloud DevOps engineer",
+      "options": [
+        {
+          "activity": "Draft a short migration plan with dependencies and rollback.",
+          "option_id": "e66190508f086d",
+          "title": "plan migration to cloud"
+        },
+        {
+          "activity": "Read a set of host metrics and diagnose a simple performance issue.",
+          "option_id": "80de625ff6c929",
+          "title": "monitor system performance"
+        },
+        {
+          "activity": "Provision one practice resource with a supplied template and verify its state.",
+          "option_id": "02b740194cf2d6",
+          "title": "deploy cloud resource"
+        },
+        {
+          "activity": "Inspect a local or sandbox VM and practice a basic management task.",
+          "option_id": "90ba6ac69cb9ca",
+          "title": "manage ICT virtualisation environments"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "06768330527f1f",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "6e835d71b54532",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "bb6748c207b200",
+          "title": "SQL"
+        },
+        {
+          "activity": "Automate one repeatable resource operation and check the result.",
+          "option_id": "2aac0d5ad107a3",
+          "title": "automate cloud tasks"
+        },
+        {
+          "activity": "Review how cloud policy and resource configuration support a compliance requirement.",
+          "option_id": "1a0486211115fc",
+          "title": "cloud security and compliance"
+        },
+        {
+          "activity": "Apply and verify a small cloud compliance rule in a lab.",
+          "option_id": "09aa4d037931b0",
+          "title": "implement cloud security and compliance"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "cd4aebdd742977",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Inspect metrics and configure one useful cloud alert in a lab.",
+          "option_id": "ce3888305530f1",
+          "title": "cloud monitoring and reporting"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "2b0a3e51f791cf",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "c585dac6d55340",
+          "title": "cloud technologies"
+        }
+      ],
+      "target_track": "Cloud monitoring and compliance"
+    },
+    {
+      "case_id": "7841ea97696b05",
+      "constraints": "One hour, free offline editor, no email provider, no permission to change hosting.",
+      "evidence": "Can build static HTML and CSS. Required host blocks server calls and the learner has no service account.",
+      "goal": "Publish a live form that sends email by tomorrow.",
+      "occupation": "web developer",
+      "options": [
+        {
+          "activity": "Create or inspect semantic HTML for a small example.",
+          "option_id": "729f65512778ca",
+          "title": "use markup languages"
+        },
+        {
+          "activity": "Check a small interface against keyboard and accessibility requirements.",
+          "option_id": "6510e115513c8b",
+          "title": "ICT accessibility standards"
+        },
+        {
+          "activity": "Write or modify a short Python program on sample inputs.",
+          "option_id": "2ee8867e4d862e",
+          "title": "Python (computer programming)"
+        },
+        {
+          "activity": "Build a small browser-to-server feature with basic handling of errors.",
+          "option_id": "aeb0b70e027a9d",
+          "title": "web programming"
+        },
+        {
+          "activity": "Inspect or build a small XML-based service exchange between applications.",
+          "option_id": "3934dda8a5cf11",
+          "title": "web services"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "73b74b3dc05f95",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Find and isolate a reproducible defect in a small program.",
+          "option_id": "0d361cc525983a",
+          "title": "debug software"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "f0fa0c31f14d3e",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "cfdb163329c05d",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "aac46074314215",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Design and test a small interface layout for user tasks.",
+          "option_id": "e742512cf43fbe",
+          "title": "design user interface"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "374c2c7a1ccbb2",
+          "title": "SQL"
+        },
+        {
+          "activity": "Build a small UI feature using a JavaScript framework.",
+          "option_id": "1329f5dd451d93",
+          "title": "JavaScript Framework"
+        },
+        {
+          "activity": "Style a short page or use responsive layout rules.",
+          "option_id": "7089c896d220e9",
+          "title": "style sheet languages"
+        }
+      ],
+      "target_track": "Frontend behaviour and forms"
+    },
+    {
+      "case_id": "a2dc3123db2c94",
+      "constraints": "One hour, read-only dashboard, free docs. Provisioning and configuration are out of reach.",
+      "evidence": "Knows virtualization and log monitoring. Azure role is read-only and there is no lab subscription.",
+      "goal": "Enable VM monitoring for a live subscription before handover.",
+      "occupation": "cloud DevOps engineer",
+      "options": [
+        {
+          "activity": "Apply and verify a small cloud compliance rule in a lab.",
+          "option_id": "7a2999ab232253",
+          "title": "implement cloud security and compliance"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "af604f1349eb60",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "8c726c6e85dfe7",
+          "title": "SQL"
+        },
+        {
+          "activity": "Provision one practice resource with a supplied template and verify its state.",
+          "option_id": "bcaebca0e426d2",
+          "title": "deploy cloud resource"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "8f5c12d66d7baf",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "d30df5db198f7d",
+          "title": "cloud technologies"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "861bfc4c026d77",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "f883dde5efb6d7",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Automate one repeatable resource operation and check the result.",
+          "option_id": "24f2098fe7ee9a",
+          "title": "automate cloud tasks"
+        },
+        {
+          "activity": "Review how cloud policy and resource configuration support a compliance requirement.",
+          "option_id": "12212f0262d2ae",
+          "title": "cloud security and compliance"
+        },
+        {
+          "activity": "Read a set of host metrics and diagnose a simple performance issue.",
+          "option_id": "c1328efc3b81e2",
+          "title": "monitor system performance"
+        },
+        {
+          "activity": "Inspect metrics and configure one useful cloud alert in a lab.",
+          "option_id": "ee27fa818a8de9",
+          "title": "cloud monitoring and reporting"
+        },
+        {
+          "activity": "Draft a short migration plan with dependencies and rollback.",
+          "option_id": "01b77a5c51c142",
+          "title": "plan migration to cloud"
+        },
+        {
+          "activity": "Inspect a local or sandbox VM and practice a basic management task.",
+          "option_id": "f5ef9b06cb44b6",
+          "title": "manage ICT virtualisation environments"
+        }
+      ],
+      "target_track": "Cloud monitoring and compliance"
+    },
+    {
+      "case_id": "4930f1cde2fb65",
+      "constraints": "Two hours, existing lab with deploy permissions and small credit limit.",
+      "evidence": "Can navigate Azure and created one sandbox resource manually. Has edited JSON but has not deployed an ARM template.",
+      "goal": "Provision a test service with an automated template.",
+      "occupation": "cloud engineer",
+      "options": [
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "04f2a777b241ea",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "fecdf0462ff6ef",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "c4cd55a6a981b4",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Automate one repeatable resource operation and check the result.",
+          "option_id": "e9f87e61987589",
+          "title": "automate cloud tasks"
+        },
+        {
+          "activity": "Inspect metrics and configure one useful cloud alert in a lab.",
+          "option_id": "66d95ce3db6d3b",
+          "title": "cloud monitoring and reporting"
+        },
+        {
+          "activity": "Review how cloud policy and resource configuration support a compliance requirement.",
+          "option_id": "a67bf3c4794884",
+          "title": "cloud security and compliance"
+        },
+        {
+          "activity": "Provision one practice resource with a supplied template and verify its state.",
+          "option_id": "dcdcfced756c4e",
+          "title": "deploy cloud resource"
+        },
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "2607e85e6a238a",
+          "title": "cloud technologies"
+        },
+        {
+          "activity": "Draft a short migration plan with dependencies and rollback.",
+          "option_id": "1ad8bc32c5201b",
+          "title": "plan migration to cloud"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "e63531d4ab3d7d",
+          "title": "SQL"
+        },
+        {
+          "activity": "Inspect a local or sandbox VM and practice a basic management task.",
+          "option_id": "9b36920026890b",
+          "title": "manage ICT virtualisation environments"
+        },
+        {
+          "activity": "Read a set of host metrics and diagnose a simple performance issue.",
+          "option_id": "15c8f38078ad8b",
+          "title": "monitor system performance"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "e6e4400fa456c5",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Apply and verify a small cloud compliance rule in a lab.",
+          "option_id": "8e890e1fbec205",
+          "title": "implement cloud security and compliance"
+        }
+      ],
+      "target_track": "Cloud infrastructure deployment"
+    },
+    {
+      "case_id": "05551313e55a75",
+      "constraints": "Ninety minutes, free spreadsheet software, no database server.",
+      "evidence": "Can sort a spreadsheet. No experience in aggregation, missing-value handling or query languages.",
+      "goal": "Build a weekly count report from a public CSV.",
+      "occupation": "data analyst",
+      "options": [
+        {
+          "activity": "Check a small interface against keyboard and accessibility requirements.",
+          "option_id": "d755a7519f43ba",
+          "title": "ICT accessibility standards"
+        },
+        {
+          "activity": "Study model families and train/test concepts using a small exercise.",
+          "option_id": "567a9ba55c3741",
+          "title": "machine learning"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "450b33f3325ca9",
+          "title": "SQL"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "f496dd98e8ef81",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "d1d9d47e445b19",
+          "title": "cloud technologies"
+        },
+        {
+          "activity": "Fit and interpret a small model and check its assumptions.",
+          "option_id": "728848a05480ca",
+          "title": "statistical modeling techniques"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "8ccc5bab37ee19",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Compare ways to represent the entities and relationships in a small dataset.",
+          "option_id": "035aa7f20d7117",
+          "title": "data models"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "2bff344349aa5a",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Create a clear chart with a local plotting tool.",
+          "option_id": "d814af4c27bcad",
+          "title": "data visualisation software"
+        },
+        {
+          "activity": "Write or modify a short Python program on sample inputs.",
+          "option_id": "13a8a6bbb8dfb2",
+          "title": "Python (computer programming)"
+        },
+        {
+          "activity": "Inspect a dataset and support an answer with a reproducible calculation.",
+          "option_id": "f1a587e4384dd9",
+          "title": "perform data analysis"
+        },
+        {
+          "activity": "Practice descriptive or inferential statistics using a small sample.",
+          "option_id": "0b4139669cb9f2",
+          "title": "statistics"
+        },
+        {
+          "activity": "Clean or transform sample rows in a reproducible pipeline.",
+          "option_id": "bb629df913ae70",
+          "title": "use data processing techniques"
+        }
+      ],
+      "target_track": "Operational data analysis"
+    },
+    {
+      "case_id": "734bc0ccddc776",
+      "constraints": "Two hours, local editor and example templates only; no access exception.",
+      "evidence": "Can run templates in a lab. The required account blocks deployment and cross-account alternatives violate the brief.",
+      "goal": "Deploy the service to the account required by the organization today.",
+      "occupation": "cloud engineer",
+      "options": [
+        {
+          "activity": "Provision one practice resource with a supplied template and verify its state.",
+          "option_id": "52dc74e20b39f6",
+          "title": "deploy cloud resource"
+        },
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "9bdbf9aa3b0ff7",
+          "title": "cloud technologies"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "b83c02d459694a",
+          "title": "SQL"
+        },
+        {
+          "activity": "Draft a short migration plan with dependencies and rollback.",
+          "option_id": "e98d749cb11fe9",
+          "title": "plan migration to cloud"
+        },
+        {
+          "activity": "Automate one repeatable resource operation and check the result.",
+          "option_id": "a1f77034fbffdd",
+          "title": "automate cloud tasks"
+        },
+        {
+          "activity": "Review how cloud policy and resource configuration support a compliance requirement.",
+          "option_id": "cd5ada6004c48c",
+          "title": "cloud security and compliance"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "ff1050485d957b",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "23a8eefc7bd071",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Apply and verify a small cloud compliance rule in a lab.",
+          "option_id": "e0d2fd8ab17829",
+          "title": "implement cloud security and compliance"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "8238a6250e9fc2",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Read a set of host metrics and diagnose a simple performance issue.",
+          "option_id": "e189794f0e7419",
+          "title": "monitor system performance"
+        },
+        {
+          "activity": "Inspect a local or sandbox VM and practice a basic management task.",
+          "option_id": "3ceae901242ab4",
+          "title": "manage ICT virtualisation environments"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "23f192f1b0a2a5",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Inspect metrics and configure one useful cloud alert in a lab.",
+          "option_id": "678b43766fb03c",
+          "title": "cloud monitoring and reporting"
+        }
+      ],
+      "target_track": "Cloud infrastructure deployment"
+    },
+    {
+      "case_id": "9a46a4d0da1075",
+      "constraints": "Two hours, browser and keyboard available.",
+      "evidence": "Can use HTML and CSS and write short event handlers. A portfolio claim says 'accessible'; no keyboard checks were shown.",
+      "goal": "Make a modal navigable by keyboard and verify focus order.",
+      "occupation": "user interface developer",
+      "options": [
+        {
+          "activity": "Build a small browser-to-server feature with basic handling of errors.",
+          "option_id": "014a51a73c48a5",
+          "title": "web programming"
+        },
+        {
+          "activity": "Style a short page or use responsive layout rules.",
+          "option_id": "fbab6c743fd4b8",
+          "title": "style sheet languages"
+        },
+        {
+          "activity": "Design and test a small interface layout for user tasks.",
+          "option_id": "01febdbcf2d9ef",
+          "title": "design user interface"
+        },
+        {
+          "activity": "Build a small UI feature using a JavaScript framework.",
+          "option_id": "d97046e332d6b0",
+          "title": "JavaScript Framework"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "6c2f26550a6be2",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "ed4ac460092bd2",
+          "title": "SQL"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "a135132f6a1d7d",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Create or inspect semantic HTML for a small example.",
+          "option_id": "ef2aae049dfe95",
+          "title": "use markup languages"
+        },
+        {
+          "activity": "Create a clear chart with a local plotting tool.",
+          "option_id": "a6e99e2bbbb7e5",
+          "title": "data visualisation software"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "2e9ca215a09dba",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Check a small interface against keyboard and accessibility requirements.",
+          "option_id": "988abc261dfa22",
+          "title": "ICT accessibility standards"
+        },
+        {
+          "activity": "Inspect or build a small XML-based service exchange between applications.",
+          "option_id": "734b8dcb24bcb6",
+          "title": "web services"
+        },
+        {
+          "activity": "Find and isolate a reproducible defect in a small program.",
+          "option_id": "ef9b8bcc056767",
+          "title": "debug software"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "27ebc9ce267dc3",
+          "title": "Resolve the missing condition"
+        }
+      ],
+      "target_track": "Accessible interface implementation"
+    },
+    {
+      "case_id": "cd4ad4fae29a64",
+      "constraints": "Two hours, free learning sandbox, no paid account.",
+      "evidence": "Understands local storage and basic shell commands. Cannot distinguish accounts, resources or resource groups.",
+      "goal": "Create a first repeatable cloud resource deployment.",
+      "occupation": "cloud engineer",
+      "options": [
+        {
+          "activity": "Review how cloud policy and resource configuration support a compliance requirement.",
+          "option_id": "2ca2f667adba3c",
+          "title": "cloud security and compliance"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "bdc1cd43279dca",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Inspect metrics and configure one useful cloud alert in a lab.",
+          "option_id": "7ed5abb5047efc",
+          "title": "cloud monitoring and reporting"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "f1b9c90e57980c",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Read a set of host metrics and diagnose a simple performance issue.",
+          "option_id": "58d7f6733c97f4",
+          "title": "monitor system performance"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "7e5bb18ba43767",
+          "title": "SQL"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "dc568bb52fb4c7",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Apply and verify a small cloud compliance rule in a lab.",
+          "option_id": "6568aa412a28d7",
+          "title": "implement cloud security and compliance"
+        },
+        {
+          "activity": "Inspect a local or sandbox VM and practice a basic management task.",
+          "option_id": "1eb6397522adcb",
+          "title": "manage ICT virtualisation environments"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "87ce9a641d1478",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Provision one practice resource with a supplied template and verify its state.",
+          "option_id": "f6a953f3e757a1",
+          "title": "deploy cloud resource"
+        },
+        {
+          "activity": "Draft a short migration plan with dependencies and rollback.",
+          "option_id": "e7a46f29e04ddb",
+          "title": "plan migration to cloud"
+        },
+        {
+          "activity": "Automate one repeatable resource operation and check the result.",
+          "option_id": "81e2fd169e7bae",
+          "title": "automate cloud tasks"
+        },
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "9d1760cf9e4b25",
+          "title": "cloud technologies"
+        }
+      ],
+      "target_track": "Cloud infrastructure deployment"
+    },
+    {
+      "case_id": "474cbda115eda3",
+      "constraints": "Two hours, browser and example responses available; no live service access.",
+      "evidence": "Can use JavaScript objects and functions. Claims to know APIs, but only remembers hitting a URL manually. No past DOM or fetch demonstration.",
+      "goal": "Connect a status panel to sample JSON and show an error state.",
+      "occupation": "web developer",
+      "options": [
+        {
+          "activity": "Find and isolate a reproducible defect in a small program.",
+          "option_id": "10597cc993b717",
+          "title": "debug software"
+        },
+        {
+          "activity": "Check a small interface against keyboard and accessibility requirements.",
+          "option_id": "ecffa1e7be193b",
+          "title": "ICT accessibility standards"
+        },
+        {
+          "activity": "Style a short page or use responsive layout rules.",
+          "option_id": "7b10498d8cbe79",
+          "title": "style sheet languages"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "c1a6f7b320fb9b",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "a328176444f7ba",
+          "title": "SQL"
+        },
+        {
+          "activity": "Build a small UI feature using a JavaScript framework.",
+          "option_id": "d94971ab100dc6",
+          "title": "JavaScript Framework"
+        },
+        {
+          "activity": "Create or inspect semantic HTML for a small example.",
+          "option_id": "fadcab444564f3",
+          "title": "use markup languages"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "86820db359dd7e",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Inspect or build a small XML-based service exchange between applications.",
+          "option_id": "aa0943c8def254",
+          "title": "web services"
+        },
+        {
+          "activity": "Build a small browser-to-server feature with basic handling of errors.",
+          "option_id": "4573e24c3c2824",
+          "title": "web programming"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "89084e7f53598e",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Write or modify a short Python program on sample inputs.",
+          "option_id": "872a21285fd611",
+          "title": "Python (computer programming)"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "9070ed2816872d",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Design and test a small interface layout for user tasks.",
+          "option_id": "06e28ff6b5ffed",
+          "title": "design user interface"
+        }
+      ],
+      "target_track": "Frontend behaviour and forms"
+    },
+    {
+      "case_id": "abe940ec9a5db0",
+      "constraints": "Two hours, local spreadsheet and free notebook environment; public sample only.",
+      "evidence": "Can read spreadsheet totals. Cannot explain variation or use a notebook independently.",
+      "goal": "Prepare to build a first model for numeric delivery times.",
+      "occupation": "data scientist",
+      "options": [
+        {
+          "activity": "Translate a small problem into variables, assumptions and equations.",
+          "option_id": "6079693a4f57af",
+          "title": "mathematical modelling"
+        },
+        {
+          "activity": "Create a clear chart with a local plotting tool.",
+          "option_id": "e221430c770ed4",
+          "title": "data visualisation software"
+        },
+        {
+          "activity": "Clean or transform sample rows in a reproducible pipeline.",
+          "option_id": "48505dc619d7b1",
+          "title": "use data processing techniques"
+        },
+        {
+          "activity": "Fit and interpret a small model and check its assumptions.",
+          "option_id": "b5c7b0c4132047",
+          "title": "statistical modeling techniques"
+        },
+        {
+          "activity": "Write or modify a short Python program on sample inputs.",
+          "option_id": "3afffde8518670",
+          "title": "Python (computer programming)"
+        },
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "069549e2537e2e",
+          "title": "cloud technologies"
+        },
+        {
+          "activity": "Practice descriptive or inferential statistics using a small sample.",
+          "option_id": "bf8cf2dbdc2493",
+          "title": "statistics"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "5bd06ab16a0b73",
+          "title": "SQL"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "be5518cb430d1b",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "c912c8f495a588",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "1a24ccd6822c4b",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Train and assess a baseline predictor on a small sample.",
+          "option_id": "2864247bfe83a2",
+          "title": "utilise machine learning"
+        },
+        {
+          "activity": "Study model families and train/test concepts using a small exercise.",
+          "option_id": "8d9236e2032d32",
+          "title": "machine learning"
+        },
+        {
+          "activity": "Inspect a dataset and support an answer with a reproducible calculation.",
+          "option_id": "1c88d000e83067",
+          "title": "perform data analysis"
+        }
+      ],
+      "target_track": "Applied statistical modelling"
+    },
+    {
+      "case_id": "3e9273b2fa5578",
+      "constraints": "Three hours, local browser, plain tools preferred.",
+      "evidence": "Can write semantic HTML, run basic accessibility checks and implement CSS grids. Has only tutorial knowledge of JavaScript frameworks.",
+      "goal": "Turn a layout prototype into a resilient responsive screen.",
+      "occupation": "user interface developer",
+      "options": [
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "d99ad91b2a9e45",
+          "title": "SQL"
+        },
+        {
+          "activity": "Check a small interface against keyboard and accessibility requirements.",
+          "option_id": "f2cad94689fe4b",
+          "title": "ICT accessibility standards"
+        },
+        {
+          "activity": "Design and test a small interface layout for user tasks.",
+          "option_id": "7d197903006c29",
+          "title": "design user interface"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "7389d683cc5478",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "95c8ccc0111dfe",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "2c87e23f31bd69",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Create a clear chart with a local plotting tool.",
+          "option_id": "162921965367d4",
+          "title": "data visualisation software"
+        },
+        {
+          "activity": "Style a short page or use responsive layout rules.",
+          "option_id": "ee06eab6d4cc5f",
+          "title": "style sheet languages"
+        },
+        {
+          "activity": "Build a small UI feature using a JavaScript framework.",
+          "option_id": "38f38e0b5a6fcf",
+          "title": "JavaScript Framework"
+        },
+        {
+          "activity": "Find and isolate a reproducible defect in a small program.",
+          "option_id": "f803869773ef86",
+          "title": "debug software"
+        },
+        {
+          "activity": "Inspect or build a small XML-based service exchange between applications.",
+          "option_id": "8d1de862c531b1",
+          "title": "web services"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "8599bc01fff9c5",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Create or inspect semantic HTML for a small example.",
+          "option_id": "5704297d61ce42",
+          "title": "use markup languages"
+        },
+        {
+          "activity": "Build a small browser-to-server feature with basic handling of errors.",
+          "option_id": "328fe5f4098695",
+          "title": "web programming"
+        }
+      ],
+      "target_track": "Accessible interface implementation"
+    },
+    {
+      "case_id": "af8b3177bf9982",
+      "constraints": "Three hours, local notebook and a small de-identified sample.",
+      "evidence": "Can write Python functions and read averages. Misinterprets residuals and completed no course on inference.",
+      "goal": "Build an interpretable model for numeric delivery time and check assumptions.",
+      "occupation": "data scientist",
+      "options": [
+        {
+          "activity": "Write or modify a short Python program on sample inputs.",
+          "option_id": "9f64ae80339c4d",
+          "title": "Python (computer programming)"
+        },
+        {
+          "activity": "Translate a small problem into variables, assumptions and equations.",
+          "option_id": "86f3143b93d526",
+          "title": "mathematical modelling"
+        },
+        {
+          "activity": "Train and assess a baseline predictor on a small sample.",
+          "option_id": "f729d07136aafc",
+          "title": "utilise machine learning"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "6b091d35b6075b",
+          "title": "SQL"
+        },
+        {
+          "activity": "Practice descriptive or inferential statistics using a small sample.",
+          "option_id": "7460f3791874ff",
+          "title": "statistics"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "25385a3d10cf37",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "8e9f6e541352bd",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Study model families and train/test concepts using a small exercise.",
+          "option_id": "4ae96fcd9cb0b3",
+          "title": "machine learning"
+        },
+        {
+          "activity": "Inspect a dataset and support an answer with a reproducible calculation.",
+          "option_id": "a3059a675c60db",
+          "title": "perform data analysis"
+        },
+        {
+          "activity": "Fit and interpret a small model and check its assumptions.",
+          "option_id": "a190be16774e1b",
+          "title": "statistical modeling techniques"
+        },
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "5e2bb28e4426fa",
+          "title": "cloud technologies"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "e5924c7d243239",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Clean or transform sample rows in a reproducible pipeline.",
+          "option_id": "f89d42b24fc59e",
+          "title": "use data processing techniques"
+        },
+        {
+          "activity": "Create a clear chart with a local plotting tool.",
+          "option_id": "c706adfa743622",
+          "title": "data visualisation software"
+        }
+      ],
+      "target_track": "Applied statistical modelling"
+    },
+    {
+      "case_id": "12c16d5c6f597b",
+      "constraints": "Three hours, failed deployment logs and sandbox rights.",
+      "evidence": "Can inspect template parameters and has deployed resources before. A claim of Azure monitoring experience gives no task-level evidence.",
+      "goal": "Troubleshoot a failed repeatable deployment and monitor the result.",
+      "occupation": "cloud engineer",
+      "options": [
+        {
+          "activity": "Draft a short migration plan with dependencies and rollback.",
+          "option_id": "3f74e55ba40e3b",
+          "title": "plan migration to cloud"
+        },
+        {
+          "activity": "Provision one practice resource with a supplied template and verify its state.",
+          "option_id": "b735fd91fa69fd",
+          "title": "deploy cloud resource"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "85235933db66bc",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Automate one repeatable resource operation and check the result.",
+          "option_id": "23284619342b77",
+          "title": "automate cloud tasks"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "4bb2bf7fe353cc",
+          "title": "SQL"
+        },
+        {
+          "activity": "Review how cloud policy and resource configuration support a compliance requirement.",
+          "option_id": "ad5fe2e5681cf0",
+          "title": "cloud security and compliance"
+        },
+        {
+          "activity": "Inspect metrics and configure one useful cloud alert in a lab.",
+          "option_id": "2663205a7d2b35",
+          "title": "cloud monitoring and reporting"
+        },
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "23b87f1fc63c1f",
+          "title": "cloud technologies"
+        },
+        {
+          "activity": "Inspect a local or sandbox VM and practice a basic management task.",
+          "option_id": "13c18b0d3ed7d9",
+          "title": "manage ICT virtualisation environments"
+        },
+        {
+          "activity": "Apply and verify a small cloud compliance rule in a lab.",
+          "option_id": "4cb81c75d79790",
+          "title": "implement cloud security and compliance"
+        },
+        {
+          "activity": "Read a set of host metrics and diagnose a simple performance issue.",
+          "option_id": "d4ced8d9dc8c0a",
+          "title": "monitor system performance"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "611964066df295",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "de599992c88f41",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "2e85aaad21c0d6",
+          "title": "Practice with a substitute"
+        }
+      ],
+      "target_track": "Cloud infrastructure deployment"
+    },
+    {
+      "case_id": "6b09557f443ad4",
+      "constraints": "Two hours, CPU only, free tools.",
+      "evidence": "Uses Python and SQL independently, and can interpret a confidence interval. A credential lists ML, but coursework used one supplied train/test split and no independent exercise.",
+      "goal": "Check whether the predictors in a baseline model generalize.",
+      "occupation": "data scientist",
+      "options": [
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "812554b0cc6574",
+          "title": "cloud technologies"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "8dc8fc9243f7d4",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Practice descriptive or inferential statistics using a small sample.",
+          "option_id": "abcb5a2a4185c3",
+          "title": "statistics"
+        },
+        {
+          "activity": "Translate a small problem into variables, assumptions and equations.",
+          "option_id": "8ac20fd0562ff7",
+          "title": "mathematical modelling"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "c2c8b73fe92a2d",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Create a clear chart with a local plotting tool.",
+          "option_id": "65f49652ec97f1",
+          "title": "data visualisation software"
+        },
+        {
+          "activity": "Train and assess a baseline predictor on a small sample.",
+          "option_id": "a11d77c02eaa5a",
+          "title": "utilise machine learning"
+        },
+        {
+          "activity": "Fit and interpret a small model and check its assumptions.",
+          "option_id": "9d4026635888e3",
+          "title": "statistical modeling techniques"
+        },
+        {
+          "activity": "Study model families and train/test concepts using a small exercise.",
+          "option_id": "70424e51850041",
+          "title": "machine learning"
+        },
+        {
+          "activity": "Write or modify a short Python program on sample inputs.",
+          "option_id": "493f3ba3d1aeb0",
+          "title": "Python (computer programming)"
+        },
+        {
+          "activity": "Inspect a dataset and support an answer with a reproducible calculation.",
+          "option_id": "af5291437a2544",
+          "title": "perform data analysis"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "a383b927804761",
+          "title": "SQL"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "8d10b733e33b85",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Clean or transform sample rows in a reproducible pipeline.",
+          "option_id": "d7ddafab89ec4e",
+          "title": "use data processing techniques"
+        }
+      ],
+      "target_track": "Applied statistical modelling"
+    },
+    {
+      "case_id": "abbd918440bb8d",
+      "constraints": "Three hours, contributor rights in a sandbox only; no production modification.",
+      "evidence": "Can automate a release, understands basic Azure resources, but a certificate mention is the only evidence of policy authoring.",
+      "goal": "Apply an appropriate compliance guardrail to deployment workflows.",
+      "occupation": "cloud DevOps engineer",
+      "options": [
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "a13d760817b27b",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "d962102be1fe04",
+          "title": "SQL"
+        },
+        {
+          "activity": "Inspect a local or sandbox VM and practice a basic management task.",
+          "option_id": "78b8c66368a46e",
+          "title": "manage ICT virtualisation environments"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "508016962844ec",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "19d7d27b423048",
+          "title": "cloud technologies"
+        },
+        {
+          "activity": "Read a set of host metrics and diagnose a simple performance issue.",
+          "option_id": "44299fd69d11ce",
+          "title": "monitor system performance"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "65588b15b5da58",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Draft a short migration plan with dependencies and rollback.",
+          "option_id": "ab181a0e106540",
+          "title": "plan migration to cloud"
+        },
+        {
+          "activity": "Automate one repeatable resource operation and check the result.",
+          "option_id": "8482c80b380114",
+          "title": "automate cloud tasks"
+        },
+        {
+          "activity": "Review how cloud policy and resource configuration support a compliance requirement.",
+          "option_id": "f114a9dd34c66e",
+          "title": "cloud security and compliance"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "52aa0ef99aa7b7",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Provision one practice resource with a supplied template and verify its state.",
+          "option_id": "e1e172980b8b1c",
+          "title": "deploy cloud resource"
+        },
+        {
+          "activity": "Apply and verify a small cloud compliance rule in a lab.",
+          "option_id": "455495a5e40deb",
+          "title": "implement cloud security and compliance"
+        },
+        {
+          "activity": "Inspect metrics and configure one useful cloud alert in a lab.",
+          "option_id": "77370553e1b607",
+          "title": "cloud monitoring and reporting"
+        }
+      ],
+      "target_track": "Cloud monitoring and compliance"
+    },
+    {
+      "case_id": "cbb685e0277651",
+      "constraints": "Two hours, local editor and browser, free materials.",
+      "evidence": "Has made still mockups. Can identify keyboard focus in a screenshot but has never implemented HTML.",
+      "goal": "Create the first accessible screen for a small web application.",
+      "occupation": "user interface developer",
+      "options": [
+        {
+          "activity": "Check a small interface against keyboard and accessibility requirements.",
+          "option_id": "8171e029e3994e",
+          "title": "ICT accessibility standards"
+        },
+        {
+          "activity": "Find and isolate a reproducible defect in a small program.",
+          "option_id": "ec115b5855fe71",
+          "title": "debug software"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "2aa46956494207",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "c07e33c9c1a658",
+          "title": "SQL"
+        },
+        {
+          "activity": "Inspect or build a small XML-based service exchange between applications.",
+          "option_id": "dcf141e06be67f",
+          "title": "web services"
+        },
+        {
+          "activity": "Style a short page or use responsive layout rules.",
+          "option_id": "022d55b31b0421",
+          "title": "style sheet languages"
+        },
+        {
+          "activity": "Build a small UI feature using a JavaScript framework.",
+          "option_id": "cf346c983efb03",
+          "title": "JavaScript Framework"
+        },
+        {
+          "activity": "Build a small browser-to-server feature with basic handling of errors.",
+          "option_id": "9a8f0500760b1d",
+          "title": "web programming"
+        },
+        {
+          "activity": "Design and test a small interface layout for user tasks.",
+          "option_id": "3aeb88ec4f50ef",
+          "title": "design user interface"
+        },
+        {
+          "activity": "Create or inspect semantic HTML for a small example.",
+          "option_id": "096d63db72685a",
+          "title": "use markup languages"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "2b6de1e64675fb",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "ab7aa583d1dafb",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "7de2dcf151fd3d",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Create a clear chart with a local plotting tool.",
+          "option_id": "46229eafd0ed87",
+          "title": "data visualisation software"
+        }
+      ],
+      "target_track": "Accessible interface implementation"
+    },
+    {
+      "case_id": "3d8430d4b8107b",
+      "constraints": "Today one hour, no access to the required dataset; public sample only.",
+      "evidence": "Has implemented basic models on public data. The required dataset has no approval for access or processing.",
+      "goal": "Train and deliver a model using restricted individual records this week.",
+      "occupation": "data scientist",
+      "options": [
+        {
+          "activity": "Inspect a dataset and support an answer with a reproducible calculation.",
+          "option_id": "60677a5dcaf858",
+          "title": "perform data analysis"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "e527f53809dd04",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "9361c2ddf2f837",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Study model families and train/test concepts using a small exercise.",
+          "option_id": "f0d0cf9d6d4913",
+          "title": "machine learning"
+        },
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "d7ffc8ca95cd6d",
+          "title": "cloud technologies"
+        },
+        {
+          "activity": "Train and assess a baseline predictor on a small sample.",
+          "option_id": "650af9ffc6471d",
+          "title": "utilise machine learning"
+        },
+        {
+          "activity": "Practice descriptive or inferential statistics using a small sample.",
+          "option_id": "9f0a3b7517e137",
+          "title": "statistics"
+        },
+        {
+          "activity": "Write or modify a short Python program on sample inputs.",
+          "option_id": "e3ce2bd7f61748",
+          "title": "Python (computer programming)"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "73296336da9731",
+          "title": "SQL"
+        },
+        {
+          "activity": "Fit and interpret a small model and check its assumptions.",
+          "option_id": "73ba792389073a",
+          "title": "statistical modeling techniques"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "ed839d708cb121",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Clean or transform sample rows in a reproducible pipeline.",
+          "option_id": "3a1cbc1a3eccc3",
+          "title": "use data processing techniques"
+        },
+        {
+          "activity": "Translate a small problem into variables, assumptions and equations.",
+          "option_id": "a192a5cc67281a",
+          "title": "mathematical modelling"
+        },
+        {
+          "activity": "Create a clear chart with a local plotting tool.",
+          "option_id": "2931684dc1e79e",
+          "title": "data visualisation software"
+        }
+      ],
+      "target_track": "Applied statistical modelling"
+    },
+    {
+      "case_id": "c9539946df701b",
+      "constraints": "Two hours, free browser sandbox for cloud fundamentals.",
+      "evidence": "Can use a Linux terminal and read local logs. Has never navigated a cloud subscription or launched a VM.",
+      "goal": "Prepare to monitor the availability of a cloud service.",
+      "occupation": "cloud DevOps engineer",
+      "options": [
+        {
+          "activity": "Inspect metrics and configure one useful cloud alert in a lab.",
+          "option_id": "992065ccf016c3",
+          "title": "cloud monitoring and reporting"
+        },
+        {
+          "activity": "Draft a short migration plan with dependencies and rollback.",
+          "option_id": "b60b345c3d5b25",
+          "title": "plan migration to cloud"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "06ee2e7cba0777",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Automate one repeatable resource operation and check the result.",
+          "option_id": "14f3707e2fcba4",
+          "title": "automate cloud tasks"
+        },
+        {
+          "activity": "Read a set of host metrics and diagnose a simple performance issue.",
+          "option_id": "cee3c81094414c",
+          "title": "monitor system performance"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "b4fa4513733063",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Apply and verify a small cloud compliance rule in a lab.",
+          "option_id": "8ebd63688dd4eb",
+          "title": "implement cloud security and compliance"
+        },
+        {
+          "activity": "Write and debug a small JavaScript interaction.",
+          "option_id": "6541878518df66",
+          "title": "JavaScript"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "4abc85d21ac4b0",
+          "title": "SQL"
+        },
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "36196b99629377",
+          "title": "cloud technologies"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "0ef9f2ae416ce9",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Review how cloud policy and resource configuration support a compliance requirement.",
+          "option_id": "36a0bb1cae219f",
+          "title": "cloud security and compliance"
+        },
+        {
+          "activity": "Provision one practice resource with a supplied template and verify its state.",
+          "option_id": "b0bb783c352d1d",
+          "title": "deploy cloud resource"
+        },
+        {
+          "activity": "Inspect a local or sandbox VM and practice a basic management task.",
+          "option_id": "e4da98d1b5257d",
+          "title": "manage ICT virtualisation environments"
+        }
+      ],
+      "target_track": "Cloud monitoring and compliance"
+    },
+    {
+      "case_id": "a82eb13346cfa0",
+      "constraints": "Two hours, a small sample and local spreadsheet or SQL.",
+      "evidence": "Can group rows and build charts. No assessed statistics beyond mean; the data includes a changing denominator.",
+      "goal": "Explain an apparent weekly KPI change without overstating it.",
+      "occupation": "data analyst",
+      "options": [
+        {
+          "activity": "Practice descriptive or inferential statistics using a small sample.",
+          "option_id": "e924931e997dcd",
+          "title": "statistics"
+        },
+        {
+          "activity": "Compare ways to represent the entities and relationships in a small dataset.",
+          "option_id": "efe09d4fc52d6e",
+          "title": "data models"
+        },
+        {
+          "activity": "Fit and interpret a small model and check its assumptions.",
+          "option_id": "14f59078cf85a0",
+          "title": "statistical modeling techniques"
+        },
+        {
+          "activity": "Work through the basics of cloud resources and account structure.",
+          "option_id": "72ddcd994648ff",
+          "title": "cloud technologies"
+        },
+        {
+          "activity": "Use a free, local or read-only exercise for the target task while recording what remains unverified.",
+          "option_id": "b2ab988a5781c8",
+          "title": "Practice with a substitute"
+        },
+        {
+          "activity": "Write or modify a short Python program on sample inputs.",
+          "option_id": "aedb8fb83f9e00",
+          "title": "Python (computer programming)"
+        },
+        {
+          "activity": "Check a small interface against keyboard and accessibility requirements.",
+          "option_id": "a393cf02695cec",
+          "title": "ICT accessibility standards"
+        },
+        {
+          "activity": "Study model families and train/test concepts using a small exercise.",
+          "option_id": "0c6ff9da30750b",
+          "title": "machine learning"
+        },
+        {
+          "activity": "Ask for required access, inputs or approval and defer the dependent activity until available.",
+          "option_id": "77dd5ece643058",
+          "title": "Resolve the missing condition"
+        },
+        {
+          "activity": "Query and aggregate data with filtering and joins.",
+          "option_id": "caa251d43ee4aa",
+          "title": "SQL"
+        },
+        {
+          "activity": "Do a short representative task to establish current skill before advancing.",
+          "option_id": "b98d7f650ebfbf",
+          "title": "Verify a claimed skill"
+        },
+        {
+          "activity": "Clean or transform sample rows in a reproducible pipeline.",
+          "option_id": "f0fb8473bc09e7",
+          "title": "use data processing techniques"
+        },
+        {
+          "activity": "Inspect a dataset and support an answer with a reproducible calculation.",
+          "option_id": "7715fe17e6aebd",
+          "title": "perform data analysis"
+        },
+        {
+          "activity": "Create a clear chart with a local plotting tool.",
+          "option_id": "03076acea4d21b",
+          "title": "data visualisation software"
+        }
+      ],
+      "target_track": "Operational data analysis"
+    }
+  ],
+  "packet_version": "study-now-dry-run-v1",
+  "review_form": "A"
+}

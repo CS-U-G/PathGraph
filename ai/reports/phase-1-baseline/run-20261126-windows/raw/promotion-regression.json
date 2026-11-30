@@ -1,0 +1,1402 @@
+{
+  "configuration": {
+    "protocol": "next-steps-v2",
+    "promotion_candidate": "occupation-gap-v1",
+    "promotion_coefficients": {
+      "text": 0.6,
+      "specificity": 0.2,
+      "gap": 0.15,
+      "unlock": 0.05,
+      "progression": 0.15,
+      "diversity": 0.1
+    },
+    "esco_version": "v1.2.1",
+    "graph_version": "1.2.0",
+    "inferred": false,
+    "graph_sha256": {
+      "occupations.json": "af38fc44aa72cea2e64ce529a9d2060dfbe72ae12dd9ae96e4152c0d9f1b8759",
+      "skills.json": "d91ec75d8f6d34e5821c7d2e6614e6f42847d368047c40c3bebdcad93e27cc4d",
+      "occupation_skill_edges.json": "fecdc04c68de78983a81b4971f13e824a49fb8f138a6597a20771dcbe8dbdf12",
+      "skill_hierarchy.json": "11901c85b58a7e3c0bda9c2cc448c99837dc8474a9ea0484c888c2fd87cd5d4f",
+      "skill_associations.json": "1472b1b2dda23f186f516244864a195453b9ddc693d72cbe807d7cfe22cc8e1e",
+      "prerequisites.csv": "e2b453b8a98616e43409c4bbb4f38ecf7440efd7300bb02f60f1ebc907b38b58",
+      "curriculum_prerequisites.csv": "dedadb15429e4b493e67c74c49d37b57373a428d4ff58fe0064b1f17df244b49"
+    },
+    "max_optional_skills": 3,
+    "essential_first": true,
+    "prerequisite_threshold": 0.5,
+    "settings": {
+      "essential_target_proficiency": 0.75,
+      "optional_target_proficiency": 0.5,
+      "essential_requirement_weight": 1.0,
+      "optional_requirement_weight": 0.4,
+      "assumed_evidence_confidence": 0.3,
+      "self_reported_evidence_confidence": 0.5
+    },
+    "cases_sha256": "43f19831ea544e8109b38d07e96b88d34cd51be273deb553717f81c57834ab24",
+    "code_sha256": {
+      "scripts/evaluate_next_steps.py": "2352d4bc3e20927a1b2fff51e8fbe08bd3521d6398f901bcb28dfc3992d4602d",
+      "src/pathgraph_ai/benchmarks/metrics.py": "0f72d5269d599fc1d2f90e77a64bd1acb05a62c167a1063ef2dee5d78f43ae40",
+      "src/pathgraph_ai/domain/competency_graph.py": "4b41ccddbfd48566c67b314dde9b3fb00e99196cec8b02a45a37f95753de3e7c",
+      "src/pathgraph_ai/recommenders/gap_analyser.py": "3890bf0abefb7b8a7ccd159b4214f8c80894d5415906bdec108799f254014c71",
+      "src/pathgraph_ai/recommenders/path_engine.py": "82d6dd9c188cac5e6a5d6371e2902f97211b95e7fbd03e258e5d3953c0d415a0",
+      "src/pathgraph_ai/recommenders/next_steps.py": "e2be62baf85c29db5d6777f298b80c7185c5ca7f9078d3eca36338ef311c87a0",
+      "src/pathgraph_ai/recommenders/resource_catalog.py": "4d0c7a0c70211add07c969e30365f049d70e66f051dff3c7085c91982d618963",
+      "src/pathgraph_ai/api/routes/recommendations.py": "7660725b91d23669a22bbe6da965a8b3845e807adcf08420cab96390dee10424"
+    },
+    "authored_labels_sha256": "2220f7c7dbc15f2e424f83593c2eccd4b43510cf42167ac98f80d9d6ff8b3992"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.7",
+  "packages": {
+    "fastapi": "0.158.2",
+    "gradio": "6.31.0",
+    "networkx": "3.7",
+    "pydantic": "2.13.5",
+    "httpx": "0.28.1"
+  },
+  "repeats": 3,
+  "cases_per_occupation": {
+    "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1": 1,
+    "http://data.europa.eu/esco/occupation/106f79e4-6264-45f1-9e7a-297435cd684b": 1,
+    "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30": 1,
+    "http://data.europa.eu/esco/occupation/cc867bee-ab5c-427f-9244-f7a204d9574b": 1,
+    "http://data.europa.eu/esco/occupation/a44a1dc5-be08-4840-8bd5-770c4ac1ca6d": 1
+  },
+  "results": {
+    "occupation-text-gap-v1": {
+      "persona_frontend_to_fullstack": {
+        "next_hit": 0,
+        "precision_at_5": 0.4,
+        "ndcg_at_5": 0.3452,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 7,
+        "authored_essential_total": 7,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 0,
+        "top_resources": 1,
+        "top_count": 5,
+        "curriculum_resources": 2,
+        "ranking": [
+          "develop software prototype",
+          "use software design patterns",
+          "analyse software specifications",
+          "use software libraries",
+          "debug software"
+        ],
+        "latency_ms": [
+          9.826699999393895,
+          9.669900005974341,
+          9.70439999946393
+        ]
+      },
+      "persona_manual_qa_to_sdet": {
+        "next_hit": 1,
+        "precision_at_5": 0.8,
+        "ndcg_at_5": 0.786,
+        "essential_covered": 8,
+        "essential_total": 8,
+        "authored_essential_covered": 5,
+        "authored_essential_total": 5,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 11,
+        "next_resource": 1,
+        "top_resources": 2,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "levels of software testing",
+          "perform software unit testing",
+          "provide software testing documentation",
+          "software metrics",
+          "software anomalies"
+        ],
+        "latency_ms": [
+          9.292499998991843,
+          9.702600000309758,
+          8.609999997133855
+        ]
+      },
+      "persona_data_analyst_to_ml": {
+        "next_hit": 0,
+        "precision_at_5": 0.2,
+        "ndcg_at_5": 0.1952,
+        "essential_covered": 60,
+        "essential_total": 60,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 1,
+        "edge_violations": 0,
+        "length": 63,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "data models",
+          "collect ICT data",
+          "data engineering",
+          "normalise data",
+          "data science"
+        ],
+        "latency_ms": [
+          11.548800001037307,
+          11.817099999461789,
+          11.673499997414183
+        ]
+      },
+      "persona_sysadmin_to_devops": {
+        "next_hit": 0,
+        "precision_at_5": 0.0,
+        "ndcg_at_5": 0.0,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 1,
+        "top_resources": 3,
+        "top_count": 5,
+        "curriculum_resources": 7,
+        "ranking": [
+          "DevOps",
+          "do cloud refactoring",
+          "implement ICT recovery system",
+          "deploy cloud resource",
+          "cloud technologies"
+        ],
+        "latency_ms": [
+          8.11249999969732,
+          8.42469999770401,
+          7.907700004579965
+        ]
+      },
+      "persona_helpdesk_to_security": {
+        "next_hit": 1,
+        "precision_at_5": 0.2,
+        "ndcg_at_5": 0.3904,
+        "essential_covered": 33,
+        "essential_total": 33,
+        "authored_essential_covered": 4,
+        "authored_essential_total": 4,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 36,
+        "next_resource": 1,
+        "top_resources": 1,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "ICT security standards",
+          "security engineering",
+          "cyber security",
+          "manage system security",
+          "identify ICT security risks"
+        ],
+        "latency_ms": [
+          9.488199997576885,
+          18.692699995881412,
+          10.704600004828535
+        ]
+      }
+    },
+    "without_unlock": {
+      "persona_frontend_to_fullstack": {
+        "next_hit": 0,
+        "precision_at_5": 0.2,
+        "ndcg_at_5": 0.214,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 7,
+        "authored_essential_total": 7,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 2,
+        "ranking": [
+          "develop software prototype",
+          "use software design patterns",
+          "use technical drawing software",
+          "use software libraries",
+          "analyse software specifications"
+        ],
+        "latency_ms": [
+          11.300899997877423,
+          10.002800001529977,
+          11.338500000420026
+        ]
+      },
+      "persona_manual_qa_to_sdet": {
+        "next_hit": 0,
+        "precision_at_5": 0.8,
+        "ndcg_at_5": 0.6608,
+        "essential_covered": 8,
+        "essential_total": 8,
+        "authored_essential_covered": 5,
+        "authored_essential_total": 5,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 11,
+        "next_resource": 1,
+        "top_resources": 2,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "perform software unit testing",
+          "levels of software testing",
+          "software metrics",
+          "provide software testing documentation",
+          "software anomalies"
+        ],
+        "latency_ms": [
+          10.602199996355921,
+          9.659699993790127,
+          9.043500002007931
+        ]
+      },
+      "persona_data_analyst_to_ml": {
+        "next_hit": 0,
+        "precision_at_5": 0.0,
+        "ndcg_at_5": 0.0,
+        "essential_covered": 60,
+        "essential_total": 60,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 1,
+        "edge_violations": 0,
+        "length": 63,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "data models",
+          "normalise data",
+          "collect ICT data",
+          "build recommender systems",
+          "establish data processes"
+        ],
+        "latency_ms": [
+          12.108700000680983,
+          11.905499995918944,
+          12.069799995515496
+        ]
+      },
+      "persona_sysadmin_to_devops": {
+        "next_hit": 0,
+        "precision_at_5": 0.0,
+        "ndcg_at_5": 0.0,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 1,
+        "top_resources": 2,
+        "top_count": 5,
+        "curriculum_resources": 7,
+        "ranking": [
+          "DevOps",
+          "implement ICT recovery system",
+          "do cloud refactoring",
+          "deploy cloud resource",
+          "develop with cloud services"
+        ],
+        "latency_ms": [
+          32.12810000695754,
+          8.719799996470101,
+          8.259100002760533
+        ]
+      },
+      "persona_helpdesk_to_security": {
+        "next_hit": 1,
+        "precision_at_5": 0.2,
+        "ndcg_at_5": 0.3904,
+        "essential_covered": 33,
+        "essential_total": 33,
+        "authored_essential_covered": 4,
+        "authored_essential_total": 4,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 36,
+        "next_resource": 1,
+        "top_resources": 1,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "ICT security standards",
+          "cyber security",
+          "security engineering",
+          "establish an ICT security prevention plan",
+          "manage system security"
+        ],
+        "latency_ms": [
+          10.327600000891834,
+          10.596899999654852,
+          10.338799998862669
+        ]
+      }
+    },
+    "without_gap": {
+      "persona_frontend_to_fullstack": {
+        "next_hit": 0,
+        "precision_at_5": 0.2,
+        "ndcg_at_5": 0.214,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 7,
+        "authored_essential_total": 7,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 2,
+        "ranking": [
+          "develop software prototype",
+          "use software design patterns",
+          "use technical drawing software",
+          "use software libraries",
+          "analyse software specifications"
+        ],
+        "latency_ms": [
+          11.074699999880977,
+          9.891500005323905,
+          9.567599998263177
+        ]
+      },
+      "persona_manual_qa_to_sdet": {
+        "next_hit": 0,
+        "precision_at_5": 0.8,
+        "ndcg_at_5": 0.6608,
+        "essential_covered": 8,
+        "essential_total": 8,
+        "authored_essential_covered": 5,
+        "authored_essential_total": 5,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 11,
+        "next_resource": 1,
+        "top_resources": 2,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "perform software unit testing",
+          "levels of software testing",
+          "software metrics",
+          "provide software testing documentation",
+          "software anomalies"
+        ],
+        "latency_ms": [
+          8.569300000090152,
+          9.66340000013588,
+          8.358600003703032
+        ]
+      },
+      "persona_data_analyst_to_ml": {
+        "next_hit": 0,
+        "precision_at_5": 0.0,
+        "ndcg_at_5": 0.0,
+        "essential_covered": 60,
+        "essential_total": 60,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 1,
+        "edge_violations": 0,
+        "length": 63,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "data models",
+          "normalise data",
+          "collect ICT data",
+          "build recommender systems",
+          "establish data processes"
+        ],
+        "latency_ms": [
+          11.732800005120225,
+          13.744500000029802,
+          11.804900001152419
+        ]
+      },
+      "persona_sysadmin_to_devops": {
+        "next_hit": 0,
+        "precision_at_5": 0.0,
+        "ndcg_at_5": 0.0,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 1,
+        "top_resources": 2,
+        "top_count": 5,
+        "curriculum_resources": 7,
+        "ranking": [
+          "DevOps",
+          "implement ICT recovery system",
+          "do cloud refactoring",
+          "deploy cloud resource",
+          "develop with cloud services"
+        ],
+        "latency_ms": [
+          8.31359999574488,
+          7.747900002868846,
+          8.063799999945331
+        ]
+      },
+      "persona_helpdesk_to_security": {
+        "next_hit": 1,
+        "precision_at_5": 0.2,
+        "ndcg_at_5": 0.3904,
+        "essential_covered": 33,
+        "essential_total": 33,
+        "authored_essential_covered": 4,
+        "authored_essential_total": 4,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 36,
+        "next_resource": 1,
+        "top_resources": 1,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "ICT security standards",
+          "cyber security",
+          "security engineering",
+          "establish an ICT security prevention plan",
+          "manage system security"
+        ],
+        "latency_ms": [
+          9.944699995685369,
+          10.268500001984648,
+          10.62889999593608
+        ]
+      }
+    },
+    "occupation-gap-v1": {
+      "persona_frontend_to_fullstack": {
+        "next_hit": 0,
+        "precision_at_5": 0.2,
+        "ndcg_at_5": 0.214,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 7,
+        "authored_essential_total": 7,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 2,
+        "ranking": [
+          "develop software prototype",
+          "use software design patterns",
+          "use technical drawing software",
+          "use software libraries",
+          "analyse software specifications"
+        ],
+        "latency_ms": [
+          10.59749999694759,
+          10.189699998591095,
+          9.690799997770227
+        ]
+      },
+      "persona_manual_qa_to_sdet": {
+        "next_hit": 0,
+        "precision_at_5": 0.8,
+        "ndcg_at_5": 0.6608,
+        "essential_covered": 8,
+        "essential_total": 8,
+        "authored_essential_covered": 5,
+        "authored_essential_total": 5,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 11,
+        "next_resource": 1,
+        "top_resources": 2,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "perform software unit testing",
+          "levels of software testing",
+          "software metrics",
+          "provide software testing documentation",
+          "software anomalies"
+        ],
+        "latency_ms": [
+          8.400099999562372,
+          9.947600003215484,
+          9.308500004408415
+        ]
+      },
+      "persona_data_analyst_to_ml": {
+        "next_hit": 0,
+        "precision_at_5": 0.0,
+        "ndcg_at_5": 0.0,
+        "essential_covered": 60,
+        "essential_total": 60,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 1,
+        "edge_violations": 0,
+        "length": 63,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "data models",
+          "normalise data",
+          "collect ICT data",
+          "build recommender systems",
+          "establish data processes"
+        ],
+        "latency_ms": [
+          11.69110000046203,
+          11.952299995755311,
+          12.008600002445746
+        ]
+      },
+      "persona_sysadmin_to_devops": {
+        "next_hit": 0,
+        "precision_at_5": 0.0,
+        "ndcg_at_5": 0.0,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 1,
+        "top_resources": 2,
+        "top_count": 5,
+        "curriculum_resources": 7,
+        "ranking": [
+          "DevOps",
+          "implement ICT recovery system",
+          "do cloud refactoring",
+          "deploy cloud resource",
+          "develop with cloud services"
+        ],
+        "latency_ms": [
+          8.030099997995421,
+          7.928600003651809,
+          8.774600006290711
+        ]
+      },
+      "persona_helpdesk_to_security": {
+        "next_hit": 1,
+        "precision_at_5": 0.2,
+        "ndcg_at_5": 0.3904,
+        "essential_covered": 33,
+        "essential_total": 33,
+        "authored_essential_covered": 4,
+        "authored_essential_total": 4,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 36,
+        "next_resource": 1,
+        "top_resources": 1,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "ICT security standards",
+          "cyber security",
+          "security engineering",
+          "establish an ICT security prevention plan",
+          "manage system security"
+        ],
+        "latency_ms": [
+          10.070399999676738,
+          10.28000000223983,
+          10.913799997069873
+        ]
+      }
+    },
+    "serving-v1": {
+      "persona_frontend_to_fullstack": {
+        "next_hit": 0,
+        "precision_at_5": 0.4,
+        "ndcg_at_5": 0.3836,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 7,
+        "authored_essential_total": 7,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 2,
+        "ranking": [
+          "perform scientific research",
+          "engineering principles",
+          "engineering processes",
+          "technical drawings",
+          "use technical drawing software"
+        ],
+        "latency_ms": [
+          9.139699999650475,
+          9.275800002797041,
+          9.552999996230938
+        ]
+      },
+      "persona_manual_qa_to_sdet": {
+        "next_hit": 0,
+        "precision_at_5": 0.8,
+        "ndcg_at_5": 0.6608,
+        "essential_covered": 8,
+        "essential_total": 8,
+        "authored_essential_covered": 5,
+        "authored_essential_total": 5,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 11,
+        "next_resource": 0,
+        "top_resources": 1,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "address problems critically",
+          "software anomalies",
+          "levels of software testing",
+          "software architecture models",
+          "provide software testing documentation"
+        ],
+        "latency_ms": [
+          15.713200002210215,
+          9.588500004610978,
+          7.996700005605817
+        ]
+      },
+      "persona_data_analyst_to_ml": {
+        "next_hit": 0,
+        "precision_at_5": 0.0,
+        "ndcg_at_5": 0.0,
+        "essential_covered": 60,
+        "essential_total": 60,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 1,
+        "edge_violations": 0,
+        "length": 63,
+        "next_resource": 1,
+        "top_resources": 1,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "statistics",
+          "speak different languages",
+          "perform project management",
+          "perform scientific research",
+          "manage personal professional development"
+        ],
+        "latency_ms": [
+          10.910700002568774,
+          10.777199997392017,
+          10.96269999834476
+        ]
+      },
+      "persona_sysadmin_to_devops": {
+        "next_hit": 0,
+        "precision_at_5": 0.0,
+        "ndcg_at_5": 0.0,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 1,
+        "top_resources": 3,
+        "top_count": 5,
+        "curriculum_resources": 7,
+        "ranking": [
+          "JavaScript",
+          "cloud technologies",
+          "manage cloud data and storage",
+          "ICT system programming",
+          "Jenkins (tools for software configuration management)"
+        ],
+        "latency_ms": [
+          7.743699999991804,
+          7.721800000581425,
+          7.64540000091074
+        ]
+      },
+      "persona_helpdesk_to_security": {
+        "next_hit": 0,
+        "precision_at_5": 0.2,
+        "ndcg_at_5": 0.2463,
+        "essential_covered": 33,
+        "essential_total": 33,
+        "authored_essential_covered": 4,
+        "authored_essential_total": 4,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 36,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "address problems critically",
+          "systems development life-cycle",
+          "estimate duration of work",
+          "ensure proper document management",
+          "integrate system components"
+        ],
+        "latency_ms": [
+          9.353499997814652,
+          9.386100005940534,
+          9.339099997305311
+        ]
+      }
+    },
+    "without_text": {
+      "persona_frontend_to_fullstack": {
+        "next_hit": 1,
+        "precision_at_5": 0.4,
+        "ndcg_at_5": 0.5087,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 7,
+        "authored_essential_total": 7,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 2,
+        "ranking": [
+          "project management",
+          "interpret technical requirements",
+          "web services",
+          "use technical drawing software",
+          "technical drawings"
+        ],
+        "latency_ms": [
+          10.242899996228516,
+          9.944400000676978,
+          9.928799998306204
+        ]
+      },
+      "persona_manual_qa_to_sdet": {
+        "next_hit": 0,
+        "precision_at_5": 0.6,
+        "ndcg_at_5": 0.5296,
+        "essential_covered": 8,
+        "essential_total": 8,
+        "authored_essential_covered": 5,
+        "authored_essential_total": 5,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 11,
+        "next_resource": 1,
+        "top_resources": 1,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "perform software unit testing",
+          "software metrics",
+          "software architecture models",
+          "provide software testing documentation",
+          "replicate customer software issues"
+        ],
+        "latency_ms": [
+          8.33029999921564,
+          9.68960000318475,
+          8.387599998968653
+        ]
+      },
+      "persona_data_analyst_to_ml": {
+        "next_hit": 0,
+        "precision_at_5": 0.0,
+        "ndcg_at_5": 0.0,
+        "essential_covered": 60,
+        "essential_total": 60,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 1,
+        "edge_violations": 0,
+        "length": 63,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "build recommender systems",
+          "develop data processing applications",
+          "operate open source software",
+          "manage intellectual property rights",
+          "normalise data"
+        ],
+        "latency_ms": [
+          12.205999999423511,
+          12.09539999399567,
+          12.02509999711765
+        ]
+      },
+      "persona_sysadmin_to_devops": {
+        "next_hit": 1,
+        "precision_at_5": 0.2,
+        "ndcg_at_5": 0.4693,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 0,
+        "top_resources": 1,
+        "top_count": 5,
+        "curriculum_resources": 7,
+        "ranking": [
+          "software frameworks",
+          "deploy cloud resource",
+          "implement ICT recovery system",
+          "plan migration to cloud",
+          "design cloud networks"
+        ],
+        "latency_ms": [
+          8.158099997672252,
+          8.261099996161647,
+          8.512000000337139
+        ]
+      },
+      "persona_helpdesk_to_security": {
+        "next_hit": 0,
+        "precision_at_5": 0.0,
+        "ndcg_at_5": 0.0,
+        "essential_covered": 33,
+        "essential_total": 33,
+        "authored_essential_covered": 4,
+        "authored_essential_total": 4,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 36,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "manage alarm system",
+          "establish an ICT security prevention plan",
+          "set up cybersecurity training programmes",
+          "penetration testing tool",
+          "use access control software"
+        ],
+        "latency_ms": [
+          10.412799994810484,
+          10.039000000688247,
+          10.632099998474587
+        ]
+      }
+    },
+    "alphabetical-v1": {
+      "persona_frontend_to_fullstack": {
+        "next_hit": 0,
+        "precision_at_5": 0.2,
+        "ndcg_at_5": 0.1696,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 7,
+        "authored_essential_total": 7,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 0,
+        "top_resources": 1,
+        "top_count": 5,
+        "curriculum_resources": 2,
+        "ranking": [
+          "analyse software specifications",
+          "create flowchart diagram",
+          "debug software",
+          "define technical requirements",
+          "develop automated migration methods"
+        ],
+        "latency_ms": [
+          9.768299998540897,
+          9.304100000008475,
+          9.152800004812889
+        ]
+      },
+      "persona_manual_qa_to_sdet": {
+        "next_hit": 0,
+        "precision_at_5": 0.4,
+        "ndcg_at_5": 0.3601,
+        "essential_covered": 8,
+        "essential_total": 8,
+        "authored_essential_covered": 5,
+        "authored_essential_total": 5,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 11,
+        "next_resource": 0,
+        "top_resources": 2,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "address problems critically",
+          "levels of software testing",
+          "perform software unit testing",
+          "provide software testing documentation",
+          "replicate customer software issues"
+        ],
+        "latency_ms": [
+          27.12479999900097,
+          10.229899999103509,
+          8.189599997422192
+        ]
+      },
+      "persona_data_analyst_to_ml": {
+        "next_hit": 0,
+        "precision_at_5": 0.0,
+        "ndcg_at_5": 0.0,
+        "essential_covered": 60,
+        "essential_total": 60,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 1,
+        "edge_violations": 0,
+        "length": 63,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "apply for research funding",
+          "apply research ethics and scientific integrity principles in research activities",
+          "build recommender systems",
+          "collect ICT data",
+          "communicate with a non-scientific audience"
+        ],
+        "latency_ms": [
+          10.588500001176726,
+          10.588699995423667,
+          11.033500006305985
+        ]
+      },
+      "persona_sysadmin_to_devops": {
+        "next_hit": 0,
+        "precision_at_5": 0.4,
+        "ndcg_at_5": 0.5307,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 0,
+        "top_resources": 4,
+        "top_count": 5,
+        "curriculum_resources": 7,
+        "ranking": [
+          "automate cloud tasks",
+          "cloud monitoring and reporting",
+          "cloud security and compliance",
+          "cloud technologies",
+          "deploy cloud resource"
+        ],
+        "latency_ms": [
+          9.510999996564351,
+          8.028399999602698,
+          7.678699999814853
+        ]
+      },
+      "persona_helpdesk_to_security": {
+        "next_hit": 0,
+        "precision_at_5": 0.2,
+        "ndcg_at_5": 0.1952,
+        "essential_covered": 33,
+        "essential_total": 33,
+        "authored_essential_covered": 4,
+        "authored_essential_total": 4,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 36,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "address problems critically",
+          "analyse ICT system",
+          "attack vectors",
+          "audit techniques",
+          "communicate with stakeholders"
+        ],
+        "latency_ms": [
+          9.650500003772322,
+          9.548599999106955,
+          9.595000003173482
+        ]
+      }
+    },
+    "curriculum_prefix": {
+      "persona_frontend_to_fullstack": {
+        "next_hit": 0,
+        "precision_at_5": 0.4,
+        "ndcg_at_5": 0.3836,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 7,
+        "authored_essential_total": 7,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 2,
+        "ranking": [
+          "perform scientific research",
+          "engineering principles",
+          "engineering processes",
+          "technical drawings",
+          "use technical drawing software"
+        ],
+        "latency_ms": [
+          9.139699999650475,
+          9.275800002797041,
+          9.552999996230938
+        ]
+      },
+      "persona_manual_qa_to_sdet": {
+        "next_hit": 0,
+        "precision_at_5": 0.8,
+        "ndcg_at_5": 0.6608,
+        "essential_covered": 8,
+        "essential_total": 8,
+        "authored_essential_covered": 5,
+        "authored_essential_total": 5,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 11,
+        "next_resource": 0,
+        "top_resources": 1,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "address problems critically",
+          "software anomalies",
+          "levels of software testing",
+          "software architecture models",
+          "provide software testing documentation"
+        ],
+        "latency_ms": [
+          15.713200002210215,
+          9.588500004610978,
+          7.996700005605817
+        ]
+      },
+      "persona_data_analyst_to_ml": {
+        "next_hit": 0,
+        "precision_at_5": 0.0,
+        "ndcg_at_5": 0.0,
+        "essential_covered": 60,
+        "essential_total": 60,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 1,
+        "edge_violations": 0,
+        "length": 63,
+        "next_resource": 1,
+        "top_resources": 1,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "statistics",
+          "speak different languages",
+          "perform project management",
+          "perform scientific research",
+          "manage personal professional development"
+        ],
+        "latency_ms": [
+          10.910700002568774,
+          10.777199997392017,
+          10.96269999834476
+        ]
+      },
+      "persona_sysadmin_to_devops": {
+        "next_hit": 0,
+        "precision_at_5": 0.0,
+        "ndcg_at_5": 0.0,
+        "essential_covered": 22,
+        "essential_total": 22,
+        "authored_essential_covered": 3,
+        "authored_essential_total": 3,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 25,
+        "next_resource": 1,
+        "top_resources": 3,
+        "top_count": 5,
+        "curriculum_resources": 7,
+        "ranking": [
+          "JavaScript",
+          "cloud technologies",
+          "manage cloud data and storage",
+          "ICT system programming",
+          "Jenkins (tools for software configuration management)"
+        ],
+        "latency_ms": [
+          7.743699999991804,
+          7.721800000581425,
+          7.64540000091074
+        ]
+      },
+      "persona_helpdesk_to_security": {
+        "next_hit": 0,
+        "precision_at_5": 0.2,
+        "ndcg_at_5": 0.2463,
+        "essential_covered": 33,
+        "essential_total": 33,
+        "authored_essential_covered": 4,
+        "authored_essential_total": 4,
+        "ready_violations": 0,
+        "edges_checked": 0,
+        "edge_violations": 0,
+        "length": 36,
+        "next_resource": 0,
+        "top_resources": 0,
+        "top_count": 5,
+        "curriculum_resources": 4,
+        "ranking": [
+          "address problems critically",
+          "systems development life-cycle",
+          "estimate duration of work",
+          "ensure proper document management",
+          "integrate system components"
+        ],
+        "latency_ms": [
+          9.353499997814652,
+          9.386100005940534,
+          9.339099997305311
+        ]
+      }
+    }
+  },
+  "overall": {
+    "occupation-text-gap-v1": {
+      "next_hit": 0.4,
+      "precision_at_5": 0.32,
+      "ndcg_at_5": 0.3434,
+      "length": 32,
+      "essential_covered": 145,
+      "essential_total": 145,
+      "authored_essential_covered": 22,
+      "authored_essential_total": 22,
+      "ready_violations": 0,
+      "edges_checked": 1,
+      "edge_violations": 0,
+      "next_resource": 3,
+      "top_resources": 7,
+      "top_count": 25,
+      "curriculum_resources": 21,
+      "p50_ms": 9.7026,
+      "p95_ms": 18.6927
+    },
+    "without_unlock": {
+      "next_hit": 0.2,
+      "precision_at_5": 0.24,
+      "ndcg_at_5": 0.253,
+      "length": 32,
+      "essential_covered": 145,
+      "essential_total": 145,
+      "authored_essential_covered": 22,
+      "authored_essential_total": 22,
+      "ready_violations": 0,
+      "edges_checked": 1,
+      "edge_violations": 0,
+      "next_resource": 3,
+      "top_resources": 5,
+      "top_count": 25,
+      "curriculum_resources": 21,
+      "p50_ms": 10.5969,
+      "p95_ms": 32.1281
+    },
+    "without_gap": {
+      "next_hit": 0.2,
+      "precision_at_5": 0.24,
+      "ndcg_at_5": 0.253,
+      "length": 32,
+      "essential_covered": 145,
+      "essential_total": 145,
+      "authored_essential_covered": 22,
+      "authored_essential_total": 22,
+      "ready_violations": 0,
+      "edges_checked": 1,
+      "edge_violations": 0,
+      "next_resource": 3,
+      "top_resources": 5,
+      "top_count": 25,
+      "curriculum_resources": 21,
+      "p50_ms": 9.8915,
+      "p95_ms": 13.7445
+    },
+    "occupation-gap-v1": {
+      "next_hit": 0.2,
+      "precision_at_5": 0.24,
+      "ndcg_at_5": 0.253,
+      "length": 32,
+      "essential_covered": 145,
+      "essential_total": 145,
+      "authored_essential_covered": 22,
+      "authored_essential_total": 22,
+      "ready_violations": 0,
+      "edges_checked": 1,
+      "edge_violations": 0,
+      "next_resource": 3,
+      "top_resources": 5,
+      "top_count": 25,
+      "curriculum_resources": 21,
+      "p50_ms": 10.0704,
+      "p95_ms": 12.0086
+    },
+    "serving-v1": {
+      "next_hit": 0,
+      "precision_at_5": 0.28,
+      "ndcg_at_5": 0.2581,
+      "length": 32,
+      "essential_covered": 145,
+      "essential_total": 145,
+      "authored_essential_covered": 22,
+      "authored_essential_total": 22,
+      "ready_violations": 0,
+      "edges_checked": 1,
+      "edge_violations": 0,
+      "next_resource": 2,
+      "top_resources": 5,
+      "top_count": 25,
+      "curriculum_resources": 21,
+      "p50_ms": 9.3535,
+      "p95_ms": 15.7132
+    },
+    "without_text": {
+      "next_hit": 0.4,
+      "precision_at_5": 0.24,
+      "ndcg_at_5": 0.3015,
+      "length": 32,
+      "essential_covered": 145,
+      "essential_total": 145,
+      "authored_essential_covered": 22,
+      "authored_essential_total": 22,
+      "ready_violations": 0,
+      "edges_checked": 1,
+      "edge_violations": 0,
+      "next_resource": 1,
+      "top_resources": 2,
+      "top_count": 25,
+      "curriculum_resources": 21,
+      "p50_ms": 9.9444,
+      "p95_ms": 12.206
+    },
+    "alphabetical-v1": {
+      "next_hit": 0,
+      "precision_at_5": 0.24,
+      "ndcg_at_5": 0.2511,
+      "length": 32,
+      "essential_covered": 145,
+      "essential_total": 145,
+      "authored_essential_covered": 22,
+      "authored_essential_total": 22,
+      "ready_violations": 0,
+      "edges_checked": 1,
+      "edge_violations": 0,
+      "next_resource": 0,
+      "top_resources": 7,
+      "top_count": 25,
+      "curriculum_resources": 21,
+      "p50_ms": 9.595,
+      "p95_ms": 27.1248
+    },
+    "curriculum_prefix": {
+      "next_hit": 0,
+      "precision_at_5": 0.28,
+      "ndcg_at_5": 0.2581,
+      "length": 32,
+      "essential_covered": 145,
+      "essential_total": 145,
+      "authored_essential_covered": 22,
+      "authored_essential_total": 22,
+      "ready_violations": 0,
+      "edges_checked": 1,
+      "edge_violations": 0,
+      "next_resource": 2,
+      "top_resources": 5,
+      "top_count": 25,
+      "curriculum_resources": 21,
+      "p50_ms": 9.3535,
+      "p95_ms": 15.7132
+    }
+  },
+  "promotion": {
+    "pass": false,
+    "reason": "Authored regression labels"
+  }
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import os
 import socket
@@ -9,14 +10,36 @@ import subprocess
 import sys
 import time
 from contextlib import contextmanager
+from hashlib import sha256
+from io import StringIO
 from pathlib import Path
 from typing import Iterator
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
+from pathgraph_ai.settings import settings
+
 AI_DIR = Path(__file__).resolve().parents[1]
 OCCUPATION = "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1"
-EXPECTED_GRAPH_SKILL_COUNT = 14629  # Pinned ESCO plus the computing overlay.
+
+
+def _check_dataset(health: dict) -> None:
+    manifest = json.loads((settings.processed_data_dir / "dataset_manifest.json").read_bytes())
+    concepts = (settings.computing_data_dir / "concepts.csv").read_bytes()
+    rows = csv.DictReader(StringIO(concepts.decode("utf-8"), newline=""))
+    overlay_ids = {row["id"] for row in rows if row["match_type"] != "exact"}
+    assert overlay_ids, "The computing overlay must add skills to the ESCO catalogue."
+
+    counts = manifest["counts"]
+    assert health["status"] == "healthy", health
+    assert health["esco_version"] == manifest["esco_version"], health
+    assert health["skills_count"] == counts["unique_skills"] + len(overlay_ids), health
+    assert health["occupations_count"] == counts["tier1_computing_occupations"], health
+
+    inputs = health["graph_input_sha256"]
+    for filename in ("skills.json", "occupations.json", "occupation_skill_edges.json"):
+        assert inputs[filename] == manifest["checksums"][filename], f"Wrong ESCO artifact: {filename}"
+    assert inputs["concepts.csv"] == sha256(concepts).hexdigest(), "Wrong computing overlay"
 
 
 def _port() -> int:
@@ -76,7 +99,7 @@ def smoke_api() -> None:
     base = f"http://127.0.0.1:{port}"
     with _service([sys.executable, "-m", "pathgraph_ai.api"], port, f"{base}/health") as health_body:
         health = json.loads(health_body)
-        assert health["status"] == "healthy" and health["skills_count"] == EXPECTED_GRAPH_SKILL_COUNT, health
+        _check_dataset(health)
 
         status, extraction = _request(
             f"{base}/api/v1/skills/extract", {"text": "Technical skills: Python, SQL"},
@@ -102,7 +125,10 @@ def smoke_api() -> None:
         configured_policy = os.environ.get("PATHGRAPH_AI_NEXT_STEP_POLICY")
         if configured_policy:
             assert plan["policy"] == configured_policy, plan
-    print("FastAPI localhost smoke passed: health, extraction, curriculum, next steps")
+    print(
+        f"FastAPI localhost smoke passed: dataset manifest ({health['skills_count']} skills, "
+        f"{health['occupations_count']} ESCO occupations), extraction, curriculum, next steps"
+    )
 
 
 def smoke_gradio() -> None:

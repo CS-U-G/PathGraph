@@ -1,0 +1,61 @@
+{
+  "api_cold_starts": {
+    "occupations": 96,
+    "scheduled": 2513,
+    "next_steps": 480,
+    "essential_expected": 2226,
+    "essential_covered": 2226,
+    "curriculum_edge_occurrences": 5,
+    "curriculum_edge_violations": 0,
+    "ready_edge_occurrences": 0,
+    "ready_edge_violations": 0,
+    "blocked_steps": 5,
+    "roles_with_strict_checks": 5,
+    "scheduled_catalogue_hits": 157,
+    "next_catalogue_hits": 38
+  },
+  "scope": {
+    "strict_edges": 2,
+    "advisory_edges": 4,
+    "graph_isolated_skills": 13935,
+    "catalogue_entries": 24,
+    "policy": "serving-v1",
+    "distinct_strict_edges_exercised": 2,
+    "roles_with_checks": {
+      "data scientist": 1,
+      "user interface developer": 1,
+      "web content manager": 1,
+      "web developer": 1,
+      "webmaster": 1
+    }
+  },
+  "request_limit_probe": {
+    "configured": 50,
+    "distinct_submitted": 51,
+    "status_code": 200
+  },
+  "ranking_partition_overlap": {
+    "development/holdout": {
+      "shared_occupations": 0,
+      "shared_relevant_skill_ids": 2
+    },
+    "regression/development": {
+      "shared_occupations": 3,
+      "shared_relevant_skill_ids": 7
+    },
+    "regression/holdout": {
+      "shared_occupations": 2,
+      "shared_relevant_skill_ids": 5
+    }
+  },
+  "external_split_overlap": {
+    "normalization": "casefold, collapse whitespace",
+    "validation_distinct_sentences": 178,
+    "test_distinct_sentences": 1077,
+    "shared_validation_test_sentences": 9,
+    "within_source_shared_sentences": {
+      "tech": 9,
+      "house": 0
+    }
+  }
+}
