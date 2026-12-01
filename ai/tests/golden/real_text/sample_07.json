@@ -1,0 +1,10 @@
+{
+  "provenance": "authored example",
+  "style": "short contract posting",
+  "text": "Skills: Git, Azure and .NET. Experience in a cross-functional team.",
+  "expected_ids": [
+    "pg:skill/git",
+    "pg:skill/microsoft-azure",
+    "pg:skill/dotnet"
+  ]
+}

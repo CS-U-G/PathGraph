@@ -208,7 +208,9 @@ class TestServiceEndpoints:
         assert data["status"] == "healthy"
         assert data["service"] == "PathGraph AI Recommendation Service"
         assert data["occupations_count"] == 96
-        assert data["skills_count"] == 13939
+        assert data["skills_count"] == len(client.app.state.graph.skills)
+        assert data["skills_count"] >= 14626
+        assert "concepts.csv" in data["graph_input_sha256"]
 
     def test_recommendations_valid_full_fixture(self, client: TestClient) -> None:
         """POST /v1/recommendations with valid full fixture and real ESCO target must return 200."""
@@ -266,7 +268,8 @@ class TestServiceEndpoints:
 
         err = ErrorResponse.model_validate(resp.json())
         assert err.code == "INVALID_TARGET_OCCUPATION"
-        assert "invalid_target_99999" in err.message
+        assert "invalid_target_99999" not in err.message
+        assert len(err.correlation_id) == 32
 
     def test_recommendations_unsupported_target_type_returns_400(self, client: TestClient) -> None:
         """POST /v1/recommendations with custom_goal target_type must return HTTP 400."""
@@ -369,7 +372,12 @@ class TestServiceEndpoints:
         data = resp.json()
         assert data["target_occupation_uri"] == payload["target_occupation_uri"]
         assert len(data["matched_essential_skills"]) == 1
-        assert len(data["missing_essential_skills"]) == 23
+        missing = {row["skill_uri"] for row in data["missing_essential_skills"]}
+        assert len(missing) == 41
+        required = {"pg:skill/git", "pg:skill/data-structures", "pg:skill/refactoring",
+                    "pg:skill/test-driven-development", "pg:skill/requirements-analysis"}
+        aliases = client.app.state.graph.computing_aliases
+        assert {aliases.get(skill, skill) for skill in required} <= missing
 
     def test_v1_learning_path_generate_endpoint(self, client: TestClient) -> None:
         """POST /api/v1/learning-path/generate orders missing skills topologically."""

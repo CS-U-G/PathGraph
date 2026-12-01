@@ -22,3 +22,7 @@ data/interim/*.json
 # Large model artifacts & binary weights
 artifacts/embeddings/*.npy
 artifacts/onnx/*.onnx
+/.work/
+
+/models/all-MiniLM-L6-v2/onnx/
+/models/all-MiniLM-L6-v2/tokenizer.json

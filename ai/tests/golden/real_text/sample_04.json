@@ -1,0 +1,10 @@
+{
+  "provenance": "authored example",
+  "style": "operations handover",
+  "text": "Tools: Linux, Bash, Prometheus. The next rotation wants to learn Ansible.",
+  "expected_ids": [
+    "pg:skill/linux",
+    "pg:skill/bash",
+    "pg:skill/prometheus"
+  ]
+}

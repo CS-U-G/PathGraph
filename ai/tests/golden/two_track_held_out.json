@@ -1,0 +1,1165 @@
+{
+  "provenance": "Authored skill phrases frozen before resolver changes in the integrated branch",
+  "cases": [
+    {
+      "text": "Python3.13",
+      "canonical_id": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+      "track": "ai"
+    },
+    {
+      "text": "Python v3.9",
+      "canonical_id": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+      "track": "ai"
+    },
+    {
+      "text": "CPython 3.11",
+      "canonical_id": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+      "track": "ai"
+    },
+    {
+      "text": "pyTHON 3.10.x",
+      "canonical_id": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+      "track": "ai"
+    },
+    {
+      "text": "Python (3.12.4)",
+      "canonical_id": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+      "track": "ai"
+    },
+    {
+      "text": "linearAlgebra",
+      "canonical_id": "pg:skill/linear-algebra",
+      "track": "ai"
+    },
+    {
+      "text": "[linear algebra]",
+      "canonical_id": "pg:skill/linear-algebra",
+      "track": "ai"
+    },
+    {
+      "text": "linear-algebra!",
+      "canonical_id": "pg:skill/linear-algebra",
+      "track": "ai"
+    },
+    {
+      "text": "LINEAR ALGEBRA",
+      "canonical_id": "pg:skill/linear-algebra",
+      "track": "ai"
+    },
+    {
+      "text": "linear algebra foundations",
+      "canonical_id": "pg:skill/linear-algebra",
+      "track": "ai"
+    },
+    {
+      "text": "basic probability",
+      "canonical_id": "pg:skill/probability",
+      "track": "ai"
+    },
+    {
+      "text": "<<probability>>",
+      "canonical_id": "pg:skill/probability",
+      "track": "ai"
+    },
+    {
+      "text": "probability fundamentals",
+      "canonical_id": "pg:skill/probability",
+      "track": "ai"
+    },
+    {
+      "text": "PROBABILITY",
+      "canonical_id": "pg:skill/probability",
+      "track": "ai"
+    },
+    {
+      "text": "probability concepts",
+      "canonical_id": "pg:skill/probability",
+      "track": "ai"
+    },
+    {
+      "text": "applied statistics",
+      "canonical_id": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+      "track": "ai"
+    },
+    {
+      "text": "statistical foundations",
+      "canonical_id": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+      "track": "ai"
+    },
+    {
+      "text": "STATISTICS!!",
+      "canonical_id": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+      "track": "ai"
+    },
+    {
+      "text": "statistics concepts",
+      "canonical_id": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+      "track": "ai"
+    },
+    {
+      "text": "introductory statistics",
+      "canonical_id": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+      "track": "ai"
+    },
+    {
+      "text": "pandas2.2",
+      "canonical_id": "pg:skill/pandas",
+      "track": "ai"
+    },
+    {
+      "text": "'PANDAS'",
+      "canonical_id": "pg:skill/pandas",
+      "track": "ai"
+    },
+    {
+      "text": "pandas (v2.0)",
+      "canonical_id": "pg:skill/pandas",
+      "track": "ai"
+    },
+    {
+      "text": "pandas library",
+      "canonical_id": "pg:skill/pandas",
+      "track": "ai"
+    },
+    {
+      "text": "pandas 1.5.x",
+      "canonical_id": "pg:skill/pandas",
+      "track": "ai"
+    },
+    {
+      "text": "numpy2.0",
+      "canonical_id": "pg:skill/numpy",
+      "track": "ai"
+    },
+    {
+      "text": "NumPy (1.26.4)",
+      "canonical_id": "pg:skill/numpy",
+      "track": "ai"
+    },
+    {
+      "text": "NumPy package",
+      "canonical_id": "pg:skill/numpy",
+      "track": "ai"
+    },
+    {
+      "text": "numpy v1.24",
+      "canonical_id": "pg:skill/numpy",
+      "track": "ai"
+    },
+    {
+      "text": "NUMPY##",
+      "canonical_id": "pg:skill/numpy",
+      "track": "ai"
+    },
+    {
+      "text": "featureEngineering",
+      "canonical_id": "pg:skill/feature-engineering",
+      "track": "ai"
+    },
+    {
+      "text": "feature-engineering/",
+      "canonical_id": "pg:skill/feature-engineering",
+      "track": "ai"
+    },
+    {
+      "text": "feature engineering techniques",
+      "canonical_id": "pg:skill/feature-engineering",
+      "track": "ai"
+    },
+    {
+      "text": "FEATURE ENGINEERING!",
+      "canonical_id": "pg:skill/feature-engineering",
+      "track": "ai"
+    },
+    {
+      "text": "feature engineering fundamentals",
+      "canonical_id": "pg:skill/feature-engineering",
+      "track": "ai"
+    },
+    {
+      "text": "dataLeakage",
+      "canonical_id": "pg:skill/data-leakage",
+      "track": "ai"
+    },
+    {
+      "text": "data-leakage?",
+      "canonical_id": "pg:skill/data-leakage",
+      "track": "ai"
+    },
+    {
+      "text": "DATA LEAKAGE",
+      "canonical_id": "pg:skill/data-leakage",
+      "track": "ai"
+    },
+    {
+      "text": "(data leakage)",
+      "canonical_id": "pg:skill/data-leakage",
+      "track": "ai"
+    },
+    {
+      "text": "prevent data leakage",
+      "canonical_id": "pg:skill/data-leakage",
+      "track": "ai"
+    },
+    {
+      "text": "[[machineLearning]]",
+      "canonical_id": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
+      "track": "ai"
+    },
+    {
+      "text": "machine-learning!",
+      "canonical_id": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
+      "track": "ai"
+    },
+    {
+      "text": "ML fundamentals",
+      "canonical_id": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
+      "track": "ai"
+    },
+    {
+      "text": "MACHINE LEARNING",
+      "canonical_id": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
+      "track": "ai"
+    },
+    {
+      "text": "machine learning concepts",
+      "canonical_id": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
+      "track": "ai"
+    },
+    {
+      "text": "supervisedLearning",
+      "canonical_id": "pg:skill/supervised-learning",
+      "track": "ai"
+    },
+    {
+      "text": "supervised-learning?",
+      "canonical_id": "pg:skill/supervised-learning",
+      "track": "ai"
+    },
+    {
+      "text": "supervised learning fundamentals",
+      "canonical_id": "pg:skill/supervised-learning",
+      "track": "ai"
+    },
+    {
+      "text": "[supervised learning]",
+      "canonical_id": "pg:skill/supervised-learning",
+      "track": "ai"
+    },
+    {
+      "text": "SUPERVISED LEARNING",
+      "canonical_id": "pg:skill/supervised-learning",
+      "track": "ai"
+    },
+    {
+      "text": "crossValidation",
+      "canonical_id": "pg:skill/cross-validation",
+      "track": "ai"
+    },
+    {
+      "text": "cross validation folds",
+      "canonical_id": "pg:skill/cross-validation",
+      "track": "ai"
+    },
+    {
+      "text": "cross-validation techniques",
+      "canonical_id": "pg:skill/cross-validation",
+      "track": "ai"
+    },
+    {
+      "text": "CROSS VALIDATION!",
+      "canonical_id": "pg:skill/cross-validation",
+      "track": "ai"
+    },
+    {
+      "text": "(cross validation)",
+      "canonical_id": "pg:skill/cross-validation",
+      "track": "ai"
+    },
+    {
+      "text": "precision & recall",
+      "canonical_id": "pg:skill/precision-and-recall",
+      "track": "ai"
+    },
+    {
+      "text": "precisionAndRecall",
+      "canonical_id": "pg:skill/precision-and-recall",
+      "track": "ai"
+    },
+    {
+      "text": "precision, recall",
+      "canonical_id": "pg:skill/precision-and-recall",
+      "track": "ai"
+    },
+    {
+      "text": "(Precision and Recall)",
+      "canonical_id": "pg:skill/precision-and-recall",
+      "track": "ai"
+    },
+    {
+      "text": "precision/recall",
+      "canonical_id": "pg:skill/precision-and-recall",
+      "track": "ai"
+    },
+    {
+      "text": "F1Score",
+      "canonical_id": "pg:skill/f1-score",
+      "track": "ai"
+    },
+    {
+      "text": "f1-scores",
+      "canonical_id": "pg:skill/f1-score",
+      "track": "ai"
+    },
+    {
+      "text": "'F1 score'",
+      "canonical_id": "pg:skill/f1-score",
+      "track": "ai"
+    },
+    {
+      "text": "F1 metric",
+      "canonical_id": "pg:skill/f1-score",
+      "track": "ai"
+    },
+    {
+      "text": "F1!!",
+      "canonical_id": "pg:skill/f1-score",
+      "track": "ai"
+    },
+    {
+      "text": "confusion matrices",
+      "canonical_id": "pg:skill/confusion-matrix",
+      "track": "ai"
+    },
+    {
+      "text": "confusionMatrix",
+      "canonical_id": "pg:skill/confusion-matrix",
+      "track": "ai"
+    },
+    {
+      "text": "confusion-matrix techniques",
+      "canonical_id": "pg:skill/confusion-matrix",
+      "track": "ai"
+    },
+    {
+      "text": "[Confusion Matrix]",
+      "canonical_id": "pg:skill/confusion-matrix",
+      "track": "ai"
+    },
+    {
+      "text": "CONFUSION MATRICES!",
+      "canonical_id": "pg:skill/confusion-matrix",
+      "track": "ai"
+    },
+    {
+      "text": "over-fitting",
+      "canonical_id": "pg:skill/overfitting",
+      "track": "ai"
+    },
+    {
+      "text": "OVERFITTING!",
+      "canonical_id": "pg:skill/overfitting",
+      "track": "ai"
+    },
+    {
+      "text": "overfitting techniques",
+      "canonical_id": "pg:skill/overfitting",
+      "track": "ai"
+    },
+    {
+      "text": "model overfitting",
+      "canonical_id": "pg:skill/overfitting",
+      "track": "ai"
+    },
+    {
+      "text": "(overfitting)",
+      "canonical_id": "pg:skill/overfitting",
+      "track": "ai"
+    },
+    {
+      "text": "gradientDescent",
+      "canonical_id": "pg:skill/gradient-descent",
+      "track": "ai"
+    },
+    {
+      "text": "[gradient descent]",
+      "canonical_id": "pg:skill/gradient-descent",
+      "track": "ai"
+    },
+    {
+      "text": "gradient-descent methods",
+      "canonical_id": "pg:skill/gradient-descent",
+      "track": "ai"
+    },
+    {
+      "text": "GRADIENT DESCENT",
+      "canonical_id": "pg:skill/gradient-descent",
+      "track": "ai"
+    },
+    {
+      "text": "gradient descent optimization",
+      "canonical_id": "pg:skill/gradient-descent",
+      "track": "ai"
+    },
+    {
+      "text": "deepLearning",
+      "canonical_id": "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
+      "track": "ai"
+    },
+    {
+      "text": "deep-learning techniques",
+      "canonical_id": "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
+      "track": "ai"
+    },
+    {
+      "text": "[deep learning]",
+      "canonical_id": "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
+      "track": "ai"
+    },
+    {
+      "text": "DEEP LEARNING!",
+      "canonical_id": "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
+      "track": "ai"
+    },
+    {
+      "text": "deep learning basics",
+      "canonical_id": "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
+      "track": "ai"
+    },
+    {
+      "text": "neural network",
+      "canonical_id": "pg:skill/neural-networks",
+      "track": "ai"
+    },
+    {
+      "text": "neuralNetworks",
+      "canonical_id": "pg:skill/neural-networks",
+      "track": "ai"
+    },
+    {
+      "text": "NEURAL NETWORKS!!",
+      "canonical_id": "pg:skill/neural-networks",
+      "track": "ai"
+    },
+    {
+      "text": "neural-network fundamentals",
+      "canonical_id": "pg:skill/neural-networks",
+      "track": "ai"
+    },
+    {
+      "text": "(neural networks)",
+      "canonical_id": "pg:skill/neural-networks",
+      "track": "ai"
+    },
+    {
+      "text": "pytorch2.3",
+      "canonical_id": "pg:skill/pytorch",
+      "track": "ai"
+    },
+    {
+      "text": "(PyTorch 2.1)",
+      "canonical_id": "pg:skill/pytorch",
+      "track": "ai"
+    },
+    {
+      "text": "pytorch framework",
+      "canonical_id": "pg:skill/pytorch",
+      "track": "ai"
+    },
+    {
+      "text": "[[PyTorch v2.4]]",
+      "canonical_id": "pg:skill/pytorch",
+      "track": "ai"
+    },
+    {
+      "text": "PYTORCH!",
+      "canonical_id": "pg:skill/pytorch",
+      "track": "ai"
+    },
+    {
+      "text": "modelDeployment",
+      "canonical_id": "pg:skill/model-deployment",
+      "track": "ai"
+    },
+    {
+      "text": "model deployment practices",
+      "canonical_id": "pg:skill/model-deployment",
+      "track": "ai"
+    },
+    {
+      "text": "MODEL DEPLOYMENT",
+      "canonical_id": "pg:skill/model-deployment",
+      "track": "ai"
+    },
+    {
+      "text": "[model deployment]",
+      "canonical_id": "pg:skill/model-deployment",
+      "track": "ai"
+    },
+    {
+      "text": "model-deployment workflows",
+      "canonical_id": "pg:skill/model-deployment",
+      "track": "ai"
+    },
+    {
+      "text": "HTML5 markup",
+      "canonical_id": "pg:skill/html",
+      "track": "full-stack"
+    },
+    {
+      "text": "HTML (5.0)",
+      "canonical_id": "pg:skill/html",
+      "track": "full-stack"
+    },
+    {
+      "text": "html5!",
+      "canonical_id": "pg:skill/html",
+      "track": "full-stack"
+    },
+    {
+      "text": "[html]",
+      "canonical_id": "pg:skill/html",
+      "track": "full-stack"
+    },
+    {
+      "text": "HTML documents",
+      "canonical_id": "pg:skill/html",
+      "track": "full-stack"
+    },
+    {
+      "text": "CSS3!",
+      "canonical_id": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+      "track": "full-stack"
+    },
+    {
+      "text": "CSS v3.0",
+      "canonical_id": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+      "track": "full-stack"
+    },
+    {
+      "text": "[CSS]",
+      "canonical_id": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+      "track": "full-stack"
+    },
+    {
+      "text": "CSS stylesheet",
+      "canonical_id": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+      "track": "full-stack"
+    },
+    {
+      "text": "CSS (3)",
+      "canonical_id": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+      "track": "full-stack"
+    },
+    {
+      "text": "JavaScript ES2022",
+      "canonical_id": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+      "track": "full-stack"
+    },
+    {
+      "text": "javaScript!!",
+      "canonical_id": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+      "track": "full-stack"
+    },
+    {
+      "text": "Java Script",
+      "canonical_id": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+      "track": "full-stack"
+    },
+    {
+      "text": "JavaScript coding",
+      "canonical_id": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+      "track": "full-stack"
+    },
+    {
+      "text": "js (ECMAScript)",
+      "canonical_id": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+      "track": "full-stack"
+    },
+    {
+      "text": "ReactJS18",
+      "canonical_id": "pg:skill/react",
+      "track": "full-stack"
+    },
+    {
+      "text": "react js (19.0)",
+      "canonical_id": "pg:skill/react",
+      "track": "full-stack"
+    },
+    {
+      "text": "[[React.js v18]]",
+      "canonical_id": "pg:skill/react",
+      "track": "full-stack"
+    },
+    {
+      "text": "REACTJS (hooks)",
+      "canonical_id": "pg:skill/react",
+      "track": "full-stack"
+    },
+    {
+      "text": "React v19.1",
+      "canonical_id": "pg:skill/react",
+      "track": "full-stack"
+    },
+    {
+      "text": "nodeJS22.5",
+      "canonical_id": "pg:skill/node-js",
+      "track": "full-stack"
+    },
+    {
+      "text": "Node JS (20.1)",
+      "canonical_id": "pg:skill/node-js",
+      "track": "full-stack"
+    },
+    {
+      "text": "Node.js 22 LTS",
+      "canonical_id": "pg:skill/node-js",
+      "track": "full-stack"
+    },
+    {
+      "text": "NODE.JS!",
+      "canonical_id": "pg:skill/node-js",
+      "track": "full-stack"
+    },
+    {
+      "text": "NodeJS runtime",
+      "canonical_id": "pg:skill/node-js",
+      "track": "full-stack"
+    },
+    {
+      "text": "Django5.2",
+      "canonical_id": "pg:skill/django",
+      "track": "full-stack"
+    },
+    {
+      "text": "Django (v4.2)",
+      "canonical_id": "pg:skill/django",
+      "track": "full-stack"
+    },
+    {
+      "text": "[django]",
+      "canonical_id": "pg:skill/django",
+      "track": "full-stack"
+    },
+    {
+      "text": "DJANGO framework",
+      "canonical_id": "pg:skill/django",
+      "track": "full-stack"
+    },
+    {
+      "text": "Django 3.2.x",
+      "canonical_id": "pg:skill/django",
+      "track": "full-stack"
+    },
+    {
+      "text": "Postgres16",
+      "canonical_id": "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+      "track": "full-stack"
+    },
+    {
+      "text": "postgres (15.4)",
+      "canonical_id": "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+      "track": "full-stack"
+    },
+    {
+      "text": "PostgreSQL v17",
+      "canonical_id": "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+      "track": "full-stack"
+    },
+    {
+      "text": "[Postgres]",
+      "canonical_id": "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+      "track": "full-stack"
+    },
+    {
+      "text": "postgresql database",
+      "canonical_id": "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996",
+      "track": "full-stack"
+    },
+    {
+      "text": "k8s1.30",
+      "canonical_id": "pg:skill/kubernetes",
+      "track": "full-stack"
+    },
+    {
+      "text": "k8s (1.29)",
+      "canonical_id": "pg:skill/kubernetes",
+      "track": "full-stack"
+    },
+    {
+      "text": "Kubernetes v1.32",
+      "canonical_id": "pg:skill/kubernetes",
+      "track": "full-stack"
+    },
+    {
+      "text": "[k8s]",
+      "canonical_id": "pg:skill/kubernetes",
+      "track": "full-stack"
+    },
+    {
+      "text": "[[kubernetes orchestration]]",
+      "canonical_id": "pg:skill/kubernetes",
+      "track": "full-stack"
+    },
+    {
+      "text": "user authentication",
+      "canonical_id": "pg:skill/authentication",
+      "track": "full-stack"
+    },
+    {
+      "text": "AUTHENTICATION!",
+      "canonical_id": "pg:skill/authentication",
+      "track": "full-stack"
+    },
+    {
+      "text": "[authentication]",
+      "canonical_id": "pg:skill/authentication",
+      "track": "full-stack"
+    },
+    {
+      "text": "authentication methods",
+      "canonical_id": "pg:skill/authentication",
+      "track": "full-stack"
+    },
+    {
+      "text": "authentication flows",
+      "canonical_id": "pg:skill/authentication",
+      "track": "full-stack"
+    },
+    {
+      "text": "HTTP/2",
+      "canonical_id": "pg:skill/http",
+      "track": "full-stack"
+    },
+    {
+      "text": "HTTP 1.1 requests",
+      "canonical_id": "pg:skill/http",
+      "track": "full-stack"
+    },
+    {
+      "text": "HTTP/3!",
+      "canonical_id": "pg:skill/http",
+      "track": "full-stack"
+    },
+    {
+      "text": "[http]",
+      "canonical_id": "pg:skill/http",
+      "track": "full-stack"
+    },
+    {
+      "text": "HTTP protocol",
+      "canonical_id": "pg:skill/http",
+      "track": "full-stack"
+    },
+    {
+      "text": "restAPI",
+      "canonical_id": "pg:skill/rest-api",
+      "track": "full-stack"
+    },
+    {
+      "text": "[[REST APIs]]",
+      "canonical_id": "pg:skill/rest-api",
+      "track": "full-stack"
+    },
+    {
+      "text": "rest-api design",
+      "canonical_id": "pg:skill/rest-api",
+      "track": "full-stack"
+    },
+    {
+      "text": "REST/RESTful API",
+      "canonical_id": "pg:skill/rest-api",
+      "track": "full-stack"
+    },
+    {
+      "text": "[REST API]",
+      "canonical_id": "pg:skill/rest-api",
+      "track": "full-stack"
+    },
+    {
+      "text": "JSON (data)",
+      "canonical_id": "pg:skill/json",
+      "track": "full-stack"
+    },
+    {
+      "text": "json!",
+      "canonical_id": "pg:skill/json",
+      "track": "full-stack"
+    },
+    {
+      "text": "JSON format",
+      "canonical_id": "pg:skill/json",
+      "track": "full-stack"
+    },
+    {
+      "text": "[json]",
+      "canonical_id": "pg:skill/json",
+      "track": "full-stack"
+    },
+    {
+      "text": "JSON serialization",
+      "canonical_id": "pg:skill/json",
+      "track": "full-stack"
+    },
+    {
+      "text": "relational database",
+      "canonical_id": "pg:skill/relational-databases",
+      "track": "full-stack"
+    },
+    {
+      "text": "relationalDatabases",
+      "canonical_id": "pg:skill/relational-databases",
+      "track": "full-stack"
+    },
+    {
+      "text": "relational-database concepts",
+      "canonical_id": "pg:skill/relational-databases",
+      "track": "full-stack"
+    },
+    {
+      "text": "RELATIONAL DATABASES!",
+      "canonical_id": "pg:skill/relational-databases",
+      "track": "full-stack"
+    },
+    {
+      "text": "[relational databases]",
+      "canonical_id": "pg:skill/relational-databases",
+      "track": "full-stack"
+    },
+    {
+      "text": "[[SQL queries]]",
+      "canonical_id": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+      "track": "full-stack"
+    },
+    {
+      "text": "SQL (structured query language)",
+      "canonical_id": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+      "track": "full-stack"
+    },
+    {
+      "text": "[sql]",
+      "canonical_id": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+      "track": "full-stack"
+    },
+    {
+      "text": "[[SQL querying]]",
+      "canonical_id": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+      "track": "full-stack"
+    },
+    {
+      "text": "SQL!!",
+      "canonical_id": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+      "track": "full-stack"
+    },
+    {
+      "text": "docker24.0",
+      "canonical_id": "pg:skill/docker",
+      "track": "full-stack"
+    },
+    {
+      "text": "[[Docker v26]]",
+      "canonical_id": "pg:skill/docker",
+      "track": "full-stack"
+    },
+    {
+      "text": "DOCKER!",
+      "canonical_id": "pg:skill/docker",
+      "track": "full-stack"
+    },
+    {
+      "text": "[docker]",
+      "canonical_id": "pg:skill/docker",
+      "track": "full-stack"
+    },
+    {
+      "text": "Docker tooling",
+      "canonical_id": "pg:skill/docker",
+      "track": "full-stack"
+    },
+    {
+      "text": "softwareTesting",
+      "canonical_id": "pg:skill/software-testing",
+      "track": "full-stack"
+    },
+    {
+      "text": "software-testing practices",
+      "canonical_id": "pg:skill/software-testing",
+      "track": "full-stack"
+    },
+    {
+      "text": "SOFTWARE TESTING",
+      "canonical_id": "pg:skill/software-testing",
+      "track": "full-stack"
+    },
+    {
+      "text": "[software testing]",
+      "canonical_id": "pg:skill/software-testing",
+      "track": "full-stack"
+    },
+    {
+      "text": "software testing concepts",
+      "canonical_id": "pg:skill/software-testing",
+      "track": "full-stack"
+    },
+    {
+      "text": "unit-test techniques",
+      "canonical_id": "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899",
+      "track": "full-stack"
+    },
+    {
+      "text": "unitTesting",
+      "canonical_id": "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899",
+      "track": "full-stack"
+    },
+    {
+      "text": "unit tests",
+      "canonical_id": "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899",
+      "track": "full-stack"
+    },
+    {
+      "text": "(unit testing)",
+      "canonical_id": "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899",
+      "track": "full-stack"
+    },
+    {
+      "text": "UNIT TESTING!",
+      "canonical_id": "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899",
+      "track": "full-stack"
+    },
+    {
+      "text": "webForm",
+      "canonical_id": "pg:skill/web-forms",
+      "track": "full-stack"
+    },
+    {
+      "text": "web-forms",
+      "canonical_id": "pg:skill/web-forms",
+      "track": "full-stack"
+    },
+    {
+      "text": "web forms development",
+      "canonical_id": "pg:skill/web-forms",
+      "track": "full-stack"
+    },
+    {
+      "text": "[web forms]",
+      "canonical_id": "pg:skill/web-forms",
+      "track": "full-stack"
+    },
+    {
+      "text": "WEB FORMS!",
+      "canonical_id": "pg:skill/web-forms",
+      "track": "full-stack"
+    },
+    {
+      "text": "clientServerArchitecture",
+      "canonical_id": "pg:skill/client-server-architecture",
+      "track": "full-stack"
+    },
+    {
+      "text": "client/server architecture",
+      "canonical_id": "pg:skill/client-server-architecture",
+      "track": "full-stack"
+    },
+    {
+      "text": "CLIENT SERVER ARCHITECTURE",
+      "canonical_id": "pg:skill/client-server-architecture",
+      "track": "full-stack"
+    },
+    {
+      "text": "(client-server architecture)",
+      "canonical_id": "pg:skill/client-server-architecture",
+      "track": "full-stack"
+    },
+    {
+      "text": "client-server architectures",
+      "canonical_id": "pg:skill/client-server-architecture",
+      "track": "full-stack"
+    },
+    {
+      "text": "Git2.45.1",
+      "canonical_id": "pg:skill/git",
+      "track": "full-stack"
+    },
+    {
+      "text": "Git v2.41",
+      "canonical_id": "pg:skill/git",
+      "track": "full-stack"
+    },
+    {
+      "text": "[git]",
+      "canonical_id": "pg:skill/git",
+      "track": "full-stack"
+    },
+    {
+      "text": "GIT version-control tool",
+      "canonical_id": "pg:skill/git",
+      "track": "full-stack"
+    },
+    {
+      "text": "Git 2.47.x",
+      "canonical_id": "pg:skill/git",
+      "track": "full-stack"
+    },
+    {
+      "text": "filed taxi reimbursement",
+      "canonical_id": null
+    },
+    {
+      "text": "warehouse aisle tagging",
+      "canonical_id": null
+    },
+    {
+      "text": "parrot cage design",
+      "canonical_id": null
+    },
+    {
+      "text": "signed office lease",
+      "canonical_id": null
+    },
+    {
+      "text": "birthday party catering",
+      "canonical_id": null
+    },
+    {
+      "text": "completed pottery glazing",
+      "canonical_id": null
+    },
+    {
+      "text": "repaired window curtains",
+      "canonical_id": null
+    },
+    {
+      "text": "mixology night shift",
+      "canonical_id": null
+    },
+    {
+      "text": "polished stainless cutlery",
+      "canonical_id": null
+    },
+    {
+      "text": "inventory cabinet keys",
+      "canonical_id": null
+    },
+    {
+      "text": "traveled to mountain lodge",
+      "canonical_id": null
+    },
+    {
+      "text": "espresso machine refill",
+      "canonical_id": null
+    },
+    {
+      "text": "stamped visitor badges",
+      "canonical_id": null
+    },
+    {
+      "text": "fleet car washing",
+      "canonical_id": null
+    },
+    {
+      "text": "retail shelf layout",
+      "canonical_id": null
+    },
+    {
+      "text": "potting soil delivery",
+      "canonical_id": null
+    },
+    {
+      "text": "translated poetry recital",
+      "canonical_id": null
+    },
+    {
+      "text": "operated ferry kiosk",
+      "canonical_id": null
+    },
+    {
+      "text": "packed ski equipment",
+      "canonical_id": null
+    },
+    {
+      "text": "purchased team lunch",
+      "canonical_id": null
+    },
+    {
+      "text": "ordered sunflower seeds",
+      "canonical_id": null
+    },
+    {
+      "text": "arranged flowers weekly",
+      "canonical_id": null
+    },
+    {
+      "text": "replaced violin strings",
+      "canonical_id": null
+    },
+    {
+      "text": "clock repair hobby",
+      "canonical_id": null
+    },
+    {
+      "text": "adopted shelter kittens",
+      "canonical_id": null
+    },
+    {
+      "text": "designed birthday invitations by hand",
+      "canonical_id": null
+    },
+    {
+      "text": "pruned fruit trees",
+      "canonical_id": null
+    },
+    {
+      "text": "sorted organic waste",
+      "canonical_id": null
+    },
+    {
+      "text": "cleaned swimming pool tiles",
+      "canonical_id": null
+    },
+    {
+      "text": "tailored theatre costumes",
+      "canonical_id": null
+    },
+    {
+      "text": "inspected fishing nets",
+      "canonical_id": null
+    },
+    {
+      "text": "painted model airplanes",
+      "canonical_id": null
+    },
+    {
+      "text": "sewed curtain hems",
+      "canonical_id": null
+    },
+    {
+      "text": "repaired bicycle spokes",
+      "canonical_id": null
+    },
+    {
+      "text": "managed ticket queues",
+      "canonical_id": null
+    },
+    {
+      "text": "taught watercolor blending",
+      "canonical_id": null
+    },
+    {
+      "text": "baked wedding cakes",
+      "canonical_id": null
+    },
+    {
+      "text": "proofread travel journals",
+      "canonical_id": null
+    },
+    {
+      "text": "restored antique furniture",
+      "canonical_id": null
+    },
+    {
+      "text": "coordinated boat docking",
+      "canonical_id": null
+    }
+  ]
+}

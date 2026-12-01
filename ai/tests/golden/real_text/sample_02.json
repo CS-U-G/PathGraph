@@ -1,0 +1,9 @@
+{
+  "provenance": "authored example",
+  "style": "graduate CV",
+  "text": "Experience: Analysed course datasets using Python and pandas. No experience with Terraform.",
+  "expected_ids": [
+    "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+    "pg:skill/pandas"
+  ]
+}

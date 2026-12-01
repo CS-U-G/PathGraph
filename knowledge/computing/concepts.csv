@@ -1,0 +1,720 @@
+id,label,aliases,type,tracks,level,esco_uri,match_type,provenance
+pg:skill/ablation-study,Ablation study,,concept,ai,advanced,,,machine_authored
+pg:skill/access-control,Access control,,concept,security,foundation,,,machine_authored
+pg:skill/accessibility-testing,Accessibility testing,,practice,web,advanced,,,machine_authored
+pg:skill/acid-properties,ACID properties,,concept,data,foundation,,,machine_authored
+pg:skill/actor-model,Actor model,,concept,software,advanced,,,machine_authored
+pg:skill/alembic,Alembic,,tool,data,core,,,machine_authored
+pg:skill/alerting,Alerting,,practice,systems,core,,,machine_authored
+pg:skill/algorithms,Algorithms,,concept,software,foundation,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,exact,machine_authored
+pg:skill/amazon-web-services,Amazon Web Services,AWS|Amazon AWS,platform,systems,core,,,machine_authored
+pg:skill/angular,Angular,Angular 2+,framework,web,core,http://data.europa.eu/esco/skill/1ffac4ac-fda7-407d-8ed1-ca8f4a8dc146,exact,machine_authored
+pg:skill/anomaly-detection,Anomaly detection,,concept,ai,advanced,,,machine_authored
+pg:skill/ansible,Ansible,Red Hat Ansible,tool,systems,core,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,exact,machine_authored
+pg:skill/apache-airflow,Apache Airflow,Airflow,tool,data,core,,,machine_authored
+pg:skill/apache-beam,Apache Beam,,tool,data,core,,,machine_authored
+pg:skill/apache-flink,Apache Flink,Flink,tool,data,core,,,machine_authored
+pg:skill/apache-http-server,Apache HTTP Server,,tool,systems,core,,,machine_authored
+pg:skill/apache-hudi,Apache Hudi,,platform,data,core,,,machine_authored
+pg:skill/apache-iceberg,Apache Iceberg,,platform,data,core,,,machine_authored
+pg:skill/apache-kafka,Apache Kafka,Kafka,tool,data,core,,,machine_authored
+pg:skill/apache-nifi,Apache NiFi,,tool,data,core,,,machine_authored
+pg:skill/apache-spark,Apache Spark,Spark,tool,data,core,,,machine_authored
+pg:skill/api-design,API design,,practice,software,core,,,machine_authored
+pg:skill/api-pagination,API pagination,,practice,web,advanced,,,machine_authored
+pg:skill/api-security,API security,,concept,security,core,,,machine_authored
+pg:skill/api-versioning,API versioning,,practice,web,advanced,,,machine_authored
+pg:skill/application-security,Application security,,concept,security,foundation,,,machine_authored
+pg:skill/approximate-nearest-neighbors,Approximate nearest neighbors,ANN,concept,ai,advanced,,,machine_authored
+pg:skill/argo-cd,Argo CD,,tool,systems,core,,,machine_authored
+pg:skill/aria,ARIA,,concept,web,core,,,machine_authored
+pg:skill/arrays,Arrays,,concept,software,foundation,,,machine_authored
+pg:skill/asp-net-core,ASP.NET Core,,framework,web,core,,,machine_authored
+pg:skill/astro,Astro,,framework,web,core,,,machine_authored
+pg:skill/attack-surface-management,Attack surface management,,concept,security,advanced,,,machine_authored
+pg:skill/attention-mechanism,Attention mechanism,,concept,ai,advanced,,,machine_authored
+pg:skill/attribute-based-access-control,Attribute-based access control,ABAC,concept,security,core,,,machine_authored
+pg:skill/audit-trails,Audit trails,,concept,security,core,,,machine_authored
+pg:skill/authentication,Authentication,,concept,security,foundation,,,machine_authored
+pg:skill/authorization,Authorization,,concept,security,foundation,,,machine_authored
+pg:skill/autopsy-forensics,Autopsy forensics,,tool,security,core,,,machine_authored
+pg:skill/autoscaling,Autoscaling,,concept,systems,advanced,,,machine_authored
+pg:skill/avro,Avro,,concept,data,foundation,,,machine_authored
+pg:skill/aws-lambda,AWS Lambda,,platform,systems,core,,,machine_authored
+pg:skill/azure-functions,Azure Functions,,platform,systems,core,,,machine_authored
+pg:skill/babel-javascript-compiler,Babel JavaScript compiler,,tool,web,core,,,machine_authored
+pg:skill/backpropagation,Backpropagation,,concept,ai,core,,,machine_authored
+pg:skill/backup-restoration-testing,Backup restoration testing,,practice,security,core,,,machine_authored
+pg:skill/backup-strategies,Backup strategies,,concept,systems,foundation,,,machine_authored
+pg:skill/bash,Bash,,tool,systems,core,,,machine_authored
+pg:skill/batch-processing,Batch processing,,concept,data,core,,,machine_authored
+pg:skill/benchmarking,Benchmarking,,practice,software,core,,,machine_authored
+pg:skill/bias-variance-tradeoff,Bias-variance tradeoff,,concept,ai,core,,,machine_authored
+pg:skill/bigquery,BigQuery,,platform,data,core,,,machine_authored
+pg:skill/binary-analysis,Binary analysis,,concept,security,advanced,,,machine_authored
+pg:skill/binary-search,Binary search,,concept,software,foundation,,,machine_authored
+pg:skill/bind-dns,BIND DNS,,tool,systems,core,,,machine_authored
+pg:skill/bitbucket,Bitbucket,,tool,software,foundation,,,machine_authored
+pg:skill/blue-green-deployment,Blue-green deployment,,practice,systems,core,,,machine_authored
+pg:skill/boolean-logic,Boolean logic,,concept,software,foundation,,,machine_authored
+pg:skill/bootstrap,Bootstrap,,framework,web,core,,,machine_authored
+pg:skill/bootstrap-confidence-intervals,Bootstrap confidence intervals,,concept,ai,advanced,,,machine_authored
+pg:skill/browser-compatibility-testing,Browser compatibility testing,,practice,web,advanced,,,machine_authored
+pg:skill/browser-developer-tools,Browser developer tools,,concept,web,foundation,,,machine_authored
+pg:skill/build-automation,Build automation,,practice,software,core,,,machine_authored
+pg:skill/bun-javascript-runtime,Bun JavaScript runtime,,platform,web,core,,,machine_authored
+pg:skill/bundle-optimization,Bundle optimization,,practice,web,advanced,,,machine_authored
+pg:skill/c,C,,language,software,foundation,,,machine_authored
+pg:skill/c-plus-plus,C++,,language,software,foundation,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,exact,machine_authored
+pg:skill/c-sharp,C#,C sharp|Microsoft C#,language,software,foundation,http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a,exact,machine_authored
+pg:skill/caddy-web-server,Caddy web server,,tool,systems,core,,,machine_authored
+pg:skill/calculus,Calculus,,concept,ai,foundation,,,machine_authored
+pg:skill/canary-deployment,Canary deployment,,practice,systems,core,,,machine_authored
+pg:skill/cap-theorem,CAP theorem,,concept,data,advanced,,,machine_authored
+pg:skill/capacity-planning,Capacity planning,,practice,systems,core,,,machine_authored
+pg:skill/cargo,Cargo,,tool,software,core,,,machine_authored
+pg:skill/cassandra,Cassandra,Apache Cassandra,platform,data,core,,,machine_authored
+pg:skill/catboost,CatBoost,,framework,ai,core,,,machine_authored
+pg:skill/certificate-rotation,Certificate rotation,,concept,security,core,,,machine_authored
+pg:skill/certificate-validation,Certificate validation,,concept,security,core,,,machine_authored
+pg:skill/change-data-capture,Change data capture,CDC,concept,data,core,,,machine_authored
+pg:skill/character-encoding,Character encoding,,concept,web,foundation,,,machine_authored
+pg:skill/chef-infra,Chef Infra,,tool,systems,core,,,machine_authored
+pg:skill/chroma-vector-database,Chroma vector database,,tool,ai,advanced,,,machine_authored
+pg:skill/cidr,CIDR,,concept,systems,foundation,,,machine_authored
+pg:skill/clamav,ClamAV,,tool,security,core,,,machine_authored
+pg:skill/class-imbalance,Class imbalance,,concept,ai,core,,,machine_authored
+pg:skill/classification,Classification,,concept,ai,core,,,machine_authored
+pg:skill/clickhouse,ClickHouse,,platform,data,core,,,machine_authored
+pg:skill/client-server-architecture,Client-server architecture,,concept,web,foundation,,,machine_authored
+pg:skill/client-side-routing,Client-side routing,,concept,web,core,,,machine_authored
+pg:skill/clojure,Clojure,,language,software,foundation,,,machine_authored
+pg:skill/cloud-computing,Cloud computing,,concept,systems,foundation,,,machine_authored
+pg:skill/cloud-cost-management,Cloud cost management,FinOps,practice,systems,core,,,machine_authored
+pg:skill/cloud-identity-management,Cloud identity management,,practice,systems,core,,,machine_authored
+pg:skill/cloud-security,Cloud security,,concept,security,core,,,machine_authored
+pg:skill/cloud-security-posture-management,Cloud security posture management,CSPM,concept,security,advanced,,,machine_authored
+pg:skill/cloudflare-workers,Cloudflare Workers,,platform,web,core,,,machine_authored
+pg:skill/clustering,Clustering,,concept,ai,core,,,machine_authored
+pg:skill/cmake,CMake,,tool,software,core,,,machine_authored
+pg:skill/code-formatting,Code formatting,,practice,software,foundation,,,machine_authored
+pg:skill/code-review,Code review,,practice,software,foundation,,,machine_authored
+pg:skill/codeql,CodeQL,,tool,security,core,,,machine_authored
+pg:skill/collaboration-in-security-operations,Collaboration in security operations,,concept,security,core,,,machine_authored
+pg:skill/columnar-storage,Columnar storage,,concept,data,advanced,,,machine_authored
+pg:skill/command-line,Command line,CLI,concept,software,foundation,,,machine_authored
+pg:skill/common-table-expressions,Common table expressions,CTEs,concept,data,core,,,machine_authored
+pg:skill/computer-networking,Computer networking,networking,concept,systems,foundation,,,machine_authored
+pg:skill/computer-programming,computer programming,,concept,software,foundation,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,exact,machine_authored
+pg:skill/computer-vision,Computer vision,,concept,ai,core,http://data.europa.eu/esco/skill/7b0d5000-00da-4864-b776-6de49a87a669,exact,machine_authored
+pg:skill/concurrency,Concurrency,,concept,software,foundation,,,machine_authored
+pg:skill/confidence-intervals,Confidence intervals,,concept,ai,foundation,,,machine_authored
+pg:skill/confidentiality-integrity-availability,Confidentiality integrity availability,CIA triad,concept,security,foundation,,,machine_authored
+pg:skill/configuration-management,Configuration management,,practice,systems,core,,,machine_authored
+pg:skill/confusion-matrix,Confusion matrix,,concept,ai,core,,,machine_authored
+pg:skill/container-fundamentals,Container fundamentals,,concept,systems,foundation,,,machine_authored
+pg:skill/container-image-building,Container image building,,practice,systems,core,,,machine_authored
+pg:skill/container-orchestration,Container orchestration,,practice,systems,core,,,machine_authored
+pg:skill/container-security,Container security,,concept,security,core,,,machine_authored
+pg:skill/containerd,containerd,,platform,systems,core,,,machine_authored
+pg:skill/content-negotiation,Content negotiation,,concept,web,foundation,,,machine_authored
+pg:skill/content-security-policy,Content security policy,CSP,practice,web,advanced,,,machine_authored
+pg:skill/continuous-integration-and-delivery,Continuous integration and delivery,CI/CD|continuous integration and continuous delivery,practice,software,core,,,machine_authored
+pg:skill/contract-testing,Contract testing,,practice,software,core,,,machine_authored
+pg:skill/control-flow,Control flow,,concept,software,foundation,,,machine_authored
+pg:skill/cookies,Cookies,,concept,web,foundation,,,machine_authored
+pg:skill/core-web-vitals,Core Web Vitals,,concept,web,core,,,machine_authored
+pg:skill/correlation,Correlation,,concept,ai,foundation,,,machine_authored
+pg:skill/cosine-similarity,Cosine similarity,,concept,ai,core,,,machine_authored
+pg:skill/cross-browser-testing,Cross-browser testing,,practice,web,advanced,,,machine_authored
+pg:skill/cross-origin-resource-sharing,Cross-origin resource sharing,CORS,concept,web,core,,,machine_authored
+pg:skill/cross-validation,Cross-validation,,concept,ai,core,,,machine_authored
+pg:skill/crowdstrike-falcon,CrowdStrike Falcon,,tool,security,core,,,machine_authored
+pg:skill/cryptography,Cryptography,,concept,security,foundation,,,machine_authored
+pg:skill/css,CSS,Cascading Style Sheets,language,web,foundation,http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,exact,machine_authored
+pg:skill/css-box-model,CSS box model,,concept,web,foundation,,,machine_authored
+pg:skill/css-custom-properties,CSS custom properties,,concept,web,core,,,machine_authored
+pg:skill/css-flexbox,CSS Flexbox,,concept,web,core,,,machine_authored
+pg:skill/css-grid,CSS Grid,,concept,web,core,,,machine_authored
+pg:skill/css-specificity,CSS specificity,,concept,web,foundation,,,machine_authored
+pg:skill/csv,CSV,,concept,data,foundation,,,machine_authored
+pg:skill/curl,curl,,tool,web,core,,,machine_authored
+pg:skill/cypress,Cypress,,tool,web,core,,,machine_authored
+pg:skill/dagster,Dagster,,tool,data,core,,,machine_authored
+pg:skill/dart,Dart,,language,software,foundation,,,machine_authored
+pg:skill/data-catalogues,Data catalogues,,concept,data,advanced,,,machine_authored
+pg:skill/data-classification,Data classification,,practice,security,core,,,machine_authored
+pg:skill/data-contracts,Data contracts,,concept,data,core,,,machine_authored
+pg:skill/data-drift,Data drift,,concept,ai,core,,,machine_authored
+pg:skill/data-governance,Data governance,,concept,data,core,,,machine_authored
+pg:skill/data-lakehouses,Data lakehouses,,concept,data,core,,,machine_authored
+pg:skill/data-lakes,Data lakes,,concept,data,core,,,machine_authored
+pg:skill/data-leakage,Data leakage,,concept,ai,foundation,,,machine_authored
+pg:skill/data-lineage,Data lineage,,concept,data,core,,,machine_authored
+pg:skill/data-loss-prevention,Data loss prevention,DLP,concept,security,core,,,machine_authored
+pg:skill/data-modeling,Data modeling,Data modelling,concept,data,foundation,,,machine_authored
+pg:skill/data-observability,Data observability,,concept,data,advanced,,,machine_authored
+pg:skill/data-partitioning,Data partitioning,,concept,data,core,,,machine_authored
+pg:skill/data-pipelines,Data pipelines,,concept,data,core,,,machine_authored
+pg:skill/data-provenance,Data provenance,,concept,data,advanced,,,machine_authored
+pg:skill/data-quality,Data quality,,concept,data,foundation,,,machine_authored
+pg:skill/data-races,Data races,,concept,software,advanced,,,machine_authored
+pg:skill/data-replication,Data replication,,concept,data,core,,,machine_authored
+pg:skill/data-serialization,Data serialization,,concept,data,core,,,machine_authored
+pg:skill/data-structures,Data structures,,concept,software,foundation,,,machine_authored
+pg:skill/data-types,Data types,,concept,data,foundation,,,machine_authored
+pg:skill/data-validation,Data validation,,concept,data,foundation,,,machine_authored
+pg:skill/data-visualization,Data visualization,,concept,ai,foundation,,,machine_authored
+pg:skill/data-warehousing,Data warehousing,,concept,data,core,,,machine_authored
+pg:skill/database-constraints,Database constraints,,concept,data,foundation,,,machine_authored
+pg:skill/database-indexing,Database indexing,,concept,data,core,,,machine_authored
+pg:skill/database-normalization,Database normalization,,concept,data,foundation,,,machine_authored
+pg:skill/database-recovery,Database recovery,,concept,data,advanced,,,machine_authored
+pg:skill/database-schemas,Database schemas,,concept,data,foundation,,,machine_authored
+pg:skill/database-sharding,Database sharding,,concept,data,advanced,,,machine_authored
+pg:skill/database-transactions,Database transactions,,concept,data,foundation,,,machine_authored
+pg:skill/database-views,Database views,,concept,data,core,,,machine_authored
+pg:skill/dbeaver,DBeaver,,tool,data,core,,,machine_authored
+pg:skill/dbt,dbt,data build tool,tool,data,core,,,machine_authored
+pg:skill/deadlock,Deadlock,,concept,software,advanced,,,machine_authored
+pg:skill/debezium,Debezium,,tool,data,core,,,machine_authored
+pg:skill/debian,Debian,,platform,systems,foundation,,,machine_authored
+pg:skill/debugging,Debugging,,practice,software,foundation,http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1,exact,machine_authored
+pg:skill/decision-trees,Decision trees,,concept,ai,core,,,machine_authored
+pg:skill/deep-learning,Deep learning,,concept,ai,core,http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080,exact,machine_authored
+pg:skill/delta-lake,Delta Lake,,platform,data,core,,,machine_authored
+pg:skill/deno,Deno,,platform,web,core,,,machine_authored
+pg:skill/deno-fresh,Deno Fresh,,framework,web,core,,,machine_authored
+pg:skill/dependabot,Dependabot,,tool,security,core,,,machine_authored
+pg:skill/dependency-injection,Dependency injection,,concept,software,advanced,,,machine_authored
+pg:skill/dependency-management,Dependency management,,practice,software,core,,,machine_authored
+pg:skill/dependency-scanning,Dependency scanning,,practice,security,core,,,machine_authored
+pg:skill/derivatives,Derivatives,,concept,ai,foundation,,,machine_authored
+pg:skill/descriptive-statistics,Descriptive statistics,,concept,ai,foundation,,,machine_authored
+pg:skill/design-by-contract,Design by contract,,concept,software,advanced,,,machine_authored
+pg:skill/design-patterns,Design patterns,,practice,software,core,,,machine_authored
+pg:skill/design-systems,Design systems,,practice,web,advanced,,,machine_authored
+pg:skill/detection-engineering,Detection engineering,,concept,security,advanced,,,machine_authored
+pg:skill/dhcp,DHCP,,concept,systems,foundation,,,machine_authored
+pg:skill/digital-forensics,Digital forensics,,concept,security,core,,,machine_authored
+pg:skill/digital-signatures,Digital signatures,,concept,security,foundation,,,machine_authored
+pg:skill/dimension-tables,Dimension tables,,concept,data,advanced,,,machine_authored
+pg:skill/dimensional-modeling,Dimensional modeling,,concept,data,advanced,,,machine_authored
+pg:skill/disaster-recovery,Disaster recovery,,practice,systems,core,,,machine_authored
+pg:skill/distributed-consensus,Distributed consensus,,concept,systems,advanced,,,machine_authored
+pg:skill/distributed-tracing,Distributed tracing,,concept,software,advanced,,,machine_authored
+pg:skill/distributed-transactions,Distributed transactions,,concept,data,advanced,,,machine_authored
+pg:skill/distributions,Distributions,,concept,ai,foundation,,,machine_authored
+pg:skill/django,Django,,framework,web,core,,,machine_authored
+pg:skill/dns,DNS,Domain Name System,concept,systems,foundation,,,machine_authored
+pg:skill/docker,Docker,,platform,systems,core,,,machine_authored
+pg:skill/document-classification,Document classification,,concept,ai,advanced,,,machine_authored
+pg:skill/documentation,Documentation,,practice,software,foundation,,,machine_authored
+pg:skill/dom,DOM,Document Object Model,concept,web,foundation,,,machine_authored
+pg:skill/domain-driven-design,Domain-driven design,DDD,concept,software,advanced,,,machine_authored
+pg:skill/dotnet,.NET,dotnet,platform,web,core,,,machine_authored
+pg:skill/duckdb,DuckDB,,platform,data,core,,,machine_authored
+pg:skill/dvc,DVC,Data Version Control tool,tool,ai,advanced,,,machine_authored
+pg:skill/dynamic-application-security-testing,Dynamic application security testing,DAST,practice,security,core,,,machine_authored
+pg:skill/dynamodb,DynamoDB,,platform,data,core,,,machine_authored
+pg:skill/elasticsearch,Elasticsearch,,platform,data,core,,,machine_authored
+pg:skill/elixir,Elixir,,language,software,foundation,,,machine_authored
+pg:skill/elt,ELT,extract load transform,concept,data,core,,,machine_authored
+pg:skill/emacs,Emacs,,tool,software,foundation,,,machine_authored
+pg:skill/embeddings,Embeddings,,concept,ai,core,,,machine_authored
+pg:skill/endpoint-detection-and-response,Endpoint detection and response,EDR,concept,security,core,,,machine_authored
+pg:skill/entity-integrity,Entity integrity,,concept,data,foundation,,,machine_authored
+pg:skill/entity-linking,Entity linking,,concept,ai,advanced,,,machine_authored
+pg:skill/entity-relationship-diagrams,Entity relationship diagrams,ERD,concept,data,foundation,,,machine_authored
+pg:skill/erlang,Erlang,,language,software,foundation,http://data.europa.eu/esco/skill/034c29fa-c3ba-45ea-b8f3-bf8e3705e386,exact,machine_authored
+pg:skill/esbuild,esbuild,,tool,web,core,,,machine_authored
+pg:skill/eslint,ESLint,,tool,software,core,,,machine_authored
+pg:skill/ethernet,Ethernet,,concept,systems,foundation,,,machine_authored
+pg:skill/ethtool,ethtool,,tool,systems,core,,,machine_authored
+pg:skill/etl,ETL,extract transform load,concept,data,core,,,machine_authored
+pg:skill/event-driven-architecture,Event-driven architecture,,concept,software,advanced,,,machine_authored
+pg:skill/event-streaming,Event streaming,,concept,data,core,,,machine_authored
+pg:skill/eventual-consistency,Eventual consistency,,concept,data,advanced,,,machine_authored
+pg:skill/exactly-once-processing,Exactly-once processing,,concept,data,advanced,,,machine_authored
+pg:skill/exception-handling,Exception handling,,concept,software,foundation,,,machine_authored
+pg:skill/experiment-tracking,Experiment tracking,,concept,ai,advanced,,,machine_authored
+pg:skill/explainable-ai,Explainable AI,XAI,concept,ai,advanced,,,machine_authored
+pg:skill/exploratory-data-analysis,Exploratory data analysis,EDA,concept,ai,foundation,,,machine_authored
+pg:skill/express-js,Express.js,ExpressJS,framework,web,core,,,machine_authored
+pg:skill/f1-score,F1 score,,concept,ai,core,,,machine_authored
+pg:skill/fact-tables,Fact tables,,concept,data,advanced,,,machine_authored
+pg:skill/failover,Failover,,concept,systems,advanced,,,machine_authored
+pg:skill/faiss,FAISS,,tool,ai,advanced,,,machine_authored
+pg:skill/falco,Falco,,tool,security,core,,,machine_authored
+pg:skill/fastapi,FastAPI,,framework,web,core,,,machine_authored
+pg:skill/feature-engineering,Feature engineering,,concept,ai,core,,,machine_authored
+pg:skill/feature-flags,Feature flags,,concept,software,advanced,,,machine_authored
+pg:skill/feature-scaling,Feature scaling,,concept,ai,foundation,,,machine_authored
+pg:skill/feature-selection,Feature selection,,concept,ai,core,,,machine_authored
+pg:skill/fedora-linux,Fedora Linux,,platform,systems,foundation,,,machine_authored
+pg:skill/file-systems,File systems,,concept,systems,foundation,,,machine_authored
+pg:skill/filesystem-permissions,Filesystem permissions,,concept,systems,foundation,,,machine_authored
+pg:skill/fine-tuning,Fine-tuning,,concept,ai,advanced,,,machine_authored
+pg:skill/finite-state-machines,Finite state machines,,concept,software,advanced,,,machine_authored
+pg:skill/firewall-fundamentals,Firewall fundamentals,,concept,systems,foundation,,,machine_authored
+pg:skill/flask,Flask,,framework,web,core,,,machine_authored
+pg:skill/fluent-ui,Fluent UI,,framework,web,core,,,machine_authored
+pg:skill/flux-cd,Flux CD,,tool,systems,core,,,machine_authored
+pg:skill/flyway,Flyway,,tool,data,core,,,machine_authored
+pg:skill/foreign-keys,Foreign keys,,concept,data,foundation,,,machine_authored
+pg:skill/forensic-evidence-handling,Forensic evidence handling,,practice,security,core,,,machine_authored
+pg:skill/fortran,Fortran,,language,software,foundation,,,machine_authored
+pg:skill/freebsd,FreeBSD,,platform,systems,foundation,,,machine_authored
+pg:skill/functional-programming,Functional programming,,concept,software,foundation,,,machine_authored
+pg:skill/functions,Functions,,concept,software,foundation,,,machine_authored
+pg:skill/garbage-collection,Garbage collection,,concept,software,advanced,,,machine_authored
+pg:skill/gdb,GDB,,tool,software,foundation,,,machine_authored
+pg:skill/generics,Generics,,concept,software,advanced,,,machine_authored
+pg:skill/git,Git,Git version control,tool,software,foundation,,,machine_authored
+pg:skill/github,GitHub,,tool,software,foundation,,,machine_authored
+pg:skill/github-actions,GitHub Actions,,tool,systems,core,,,machine_authored
+pg:skill/gitlab,GitLab,,tool,software,foundation,,,machine_authored
+pg:skill/gitlab-ci,GitLab CI,,tool,systems,core,,,machine_authored
+pg:skill/gnupg,GnuPG,GPG,tool,security,core,,,machine_authored
+pg:skill/go,Go,Golang,language,software,foundation,,,machine_authored
+pg:skill/google-cloud-platform,Google Cloud Platform,GCP|Google Cloud,platform,systems,core,,,machine_authored
+pg:skill/gradient-boosting,Gradient boosting,,concept,ai,core,,,machine_authored
+pg:skill/gradient-descent,Gradient descent,,concept,ai,core,,,machine_authored
+pg:skill/gradients,Gradients,,concept,ai,foundation,,,machine_authored
+pg:skill/gradle,Gradle,,tool,software,core,,,machine_authored
+pg:skill/grafana,Grafana,,tool,systems,core,,,machine_authored
+pg:skill/graphql,GraphQL,,concept,web,core,,,machine_authored
+pg:skill/graphs,Graphs,,concept,software,foundation,,,machine_authored
+pg:skill/great-expectations,Great Expectations,,tool,data,core,,,machine_authored
+pg:skill/grype,Grype,,tool,security,core,,,machine_authored
+pg:skill/haproxy,HAProxy,,tool,systems,core,,,machine_authored
+pg:skill/hardware-security-modules,Hardware security modules,HSMs,concept,security,advanced,,,machine_authored
+pg:skill/hash-functions,Hash functions,,concept,security,foundation,,,machine_authored
+pg:skill/hash-tables,Hash tables,,concept,software,foundation,,,machine_authored
+pg:skill/hashicorp-vault,HashiCorp Vault,Vault,tool,security,core,,,machine_authored
+pg:skill/haskell,Haskell,,language,software,foundation,http://data.europa.eu/esco/skill/000f1d3d-220f-4789-9c0a-cc742521fb02,exact,machine_authored
+pg:skill/helm,Helm,,tool,systems,core,,,machine_authored
+pg:skill/hexagonal-architecture,Hexagonal architecture,,concept,software,advanced,,,machine_authored
+pg:skill/high-availability,High availability,,concept,systems,advanced,,,machine_authored
+pg:skill/html,HTML,HyperText Markup Language|HTML5,language,web,foundation,,,machine_authored
+pg:skill/htmx,htmx,,framework,web,core,,,machine_authored
+pg:skill/http,HTTP,Hypertext Transfer Protocol,concept,web,foundation,,,machine_authored
+pg:skill/http-caching,HTTP caching,,concept,web,foundation,,,machine_authored
+pg:skill/http-headers,HTTP headers,,concept,web,foundation,,,machine_authored
+pg:skill/http-methods,HTTP methods,,concept,web,foundation,,,machine_authored
+pg:skill/http-status-codes,HTTP status codes,,concept,web,foundation,,,machine_authored
+pg:skill/https,HTTPS,,concept,web,foundation,,,machine_authored
+pg:skill/hugging-face-datasets,Hugging Face Datasets,,tool,ai,advanced,,,machine_authored
+pg:skill/hugging-face-transformers,Hugging Face Transformers,,framework,ai,core,,,machine_authored
+pg:skill/hyper-v,Hyper-V,,platform,systems,core,,,machine_authored
+pg:skill/hyperparameter-tuning,Hyperparameter tuning,,concept,ai,core,,,machine_authored
+pg:skill/hypothesis-testing,Hypothesis testing,,concept,ai,foundation,,,machine_authored
+pg:skill/idempotent-requests,Idempotent requests,,practice,web,advanced,,,machine_authored
+pg:skill/identity-and-access-management,Identity and access management,IAM,concept,security,core,,,machine_authored
+pg:skill/image-optimization,Image optimization,,practice,web,advanced,,,machine_authored
+pg:skill/image-segmentation,Image segmentation,,concept,ai,advanced,,,machine_authored
+pg:skill/immutability,Immutability,,concept,software,advanced,,,machine_authored
+pg:skill/immutable-infrastructure,Immutable infrastructure,,concept,systems,advanced,,,machine_authored
+pg:skill/incident-containment,Incident containment,,practice,security,core,,,machine_authored
+pg:skill/incident-management,Incident management,,practice,systems,core,,,machine_authored
+pg:skill/incident-recovery,Incident recovery,,practice,security,core,,,machine_authored
+pg:skill/incremental-loading,Incremental loading,,concept,data,core,,,machine_authored
+pg:skill/influxdb,InfluxDB,,platform,data,core,,,machine_authored
+pg:skill/information-retrieval,Information retrieval,,concept,ai,core,,,machine_authored
+pg:skill/information-security,Information security,,concept,security,foundation,,,machine_authored
+pg:skill/infrastructure-as-code,Infrastructure as code,IaC,practice,systems,core,,,machine_authored
+pg:skill/ingress-controllers,Ingress controllers,,concept,systems,advanced,,,machine_authored
+pg:skill/integration-testing,Integration testing,,practice,software,core,,,machine_authored
+pg:skill/intellij-idea,IntelliJ IDEA,,tool,software,foundation,,,machine_authored
+pg:skill/internationalization,Internationalization,i18n,concept,web,core,,,machine_authored
+pg:skill/intrusion-detection,Intrusion detection,IDS,concept,security,core,,,machine_authored
+pg:skill/intrusion-prevention,Intrusion prevention,IPS,concept,security,core,,,machine_authored
+pg:skill/ip-addressing,IP addressing,,concept,systems,foundation,,,machine_authored
+pg:skill/iproute2,iproute2,,tool,systems,core,,,machine_authored
+pg:skill/ipv4,IPv4,,concept,systems,foundation,,,machine_authored
+pg:skill/ipv6,IPv6,,concept,systems,foundation,,,machine_authored
+pg:skill/java,Java,,language,software,foundation,,,machine_authored
+pg:skill/javascript,JavaScript,ECMAScript|JS,language,software,foundation,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,exact,machine_authored
+pg:skill/jax,JAX,,framework,ai,core,,,machine_authored
+pg:skill/jenkins,Jenkins,,tool,systems,core,,,machine_authored
+pg:skill/jest,Jest,,tool,web,core,,,machine_authored
+pg:skill/json,JSON,,concept,web,foundation,,,machine_authored
+pg:skill/julia,Julia,,language,software,foundation,,,machine_authored
+pg:skill/junit,JUnit,,tool,software,core,,,machine_authored
+pg:skill/jupyter-notebook,Jupyter Notebook,,tool,ai,foundation,,,machine_authored
+pg:skill/jupyterlab,JupyterLab,,tool,ai,foundation,,,machine_authored
+pg:skill/k-means,K-means,,concept,ai,core,,,machine_authored
+pg:skill/kafka-connect,Kafka Connect,,tool,data,core,,,machine_authored
+pg:skill/keras,Keras,,framework,ai,core,,,machine_authored
+pg:skill/key-management,Key management,,concept,security,core,,,machine_authored
+pg:skill/knowledge-graphs,Knowledge graphs,,concept,ai,advanced,,,machine_authored
+pg:skill/kotlin,Kotlin,,language,software,foundation,,,machine_authored
+pg:skill/kubernetes,Kubernetes,K8s,platform,systems,core,,,machine_authored
+pg:skill/kubernetes-operators,Kubernetes operators,,concept,systems,advanced,,,machine_authored
+pg:skill/kustomize,Kustomize,,tool,systems,core,,,machine_authored
+pg:skill/kvm-virtualization,KVM virtualization,,platform,systems,core,,,machine_authored
+pg:skill/laravel,Laravel,,framework,web,core,,,machine_authored
+pg:skill/large-language-models,Large language models,LLMs|LLM,concept,ai,advanced,,,machine_authored
+pg:skill/learning-to-rank,Learning to rank,,concept,ai,advanced,,,machine_authored
+pg:skill/least-privilege,Least privilege,,concept,security,foundation,,,machine_authored
+pg:skill/less-css,Less CSS,,language,web,foundation,,,machine_authored
+pg:skill/lightgbm,LightGBM,,framework,ai,core,,,machine_authored
+pg:skill/lighthouse-web-auditing,Lighthouse web auditing,,tool,web,core,,,machine_authored
+pg:skill/linear-algebra,Linear algebra,,concept,ai,foundation,,,machine_authored
+pg:skill/linear-regression,Linear regression,,concept,ai,core,,,machine_authored
+pg:skill/linked-lists,Linked lists,,concept,software,foundation,,,machine_authored
+pg:skill/linux,Linux,GNU/Linux,platform,systems,foundation,,,machine_authored
+pg:skill/liquibase,Liquibase,,tool,data,core,,,machine_authored
+pg:skill/lldb,LLDB,,tool,software,foundation,,,machine_authored
+pg:skill/load-balancing,Load balancing,,practice,systems,core,,,machine_authored
+pg:skill/lock-free-programming,Lock-free programming,,concept,software,advanced,,,machine_authored
+pg:skill/log-aggregation,Log aggregation,,practice,systems,core,,,machine_authored
+pg:skill/log-analysis,Log analysis,,practice,security,core,,,machine_authored
+pg:skill/logistic-regression,Logistic regression,,concept,ai,core,,,machine_authored
+pg:skill/loss-functions,Loss functions,,concept,ai,core,,,machine_authored
+pg:skill/lua,Lua,,language,software,foundation,,,machine_authored
+pg:skill/machine-learning,Machine learning,ML,concept,ai,core,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,exact,machine_authored
+pg:skill/machine-learning-operations,Machine learning operations,MLOps,concept,ai,advanced,,,machine_authored
+pg:skill/make,Make,,tool,software,core,,,machine_authored
+pg:skill/malware-analysis,Malware analysis,,practice,security,core,,,machine_authored
+pg:skill/mariadb,MariaDB,,platform,data,core,,,machine_authored
+pg:skill/materialized-views,Materialized views,,concept,data,core,,,machine_authored
+pg:skill/matplotlib,Matplotlib,,tool,ai,foundation,,,machine_authored
+pg:skill/matrices,Matrices,,concept,ai,foundation,,,machine_authored
+pg:skill/matrix-multiplication,Matrix multiplication,,concept,ai,foundation,,,machine_authored
+pg:skill/maven,Maven,,tool,software,core,,,machine_authored
+pg:skill/mean-reciprocal-rank,Mean reciprocal rank,MRR,concept,ai,advanced,,,machine_authored
+pg:skill/memcached,Memcached,,platform,data,core,,,machine_authored
+pg:skill/memory-forensics,Memory forensics,,concept,security,advanced,,,machine_authored
+pg:skill/memory-management,Memory management,,concept,software,foundation,,,machine_authored
+pg:skill/memory-safety,Memory safety,,concept,software,advanced,,,machine_authored
+pg:skill/message-queues,Message queues,,concept,data,core,,,machine_authored
+pg:skill/metrics-cardinality,Metrics cardinality,,concept,systems,advanced,,,machine_authored
+pg:skill/microservices,Microservices,,concept,web,core,,,machine_authored
+pg:skill/microsoft-azure,Microsoft Azure,Azure|MS Azure,platform,systems,core,,,machine_authored
+pg:skill/microsoft-sentinel,Microsoft Sentinel,,tool,security,core,,,machine_authored
+pg:skill/mime-types,MIME types,,concept,web,foundation,,,machine_authored
+pg:skill/mlflow,MLflow,,tool,ai,advanced,,,machine_authored
+pg:skill/mocking,Mocking,,practice,software,core,,,machine_authored
+pg:skill/model-calibration,Model calibration,,concept,ai,core,,,machine_authored
+pg:skill/model-deployment,Model deployment,,concept,ai,advanced,,,machine_authored
+pg:skill/model-distillation,Model distillation,,concept,ai,advanced,,,machine_authored
+pg:skill/model-fairness,Model fairness,,concept,ai,advanced,,,machine_authored
+pg:skill/model-monitoring,Model monitoring,,concept,ai,core,,,machine_authored
+pg:skill/model-serving,Model serving,,concept,ai,advanced,,,machine_authored
+pg:skill/mongodb,MongoDB,,platform,data,core,,,machine_authored
+pg:skill/monitoring-fundamentals,Monitoring fundamentals,,concept,systems,foundation,,,machine_authored
+pg:skill/multi-factor-authentication,Multi-factor authentication,MFA,concept,security,foundation,,,machine_authored
+pg:skill/multi-region-deployment,Multi-region deployment,,concept,systems,advanced,,,machine_authored
+pg:skill/multimodal-learning,Multimodal learning,,concept,ai,advanced,,,machine_authored
+pg:skill/mutual-tls,Mutual TLS,mTLS,concept,security,advanced,,,machine_authored
+pg:skill/mysql,MySQL,,platform,data,core,http://data.europa.eu/esco/skill/4da171e5-779c-4983-a76f-91c16751e99f,exact,machine_authored
+pg:skill/named-entity-recognition,Named entity recognition,NER,concept,ai,advanced,,,machine_authored
+pg:skill/natural-language-processing,Natural language processing,NLP,concept,ai,core,http://data.europa.eu/esco/skill/fff0e2cd-d0bd-4b02-9daf-158b79d9688a,exact,machine_authored
+pg:skill/neo4j,Neo4j,,platform,data,core,,,machine_authored
+pg:skill/nestjs,NestJS,,framework,web,core,,,machine_authored
+pg:skill/network-address-translation,Network address translation,NAT,concept,systems,foundation,,,machine_authored
+pg:skill/network-ports,Network ports,,concept,systems,foundation,,,machine_authored
+pg:skill/network-security,Network security,,concept,security,foundation,,,machine_authored
+pg:skill/network-segmentation,Network segmentation,,concept,systems,advanced,,,machine_authored
+pg:skill/network-traffic-analysis,Network traffic analysis,,practice,security,core,,,machine_authored
+pg:skill/neural-networks,Neural networks,,concept,ai,core,,,machine_authored
+pg:skill/next-js,Next.js,NextJS,framework,web,core,,,machine_authored
+pg:skill/nginx,Nginx,,tool,systems,core,,,machine_authored
+pg:skill/node-js,Node.js,NodeJS,platform,web,core,,,machine_authored
+pg:skill/normalization-of-features,Normalization of features,,concept,ai,foundation,,,machine_authored
+pg:skill/normalized-discounted-cumulative-gain,Normalized discounted cumulative gain,nDCG,concept,ai,advanced,,,machine_authored
+pg:skill/npm,npm,,tool,web,core,,,machine_authored
+pg:skill/nuget,NuGet,,tool,software,core,,,machine_authored
+pg:skill/null-semantics,NULL semantics,,concept,data,foundation,,,machine_authored
+pg:skill/numpy,NumPy,,tool,ai,foundation,,,machine_authored
+pg:skill/nunit,NUnit,,tool,software,core,,,machine_authored
+pg:skill/nuxt,Nuxt,,framework,web,core,,,machine_authored
+pg:skill/oauth-2-0,OAuth 2.0,OAuth2,concept,web,core,,,machine_authored
+pg:skill/object-detection,Object detection,,concept,ai,advanced,,,machine_authored
+pg:skill/object-oriented-programming,Object-oriented programming,OOP,concept,software,foundation,,,machine_authored
+pg:skill/observability,Observability,,concept,systems,advanced,,,machine_authored
+pg:skill/ocaml,OCaml,,language,software,foundation,,,machine_authored
+pg:skill/onnx,ONNX,,tool,ai,advanced,,,machine_authored
+pg:skill/onnx-runtime,ONNX Runtime,ONNXRT,framework,ai,core,,,machine_authored
+pg:skill/openapi,OpenAPI,,concept,web,core,,,machine_authored
+pg:skill/openapi-code-generation,OpenAPI code generation,,practice,web,advanced,,,machine_authored
+pg:skill/openid-connect,OpenID Connect,OIDC,concept,web,core,,,machine_authored
+pg:skill/openrefine,OpenRefine,,tool,data,core,,,machine_authored
+pg:skill/opensearch,OpenSearch,,platform,data,core,,,machine_authored
+pg:skill/openshift,OpenShift,,platform,systems,core,,,machine_authored
+pg:skill/openssh,OpenSSH,,tool,systems,core,,,machine_authored
+pg:skill/openssl,OpenSSL,,tool,security,core,,,machine_authored
+pg:skill/opentelemetry,OpenTelemetry,,tool,systems,core,,,machine_authored
+pg:skill/opentofu,OpenTofu,,tool,systems,core,,,machine_authored
+pg:skill/operating-systems,Operating systems,,concept,systems,foundation,http://data.europa.eu/esco/skill/f9a6f35b-01a7-40c9-8b61-b6ee46f97272,exact,machine_authored
+pg:skill/optimization,Optimization,,concept,ai,foundation,,,machine_authored
+pg:skill/optuna,Optuna,,tool,ai,advanced,,,machine_authored
+pg:skill/oracle-database,Oracle Database,,platform,data,core,,,machine_authored
+pg:skill/osi-model,OSI model,,concept,systems,foundation,,,machine_authored
+pg:skill/osquery,osquery,,tool,security,core,,,machine_authored
+pg:skill/osv-scanner,OSV-Scanner,,tool,security,core,,,machine_authored
+pg:skill/overfitting,Overfitting,,concept,ai,core,,,machine_authored
+pg:skill/overlay-networks,Overlay networks,,concept,systems,advanced,,,machine_authored
+pg:skill/packer,Packer,,tool,systems,core,,,machine_authored
+pg:skill/packet-switching,Packet switching,,concept,systems,foundation,,,machine_authored
+pg:skill/pair-programming,Pair programming,,practice,software,foundation,,,machine_authored
+pg:skill/pandas,pandas,,tool,ai,foundation,,,machine_authored
+pg:skill/parquet,Parquet,,concept,data,foundation,,,machine_authored
+pg:skill/part-of-speech-tagging,Part-of-speech tagging,POS tagging,concept,ai,advanced,,,machine_authored
+pg:skill/password-hashing,Password hashing,,concept,security,core,,,machine_authored
+pg:skill/patch-management,Patch management,,practice,systems,core,,,machine_authored
+pg:skill/performance-profiling,Performance profiling,,practice,software,core,,,machine_authored
+pg:skill/pgadmin,pgAdmin,,tool,data,core,,,machine_authored
+pg:skill/pgvector,pgvector,,tool,data,core,,,machine_authored
+pg:skill/phoenix-framework,Phoenix Framework,,framework,web,core,,,machine_authored
+pg:skill/pl-sql,PL/SQL,,language,data,foundation,,,machine_authored
+pg:skill/playwright,Playwright,,tool,web,core,,,machine_authored
+pg:skill/plotly,Plotly,,tool,ai,foundation,,,machine_authored
+pg:skill/pnpm,pnpm,,tool,web,core,,,machine_authored
+pg:skill/podman,Podman,,platform,systems,core,,,machine_authored
+pg:skill/poetry,Poetry,,tool,software,core,,,machine_authored
+pg:skill/polars,Polars,,tool,ai,foundation,,,machine_authored
+pg:skill/post-quantum-cryptography,Post-quantum cryptography,PQC,concept,security,advanced,,,machine_authored
+pg:skill/postgresql,PostgreSQL,Postgres,platform,data,core,http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996,exact,machine_authored
+pg:skill/postman,Postman,,tool,web,core,,,machine_authored
+pg:skill/powershell,PowerShell,Microsoft PowerShell,tool,systems,core,,,machine_authored
+pg:skill/precision-and-recall,Precision and recall,,concept,ai,core,,,machine_authored
+pg:skill/prefect,Prefect,,tool,data,core,,,machine_authored
+pg:skill/prettier,Prettier,,tool,software,core,,,machine_authored
+pg:skill/primary-keys,Primary keys,,concept,data,foundation,,,machine_authored
+pg:skill/principal-component-analysis,Principal component analysis,PCA,concept,ai,core,,,machine_authored
+pg:skill/privacy-engineering,Privacy engineering,,concept,security,foundation,,,machine_authored
+pg:skill/privacy-impact-assessment,Privacy impact assessment,,practice,security,core,,,machine_authored
+pg:skill/privacy-preserving-analytics,Privacy-preserving analytics,,concept,security,advanced,,,machine_authored
+pg:skill/probability,Probability,,concept,ai,foundation,,,machine_authored
+pg:skill/problem-decomposition,Problem decomposition,,concept,software,foundation,,,machine_authored
+pg:skill/processes-and-threads,Processes and threads,,concept,systems,foundation,,,machine_authored
+pg:skill/progressive-enhancement,Progressive enhancement,,practice,web,advanced,,,machine_authored
+pg:skill/progressive-web-apps,Progressive web apps,PWA,concept,web,core,,,machine_authored
+pg:skill/prometheus,Prometheus,,tool,systems,core,,,machine_authored
+pg:skill/prompt-evaluation,Prompt evaluation,,concept,ai,advanced,,,machine_authored
+pg:skill/property-based-testing,Property-based testing,,practice,software,core,,,machine_authored
+pg:skill/proxmox-ve,Proxmox VE,,platform,systems,core,,,machine_authored
+pg:skill/public-key-cryptography,Public-key cryptography,,concept,security,foundation,,,machine_authored
+pg:skill/public-key-infrastructure,Public key infrastructure,PKI,concept,security,foundation,,,machine_authored
+pg:skill/puppet,Puppet,,tool,systems,core,,,machine_authored
+pg:skill/pydantic,Pydantic,,tool,data,core,,,machine_authored
+pg:skill/pyspark,PySpark,,tool,data,core,,,machine_authored
+pg:skill/pytest,pytest,,tool,software,core,,,machine_authored
+pg:skill/python,Python,Python language,language,software,foundation,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,exact,machine_authored
+pg:skill/pytorch,PyTorch,,framework,ai,core,,,machine_authored
+pg:skill/qdrant,Qdrant,,tool,ai,advanced,,,machine_authored
+pg:skill/quantization,Quantization,,concept,ai,advanced,,,machine_authored
+pg:skill/query-optimization,Query optimization,,concept,data,core,,,machine_authored
+pg:skill/query-plans,Query plans,,concept,data,core,,,machine_authored
+pg:skill/queues,Queues,,concept,software,foundation,,,machine_authored
+pg:skill/r,R,,language,software,foundation,http://data.europa.eu/esco/skill/51586df8-1c46-4b47-8583-773cb63bf00b,exact,machine_authored
+pg:skill/raku,Raku,,language,software,foundation,,,machine_authored
+pg:skill/random-forests,Random forests,,concept,ai,core,,,machine_authored
+pg:skill/rate-limiting,Rate limiting,,concept,web,core,,,machine_authored
+pg:skill/react,React,React.js|ReactJS,framework,web,core,,,machine_authored
+pg:skill/recommender-systems,Recommender systems,,concept,ai,advanced,,,machine_authored
+pg:skill/recursion,Recursion,,concept,software,foundation,,,machine_authored
+pg:skill/red-hat-enterprise-linux,Red Hat Enterprise Linux,RHEL,platform,systems,foundation,,,machine_authored
+pg:skill/redis,Redis,,platform,data,core,,,machine_authored
+pg:skill/refactoring,Refactoring,,practice,software,core,,,machine_authored
+pg:skill/referential-integrity,Referential integrity,,concept,data,foundation,,,machine_authored
+pg:skill/regression,Regression,,concept,ai,core,,,machine_authored
+pg:skill/regression-analysis,Regression analysis,,concept,ai,foundation,,,machine_authored
+pg:skill/regression-testing,Regression testing,,practice,software,core,,,machine_authored
+pg:skill/regularization,Regularization,,concept,ai,core,,,machine_authored
+pg:skill/reinforcement-learning,Reinforcement learning,,concept,ai,advanced,,,machine_authored
+pg:skill/relational-algebra,Relational algebra,,concept,data,foundation,,,machine_authored
+pg:skill/relational-databases,Relational databases,,concept,data,foundation,,,machine_authored
+pg:skill/release-management,Release management,,practice,software,core,,,machine_authored
+pg:skill/remix-framework,Remix framework,,framework,web,core,,,machine_authored
+pg:skill/requirements-analysis,Requirements analysis,,practice,software,foundation,,,machine_authored
+pg:skill/resource-quotas,Resource quotas,,concept,systems,advanced,,,machine_authored
+pg:skill/responsible-ai,Responsible AI,,concept,ai,advanced,,,machine_authored
+pg:skill/responsible-disclosure,Responsible disclosure,,practice,security,core,,,machine_authored
+pg:skill/responsive-web-design,Responsive web design,,concept,web,foundation,,,machine_authored
+pg:skill/rest-api,REST API,RESTful API|RESTful web services|RESTful endpoints,concept,web,core,,,machine_authored
+pg:skill/retrieval-augmented-generation,Retrieval-augmented generation,RAG,concept,ai,advanced,,,machine_authored
+pg:skill/retrieval-evaluation,Retrieval evaluation,,concept,ai,advanced,,,machine_authored
+pg:skill/risk-assessment,Risk assessment,,concept,security,foundation,,,machine_authored
+pg:skill/risk-treatment,Risk treatment,,concept,security,advanced,,,machine_authored
+pg:skill/roc-curve,ROC curve,,concept,ai,core,,,machine_authored
+pg:skill/role-based-access-control,Role-based access control,RBAC,concept,security,core,,,machine_authored
+pg:skill/rollup,Rollup,,tool,web,core,,,machine_authored
+pg:skill/routing,Routing,,concept,systems,foundation,,,machine_authored
+pg:skill/rsync,rsync,,tool,systems,core,,,machine_authored
+pg:skill/ruby,Ruby,,language,software,foundation,,,machine_authored
+pg:skill/ruby-on-rails,Ruby on Rails,Rails,framework,web,core,,,machine_authored
+pg:skill/ruff,Ruff,,tool,software,core,,,machine_authored
+pg:skill/rust,Rust,,language,software,foundation,,,machine_authored
+pg:skill/saltstack,SaltStack,,tool,systems,core,,,machine_authored
+pg:skill/sass,Sass,SCSS,language,web,foundation,http://data.europa.eu/esco/skill/1110c92f-3059-445a-9436-0f4200d365f5,exact,machine_authored
+pg:skill/scala,Scala,,language,software,foundation,http://data.europa.eu/esco/skill/ffddfc7c-a9dd-449f-9e96-882dc447c8b6,exact,machine_authored
+pg:skill/schema-evolution,Schema evolution,,concept,data,core,,,machine_authored
+pg:skill/scikit-learn,scikit-learn,sklearn,framework,ai,core,,,machine_authored
+pg:skill/scipy,SciPy,,tool,ai,foundation,,,machine_authored
+pg:skill/seaborn,seaborn,,tool,ai,foundation,,,machine_authored
+pg:skill/secrets-management,Secrets management,,practice,systems,core,,,machine_authored
+pg:skill/secure-configuration,Secure configuration,,concept,security,core,,,machine_authored
+pg:skill/secure-software-development,Secure software development,,concept,security,foundation,,,machine_authored
+pg:skill/security-architecture,Security architecture,,concept,security,advanced,,,machine_authored
+pg:skill/security-auditing,Security auditing,,practice,security,core,,,machine_authored
+pg:skill/security-awareness-training,Security awareness training,,practice,security,core,,,machine_authored
+pg:skill/security-baselines,Security baselines,,concept,security,core,,,machine_authored
+pg:skill/security-code-review,Security code review,,practice,security,core,,,machine_authored
+pg:skill/security-control-validation,Security control validation,,practice,security,core,,,machine_authored
+pg:skill/security-controls,Security controls,,concept,security,foundation,,,machine_authored
+pg:skill/security-event-correlation,Security event correlation,,practice,security,core,,,machine_authored
+pg:skill/security-governance,Security governance,,practice,security,core,,,machine_authored
+pg:skill/security-hardening,Security hardening,,practice,security,core,,,machine_authored
+pg:skill/security-incident-response,Security incident response,,concept,security,core,,,machine_authored
+pg:skill/security-information-and-event-management,Security information and event management,SIEM,concept,security,core,,,machine_authored
+pg:skill/security-logging,Security logging,,concept,security,foundation,,,machine_authored
+pg:skill/security-metrics,Security metrics,,concept,security,advanced,,,machine_authored
+pg:skill/security-operations-center,Security operations center,SOC,concept,security,advanced,,,machine_authored
+pg:skill/security-orchestration-automation-and-response,Security orchestration automation and response,SOAR,concept,security,core,,,machine_authored
+pg:skill/security-patch-verification,Security patch verification,,practice,security,core,,,machine_authored
+pg:skill/security-policies,Security policies,,concept,security,foundation,,,machine_authored
+pg:skill/security-tabletop-exercises,Security tabletop exercises,,practice,security,core,,,machine_authored
+pg:skill/selenium,Selenium,,tool,web,core,,,machine_authored
+pg:skill/semantic-search,Semantic search,,concept,ai,core,,,machine_authored
+pg:skill/semantic-versioning,Semantic versioning,SemVer,practice,software,core,,,machine_authored
+pg:skill/semgrep,Semgrep,,tool,security,core,,,machine_authored
+pg:skill/server-sent-events,Server-sent events,SSE,concept,web,core,,,machine_authored
+pg:skill/server-side-rendering,Server-side rendering,SSR,concept,web,core,,,machine_authored
+pg:skill/serverless-functions,Serverless functions,,concept,web,core,,,machine_authored
+pg:skill/service-level-objectives,Service-level objectives,SLOs,practice,systems,core,,,machine_authored
+pg:skill/service-mesh,Service mesh,,concept,systems,advanced,,,machine_authored
+pg:skill/service-workers,Service workers,,concept,web,core,,,machine_authored
+pg:skill/session-management,Session management,,concept,web,core,,,machine_authored
+pg:skill/shell-scripting,Shell scripting,,concept,systems,foundation,,,machine_authored
+pg:skill/sigma-detection-rules,Sigma detection rules,,tool,security,core,,,machine_authored
+pg:skill/site-reliability-engineering,Site reliability engineering,SRE,practice,systems,core,,,machine_authored
+pg:skill/slowly-changing-dimensions,Slowly changing dimensions,SCD,concept,data,advanced,,,machine_authored
+pg:skill/snowflake,Snowflake,,platform,data,core,,,machine_authored
+pg:skill/sockets,Sockets,,concept,systems,foundation,,,machine_authored
+pg:skill/software-bill-of-materials,Software bill of materials,SBOM,concept,security,core,,,machine_authored
+pg:skill/software-testing,Software testing,,practice,software,foundation,,,machine_authored
+pg:skill/solidjs,SolidJS,,framework,web,core,,,machine_authored
+pg:skill/sonarqube,SonarQube,,tool,software,core,,,machine_authored
+pg:skill/sorting-algorithms,Sorting algorithms,,concept,software,foundation,,,machine_authored
+pg:skill/space-complexity,Space complexity,,concept,software,foundation,,,machine_authored
+pg:skill/splunk,Splunk,,tool,security,core,,,machine_authored
+pg:skill/spring-boot,Spring Boot,,framework,web,core,,,machine_authored
+pg:skill/sql,SQL,Structured Query Language,language,data,foundation,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,exact,machine_authored
+pg:skill/sql-aggregations,SQL aggregations,,concept,data,foundation,,,machine_authored
+pg:skill/sql-joins,SQL joins,,concept,data,foundation,,,machine_authored
+pg:skill/sql-server,SQL Server,Microsoft SQL Server,platform,data,core,http://data.europa.eu/esco/skill/c062bab3-3ea0-4291-9220-a2d8fef4bead,exact,machine_authored
+pg:skill/sql-subqueries,SQL subqueries,,concept,data,foundation,,,machine_authored
+pg:skill/sqlalchemy,SQLAlchemy,,tool,data,core,,,machine_authored
+pg:skill/sqlite,SQLite,,platform,data,core,,,machine_authored
+pg:skill/stacks,Stacks,,concept,software,foundation,,,machine_authored
+pg:skill/star-schema,Star schema,,concept,data,advanced,,,machine_authored
+pg:skill/static-analysis,Static analysis,,practice,software,foundation,,,machine_authored
+pg:skill/static-application-security-testing,Static application security testing,SAST,practice,security,core,,,machine_authored
+pg:skill/statistics,Statistics,,concept,ai,foundation,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,exact,machine_authored
+pg:skill/storage-fundamentals,Storage fundamentals,,concept,systems,foundation,,,machine_authored
+pg:skill/storage-replication,Storage replication,,concept,systems,advanced,,,machine_authored
+pg:skill/stored-procedures,Stored procedures,,concept,data,core,,,machine_authored
+pg:skill/storybook,Storybook,,tool,web,core,,,machine_authored
+pg:skill/stream-processing,Stream processing,,concept,data,core,,,machine_authored
+pg:skill/stream-windowing,Stream windowing,,concept,data,advanced,,,machine_authored
+pg:skill/subnetting,Subnetting,,concept,systems,foundation,,,machine_authored
+pg:skill/supervised-learning,Supervised learning,,concept,ai,core,,,machine_authored
+pg:skill/supply-chain-security,Supply chain security,,concept,security,core,,,machine_authored
+pg:skill/suricata,Suricata,,tool,security,core,,,machine_authored
+pg:skill/svelte,Svelte,,framework,web,core,,,machine_authored
+pg:skill/sveltekit,SvelteKit,,framework,web,core,,,machine_authored
+pg:skill/swagger-ui,Swagger UI,,tool,web,core,,,machine_authored
+pg:skill/swift,Swift,,language,software,foundation,,,machine_authored
+pg:skill/switching,Switching,,concept,systems,foundation,,,machine_authored
+pg:skill/syft,Syft,,tool,security,core,,,machine_authored
+pg:skill/symmetric-encryption,Symmetric encryption,,concept,security,foundation,,,machine_authored
+pg:skill/system-logging,System logging,,concept,systems,foundation,,,machine_authored
+pg:skill/systemd,systemd,,tool,systems,core,,,machine_authored
+pg:skill/tailwind-css,Tailwind CSS,,framework,web,core,,,machine_authored
+pg:skill/tamper-evident-logging,Tamper-evident logging,,concept,security,advanced,,,machine_authored
+pg:skill/tcp-ip,TCP/IP,TCP IP,concept,systems,foundation,,,machine_authored
+pg:skill/tcpdump,tcpdump,,tool,systems,core,,,machine_authored
+pg:skill/template-rendering,Template rendering,,concept,web,core,,,machine_authored
+pg:skill/tensorboard,TensorBoard,,tool,ai,advanced,,,machine_authored
+pg:skill/tensorflow,TensorFlow,,framework,ai,core,,,machine_authored
+pg:skill/terraform,Terraform,HashiCorp Terraform,tool,systems,core,,,machine_authored
+pg:skill/test-driven-development,Test-driven development,TDD,practice,software,core,,,machine_authored
+pg:skill/thread-synchronization,Thread synchronization,,concept,software,advanced,,,machine_authored
+pg:skill/threat-hunting,Threat hunting,,concept,security,advanced,,,machine_authored
+pg:skill/threat-intelligence,Threat intelligence,,concept,security,core,,,machine_authored
+pg:skill/threat-modeling,Threat modeling,Threat modelling,concept,security,foundation,,,machine_authored
+pg:skill/time-complexity,Time complexity,,concept,software,foundation,,,machine_authored
+pg:skill/time-series-forecasting,Time series forecasting,,concept,ai,advanced,,,machine_authored
+pg:skill/timescaledb,TimescaleDB,,platform,data,core,,,machine_authored
+pg:skill/tokenization,Tokenization,,concept,ai,core,,,machine_authored
+pg:skill/train-validation-test-split,Train-validation-test split,,concept,ai,foundation,,,machine_authored
+pg:skill/transact-sql,Transact-SQL,T-SQL,language,data,foundation,,,machine_authored
+pg:skill/transaction-isolation,Transaction isolation,,concept,data,core,,,machine_authored
+pg:skill/transfer-learning,Transfer learning,,concept,ai,advanced,,,machine_authored
+pg:skill/transformers-architecture,Transformers architecture,,concept,ai,advanced,,,machine_authored
+pg:skill/transport-layer-security,Transport Layer Security,TLS,concept,security,foundation,,,machine_authored
+pg:skill/trees,Trees,,concept,software,foundation,,,machine_authored
+pg:skill/trivy,Trivy,,tool,security,core,,,machine_authored
+pg:skill/trusted-platform-module,Trusted Platform Module,TPM,concept,security,advanced,,,machine_authored
+pg:skill/type-systems,Type systems,,concept,software,foundation,,,machine_authored
+pg:skill/typescript,TypeScript,TS,language,software,core,http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68,exact,machine_authored
+pg:skill/ubuntu-linux,Ubuntu Linux,Ubuntu,platform,systems,foundation,,,machine_authored
+pg:skill/underfitting,Underfitting,,concept,ai,core,,,machine_authored
+pg:skill/unit-testing,Unit testing,Unit tests,practice,software,foundation,http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,exact,machine_authored
+pg:skill/unsupervised-learning,Unsupervised learning,,concept,ai,core,,,machine_authored
+pg:skill/urls,URLs,Uniform Resource Locators,concept,web,foundation,,,machine_authored
+pg:skill/uv-package-manager,uv package manager,,tool,software,core,,,machine_authored
+pg:skill/vagrant,Vagrant,,tool,systems,core,http://data.europa.eu/esco/skill/6b3afb82-c4ea-4f14-be54-a757fb762663,exact,machine_authored
+pg:skill/variables,Variables,,concept,software,foundation,,,machine_authored
+pg:skill/vector-search,Vector search,,concept,ai,core,,,machine_authored
+pg:skill/vectors,Vectors,,concept,ai,foundation,,,machine_authored
+pg:skill/version-control,Version control,Source control,practice,software,foundation,,,machine_authored
+pg:skill/vim,Vim,,tool,software,foundation,,,machine_authored
+pg:skill/virtual-memory,Virtual memory,,concept,systems,foundation,,,machine_authored
+pg:skill/virtual-private-networks,Virtual private networks,VPN,concept,systems,foundation,,,machine_authored
+pg:skill/virtualization,Virtualization,,concept,systems,foundation,,,machine_authored
+pg:skill/visual-studio,Visual Studio,,tool,software,foundation,,,machine_authored
+pg:skill/visual-studio-code,Visual Studio Code,VS Code,tool,software,foundation,,,machine_authored
+pg:skill/vite,Vite,,tool,web,core,,,machine_authored
+pg:skill/vitest,Vitest,,tool,web,core,,,machine_authored
+pg:skill/vmware-vsphere,VMware vSphere,,platform,systems,core,,,machine_authored
+pg:skill/vue-js,Vue.js,VueJS|Vue,framework,web,core,,,machine_authored
+pg:skill/vulnerability-management,Vulnerability management,,concept,security,foundation,,,machine_authored
+pg:skill/vulnerability-triage,Vulnerability triage,,practice,security,core,,,machine_authored
+pg:skill/watermarks-in-stream-processing,Watermarks in stream processing,,concept,data,advanced,,,machine_authored
+pg:skill/wazuh,Wazuh,,tool,security,core,,,machine_authored
+pg:skill/web-accessibility,Web accessibility,a11y,concept,web,foundation,,,machine_authored
+pg:skill/web-components,Web Components,,concept,web,core,,,machine_authored
+pg:skill/web-content-accessibility-guidelines,Web content accessibility guidelines,WCAG,concept,web,core,,,machine_authored
+pg:skill/web-forms,Web forms,,concept,web,foundation,,,machine_authored
+pg:skill/web-load-testing,Web load testing,,practice,web,advanced,,,machine_authored
+pg:skill/web-observability,Web observability,,practice,web,advanced,,,machine_authored
+pg:skill/web-performance,Web performance,,concept,web,core,,,machine_authored
+pg:skill/web-security-headers,Web security headers,,concept,security,core,,,machine_authored
+pg:skill/web-standards,Web standards,,concept,web,foundation,,,machine_authored
+pg:skill/web-storage,Web storage,,concept,web,foundation,,,machine_authored
+pg:skill/web-workers,Web workers,,concept,web,core,,,machine_authored
+pg:skill/webpack,webpack,,tool,web,core,,,machine_authored
+pg:skill/websocket,WebSocket,,concept,web,core,,,machine_authored
+pg:skill/weights-biases,Weights & Biases,wandb,tool,ai,advanced,,,machine_authored
+pg:skill/window-functions,Window functions,,concept,data,core,,,machine_authored
+pg:skill/windows-server,Windows Server,,platform,systems,foundation,,,machine_authored
+pg:skill/wireguard,WireGuard,,tool,systems,core,,,machine_authored
+pg:skill/wireshark,Wireshark,,tool,systems,core,http://data.europa.eu/esco/skill/8fa510d0-a8a6-4932-a361-00f8442cfe23,exact,machine_authored
+pg:skill/write-ahead-logging,Write-ahead logging,WAL,concept,data,advanced,,,machine_authored
+pg:skill/xgboost,XGBoost,,framework,ai,core,,,machine_authored
+pg:skill/xml,XML,,concept,web,foundation,,,machine_authored
+pg:skill/xunit-net,xUnit.net,,tool,software,core,,,machine_authored
+pg:skill/yara,YARA,,tool,security,core,,,machine_authored
+pg:skill/yarn-package-manager,Yarn package manager,,tool,web,core,,,machine_authored
+pg:skill/zeek,Zeek,,tool,security,core,,,machine_authored
+pg:skill/zero-knowledge-proofs,Zero-knowledge proofs,,concept,security,advanced,,,machine_authored
+pg:skill/zero-trust-architecture,Zero trust architecture,,concept,security,core,,,machine_authored
+pg:skill/zig,Zig,,language,software,foundation,,,machine_authored
+pg:skill/zsh,Zsh,,tool,systems,core,,,machine_authored
+pg:skill/model-evaluation,Model evaluation,evaluate model performance,practice,ai,core,,,machine_authored
+pg:skill/server-side-development,Server-side development,backend development|server-side programming,practice,full-stack,core,,,machine_authored
+pg:skill/web-deployment,Web deployment,deploy a web application,practice,full-stack,advanced,,,machine_authored

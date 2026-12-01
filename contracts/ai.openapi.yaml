@@ -56,6 +56,84 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
+        '413':
+          description: Request body exceeds the configured byte limit.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /v1/recommendation-plan:
+    post:
+      tags:
+      - Recommendations
+      summary: Get currently eligible study options and the full curriculum
+      description: Resolve learner claims and plan both views from the same evidence.
+      operationId: generate_recommendation_plan_v1_recommendation_plan_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecommendationRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecommendationPlan'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Content Too Large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/skills/extract:
+    post:
+      tags:
+      - API v1
+      - Skills
+      summary: Extract explicit ESCO skill mentions from text
+      description: Links explicit mentions in decoded text to canonical ESCO skills.
+      operationId: extract_skills_api_v1_skills_extract_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SkillExtractionRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkillExtractionResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+
 components:
   schemas:
     ReasonCode:
@@ -97,6 +175,13 @@ components:
           description: Learner-reported proficiency from 0.0 to 1.0. Omitted or null indicates unknown proficiency.
           example: 0.7
 
+        source:
+          type: string
+          enum:
+          - declared
+          - cv_mention
+          title: Source
+
     RecommendationTarget:
       type: object
       description: The target occupational goal for which the recommendation is generated.
@@ -116,6 +201,15 @@ components:
             - custom_goal
           description: Type of target goal. Defaults to occupation. Reserved for future custom goal extensions.
           example: occupation
+        stack:
+          type:
+            - string
+            - "null"
+          enum:
+            - javascript-node
+            - python-django
+            - null
+          description: Optional technology stack for Full-Stack Developer.
         custom_goal:
           type:
             - string
@@ -148,6 +242,22 @@ components:
         learner:
           $ref: '#/components/schemas/LearnerProfile'
 
+    EvidenceLabel:
+      type: string
+      enum: [machine_authored, author_reviewed, externally_reviewed]
+
+    RoadmapStage:
+      type: object
+      required: [label, skill_ids]
+      properties:
+        label:
+          type: string
+          enum: [Confirm first, Core path, Additional ESCO requirements]
+        skill_ids:
+          type: array
+          items:
+            type: string
+
     PathSkillRecommendation:
       type: object
       description: An individual recommended skill milestone within the ordered learning path.
@@ -161,6 +271,8 @@ components:
         - demand
         - reason
         - reason_codes
+        - why_now
+        - evidence_label
       properties:
         skill_id:
           type: string
@@ -214,6 +326,69 @@ components:
           items:
             $ref: '#/components/schemas/ReasonCode'
 
+        taxonomy:
+          type: string
+          enum:
+          - esco
+          - overlay
+          title: Taxonomy
+        stage:
+          anyOf:
+          - type: string
+            enum:
+            - Foundations
+            - Core
+            - Specialisation
+            - Professional practice
+            - Additional ESCO requirements
+          - type: 'null'
+          title: Stage
+        level:
+          anyOf:
+          - type: string
+            enum:
+            - foundation
+            - core
+            - advanced
+            - practice
+          - type: 'null'
+          title: Level
+        extra:
+          type: boolean
+          default: false
+        root_foundation:
+          type: boolean
+          title: Root Foundation
+        why_now:
+          type: string
+          description: The hard prerequisite behind the suggested order, or Foundation.
+        evidence_label:
+          $ref: '#/components/schemas/EvidenceLabel'
+        unlocks_skill_ids:
+          items:
+            type: string
+          type: array
+          title: Unlocks Skill Ids
+        estimated_effort_hours:
+          anyOf:
+          - type: number
+            minimum: 0.0
+          - type: 'null'
+          title: Estimated Effort Hours
+
+    SkillSuggestion:
+      type: object
+      required: [input_label, skill_id, label, similarity]
+      properties:
+        input_label:
+          type: string
+        skill_id:
+          type: string
+        label:
+          type: string
+        similarity:
+          type: number
+
     RecommendationMetadata:
       type: object
       description: Contextual metadata about the generated recommendation run.
@@ -221,11 +396,17 @@ components:
         - target_occupation_id
         - unresolved_skills
         - generated_at
+        - roadmap_stages
       properties:
         target_occupation_id:
           type: string
           description: Canonical target occupation identifier that grounded this recommendation calculation.
           example: "http://data.europa.eu/esco/occupation/2512.1"
+        skill_suggestions:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillSuggestion'
+          description: Candidates that require learner confirmation.
         unresolved_skills:
           type: array
           description: Input skill labels that the semantic resolver could not map to canonical ESCO skills, enabling client UI to inform the user.
@@ -238,6 +419,33 @@ components:
           format: date-time
           description: ISO-8601 UTC timestamp when this recommendation plan was generated.
           example: "2026-09-27T08:00:00Z"
+
+        quick_checks:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearnerQuickCheck'
+          description: Evidence checks to present before the learning path.
+        roadmap_stages:
+          type: array
+          description: Display groups for quick checks, core steps and ESCO-only extras, in that order.
+          items:
+            $ref: '#/components/schemas/RoadmapStage'
+        assumed_known_confirm:
+          items:
+            type: string
+          type: array
+          title: Assumed Known Confirm
+        omitted_essential_skill_ids:
+          items:
+            type: string
+          type: array
+          title: Omitted Essential Skill Ids
+        estimated_effort_hours:
+          anyOf:
+          - type: number
+            minimum: 0.0
+          - type: 'null'
+          title: Estimated Effort Hours
 
     RecommendationResponse:
       type: object
@@ -299,3 +507,288 @@ components:
           format: date-time
           description: ISO-8601 UTC timestamp when the error occurred.
           example: "2026-09-27T08:00:00Z"
+        correlation_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Correlation Id
+
+
+    RecommendationPlan:
+      properties:
+        policy:
+          type: string
+          title: Policy
+        curriculum:
+          $ref: '#/components/schemas/RecommendationResponse'
+        next_steps:
+          items:
+            $ref: '#/components/schemas/NextStudyStep'
+          type: array
+          title: Next Steps
+        prerequisite_edges:
+          items:
+            $ref: '#/components/schemas/PathPrerequisite'
+          type: array
+          title: Prerequisite Edges
+        blocked_by:
+          additionalProperties:
+            items:
+              type: string
+            type: array
+          type: object
+          title: Blocked By
+          description: Scheduled skill IDs mapped to currently unmet direct prerequisite IDs.
+        prerequisite_edges_checked:
+          type: integer
+          title: Prerequisite Edges Checked
+      type: object
+      required:
+      - policy
+      - curriculum
+      - next_steps
+      - blocked_by
+      - prerequisite_edges_checked
+      title: RecommendationPlan
+      description: Immediate options and the full ordered curriculum for the same learner.
+    NextStudyStep:
+      properties:
+        skill_id:
+          type: string
+          title: Skill Id
+        label:
+          type: string
+          title: Label
+        stage:
+          anyOf:
+          - type: string
+            enum:
+            - Foundations
+            - Core
+            - Specialisation
+            - Professional practice
+            - Additional ESCO requirements
+          - type: 'null'
+          title: Stage
+        taxonomy:
+          type: string
+          enum:
+          - esco
+          - overlay
+          title: Taxonomy
+          default: esco
+        curriculum_priority:
+          type: integer
+          title: Curriculum Priority
+        reason:
+          type: string
+          title: Reason
+        evidence_source:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Evidence Source
+        prerequisite_edges_checked:
+          type: integer
+          title: Prerequisite Edges Checked
+        unlocks_skill_ids:
+          items:
+            type: string
+          type: array
+          title: Unlocks Skill Ids
+        resource:
+          anyOf:
+          - $ref: '#/components/schemas/SkillResource'
+          - type: 'null'
+      type: object
+      required:
+      - skill_id
+      - label
+      - curriculum_priority
+      - reason
+      - evidence_source
+      - prerequisite_edges_checked
+      - unlocks_skill_ids
+      - resource
+      title: NextStudyStep
+    PathPrerequisite:
+      properties:
+        prerequisite_skill_id:
+          type: string
+          title: Prerequisite Skill Id
+        target_skill_id:
+          type: string
+          title: Target Skill Id
+        edge_tier:
+          type: string
+          enum:
+          - T0
+          - T1
+          - T2
+          - T3
+          title: Edge Tier
+        hard:
+          type: boolean
+          title: Hard
+        provenance:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Provenance
+        evidence_label:
+          $ref: '#/components/schemas/EvidenceLabel'
+          default: machine_authored
+        rationale:
+          type: [string, 'null']
+          maxLength: 140
+        group_id:
+          type: [string, 'null']
+        prerequisite_label:
+          type: [string, 'null']
+        selected:
+          type: [boolean, 'null']
+        group_satisfied:
+          type: [boolean, 'null']
+      type: object
+      required:
+      - prerequisite_skill_id
+      - target_skill_id
+      - edge_tier
+      - hard
+      title: PathPrerequisite
+    SkillResource:
+      properties:
+        skill_uri:
+          type: string
+          title: Skill Uri
+        title:
+          type: string
+          title: Title
+        url:
+          type: string
+          title: Url
+        publisher:
+          type: string
+          title: Publisher
+      type: object
+      required:
+      - skill_uri
+      - title
+      - url
+      - publisher
+      title: SkillResource
+    SkillExtractionRequest:
+      properties:
+        context:
+          type: string
+          enum:
+          - generic
+          - cv
+          title: Context
+        text:
+          type: string
+          maxLength: 100000
+          minLength: 1
+          title: Text
+          description: Decoded plain text from a CV or job description
+      type: object
+      required:
+      - text
+      title: SkillExtractionRequest
+      description: Request payload for extracting skills from free-form text.
+    SkillExtractionResponse:
+      properties:
+        extracted_skills:
+          items:
+            $ref: '#/components/schemas/SkillItem'
+          type: array
+          title: Extracted Skills
+        total_extracted:
+          type: integer
+          title: Total Extracted
+          default: 0
+      type: object
+      title: SkillExtractionResponse
+      description: Response payload containing extracted skills.
+    SkillItem:
+      properties:
+        uri:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Uri
+          description: ESCO concept URI
+        label:
+          type: string
+          title: Label
+          description: Skill preferred label or title
+        skill_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Skill Type
+          description: knowledge or skill/competence
+        relation_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Relation Type
+          description: essential or optional
+      type: object
+      required:
+      - label
+      title: SkillItem
+      description: Skill representation for skill extraction or catalog listings.
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+
+    LearnerQuickCheck:
+      type: object
+      required: [skill_id, label, action, instruction]
+      properties:
+        skill_id:
+          type: string
+        label:
+          type: string
+        action:
+          type: string
+          enum: [confirm_first, verify_cv]
+        instruction:
+          type: string
+        dependent_skill_ids:
+          type: array
+          items:
+            type: string

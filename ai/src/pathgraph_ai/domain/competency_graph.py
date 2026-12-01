@@ -12,6 +12,7 @@ from typing import Any
 
 import networkx as nx
 
+from pathgraph_ai.domain.computing import AI_ENGINEER, FULL_STACK, RELEASE_TRACKS, WEB_DEVELOPER, advisory_only_relationship, load_rows, merge_computing_skills, product_prerequisite
 from pathgraph_ai.domain.prerequisites import (
     PrerequisiteValidationError,
     parse_prerequisites_csv,
@@ -67,6 +68,21 @@ class CompetencyGraph:
         self._is_frozen: bool = False
         self.include_inferred_prerequisites: bool | None = None
         self.input_sha256: dict[str, str] = {}
+        self.computing_aliases: dict[str, str] = {}
+        self.scoped_prerequisites: dict[str, nx.DiGraph] = {}
+        self.scoped_advisory: dict[str, nx.DiGraph] = {}
+        self.scoped_exclusions: dict[str, set[tuple[str, str]]] = {}
+        self.scoped_demotions: dict[str, set[tuple[str, str]]] = {}
+        self.r6a_demotions: dict[tuple[str, str], tuple[set[str], str]] = {}
+        self.hard_edge_signals: dict[tuple[str, str, str], list[dict[str, str]]] = {}
+        self.source_track_skills: dict[str, set[str]] = {}
+        self.computing_profiles: dict[str, dict[str, int]] = {}
+        self.occupation_tracks: dict[str, str] = {}
+        self.first_language_defaults: dict[str, str] = {}
+        self.curriculum_order: dict[str, set[tuple[str, str]]] = {}
+        self.taxonomy_order: set[tuple[str, str]] = set()
+        self.foundation_predecessors: set[str] = set()
+        self.alternative_prerequisites: dict[str, dict[str, dict[str, dict[str, Any]]]] = {}
 
     @classmethod
     def from_processed_data(
@@ -76,15 +92,19 @@ class CompetencyGraph:
         *,
         include_inferred_prerequisites: bool = True,
         include_curriculum_prerequisites: bool = False,
+        computing_data_dir: Path | None = None,
+        load_generated_evidence: bool = True,
     ) -> CompetencyGraph:
         """Build the four graph layers and enforce only admitted strict prerequisite edges.
 
-        Serving explicitly disables inferred edges by default. The loader retains the
-        legacy inferred mode for offline analyses that use the candidate seed graph.
+        Computing serving admits only corroborated edges. The base graph keeps
+        the historical inferred mode for analyses that use the legacy seed.
         """
         if not prerequisites_csv_path.is_file():
             raise FileNotFoundError(f"Prerequisite seed file not found: {prerequisites_csv_path}")
         graph = cls()
+        # The historical inferred switch remains available on the base graph.
+        include_inferred_prerequisites = include_inferred_prerequisites and computing_data_dir is None
         graph.include_inferred_prerequisites = include_inferred_prerequisites
         current_idx = 0
 
@@ -107,7 +127,11 @@ class CompetencyGraph:
 
         # 1. Load 96 Tier 1 Occupations
         occs_file = processed_dir / "occupations.json"
-        for occ in read_json(occs_file):
+        occupations = read_json(occs_file)
+        if computing_data_dir is not None:
+            occupations.append({"conceptUri": FULL_STACK, "preferredLabel": "Full-Stack Developer",
+                                "iscoGroup": "2513", "taxonomy": "overlay"})
+        for occ in occupations:
             uri = register_entity(occ, "occupation")
             graph.occupations[uri] = occ
 
@@ -121,7 +145,10 @@ class CompetencyGraph:
 
         # 2. Load 13,939 Unique Skills
         skills_file = processed_dir / "skills.json"
-        for skill in read_json(skills_file):
+        skill_rows = read_json(skills_file)
+        if computing_data_dir is not None:
+            graph.computing_aliases = merge_computing_skills(skill_rows, computing_data_dir, graph.input_sha256)
+        for skill in skill_rows:
             uri = register_entity(skill, "skill")
             graph.skills[uri] = skill
 
@@ -190,6 +217,45 @@ class CompetencyGraph:
                 target_proficiency=target_p,
                 requirement_weight=weight,
             )
+
+        if computing_data_dir is not None:
+            for track, target, source in (("ai", AI_ENGINEER, AI_ENGINEER), ("full-stack", FULL_STACK, WEB_DEVELOPER)):
+                source_edges = graph.requirement_graph[source]
+                graph.source_track_skills[track] = set(source_edges)
+                if target != source:
+                    for skill, evidence in source_edges.items():
+                        graph.requirement_graph.add_edge(
+                            target, skill, **{**evidence, "relation_type": "optional",
+                                             "target_proficiency": settings.optional_target_proficiency,
+                                             "requirement_weight": settings.optional_requirement_weight,
+                                             "source_occupation": source, "source_relation": evidence["relation_type"]},
+                        )
+
+            for profile in load_rows(computing_data_dir / "career_profiles.csv", graph.input_sha256):
+                occupation = profile["occupation_id"]
+                skill = graph.computing_aliases[profile["skill_id"]]
+                relation = profile["relation"]
+                rank = int(profile["rank"])
+                level = float(profile["target_level"])
+                if (
+                    occupation not in graph.occupations or relation not in {"essential", "optional"}
+                    or rank < 1 or not 0 < level <= 1 or profile["provenance"] != "machine_authored"
+                ):
+                    raise ValueError(f"Invalid computing profile for {occupation} and {skill}")
+                if graph.occupation_tracks.setdefault(occupation, profile["track"]) != profile["track"]:
+                    raise ValueError(f"Inconsistent computing track for {occupation}")
+                ranking = graph.computing_profiles.setdefault(occupation, {})
+                if skill in ranking:
+                    raise ValueError(f"Duplicate computing requirement: {occupation} and {skill}")
+                ranking[skill] = rank
+                previous = graph.requirement_graph.get_edge_data(occupation, skill)
+                if previous is None or (relation == "essential" and previous["relation_type"] == "optional"):
+                    graph.requirement_graph.add_edge(
+                        occupation, skill, relation_type=relation, target_proficiency=level,
+                        requirement_weight=(settings.essential_requirement_weight if relation == "essential"
+                                            else settings.optional_requirement_weight),
+                        computing_profile=True,
+                    )
 
         # 4. Layer 2: Taxonomy Hierarchy (G_tax)
         tax_file = processed_dir / "skill_hierarchy.json"
@@ -268,10 +334,15 @@ class CompetencyGraph:
                 graph.advisory_prerequisites.add_edge(
                     e.prerequisite_skill_uri, e.target_skill_uri,
                     confidence=e.confidence, provenance=e.provenance, evidence_source=e.evidence_source,
-                    reviewer=e.reviewer, notes=e.notes,
+                    reviewer=e.reviewer, notes=e.notes, edge_tier="T3",
                 )
                 continue
             if not (reviewed or inferred_allowed):
+                if computing_data_dir is not None and provenance == "inferred":
+                    graph.advisory_prerequisites.add_edge(
+                        e.prerequisite_skill_uri, e.target_skill_uri, edge_tier="T2",
+                        provenance="machine_authored", notes=e.notes, evidence_source=e.evidence_source, confidence=e.confidence,
+                    )
                 continue
             graph.prerequisite_graph.add_edge(
                 e.prerequisite_skill_uri,
@@ -282,7 +353,16 @@ class CompetencyGraph:
                 evidence_source=e.evidence_source,
                 reviewer=e.reviewer,
                 notes=e.notes,
+                edge_tier="T0" if reviewed else "T2",
             )
+        if computing_data_dir is not None:
+            graph._load_computing_prerequisites(computing_data_dir)
+            if load_generated_evidence:
+                graph._load_generated_prerequisites(computing_data_dir)
+                graph._load_alternative_prerequisites(computing_data_dir)
+                graph._load_curriculum_order(computing_data_dir)
+                graph._load_two_track_prerequisites(computing_data_dir)
+
         admitted = graph.prerequisite_graph.number_of_edges()
         logger.info(
             "prerequisite_edges_loaded",
@@ -332,6 +412,302 @@ class CompetencyGraph:
         graph._is_frozen = True
         return graph
 
+    def _load_computing_prerequisites(self, directory: Path) -> None:
+        from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
+
+        rows = load_rows(directory / "prerequisite_evidence.csv", self.input_sha256)
+        resolver = LexicalResolver(self.skills)
+        candidates: dict[tuple[str, str], dict[str, Any]] = {}
+        for row in rows:
+            u = resolver.resolve(row["prerequisite"], allow_fuzzy=False).skill_uri
+            v = resolver.resolve(row["target"], allow_fuzzy=False).skill_uri
+            rationale = row["rationale"]
+            sources = tuple(source for source in (row["source_1"], row["source_2"]) if source)
+            if (
+                not u or not v or u == v or (u, v) in candidates
+                or not 0 < len(rationale) <= 140 or row["provenance"] != "machine_authored"
+                or len(sources) == 2 and sources[0].split("/")[2] == sources[1].split("/")[2]
+            ):
+                raise PrerequisiteValidationError(f"Invalid computing edge: {row}")
+            tier = "T1" if len(sources) == 2 else "T2"
+            candidates[u, v] = {
+                "edge_tier": tier, "provenance": "machine_authored", "notes": rationale,
+                "confidence": 0.5 if tier == "T2" else 0.75,
+                "evidence_source": sources[0] if sources else "machine_authored:pedagogical_order",
+                "evidence_sources": sources,
+            }
+
+        hard = self.prerequisite_graph
+        new_hard = {
+            pair: evidence for pair, evidence in candidates.items()
+            if evidence["edge_tier"] <= settings.edge_min_tier and not hard.has_edge(*pair)
+        }
+        hard.add_edges_from((u, v, evidence) for (u, v), evidence in new_hard.items())
+        active = hard.subgraph([node for node, degree in hard.degree() if degree])
+        if not nx.is_directed_acyclic_graph(active):
+            raise PrerequisiteValidationError("Computing prerequisites introduce a strict cycle.")
+        reduced = nx.transitive_reduction(active)
+        hard.remove_edges_from(pair for pair in new_hard if not reduced.has_edge(*pair))
+
+        for (u, v), evidence in candidates.items():
+            if not hard.has_edge(u, v) and evidence["edge_tier"] > settings.edge_min_tier:
+                self.advisory_prerequisites.add_edge(u, v, **evidence)
+
+    def _load_generated_prerequisites(self, directory: Path) -> None:
+        # Prefer the generated, reduced evidence over conflicting legacy T2 candidates.
+        self.advisory_prerequisites.remove_edges_from([
+            (u, v) for u, v, data in self.advisory_prerequisites.edges(data=True) if data["edge_tier"] == "T2"
+        ])
+        structural = nx.DiGraph(self.prerequisite_graph.edges())
+        structural.add_edges_from(
+            (u, v) for u, v, evidence in self.advisory_prerequisites.edges(data=True)
+            if evidence["edge_tier"] == "T1"
+        )
+        for row in load_rows(directory / "generated_prerequisites.csv", self.input_sha256):
+            u, v = row["prerequisite"], row["target"]
+            tier = row["tier"]
+            if (
+                u not in self.skills or v not in self.skills or u == v or structural.has_edge(u, v)
+                or row["provenance"] != "machine_authored" or not 0 < len(row["rationale"]) <= 140
+                or tier not in {"T1", "T2"} or not row["signal_1"]
+                or (tier == "T1" and (not row["signal_2"] or row["signal_1"] == row["signal_2"]))
+            ):
+                raise PrerequisiteValidationError(f"Invalid prerequisite evidence: {u} -> {v}")
+            structural.add_edge(u, v)
+            graph = self.prerequisite_graph if tier <= settings.edge_min_tier else self.advisory_prerequisites
+            graph.add_edge(
+                u, v, edge_tier=tier, provenance=row["provenance"], notes=row["rationale"],
+                evidence_source=row["signal_1"], evidence_sources=tuple(filter(None, (row["signal_1"], row["signal_2"]))),
+                confidence=0.75 if tier == "T1" else 0.5,
+            )
+        if not nx.is_directed_acyclic_graph(structural):
+            raise PrerequisiteValidationError("Generated prerequisite graph contains a cycle.")
+
+    def _load_alternative_prerequisites(self, directory: Path) -> None:
+        from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
+
+        resolver = LexicalResolver(self.skills)
+        topology = nx.DiGraph(self.prerequisite_graph.edges())
+        topology.add_edges_from(
+            (u, v) for u, v, evidence in self.advisory_prerequisites.edges(data=True) if evidence["edge_tier"] == "T2"
+        )
+        identities: dict[str, tuple[str, str]] = {}
+        for row in load_rows(directory / "prerequisite_alternatives.csv", self.input_sha256):
+            group, tier = row["group_id"], row["tier"]
+            u = resolver.resolve(row["prerequisite"], allow_fuzzy=False).skill_uri
+            v = resolver.resolve(row["target"], allow_fuzzy=False).skill_uri
+            if (
+                not u or not v or u == v or not group or not 0 < len(row["rationale"]) <= 140
+                or tier not in {"T1", "T2"} or not row["signal_1"]
+                or (tier == "T1" and (not row["signal_2"] or row["signal_1"] == row["signal_2"]))
+                or identities.setdefault(group, (v, tier)) != (v, tier)
+            ):
+                raise PrerequisiteValidationError(f"Invalid alternative prerequisite: {group}")
+            members = self.alternative_prerequisites.setdefault(v, {}).setdefault(group, {})
+            if u in members or self.prerequisite_graph.has_edge(u, v):
+                raise PrerequisiteValidationError(f"Duplicated or required alternative member: {group}")
+            members[u] = {
+                "edge_tier": tier, "provenance": "machine_authored", "notes": row["rationale"],
+                "evidence_sources": tuple(filter(None, (row["signal_1"], row["signal_2"]))),
+            }
+            topology.add_edge(u, v)
+        if any(len(self.alternative_prerequisites[v][group]) < 2 for group, (v, _) in identities.items()):
+            raise PrerequisiteValidationError("Each prerequisite group needs multiple alternatives.")
+        if not nx.is_directed_acyclic_graph(topology):
+            raise PrerequisiteValidationError("Alternative prerequisite graph contains a cycle.")
+
+    def _load_curriculum_order(self, directory: Path) -> None:
+        from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
+
+        resolver = LexicalResolver(self.skills)
+        for row in load_rows(directory / "first_language_defaults.csv", self.input_sha256):
+            uri = resolver.resolve(row["prerequisite"], allow_fuzzy=False).skill_uri
+            if not uri or row["track"] in self.first_language_defaults:
+                raise PrerequisiteValidationError("Invalid default first language.")
+            if any(
+                uri not in members for groups in self.alternative_prerequisites.values()
+                for group, members in groups.items() if group.startswith("first-language-")
+            ):
+                raise PrerequisiteValidationError("Default first language is missing from a group.")
+            self.first_language_defaults[row["track"]] = uri
+
+        for row in load_rows(directory / "curriculum_order.csv", self.input_sha256):
+            earlier, later = (resolver.resolve(row[name], allow_fuzzy=False).skill_uri for name in ("earlier", "later"))
+            if not earlier or not later or earlier == later:
+                raise PrerequisiteValidationError("Invalid curriculum ordering pair.")
+            self.curriculum_order.setdefault(row["track"], set()).add((earlier, later))
+        # Historical demotions retain teaching order when both endpoints are already in the plan.
+        demotions = directory / "r6a_demotions.csv"
+        if demotions.is_file():
+            for row in load_rows(demotions, self.input_sha256):
+                pair = row["prerequisite_id"], row["dependent_id"]
+                tracks = set(row["tracks"].split("|"))
+                if (pair[0] == pair[1] or not all(uri in self.skills for uri in pair)
+                        or pair in self.r6a_demotions or not tracks <= {"ai", "full-stack"}
+                        or not row["reason"].strip()):
+                    raise PrerequisiteValidationError(f"Invalid R6A demotion: {row}")
+                self.r6a_demotions[pair] = tracks, row["reason"]
+        shared_order = self.curriculum_order.pop("featured", set()) | self.r6a_demotions.keys()
+        for track in RELEASE_TRACKS:
+            self.curriculum_order.setdefault(track, set()).update(shared_order)
+        full_stack_order = self.curriculum_order.get("full-stack", set())
+        self.curriculum_order["full-stack-django"] = full_stack_order | self.curriculum_order.get("full-stack-django", set())
+        self.taxonomy_order = {
+            (broader, narrower) for narrower, broader in self.taxonomy_graph.edges()
+            if broader in self.skills and narrower in self.skills
+        }
+        self.foundation_predecessors = {child for _, child in self.taxonomy_order}
+        self.foundation_predecessors.update(
+            child for pairs in self.curriculum_order.values() for _, child in pairs
+        )
+
+    def _load_two_track_prerequisites(self, directory: Path) -> None:
+        from urllib.parse import urlsplit
+
+        from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
+
+        from pathgraph_ai.domain.prerequisite_review import (
+            apply_reviews, has_independent_signals, load_hard_edge_signals,
+        )
+
+        load_hard_edge_signals(self, directory / "hard-edge-signals.csv")
+        source = directory / "two_track_prerequisites.csv"
+        if source.is_file():
+            resolver = LexicalResolver(self.skills)
+            for row in load_rows(source, self.input_sha256):
+                track = row["track"]
+                u, v = (resolver.resolve(row[key], allow_fuzzy=False).skill_uri
+                        for key in ("prerequisite", "dependent"))
+                sources = tuple(filter(None, (row["source_1"], row["source_2"])))
+                urls = [urlsplit(url) for url in sources]
+                rationale, tier = row["rationale"], row.get("tier") or "T1"
+                if (
+                    track not in {"ai", "full-stack"} or not u or not v or u == v
+                    or tier not in {"T1", "T2"} or not 0 < len(rationale) <= 140
+                    or any(url.scheme != "https" or not url.hostname for url in urls)
+                    or not (urls or self.hard_edge_signals.get((track, u, v)))
+                ):
+                    raise PrerequisiteValidationError(f"Invalid scoped prerequisite: {row}")
+                hard = self.scoped_prerequisites.setdefault(track, nx.DiGraph())
+                advisory = self.scoped_advisory.setdefault(track, nx.DiGraph())
+                shared = self.prerequisite_graph.get_edge_data(u, v)
+                # An existing hard edge can receive scoped corroboration while retaining its original tier.
+                if shared and (tier != "T1" or shared["evidence_source"] not in sources):
+                    raise PrerequisiteValidationError(f"Scoped evidence conflicts with a shared edge: {track}: {u} -> {v}")
+                if hard.has_edge(u, v) or advisory.has_edge(u, v):
+                    raise PrerequisiteValidationError(f"Duplicate scoped prerequisite: {track}: {u} -> {v}")
+                if shared:
+                    tier = shared["edge_tier"]
+                graph = hard if tier in {"T0", "T1"} else advisory
+                graph.add_edge(u, v, edge_tier=tier, provenance="machine_authored",
+                               notes=rationale, evidence_sources=sources,
+                               evidence_source=sources[0] if sources else "hard-edge-signals.csv")
+
+        audit = directory / "review_sheet_exclusions.csv"
+        if audit.is_file():
+            for row in load_rows(audit, self.input_sha256):
+                if row["track"] in {"ai", "full-stack"}:
+                    u, v = row["prerequisite_id"], row["dependent_id"]
+                    if u not in self.skills or v not in self.skills or not row["reason"].strip():
+                        raise PrerequisiteValidationError(f"Invalid track review exclusion: {u} -> {v}")
+                    track = row["track"]
+                    self.scoped_exclusions.setdefault(track, set()).add((u, v))
+                    for scoped in (self.scoped_prerequisites, self.scoped_advisory):
+                        if track in scoped and scoped[track].has_edge(u, v):
+                            scoped[track].remove_edge(u, v)
+        for track in ("ai", "full-stack"):
+            hard = self.scoped_prerequisites.setdefault(track, nx.DiGraph())
+            advisory = self.scoped_advisory.setdefault(track, nx.DiGraph())
+            shared = self.prerequisite_graph
+            audited_exclusions = set(self.scoped_exclusions.get(track, ()))
+            for u, v in set(hard.edges()) | set(shared.edges()):
+                evidence = hard.get_edge_data(u, v) or shared[u][v]
+                exercise = hard.has_edge(u, v) and track == "full-stack" and v == "pg:skill/docker"
+                weak = not has_independent_signals(self.hard_edge_signals.get((track, u, v), ()))
+                # A tool or vendor implementation may contextualise a lesson, but cannot block it.
+                if (weak or product_prerequisite(self.skills[u])
+                        or (advisory_only_relationship(self.skills[u], self.skills[v]) and not exercise)):
+                    if hard.has_edge(u, v):
+                        hard.remove_edge(u, v)
+                    if shared.has_edge(u, v):
+                        self.scoped_demotions.setdefault(track, set()).add((u, v))
+                    if (u, v) not in audited_exclusions:
+                        advisory.add_edge(u, v, **{**evidence, "edge_tier": "T2"})
+        apply_reviews(self, directory / "review_verdicts.csv")
+        for track in sorted(self.scoped_prerequisites.keys() | self.scoped_exclusions.keys()):
+            topology = nx.DiGraph()
+            topology.add_edges_from(
+                (u, v) for v in self.skills for u in self.hard_predecessors(v, track)
+            )
+            topology.add_edges_from(
+                (u, v) for v, groups in self.alternative_prerequisites.items()
+                for group in groups for u in self.alternative_members(v, group, track)
+                if self.alternative_members(v, group, track)[u]["edge_tier"] <= settings.edge_min_tier
+            )
+            if not nx.is_directed_acyclic_graph(topology):
+                raise PrerequisiteValidationError(f"Scoped prerequisites introduce a cycle: {track}")
+
+    @staticmethod
+    def _scope(track: str) -> str:
+        return "full-stack" if track == "full-stack-django" else track
+
+    def scoped_predecessors(self, skill: str, track: str) -> dict[str, dict[str, Any]]:
+        scoped = self.scoped_prerequisites.get(self._scope(track))
+        return {
+            u: edge for u, edge in scoped.pred.get(skill, {}).items()
+            if edge["edge_tier"] <= settings.edge_min_tier
+        } if scoped is not None else {}
+
+    def hard_predecessors(self, skill: str, track: str) -> dict[str, dict[str, Any]]:
+        scope = self._scope(track)
+        excluded = self.scoped_exclusions.get(scope, set()) | self.scoped_demotions.get(scope, set())
+        shared = {u: edge for u, edge in self.prerequisite_graph.pred.get(skill, {}).items()
+                  if (u, skill) not in excluded}
+        return {**shared, **self.scoped_predecessors(skill, track)}
+
+    def advisory_predecessors(self, skill: str, track: str) -> dict[str, dict[str, Any]]:
+        scope = self._scope(track)
+        scoped = self.scoped_advisory.get(scope)
+        excluded = self.scoped_exclusions.get(scope, ())
+        shared = {u: edge for u, edge in self.advisory_prerequisites.pred.get(skill, {}).items()
+                  if (u, skill) not in excluded}
+        return {**shared, **(scoped.pred.get(skill, {}) if scoped is not None else {})}
+
+    def alternative_members(self, target: str, group: str, track: str) -> dict[str, dict[str, Any]]:
+        members = self.alternative_prerequisites[target][group]
+        if track in RELEASE_TRACKS and group.startswith("first-language-"):
+            members = {uri: evidence for uri, evidence in members.items()
+                       if uri != self.computing_aliases.get("pg:skill/c-sharp")}
+        if track in RELEASE_TRACKS:
+            from pathgraph_ai.domain.prerequisite_review import has_independent_signals
+
+            scope = self._scope(track)
+            if any(product_prerequisite(self.skills[uri])
+                   or not has_independent_signals(self.hard_edge_signals.get((scope, uri, target), ()))
+                   for uri in members):
+                # Keep the choices available for practice when the group cannot constrain eligibility.
+                return {uri: {**evidence, "edge_tier": "T2"} for uri, evidence in members.items()}
+        return members
+
+    def select_alternatives(
+        self, target: str, known: set[str], track: str = "",
+    ) -> list[tuple[str, str, dict[str, Any]]]:
+        """Choose one known member if possible, otherwise a stable default, for each group."""
+        result = []
+        for group in sorted(self.alternative_prerequisites.get(target, {})):
+            members = self.alternative_members(target, group, track)
+            eligible = known.intersection(members) or members.keys()
+            default = self.first_language_defaults.get(track) if group.startswith("first-language-") else None
+            selected = default if default in eligible else min(eligible)
+            result.append((group, selected, members[selected]))
+        return result
+
+    def effective_prerequisites(self, target: str, known: set[str], track: str = "") -> set[str]:
+        return self.hard_predecessors(target, track).keys() | {
+            member for _, member, evidence in self.select_alternatives(target, known, track)
+            if evidence["edge_tier"] <= settings.edge_min_tier
+        }
+
     def get_occupation(self, uri: str) -> dict[str, Any] | None:
         return self.occupations.get(uri)
 
@@ -364,10 +740,12 @@ class CompetencyGraph:
             return nx.ancestors(self.prerequisite_graph, skill_uri)
         return set(self.prerequisite_graph.predecessors(skill_uri))
 
-    def get_unmet_prerequisites(self, skill_uri: str, satisfied_skill_uris: set[str]) -> set[str]:
+    def get_unmet_prerequisites(
+        self, skill_uri: str, satisfied_skill_uris: set[str], track: str = "",
+    ) -> set[str]:
         """Collect required ancestors, stopping at each already satisfied prerequisite."""
         unmet: set[str] = set()
-        pending = list(self.get_prerequisites(skill_uri))
+        pending = list(self.effective_prerequisites(skill_uri, satisfied_skill_uris, track))
         while pending:
             uri = pending.pop()
             if uri in satisfied_skill_uris or uri in unmet:
@@ -375,7 +753,7 @@ class CompetencyGraph:
             if uri not in self.skills:
                 raise PrerequisiteValidationError(f"Unknown prerequisite skill '{uri}' for '{skill_uri}'")
             unmet.add(uri)
-            pending.extend(self.get_prerequisites(uri))
+            pending.extend(self.effective_prerequisites(uri, satisfied_skill_uris, track))
         return unmet
 
     def get_dependents(self, skill_uri: str, transitive: bool = False) -> set[str]:

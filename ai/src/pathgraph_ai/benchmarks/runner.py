@@ -76,6 +76,7 @@ class BenchmarkRunner:
                 include_curriculum_prerequisites=(
                     mode != "legacy_experiment" and settings.include_curriculum_prerequisites
                 ),
+                computing_data_dir=settings.computing_data_dir if mode == "serving" else None,
             )
         else:
             self.graph = graph

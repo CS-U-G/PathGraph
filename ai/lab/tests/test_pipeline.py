@@ -121,7 +121,10 @@ def test_precomputed_similarity_is_measured_without_changing_path(runtime: pipel
 
 
 def test_catalog_uses_exact_scheduled_skill_ids(runtime: pipeline.Runtime, monkeypatch: pytest.MonkeyPatch) -> None:
-    catalog = pytest.importorskip("pathgraph_ai.recommenders.resource_catalog").RESOURCES
+    resources_module = pytest.importorskip("pathgraph_ai.recommenders.resource_catalog")
+    python = "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+    catalog = {python: resources_module.RESOURCES[python]}
+    monkeypatch.setattr(resources_module, "VERIFIED_RESOURCES", {python: [catalog[python]]})
     target = next(uri for label, uri in pipeline.occupation_choices() if label == "artificial intelligence engineer")
     result = pipeline.run_pipeline(target, include_inferred=True)
     path = [step["skill_id"] for step in result["recommendation"]["learning_path"]]
@@ -133,7 +136,7 @@ def test_catalog_uses_exact_scheduled_skill_ids(runtime: pipeline.Runtime, monke
         for uri in path if uri in catalog
     ]
 
-    monkeypatch.setattr(pipeline, "_RESOURCE_CATALOG", None)
+    monkeypatch.setattr(pipeline, "_resources_for", None)
     without_catalog = pipeline.run_pipeline(target, include_inferred=True)
     assert without_catalog["error"] is None
     assert without_catalog["resources"]["status"] == "unavailable"

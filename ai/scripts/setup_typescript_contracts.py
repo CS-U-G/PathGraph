@@ -1,5 +1,4 @@
 import json
-import shutil
 from pathlib import Path
 
 repo_root = Path(__file__).resolve().parent.parent.parent
@@ -49,7 +48,7 @@ package_json = {
     "main": "types/index.ts",
     "scripts": {
         "codegen": "openapi-typescript ai.openapi.yaml -o types/ai.contract.ts",
-        "codegen:frontend": "openapi-typescript ai.openapi.yaml -o ../frontend/src/app/core/contracts/ai.contract.ts"
+        "codegen:frontend": "npm run codegen"
     },
     "devDependencies": {
         "openapi-typescript": "^7.13.0"
@@ -58,7 +57,10 @@ package_json = {
 (contracts_dir / "package.json").write_text(json.dumps(package_json, indent=2), encoding="utf-8")
 print(f"Wrote {contracts_dir / 'package.json'}")
 
-# 3. Copy generated files to frontend core contracts
-shutil.copy2(types_dir / "ai.contract.ts", frontend_contracts_dir / "ai.contract.ts")
-(frontend_contracts_dir / "index.ts").write_text(index_ts_content, encoding="utf-8")
-print(f"Copied contract types to {frontend_contracts_dir}")
+# 3. Preserve frontend import paths through the shared generated contract.
+shared_types = "../../../../../contracts/types"
+for filename, target in (("index.ts", "index"), ("ai.contract.ts", "ai.contract")):
+    (frontend_contracts_dir / filename).write_text(
+        f'export type * from "{shared_types}/{target}";\n', encoding="utf-8",
+    )
+print(f"Wrote shared contract re-exports to {frontend_contracts_dir}")

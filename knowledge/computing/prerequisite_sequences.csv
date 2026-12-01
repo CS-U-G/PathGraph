@@ -1,0 +1,37 @@
+prerequisite,target,rationale
+Problem decomposition,Git,Let learners shape a small problem before introducing version control.
+Computer networking,network engineering,Networking fundamentals introduce the layered models used to design networks.
+Operating systems,Patch management,Software update workflows depend on the host operating system.
+System logging,Incident management,Event logs provide the timeline used during incident triage.
+Operating systems,Docker,A container shares core resources with its host operating system.
+Backup strategies,migrate existing data,Plan backups and recovery before changing production data placement.
+Information security,implement ICT security policies,Security policies put information protection principles into operation.
+use back-up and recovery tools,implement ICT recovery system,Practise restoring data before taking responsibility for system recovery.
+Operating systems,software components libraries,Platform and process concepts help explain how installed system libraries are loaded.
+ICT system user requirements,interpret technical texts,Use concrete system requirements to guide reading of technical documentation.
+manage system testing,quality assurance methodologies,System test cases provide concrete examples for discussing quality assurance.
+operating systems,systems development life-cycle,System foundations provide context for planning and testing system changes.
+HTTP,ICT system integration,An HTTP contract is one concrete example of how independent systems communicate.
+Security auditing,execute ICT audits,Practise interpreting control evidence before conducting an ICT audit.
+Application security,execute software tests,Trace application boundaries before examining security-oriented test coverage.
+Security logging,monitor system performance,Interpret operational event logs before relating them to observed performance.
+Threat modeling,analyse the context of an organisation,A threat model makes system boundaries and stakeholders concrete.
+computer programming,conduct ICT code review,Reading code is the starting point for reviewing its behavior.
+ethics,develop code exploits,Review authorization and professional ethics before considering security testing work.
+ethics,execute social engineering tests,Consider scope and authorization before discussing social engineering assessments.
+monitor system performance,building systems monitoring technology,System monitoring introduces measurements and alerts used in building monitoring.
+Threat modeling,address problems critically,Threat models give learners concrete scenarios for structured risk analysis.
+Operating systems,use scripting programming,Operating-system concepts give context for scripts that automate routine work.
+Data modeling,computer science,Data modeling is a concrete topic through which learners can revisit computing theory.
+Software testing,Integration testing,Learn what a test checks before testing interactions across components.
+Web accessibility,collect customer feedback on applications,Accessibility provides a concrete lens for gathering feedback about barriers.
+Relational databases,migrate existing data,Review table structure and relationships for a relational data migration.
+Object-oriented programming,Design patterns,Object and interface vocabulary helps explain common design patterns.
+Data structures,develop automated migration methods,Understand the shape of data before designing repeatable transfers.
+Problem decomposition,perform scientific research,Decomposing a problem can help frame a focused investigation.
+Requirements analysis,manage engineering project,Project planning depends on understanding intended deliverables.
+Linux,use scripting programming,Linux provides a concrete environment for introductory scripting practice.
+Application security,conduct ICT code review,Use application trust boundaries to guide a defensive code review.
+Linux,Docker,Linux process and filesystem familiarity helps explain container behavior.
+Patch management,implement ICT security policies,Patch workflows provide a concrete example of applying security policy.
+Incident management,information security strategy,Incident practices help explain the responsibilities an information security strategy sets.

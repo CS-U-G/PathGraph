@@ -1,0 +1,503 @@
+skill_id,url,title,provider,level,type,cost,language,verified_at,status
+http://data.europa.eu/esco/skill/1ffac4ac-fda7-407d-8ed1-ca8f4a8dc146,https://angular.dev/guide,,Angular,core,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/1ffac4ac-fda7-407d-8ed1-ca8f4a8dc146,https://angular.dev/overview,,Angular,core,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,https://docs.python.org/3/tutorial/,,Python Software Foundation,foundation,course,free,en,,unverified
+http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,https://docs.python.org/3/tutorial/introduction.html,,Python,core,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting,,MDN,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1,https://docs.python.org/3/library/pdb.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,https://developers.google.com/machine-learning/crash-course,,Google Developers,core,course,free,en,,unverified
+http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,https://scikit-learn.org/stable/getting_started.html,,scikit-learn,core,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting,,MDN,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model,,MDN,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,https://developer.mozilla.org/en-US/docs/Web/API/Web_Components,,MDN,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference,,MDN,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array,,MDN,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map,,MDN,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,https://nodejs.org/api/,,Node.js,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,https://nodejs.org/en/learn,,Node.js,foundation,course,free,en,,unverified
+http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,https://react.dev/learn,,React,foundation,course,free,en,,unverified
+http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,https://react.dev/reference/react,,React,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,https://vuejs.org/guide/introduction.html,,Vue,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,https://www.typescriptlang.org/docs/handbook/intro.html,,TypeScript,foundation,course,free,en,,unverified
+http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a,https://learn.microsoft.com/en-us/dotnet/csharp/,,Microsoft Learn,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/4da171e5-779c-4983-a76f-91c16751e99f,https://dev.mysql.com/doc/,,MySQL,core,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,https://dev.mysql.com/doc/,,MySQL,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,https://docs.python.org/3/library/sqlite3.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,https://spark.apache.org/docs/latest/,,Apache Spark,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,https://www.postgresql.org/docs/current/sql.html,,PostgreSQL,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,https://www.postgresql.org/docs/current/tutorial-sql.html,,PostgreSQL,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,https://www.postgresql.org/docs/current/tutorial.html,,PostgreSQL,foundation,course,free,en,,unverified
+http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,https://www.sqlite.org/docs.html,,SQLite,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,https://www.sqlite.org/lang.html,,SQLite,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,https://docs.ansible.com/,,Ansible,core,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,https://docs.python.org/3/library/unittest.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,https://docs.python.org/3/library/unittest.mock.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,https://go.dev/doc/,,Go Project,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/7b0d5000-00da-4864-b776-6de49a87a669,https://pytorch.org/tutorials/,,PyTorch,core,course,free,en,,unverified
+http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,https://docs.python.org/3/library/statistics.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,https://docs.scipy.org/doc/scipy/tutorial/,,SciPy,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,https://docs.scipy.org/doc/scipy/tutorial/stats.html,,SciPy,core,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68,https://angular.dev/guide,,Angular,core,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68,https://angular.dev/overview,,Angular,core,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68,https://vuejs.org/guide/introduction.html,,Vue,core,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68,https://www.typescriptlang.org/docs/handbook/intro.html,,TypeScript,core,course,free,en,,unverified
+http://data.europa.eu/esco/skill/8fa510d0-a8a6-4932-a361-00f8442cfe23,https://www.wireshark.org/docs/,,Wireshark Foundation,core,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996,https://www.postgresql.org/docs/current/ddl.html,,PostgreSQL,core,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996,https://www.postgresql.org/docs/current/indexes.html,,PostgreSQL,core,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996,https://www.postgresql.org/docs/current/mvcc.html,,PostgreSQL,core,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996,https://www.postgresql.org/docs/current/sql.html,,PostgreSQL,core,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996,https://www.postgresql.org/docs/current/tutorial-sql.html,,PostgreSQL,core,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996,https://www.postgresql.org/docs/current/tutorial.html,,PostgreSQL,core,course,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/collections.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/concurrent.futures.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/csv.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/ipaddress.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/json.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/logging.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/pathlib.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/pdb.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/profile.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/socket.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/sqlite3.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/statistics.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/subprocess.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/unittest.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/library/unittest.mock.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/reference/,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/tutorial/classes.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/tutorial/controlflow.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://docs.python.org/3/tutorial/datastructures.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://matplotlib.org/stable/users/index.html,,Matplotlib,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://numpy.org/doc/stable/user/,,NumPy,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,https://pandas.pydata.org/docs/user_guide/,,pandas,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,https://developer.mozilla.org/en-US/docs/Learn_web_development,,MDN,foundation,course,free,en,,unverified
+http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core,,MDN,foundation,course,free,en,,unverified
+http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout,,MDN,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics,,MDN,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777,https://developer.mozilla.org/en-US/docs/Web/CSS,,MDN,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080,https://docs.pytorch.org/tutorials/beginner/basics/intro.html,,PyTorch,core,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080,https://pytorch.org/tutorials/,,PyTorch,core,course,free,en,,unverified
+http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080,https://www.tensorflow.org/guide,,TensorFlow,core,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/f9a6f35b-01a7-40c9-8b61-b6ee46f97272,https://docs.docker.com/get-started/,,Docker,foundation,tutorial,free,en,,unverified
+http://data.europa.eu/esco/skill/f9a6f35b-01a7-40c9-8b61-b6ee46f97272,https://docs.python.org/3/library/pathlib.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/f9a6f35b-01a7-40c9-8b61-b6ee46f97272,https://docs.python.org/3/library/pdb.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+http://data.europa.eu/esco/skill/f9a6f35b-01a7-40c9-8b61-b6ee46f97272,https://docs.python.org/3/library/subprocess.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/accessibility-testing,https://developer.mozilla.org/en-US/docs/Web/Accessibility,,MDN,advanced,reference,free,en,,unverified
+pg:skill/alerting,https://grafana.com/docs/,,Grafana,core,reference,free,en,,unverified
+pg:skill/alerting,https://prometheus.io/docs/introduction/overview/,,Prometheus,core,reference,free,en,,unverified
+pg:skill/amazon-web-services,https://docs.aws.amazon.com/,,AWS,core,reference,free,en,,unverified
+pg:skill/apache-airflow,https://airflow.apache.org/docs/,,Apache Airflow,core,reference,free,en,,unverified
+pg:skill/apache-flink,https://flink.apache.org/what-is-flink/what-is-flink/,,Apache Flink,core,reference,free,en,,unverified
+pg:skill/apache-kafka,https://kafka.apache.org/documentation/,,Apache Kafka,core,reference,free,en,,unverified
+pg:skill/apache-spark,https://spark.apache.org/docs/latest/,,Apache Spark,core,reference,free,en,,unverified
+pg:skill/api-design,https://graphql.org/learn/,,GraphQL Foundation,core,tutorial,free,en,,unverified
+pg:skill/api-design,https://spec.openapis.org/oas/latest.html,,OpenAPI Initiative,core,reference,free,en,,unverified
+pg:skill/api-security,https://cheatsheetseries.owasp.org/,,OWASP,core,reference,free,en,,unverified
+pg:skill/aria,https://developer.mozilla.org/en-US/docs/Web/Accessibility,,MDN,core,reference,free,en,,unverified
+pg:skill/arrays,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array,,MDN,foundation,reference,free,en,,unverified
+pg:skill/asp-net-core,https://learn.microsoft.com/en-us/dotnet/,,Microsoft Learn,core,reference,free,en,,unverified
+pg:skill/authentication,https://cheatsheetseries.owasp.org/,,OWASP,foundation,reference,free,en,,unverified
+pg:skill/authentication,https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication,,MDN,core,tutorial,free,en,,unverified
+pg:skill/authentication,https://graphql.org/learn/,,GraphQL Foundation,foundation,tutorial,free,en,,unverified
+pg:skill/authentication,https://owasp.org/www-project-application-security-verification-standard/,,OWASP,foundation,reference,free,en,,unverified
+pg:skill/autoscaling,https://kubernetes.io/docs/,,Kubernetes,advanced,reference,free,en,,unverified
+pg:skill/autoscaling,https://kubernetes.io/docs/concepts/,,Kubernetes,advanced,reference,free,en,,unverified
+pg:skill/avro,https://avro.apache.org/docs/,,Apache Avro,foundation,reference,free,en,,unverified
+pg:skill/aws-lambda,https://docs.aws.amazon.com/,,AWS,core,reference,free,en,,unverified
+pg:skill/backpropagation,https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial,,PyTorch,core,tutorial,free,en,,unverified
+pg:skill/backup-strategies,https://docs.aws.amazon.com/,,AWS,foundation,reference,free,en,,unverified
+pg:skill/backup-strategies,https://documentation.ubuntu.com/server/,,Ubuntu,foundation,reference,free,en,,unverified
+pg:skill/backup-strategies,https://learn.microsoft.com/en-us/windows-server/,,Microsoft Learn,foundation,reference,free,en,,unverified
+pg:skill/bash,https://www.gnu.org/software/bash/manual/,,GNU,core,reference,free,en,,unverified
+pg:skill/batch-processing,https://airflow.apache.org/docs/,,Apache Airflow,core,reference,free,en,,unverified
+pg:skill/batch-processing,https://flink.apache.org/what-is-flink/what-is-flink/,,Apache Flink,core,reference,free,en,,unverified
+pg:skill/batch-processing,https://spark.apache.org/docs/latest/,,Apache Spark,core,reference,free,en,,unverified
+pg:skill/benchmarking,https://docs.python.org/3/library/profile.html,,Python Software Foundation,core,reference,free,en,,unverified
+pg:skill/bigquery,https://cloud.google.com/docs,,Google Cloud,core,reference,free,en,,unverified
+pg:skill/build-automation,https://docs.github.com/en/actions,,GitHub,core,reference,free,en,,unverified
+pg:skill/build-automation,https://docs.python.org/3/library/,,Python Software Foundation,core,reference,free,en,,unverified
+pg:skill/calculus,https://d2l.ai/chapter_preliminaries/index.html,,Dive into Deep Learning,core,tutorial,free,en,,unverified
+pg:skill/certificate-validation,https://docs.openssl.org/,,OpenSSL,core,reference,free,en,,unverified
+pg:skill/cidr,https://docs.python.org/3/library/ipaddress.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/classification,https://developers.google.com/machine-learning/crash-course,,Google Developers,core,course,free,en,,unverified
+pg:skill/classification,https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall,,Google Developers,core,tutorial,free,en,,unverified
+pg:skill/classification,https://scikit-learn.org/stable/user_guide.html,,scikit-learn,core,reference,free,en,,unverified
+pg:skill/client-side-routing,https://angular.dev/guide,,Angular,core,tutorial,free,en,,unverified
+pg:skill/client-side-routing,https://angular.dev/overview,,Angular,core,reference,free,en,,unverified
+pg:skill/cloud-computing,https://developer.hashicorp.com/terraform/docs,,HashiCorp,foundation,reference,free,en,,unverified
+pg:skill/cloud-cost-management,https://cloud.google.com/docs,,Google Cloud,core,reference,free,en,,unverified
+pg:skill/cloud-cost-management,https://docs.aws.amazon.com/,,AWS,core,reference,free,en,,unverified
+pg:skill/cloud-cost-management,https://learn.microsoft.com/en-us/azure/,,Microsoft Learn,core,reference,free,en,,unverified
+pg:skill/cloud-identity-management,https://cloud.google.com/docs,,Google Cloud,core,reference,free,en,,unverified
+pg:skill/cloud-identity-management,https://learn.microsoft.com/en-us/azure/,,Microsoft Learn,core,reference,free,en,,unverified
+pg:skill/code-review,https://docs.github.com/en,,GitHub,foundation,reference,free,en,,unverified
+pg:skill/code-review,https://git-scm.com/book/en/v2,,Git,foundation,course,free,en,,unverified
+pg:skill/columnar-storage,https://parquet.apache.org/docs/,,Apache Parquet,advanced,reference,free,en,,unverified
+pg:skill/command-line,https://docs.python.org/3/library/pdb.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/command-line,https://www.gnu.org/software/bash/manual/,,GNU,foundation,reference,free,en,,unverified
+pg:skill/computer-networking,https://docs.docker.com/,,Docker,foundation,reference,free,en,,unverified
+pg:skill/concurrency,https://docs.python.org/3/library/concurrent.futures.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/concurrency,https://www.postgresql.org/docs/current/mvcc.html,,PostgreSQL,foundation,reference,free,en,,unverified
+pg:skill/configuration-management,https://developer.hashicorp.com/terraform/docs,,HashiCorp,core,reference,free,en,,unverified
+pg:skill/configuration-management,https://docs.ansible.com/,,Ansible,core,reference,free,en,,unverified
+pg:skill/configuration-management,https://learn.microsoft.com/en-us/powershell/,,Microsoft Learn,core,reference,free,en,,unverified
+pg:skill/confusion-matrix,https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html,,scikit-learn,core,tutorial,free,en,,unverified
+pg:skill/container-fundamentals,https://docs.docker.com/,,Docker,foundation,reference,free,en,,unverified
+pg:skill/container-fundamentals,https://docs.docker.com/get-started/,,Docker,foundation,tutorial,free,en,,unverified
+pg:skill/container-fundamentals,https://kubernetes.io/docs/,,Kubernetes,foundation,reference,free,en,,unverified
+pg:skill/container-image-building,https://docs.docker.com/,,Docker,core,reference,free,en,,unverified
+pg:skill/container-image-building,https://docs.docker.com/get-started/,,Docker,core,tutorial,free,en,,unverified
+pg:skill/container-security,https://www.cncf.io/projects/,,CNCF,core,reference,free,en,,unverified
+pg:skill/content-negotiation,https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides,,MDN,foundation,reference,free,en,,unverified
+pg:skill/content-negotiation,https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Content_negotiation,,MDN,core,tutorial,free,en,,unverified
+pg:skill/continuous-integration-and-delivery,https://docs.github.com/en,,GitHub,core,reference,free,en,,unverified
+pg:skill/continuous-integration-and-delivery,https://docs.github.com/en/actions,,GitHub,core,reference,free,en,,unverified
+pg:skill/control-flow,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference,,MDN,foundation,reference,free,en,,unverified
+pg:skill/control-flow,https://docs.python.org/3/tutorial/controlflow.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+pg:skill/cookies,https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides,,MDN,foundation,reference,free,en,,unverified
+pg:skill/cookies,https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies,,MDN,core,tutorial,free,en,,unverified
+pg:skill/core-web-vitals,https://developer.mozilla.org/en-US/docs/Web/Performance,,MDN,core,reference,free,en,,unverified
+pg:skill/cross-validation,https://scikit-learn.org/stable/getting_started.html,,scikit-learn,core,tutorial,free,en,,unverified
+pg:skill/cross-validation,https://scikit-learn.org/stable/modules/cross_validation.html,,scikit-learn,core,tutorial,free,en,,unverified
+pg:skill/cross-validation,https://scikit-learn.org/stable/user_guide.html,,scikit-learn,core,reference,free,en,,unverified
+pg:skill/cryptography,https://www.wireguard.com/,,WireGuard,foundation,reference,free,en,,unverified
+pg:skill/css-box-model,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics,,MDN,foundation,tutorial,free,en,,unverified
+pg:skill/css-custom-properties,https://developer.mozilla.org/en-US/docs/Web/CSS,,MDN,core,reference,free,en,,unverified
+pg:skill/css-flexbox,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout,,MDN,core,tutorial,free,en,,unverified
+pg:skill/css-flexbox,https://developer.mozilla.org/en-US/docs/Web/CSS,,MDN,core,reference,free,en,,unverified
+pg:skill/css-flexbox,https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout,,MDN,core,tutorial,free,en,,unverified
+pg:skill/css-grid,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout,,MDN,core,tutorial,free,en,,unverified
+pg:skill/css-grid,https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout,,MDN,core,tutorial,free,en,,unverified
+pg:skill/css-specificity,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics,,MDN,foundation,tutorial,free,en,,unverified
+pg:skill/csv,https://docs.python.org/3/library/csv.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/csv,https://pandas.pydata.org/docs/getting_started/intro_tutorials/02_read_write.html,,pandas,core,tutorial,free,en,,unverified
+pg:skill/data-drift,https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2,,Microsoft Learn,core,tutorial,free,en,,unverified
+pg:skill/data-modeling,https://www.mongodb.com/docs/,,MongoDB,foundation,reference,free,en,,unverified
+pg:skill/data-modeling,https://www.postgresql.org/docs/current/sql.html,,PostgreSQL,foundation,reference,free,en,,unverified
+pg:skill/data-partitioning,https://parquet.apache.org/docs/,,Apache Parquet,core,reference,free,en,,unverified
+pg:skill/data-pipelines,https://airflow.apache.org/docs/,,Apache Airflow,core,reference,free,en,,unverified
+pg:skill/data-replication,https://dev.mysql.com/doc/,,MySQL,core,reference,free,en,,unverified
+pg:skill/data-replication,https://redis.io/docs/latest/,,Redis,core,reference,free,en,,unverified
+pg:skill/data-replication,https://www.mongodb.com/docs/,,MongoDB,core,reference,free,en,,unverified
+pg:skill/data-serialization,https://avro.apache.org/docs/,,Apache Avro,core,reference,free,en,,unverified
+pg:skill/data-serialization,https://docs.python.org/3/library/csv.html,,Python Software Foundation,core,reference,free,en,,unverified
+pg:skill/data-serialization,https://docs.python.org/3/library/json.html,,Python Software Foundation,core,reference,free,en,,unverified
+pg:skill/data-serialization,https://parquet.apache.org/docs/,,Apache Parquet,core,reference,free,en,,unverified
+pg:skill/data-structures,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide,,MDN,foundation,tutorial,free,en,,unverified
+pg:skill/data-structures,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference,,MDN,foundation,reference,free,en,,unverified
+pg:skill/data-structures,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array,,MDN,foundation,reference,free,en,,unverified
+pg:skill/data-structures,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map,,MDN,foundation,reference,free,en,,unverified
+pg:skill/data-structures,https://docs.python.org/3/library/,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/data-structures,https://docs.python.org/3/library/collections.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/data-structures,https://docs.python.org/3/tutorial/,,Python Software Foundation,foundation,course,free,en,,unverified
+pg:skill/data-structures,https://docs.python.org/3/tutorial/datastructures.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+pg:skill/data-types,https://redis.io/docs/latest/,,Redis,foundation,reference,free,en,,unverified
+pg:skill/data-types,https://www.postgresql.org/docs/current/datatype.html,,PostgreSQL,core,tutorial,free,en,,unverified
+pg:skill/data-validation,https://developers.google.com/machine-learning/crash-course/numerical-data/qualities-of-good-numerical-features,,Google Developers,core,tutorial,free,en,,unverified
+pg:skill/data-validation,https://pandas.pydata.org/docs/user_guide/,,pandas,foundation,tutorial,free,en,,unverified
+pg:skill/data-visualization,https://matplotlib.org/stable/users/index.html,,Matplotlib,foundation,tutorial,free,en,,unverified
+pg:skill/database-constraints,https://www.postgresql.org/docs/current/ddl-constraints.html,,PostgreSQL,core,tutorial,free,en,,unverified
+pg:skill/database-constraints,https://www.postgresql.org/docs/current/ddl.html,,PostgreSQL,foundation,reference,free,en,,unverified
+pg:skill/database-indexing,https://www.postgresql.org/docs/current/indexes.html,,PostgreSQL,core,reference,free,en,,unverified
+pg:skill/database-schemas,https://www.postgresql.org/docs/current/ddl-schemas.html,,PostgreSQL,core,tutorial,free,en,,unverified
+pg:skill/database-schemas,https://www.postgresql.org/docs/current/ddl.html,,PostgreSQL,foundation,reference,free,en,,unverified
+pg:skill/database-schemas,https://www.postgresql.org/docs/current/sql.html,,PostgreSQL,foundation,reference,free,en,,unverified
+pg:skill/database-sharding,https://www.mongodb.com/docs/,,MongoDB,advanced,reference,free,en,,unverified
+pg:skill/database-transactions,https://www.postgresql.org/docs/current/mvcc.html,,PostgreSQL,foundation,reference,free,en,,unverified
+pg:skill/database-transactions,https://www.postgresql.org/docs/current/tutorial-transactions.html,,PostgreSQL,core,tutorial,free,en,,unverified
+pg:skill/database-views,https://www.postgresql.org/docs/current/tutorial-views.html,,PostgreSQL,core,tutorial,free,en,,unverified
+pg:skill/database-views,https://www.sqlite.org/lang.html,,SQLite,core,reference,free,en,,unverified
+pg:skill/dependency-management,https://nodejs.org/en/learn,,Node.js,core,course,free,en,,unverified
+pg:skill/descriptive-statistics,https://docs.python.org/3/library/statistics.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/distributed-tracing,https://grafana.com/docs/,,Grafana,advanced,reference,free,en,,unverified
+pg:skill/distributed-tracing,https://opentelemetry.io/docs/,,OpenTelemetry,advanced,reference,free,en,,unverified
+pg:skill/distributions,https://docs.scipy.org/doc/scipy/tutorial/,,SciPy,foundation,tutorial,free,en,,unverified
+pg:skill/dns,https://learn.microsoft.com/en-us/windows-server/,,Microsoft Learn,foundation,reference,free,en,,unverified
+pg:skill/dns,https://www.wireshark.org/docs/,,Wireshark Foundation,foundation,reference,free,en,,unverified
+pg:skill/docker,https://docs.docker.com/,,Docker,core,reference,free,en,,unverified
+pg:skill/docker,https://docs.docker.com/get-started/,,Docker,core,tutorial,free,en,,unverified
+pg:skill/dom,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core,,MDN,foundation,course,free,en,,unverified
+pg:skill/dom,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting,,MDN,foundation,tutorial,free,en,,unverified
+pg:skill/dom,https://developer.mozilla.org/en-US/docs/Web/API,,MDN,foundation,reference,free,en,,unverified
+pg:skill/dom,https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model,,MDN,foundation,reference,free,en,,unverified
+pg:skill/dom,https://developer.mozilla.org/en-US/docs/Web/API/Web_Components,,MDN,foundation,reference,free,en,,unverified
+pg:skill/dotnet,https://learn.microsoft.com/en-us/dotnet/,,Microsoft Learn,core,reference,free,en,,unverified
+pg:skill/embeddings,https://developers.google.com/machine-learning/crash-course,,Google Developers,core,course,free,en,,unverified
+pg:skill/embeddings,https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space,,Google Developers,core,tutorial,free,en,,unverified
+pg:skill/embeddings,https://huggingface.co/docs/transformers/index,,Hugging Face,core,reference,free,en,,unverified
+pg:skill/etl,https://airflow.apache.org/docs/,,Apache Airflow,core,reference,free,en,,unverified
+pg:skill/event-streaming,https://kafka.apache.org/documentation/,,Apache Kafka,core,reference,free,en,,unverified
+pg:skill/exactly-once-processing,https://flink.apache.org/what-is-flink/what-is-flink/,,Apache Flink,advanced,reference,free,en,,unverified
+pg:skill/exactly-once-processing,https://kafka.apache.org/documentation/,,Apache Kafka,advanced,reference,free,en,,unverified
+pg:skill/exception-handling,https://docs.oracle.com/en/java/,,Oracle,foundation,reference,free,en,,unverified
+pg:skill/exception-handling,https://docs.python.org/3/reference/,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/exception-handling,https://docs.python.org/3/tutorial/classes.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+pg:skill/exception-handling,https://docs.python.org/3/tutorial/errors.html,,Python,core,tutorial,free,en,,unverified
+pg:skill/exploratory-data-analysis,https://matplotlib.org/stable/users/index.html,,Matplotlib,foundation,tutorial,free,en,,unverified
+pg:skill/exploratory-data-analysis,https://pandas.pydata.org/docs/getting_started/intro_tutorials/06_calculate_statistics.html,,pandas,core,tutorial,free,en,,unverified
+pg:skill/f1-score,https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html,,scikit-learn,core,tutorial,free,en,,unverified
+pg:skill/feature-engineering,https://scikit-learn.org/stable/modules/impute.html,,scikit-learn,core,tutorial,free,en,,unverified
+pg:skill/file-systems,https://docs.kernel.org/,,Linux kernel,foundation,reference,free,en,,unverified
+pg:skill/file-systems,https://docs.python.org/3/library/pathlib.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/filesystem-permissions,https://docs.python.org/3/library/pathlib.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/filesystem-permissions,https://learn.microsoft.com/en-us/windows-server/,,Microsoft Learn,foundation,reference,free,en,,unverified
+pg:skill/firewall-fundamentals,https://documentation.ubuntu.com/server/,,Ubuntu,foundation,reference,free,en,,unverified
+pg:skill/foreign-keys,https://www.postgresql.org/docs/current/tutorial-fk.html,,PostgreSQL,core,tutorial,free,en,,unverified
+pg:skill/foreign-keys,https://www.sqlite.org/docs.html,,SQLite,foundation,reference,free,en,,unverified
+pg:skill/functional-programming,https://docs.python.org/3/tutorial/datastructures.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+pg:skill/functions,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting,,MDN,foundation,tutorial,free,en,,unverified
+pg:skill/functions,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide,,MDN,foundation,tutorial,free,en,,unverified
+pg:skill/functions,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference,,MDN,foundation,reference,free,en,,unverified
+pg:skill/functions,https://doc.rust-lang.org/book/,,Rust Project,foundation,course,free,en,,unverified
+pg:skill/functions,https://docs.python.org/3/reference/,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/functions,https://docs.python.org/3/tutorial/,,Python Software Foundation,foundation,course,free,en,,unverified
+pg:skill/functions,https://docs.python.org/3/tutorial/classes.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+pg:skill/functions,https://docs.python.org/3/tutorial/controlflow.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+pg:skill/functions,https://docs.python.org/3/tutorial/controlflow.html#defining-functions,,Python,core,tutorial,free,en,,unverified
+pg:skill/functions,https://go.dev/doc/,,Go Project,foundation,tutorial,free,en,,unverified
+pg:skill/functions,https://learn.microsoft.com/en-us/dotnet/csharp/,,Microsoft Learn,foundation,reference,free,en,,unverified
+pg:skill/generics,https://doc.rust-lang.org/book/,,Rust Project,advanced,course,free,en,,unverified
+pg:skill/generics,https://docs.oracle.com/en/java/,,Oracle,advanced,reference,free,en,,unverified
+pg:skill/generics,https://learn.microsoft.com/en-us/dotnet/csharp/,,Microsoft Learn,advanced,reference,free,en,,unverified
+pg:skill/generics,https://www.typescriptlang.org/docs/handbook/intro.html,,TypeScript,advanced,course,free,en,,unverified
+pg:skill/git,https://developer.mozilla.org/en-US/docs/Learn_web_development,,MDN,foundation,course,free,en,,unverified
+pg:skill/git,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core,,MDN,foundation,course,free,en,,unverified
+pg:skill/git,https://docs.github.com/en,,GitHub,foundation,reference,free,en,,unverified
+pg:skill/git,https://git-scm.com/book/en/v2,,Git,foundation,course,free,en,,unverified
+pg:skill/git,https://git-scm.com/docs,,Git,foundation,reference,free,en,,unverified
+pg:skill/github,https://git-scm.com/book/en/v2,,Git,foundation,course,free,en,,unverified
+pg:skill/github,https://git-scm.com/docs,,Git,foundation,reference,free,en,,unverified
+pg:skill/github-actions,https://docs.github.com/en,,GitHub,core,reference,free,en,,unverified
+pg:skill/github-actions,https://docs.github.com/en/actions,,GitHub,core,reference,free,en,,unverified
+pg:skill/go,https://go.dev/doc/,,Go Project,foundation,tutorial,free,en,,unverified
+pg:skill/google-cloud-platform,https://cloud.google.com/docs,,Google Cloud,core,reference,free,en,,unverified
+pg:skill/gradient-descent,https://d2l.ai/chapter_mdl-optimization/index.html,,Dive into Deep Learning,core,tutorial,free,en,,unverified
+pg:skill/grafana,https://grafana.com/docs/,,Grafana,core,reference,free,en,,unverified
+pg:skill/graphql,https://graphql.org/learn/,,GraphQL Foundation,core,tutorial,free,en,,unverified
+pg:skill/hash-functions,https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines,,NIST,foundation,reference,free,en,,unverified
+pg:skill/hash-tables,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map,,MDN,foundation,reference,free,en,,unverified
+pg:skill/hash-tables,https://docs.python.org/3/library/collections.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/high-availability,https://redis.io/docs/latest/,,Redis,advanced,reference,free,en,,unverified
+pg:skill/html,https://developer.mozilla.org/en-US/docs/Learn_web_development,,MDN,foundation,course,free,en,,unverified
+pg:skill/html,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content,,MDN,foundation,tutorial,free,en,,unverified
+pg:skill/html,https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model,,MDN,foundation,reference,free,en,,unverified
+pg:skill/html,https://developer.mozilla.org/en-US/docs/Web/API/Web_Components,,MDN,foundation,reference,free,en,,unverified
+pg:skill/html,https://developer.mozilla.org/en-US/docs/Web/HTML,,MDN,foundation,reference,free,en,,unverified
+pg:skill/http,https://developer.mozilla.org/en-US/docs/Web/HTTP,,MDN,foundation,reference,free,en,,unverified
+pg:skill/http,https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides,,MDN,foundation,reference,free,en,,unverified
+pg:skill/http,https://nodejs.org/api/,,Node.js,foundation,reference,free,en,,unverified
+pg:skill/http,https://nodejs.org/en/learn,,Node.js,foundation,course,free,en,,unverified
+pg:skill/http,https://www.wireshark.org/docs/,,Wireshark Foundation,foundation,reference,free,en,,unverified
+pg:skill/http-caching,https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching,,MDN,core,tutorial,free,en,,unverified
+pg:skill/http-caching,https://developer.mozilla.org/en-US/docs/Web/Performance,,MDN,foundation,reference,free,en,,unverified
+pg:skill/http-headers,https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides,,MDN,foundation,reference,free,en,,unverified
+pg:skill/http-headers,https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers,,MDN,core,tutorial,free,en,,unverified
+pg:skill/http-methods,https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods,,MDN,core,tutorial,free,en,,unverified
+pg:skill/http-methods,https://spec.openapis.org/oas/latest.html,,OpenAPI Initiative,foundation,reference,free,en,,unverified
+pg:skill/http-status-codes,https://developer.mozilla.org/en-US/docs/Web/HTTP,,MDN,foundation,reference,free,en,,unverified
+pg:skill/http-status-codes,https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status,,MDN,core,tutorial,free,en,,unverified
+pg:skill/https,https://developer.mozilla.org/en-US/docs/Web/HTTP,,MDN,foundation,reference,free,en,,unverified
+pg:skill/hugging-face-transformers,https://huggingface.co/docs/transformers/index,,Hugging Face,core,reference,free,en,,unverified
+pg:skill/incident-management,https://www.nist.gov/cyberframework,,NIST,core,reference,free,en,,unverified
+pg:skill/incident-recovery,https://www.nist.gov/cyberframework,,NIST,core,reference,free,en,,unverified
+pg:skill/infrastructure-as-code,https://developer.hashicorp.com/terraform/docs,,HashiCorp,core,reference,free,en,,unverified
+pg:skill/infrastructure-as-code,https://docs.ansible.com/,,Ansible,core,reference,free,en,,unverified
+pg:skill/ingress-controllers,https://kubernetes.io/docs/,,Kubernetes,advanced,reference,free,en,,unverified
+pg:skill/ingress-controllers,https://kubernetes.io/docs/concepts/,,Kubernetes,advanced,reference,free,en,,unverified
+pg:skill/integration-testing,https://react.dev/learn,,React,core,course,free,en,,unverified
+pg:skill/ip-addressing,https://docs.python.org/3/library/ipaddress.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/ipv4,https://docs.python.org/3/library/ipaddress.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/java,https://docs.oracle.com/en/java/,,Oracle,foundation,reference,free,en,,unverified
+pg:skill/json,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide,,MDN,foundation,tutorial,free,en,,unverified
+pg:skill/json,https://docs.python.org/3/library/json.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/key-management,https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines,,NIST,core,reference,free,en,,unverified
+pg:skill/kubernetes,https://www.cncf.io/projects/,,CNCF,core,reference,free,en,,unverified
+pg:skill/linear-algebra,https://docs.scipy.org/doc/scipy/tutorial/,,SciPy,foundation,tutorial,free,en,,unverified
+pg:skill/linear-algebra,https://numpy.org/doc/stable/reference/routines.linalg.html,,NumPy,core,tutorial,free,en,,unverified
+pg:skill/linear-algebra,https://numpy.org/doc/stable/user/,,NumPy,foundation,tutorial,free,en,,unverified
+pg:skill/linux,https://docs.kernel.org/,,Linux kernel,foundation,reference,free,en,,unverified
+pg:skill/linux,https://documentation.ubuntu.com/server/,,Ubuntu,foundation,reference,free,en,,unverified
+pg:skill/load-balancing,https://learn.microsoft.com/en-us/azure/,,Microsoft Learn,core,reference,free,en,,unverified
+pg:skill/log-analysis,https://docs.python.org/3/library/logging.html,,Python Software Foundation,core,reference,free,en,,unverified
+pg:skill/matplotlib,https://matplotlib.org/stable/users/index.html,,Matplotlib,foundation,tutorial,free,en,,unverified
+pg:skill/matrices,https://numpy.org/doc/stable/user/,,NumPy,foundation,tutorial,free,en,,unverified
+pg:skill/memory-safety,https://doc.rust-lang.org/book/,,Rust Project,advanced,course,free,en,,unverified
+pg:skill/message-queues,https://kafka.apache.org/documentation/,,Apache Kafka,core,reference,free,en,,unverified
+pg:skill/metrics-cardinality,https://prometheus.io/docs/introduction/overview/,,Prometheus,advanced,reference,free,en,,unverified
+pg:skill/microsoft-azure,https://learn.microsoft.com/en-us/azure/,,Microsoft Learn,core,reference,free,en,,unverified
+pg:skill/mime-types,https://developer.mozilla.org/en-US/docs/Web/HTTP,,MDN,foundation,reference,free,en,,unverified
+pg:skill/mlflow,https://www.mlflow.org/docs/latest/ml/getting-started/quickstart/,,MLflow,core,tutorial,free,en,,unverified
+pg:skill/mocking,https://docs.python.org/3/library/unittest.mock.html,,Python Software Foundation,core,tutorial,free,en,,unverified
+pg:skill/model-deployment,https://onnxruntime.ai/docs/,,ONNX Runtime,advanced,reference,free,en,,unverified
+pg:skill/model-deployment,https://www.tensorflow.org/tfx/guide/pusher,,TensorFlow,core,tutorial,free,en,,unverified
+pg:skill/model-evaluation,https://scikit-learn.org/stable/modules/cross_validation.html,,scikit-learn,core,tutorial,free,en,,unverified
+pg:skill/model-monitoring,https://learn.microsoft.com/en-us/azure/machine-learning/concept-model-monitoring,,Microsoft Learn,core,tutorial,free,en,,unverified
+pg:skill/model-serving,https://onnxruntime.ai/docs/,,ONNX Runtime,advanced,reference,free,en,,unverified
+pg:skill/model-serving,https://www.tensorflow.org/guide,,TensorFlow,advanced,reference,free,en,,unverified
+pg:skill/model-serving,https://www.tensorflow.org/tfx/guide/infra_validator,,TensorFlow,core,tutorial,free,en,,unverified
+pg:skill/mongodb,https://www.mongodb.com/docs/,,MongoDB,core,reference,free,en,,unverified
+pg:skill/monitoring-fundamentals,https://docs.python.org/3/library/logging.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/network-ports,https://docs.python.org/3/library/socket.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/network-security,https://www.wireguard.com/,,WireGuard,foundation,reference,free,en,,unverified
+pg:skill/network-traffic-analysis,https://www.wireshark.org/docs/,,Wireshark Foundation,core,reference,free,en,,unverified
+pg:skill/neural-networks,https://developers.google.com/machine-learning/crash-course,,Google Developers,core,course,free,en,,unverified
+pg:skill/neural-networks,https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html,,PyTorch,core,tutorial,free,en,,unverified
+pg:skill/neural-networks,https://pytorch.org/tutorials/,,PyTorch,core,course,free,en,,unverified
+pg:skill/neural-networks,https://www.tensorflow.org/guide,,TensorFlow,core,reference,free,en,,unverified
+pg:skill/node-js,https://nodejs.org/api/,,Node.js,core,reference,free,en,,unverified
+pg:skill/node-js,https://nodejs.org/en/learn,,Node.js,core,course,free,en,,unverified
+pg:skill/nuget,https://learn.microsoft.com/en-us/dotnet/,,Microsoft Learn,core,reference,free,en,,unverified
+pg:skill/numpy,https://numpy.org/doc/stable/user/,,NumPy,foundation,tutorial,free,en,,unverified
+pg:skill/object-oriented-programming,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide,,MDN,foundation,tutorial,free,en,,unverified
+pg:skill/object-oriented-programming,https://docs.oracle.com/en/java/,,Oracle,foundation,reference,free,en,,unverified
+pg:skill/object-oriented-programming,https://docs.python.org/3/reference/,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/object-oriented-programming,https://docs.python.org/3/tutorial/,,Python Software Foundation,foundation,course,free,en,,unverified
+pg:skill/object-oriented-programming,https://docs.python.org/3/tutorial/classes.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+pg:skill/object-oriented-programming,https://learn.microsoft.com/en-us/dotnet/csharp/,,Microsoft Learn,foundation,reference,free,en,,unverified
+pg:skill/object-oriented-programming,https://www.typescriptlang.org/docs/handbook/intro.html,,TypeScript,foundation,course,free,en,,unverified
+pg:skill/observability,https://grafana.com/docs/,,Grafana,advanced,reference,free,en,,unverified
+pg:skill/observability,https://opentelemetry.io/docs/,,OpenTelemetry,advanced,reference,free,en,,unverified
+pg:skill/observability,https://www.cncf.io/projects/,,CNCF,advanced,reference,free,en,,unverified
+pg:skill/onnx,https://onnxruntime.ai/docs/,,ONNX Runtime,advanced,reference,free,en,,unverified
+pg:skill/onnx-runtime,https://onnxruntime.ai/docs/,,ONNX Runtime,core,reference,free,en,,unverified
+pg:skill/openapi,https://spec.openapis.org/oas/latest.html,,OpenAPI Initiative,core,reference,free,en,,unverified
+pg:skill/openssl,https://docs.openssl.org/,,OpenSSL,core,reference,free,en,,unverified
+pg:skill/opentelemetry,https://opentelemetry.io/docs/,,OpenTelemetry,core,reference,free,en,,unverified
+pg:skill/pandas,https://pandas.pydata.org/docs/user_guide/,,pandas,foundation,tutorial,free,en,,unverified
+pg:skill/parquet,https://parquet.apache.org/docs/,,Apache Parquet,foundation,reference,free,en,,unverified
+pg:skill/password-hashing,https://cheatsheetseries.owasp.org/,,OWASP,core,reference,free,en,,unverified
+pg:skill/patch-management,https://docs.ansible.com/,,Ansible,core,reference,free,en,,unverified
+pg:skill/performance-profiling,https://docs.python.org/3/library/profile.html,,Python Software Foundation,core,reference,free,en,,unverified
+pg:skill/powershell,https://learn.microsoft.com/en-us/powershell/,,Microsoft Learn,core,reference,free,en,,unverified
+pg:skill/precision-and-recall,https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall,,Google Developers,core,tutorial,free,en,,unverified
+pg:skill/primary-keys,https://www.postgresql.org/docs/current/ddl.html,,PostgreSQL,foundation,reference,free,en,,unverified
+pg:skill/probability,https://d2l.ai/chapter_preliminaries/index.html,,Dive into Deep Learning,core,tutorial,free,en,,unverified
+pg:skill/probability,https://docs.python.org/3/library/statistics.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/probability,https://docs.scipy.org/doc/scipy/tutorial/,,SciPy,foundation,tutorial,free,en,,unverified
+pg:skill/processes-and-threads,https://docs.kernel.org/,,Linux kernel,foundation,reference,free,en,,unverified
+pg:skill/processes-and-threads,https://docs.python.org/3/library/concurrent.futures.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/processes-and-threads,https://docs.python.org/3/library/subprocess.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/processes-and-threads,https://www.gnu.org/software/bash/manual/,,GNU,foundation,reference,free,en,,unverified
+pg:skill/progressive-web-apps,https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps,,MDN,core,tutorial,free,en,,unverified
+pg:skill/prometheus,https://prometheus.io/docs/introduction/overview/,,Prometheus,core,reference,free,en,,unverified
+pg:skill/prometheus,https://www.cncf.io/projects/,,CNCF,core,reference,free,en,,unverified
+pg:skill/public-key-cryptography,https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines,,NIST,foundation,reference,free,en,,unverified
+pg:skill/public-key-infrastructure,https://docs.openssl.org/,,OpenSSL,foundation,reference,free,en,,unverified
+pg:skill/pyspark,https://spark.apache.org/docs/latest/,,Apache Spark,core,reference,free,en,,unverified
+pg:skill/pytorch,https://docs.pytorch.org/tutorials/beginner/basics/intro.html,,PyTorch,core,tutorial,free,en,,unverified
+pg:skill/pytorch,https://pytorch.org/tutorials/,,PyTorch,core,course,free,en,,unverified
+pg:skill/query-optimization,https://www.postgresql.org/docs/current/indexes.html,,PostgreSQL,core,reference,free,en,,unverified
+pg:skill/query-optimization,https://www.postgresql.org/docs/current/using-explain.html,,PostgreSQL,core,tutorial,free,en,,unverified
+pg:skill/query-optimization,https://www.sqlite.org/docs.html,,SQLite,core,reference,free,en,,unverified
+pg:skill/query-plans,https://www.postgresql.org/docs/current/indexes.html,,PostgreSQL,core,reference,free,en,,unverified
+pg:skill/queues,https://docs.python.org/3/library/collections.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/react,https://react.dev/learn,,React,core,course,free,en,,unverified
+pg:skill/react,https://react.dev/reference/react,,React,core,reference,free,en,,unverified
+pg:skill/redis,https://redis.io/docs/latest/,,Redis,core,reference,free,en,,unverified
+pg:skill/regression,https://scikit-learn.org/stable/user_guide.html,,scikit-learn,core,reference,free,en,,unverified
+pg:skill/regression,https://www.d2l.ai/chapter_linear-regression/index.html,,Dive into Deep Learning,core,tutorial,free,en,,unverified
+pg:skill/relational-databases,https://dev.mysql.com/doc/,,MySQL,foundation,reference,free,en,,unverified
+pg:skill/relational-databases,https://docs.python.org/3/library/sqlite3.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/relational-databases,https://www.postgresql.org/docs/current/tutorial-sql.html,,PostgreSQL,foundation,tutorial,free,en,,unverified
+pg:skill/relational-databases,https://www.postgresql.org/docs/current/tutorial.html,,PostgreSQL,foundation,course,free,en,,unverified
+pg:skill/relational-databases,https://www.sqlite.org/docs.html,,SQLite,foundation,reference,free,en,,unverified
+pg:skill/release-management,https://git-scm.com/docs,,Git,core,reference,free,en,,unverified
+pg:skill/resource-quotas,https://kubernetes.io/docs/,,Kubernetes,advanced,reference,free,en,,unverified
+pg:skill/resource-quotas,https://kubernetes.io/docs/concepts/,,Kubernetes,advanced,reference,free,en,,unverified
+pg:skill/responsive-web-design,https://developer.mozilla.org/en-US/docs/Learn_web_development,,MDN,foundation,course,free,en,,unverified
+pg:skill/responsive-web-design,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core,,MDN,foundation,course,free,en,,unverified
+pg:skill/responsive-web-design,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout,,MDN,foundation,tutorial,free,en,,unverified
+pg:skill/responsive-web-design,https://developer.mozilla.org/en-US/docs/Web/CSS,,MDN,foundation,reference,free,en,,unverified
+pg:skill/rest-api,https://spec.openapis.org/oas/latest.html,,OpenAPI Initiative,core,reference,free,en,,unverified
+pg:skill/risk-assessment,https://www.nist.gov/cyberframework,,NIST,foundation,reference,free,en,,unverified
+pg:skill/rust,https://doc.rust-lang.org/book/,,Rust Project,foundation,course,free,en,,unverified
+pg:skill/schema-evolution,https://avro.apache.org/docs/,,Apache Avro,core,reference,free,en,,unverified
+pg:skill/schema-evolution,https://graphql.org/learn/,,GraphQL Foundation,core,tutorial,free,en,,unverified
+pg:skill/scikit-learn,https://scikit-learn.org/stable/getting_started.html,,scikit-learn,core,tutorial,free,en,,unverified
+pg:skill/scikit-learn,https://scikit-learn.org/stable/user_guide.html,,scikit-learn,core,reference,free,en,,unverified
+pg:skill/secrets-management,https://docs.github.com/en/actions,,GitHub,core,reference,free,en,,unverified
+pg:skill/secure-software-development,https://owasp.org/www-project-application-security-verification-standard/,,OWASP,foundation,reference,free,en,,unverified
+pg:skill/security-code-review,https://owasp.org/www-project-application-security-verification-standard/,,OWASP,core,reference,free,en,,unverified
+pg:skill/security-control-validation,https://owasp.org/www-project-application-security-verification-standard/,,OWASP,core,reference,free,en,,unverified
+pg:skill/security-governance,https://www.nist.gov/cyberframework,,NIST,core,reference,free,en,,unverified
+pg:skill/security-logging,https://cheatsheetseries.owasp.org/,,OWASP,foundation,reference,free,en,,unverified
+pg:skill/server-side-development,https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction,,MDN,core,tutorial,free,en,,unverified
+pg:skill/server-side-rendering,https://react.dev/reference/react,,React,core,reference,free,en,,unverified
+pg:skill/service-level-objectives,https://prometheus.io/docs/introduction/overview/,,Prometheus,core,reference,free,en,,unverified
+pg:skill/service-workers,https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API,,MDN,core,tutorial,free,en,,unverified
+pg:skill/service-workers,https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps,,MDN,core,tutorial,free,en,,unverified
+pg:skill/shell-scripting,https://docs.python.org/3/library/subprocess.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/shell-scripting,https://learn.microsoft.com/en-us/powershell/,,Microsoft Learn,foundation,reference,free,en,,unverified
+pg:skill/shell-scripting,https://www.gnu.org/software/bash/manual/,,GNU,foundation,reference,free,en,,unverified
+pg:skill/sockets,https://docs.python.org/3/library/socket.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/sockets,https://nodejs.org/api/,,Node.js,foundation,reference,free,en,,unverified
+pg:skill/software-testing,https://docs.python.org/3/library/,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/software-testing,https://docs.python.org/3/library/unittest.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+pg:skill/software-testing,https://docs.python.org/3/library/unittest.mock.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+pg:skill/software-testing,https://learn.microsoft.com/en-us/dotnet/,,Microsoft Learn,foundation,reference,free,en,,unverified
+pg:skill/sorting-algorithms,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array,,MDN,foundation,reference,free,en,,unverified
+pg:skill/sql-aggregations,https://www.postgresql.org/docs/current/tutorial-agg.html,,PostgreSQL,core,tutorial,free,en,,unverified
+pg:skill/sql-aggregations,https://www.postgresql.org/docs/current/tutorial-sql.html,,PostgreSQL,foundation,tutorial,free,en,,unverified
+pg:skill/sql-aggregations,https://www.postgresql.org/docs/current/tutorial.html,,PostgreSQL,foundation,course,free,en,,unverified
+pg:skill/sql-joins,https://www.postgresql.org/docs/current/tutorial-join.html,,PostgreSQL,core,tutorial,free,en,,unverified
+pg:skill/sql-joins,https://www.sqlite.org/lang.html,,SQLite,foundation,reference,free,en,,unverified
+pg:skill/sql-subqueries,https://www.sqlite.org/lang.html,,SQLite,foundation,reference,free,en,,unverified
+pg:skill/sqlite,https://docs.python.org/3/library/sqlite3.html,,Python Software Foundation,core,reference,free,en,,unverified
+pg:skill/stacks,https://docs.python.org/3/tutorial/datastructures.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+pg:skill/storage-fundamentals,https://kubernetes.io/docs/concepts/,,Kubernetes,foundation,reference,free,en,,unverified
+pg:skill/supervised-learning,https://scikit-learn.org/stable/getting_started.html,,scikit-learn,core,tutorial,free,en,,unverified
+pg:skill/symmetric-encryption,https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines,,NIST,foundation,reference,free,en,,unverified
+pg:skill/system-logging,https://docs.python.org/3/library/logging.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/system-logging,https://opentelemetry.io/docs/,,OpenTelemetry,foundation,reference,free,en,,unverified
+pg:skill/tcp-ip,https://docs.python.org/3/library/socket.html,,Python Software Foundation,foundation,reference,free,en,,unverified
+pg:skill/template-rendering,https://vuejs.org/guide/introduction.html,,Vue,core,tutorial,free,en,,unverified
+pg:skill/tensorflow,https://www.tensorflow.org/guide,,TensorFlow,core,reference,free,en,,unverified
+pg:skill/tensorflow,https://www.tensorflow.org/tutorials/quickstart/beginner,,TensorFlow,core,tutorial,free,en,,unverified
+pg:skill/terraform,https://developer.hashicorp.com/terraform/docs,,HashiCorp,core,reference,free,en,,unverified
+pg:skill/test-driven-development,https://docs.python.org/3/library/unittest.html,,Python Software Foundation,core,tutorial,free,en,,unverified
+pg:skill/time-series-forecasting,https://pandas.pydata.org/docs/user_guide/,,pandas,advanced,tutorial,free,en,,unverified
+pg:skill/tokenization,https://huggingface.co/docs/transformers/index,,Hugging Face,core,reference,free,en,,unverified
+pg:skill/train-validation-test-split,https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets,,Google Developers,core,tutorial,free,en,,unverified
+pg:skill/transaction-isolation,https://www.postgresql.org/docs/current/mvcc.html,,PostgreSQL,core,reference,free,en,,unverified
+pg:skill/transformers-architecture,https://huggingface.co/docs/transformers/index,,Hugging Face,advanced,reference,free,en,,unverified
+pg:skill/transport-layer-security,https://docs.openssl.org/,,OpenSSL,foundation,reference,free,en,,unverified
+pg:skill/type-systems,https://go.dev/doc/,,Go Project,foundation,tutorial,free,en,,unverified
+pg:skill/ubuntu-linux,https://documentation.ubuntu.com/server/,,Ubuntu,foundation,reference,free,en,,unverified
+pg:skill/variables,https://docs.python.org/3/tutorial/controlflow.html,,Python Software Foundation,foundation,tutorial,free,en,,unverified
+pg:skill/variables,https://docs.python.org/3/tutorial/introduction.html#numbers,,Python,core,tutorial,free,en,,unverified
+pg:skill/version-control,https://git-scm.com/book/en/v2,,Git,foundation,course,free,en,,unverified
+pg:skill/version-control,https://git-scm.com/docs,,Git,foundation,reference,free,en,,unverified
+pg:skill/virtual-memory,https://docs.kernel.org/,,Linux kernel,foundation,reference,free,en,,unverified
+pg:skill/virtual-private-networks,https://www.wireguard.com/,,WireGuard,foundation,reference,free,en,,unverified
+pg:skill/vue-js,https://vuejs.org/guide/introduction.html,,Vue,core,tutorial,free,en,,unverified
+pg:skill/watermarks-in-stream-processing,https://flink.apache.org/what-is-flink/what-is-flink/,,Apache Flink,advanced,reference,free,en,,unverified
+pg:skill/web-accessibility,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content,,MDN,foundation,tutorial,free,en,,unverified
+pg:skill/web-accessibility,https://developer.mozilla.org/en-US/docs/Web/Accessibility,,MDN,foundation,reference,free,en,,unverified
+pg:skill/web-accessibility,https://developer.mozilla.org/en-US/docs/Web/HTML,,MDN,foundation,reference,free,en,,unverified
+pg:skill/web-accessibility,https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps,,MDN,foundation,tutorial,free,en,,unverified
+pg:skill/web-components,https://developer.mozilla.org/en-US/docs/Web/API/Web_Components,,MDN,core,reference,free,en,,unverified
+pg:skill/web-components,https://developer.mozilla.org/en-US/docs/Web/API/Web_components,,MDN,core,tutorial,free,en,,unverified
+pg:skill/web-content-accessibility-guidelines,https://developer.mozilla.org/en-US/docs/Web/Accessibility,,MDN,core,reference,free,en,,unverified
+pg:skill/web-deployment,https://docs.djangoproject.com/en/5.2/howto/deployment/,,Django,core,tutorial,free,en,,unverified
+pg:skill/web-forms,https://angular.dev/guide,,Angular,foundation,tutorial,free,en,,unverified
+pg:skill/web-forms,https://angular.dev/overview,,Angular,foundation,reference,free,en,,unverified
+pg:skill/web-forms,https://developer.mozilla.org/en-US/docs/Web/HTML,,MDN,foundation,reference,free,en,,unverified
+pg:skill/web-forms,https://react.dev/learn,,React,foundation,course,free,en,,unverified
+pg:skill/web-performance,https://developer.mozilla.org/en-US/docs/Web/Performance,,MDN,core,reference,free,en,,unverified
+pg:skill/web-performance,https://react.dev/reference/react,,React,core,reference,free,en,,unverified
+pg:skill/web-standards,https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content,,MDN,foundation,tutorial,free,en,,unverified
+pg:skill/web-standards,https://developer.mozilla.org/en-US/docs/Web/HTML,,MDN,foundation,reference,free,en,,unverified
+pg:skill/web-standards,https://developer.mozilla.org/en-US/docs/Web/Performance,,MDN,foundation,reference,free,en,,unverified
+pg:skill/web-standards,https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps,,MDN,foundation,tutorial,free,en,,unverified
+pg:skill/web-storage,https://developer.mozilla.org/en-US/docs/Web/API,,MDN,foundation,reference,free,en,,unverified
+pg:skill/web-storage,https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API,,MDN,core,tutorial,free,en,,unverified
+pg:skill/web-workers,https://developer.mozilla.org/en-US/docs/Web/API,,MDN,core,reference,free,en,,unverified
+pg:skill/web-workers,https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API,,MDN,core,tutorial,free,en,,unverified
+pg:skill/websocket,https://developer.mozilla.org/en-US/docs/Web/API,,MDN,core,reference,free,en,,unverified
+pg:skill/websocket,https://developer.mozilla.org/en-US/docs/Web/API/WebSocket,,MDN,core,tutorial,free,en,,unverified
+pg:skill/window-functions,https://www.postgresql.org/docs/current/tutorial-window.html,,PostgreSQL,core,tutorial,free,en,,unverified
+pg:skill/windows-server,https://learn.microsoft.com/en-us/powershell/,,Microsoft Learn,foundation,reference,free,en,,unverified
+pg:skill/windows-server,https://learn.microsoft.com/en-us/windows-server/,,Microsoft Learn,foundation,reference,free,en,,unverified
+pg:skill/wireguard,https://www.wireguard.com/,,WireGuard,core,reference,free,en,,unverified
+pg:skill/xml,https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model,,MDN,foundation,reference,free,en,,unverified

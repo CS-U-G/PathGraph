@@ -1,0 +1,10 @@
+{
+  "provenance": "authored example",
+  "style": "stack summary",
+  "text": "Languages: C++, C# and TypeScript. Interested in learning Elixir.",
+  "expected_ids": [
+    "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+    "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a",
+    "http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68"
+  ]
+}

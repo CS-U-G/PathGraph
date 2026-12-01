@@ -107,13 +107,16 @@ class GapAnalyser:
 
             r = self.essential_weight if req.relation_type == "essential" else self.optional_weight
             t = self.essential_target if req.relation_type == "essential" else self.optional_target
+            if self.graph.requirement_graph[occupation_uri][s_uri].get("computing_profile"):
+                t = req.target_proficiency
 
             learner_rec = learner_skills.get(s_uri)
             if learner_rec is None or learner_rec.proficiency is None:
                 # Unassessed skill: proficiency is unknown
                 p = None
                 q = settings.assumed_evidence_confidence
-                raw_gap = t
+                exposure = learner_rec is not None and learner_rec.evidence_source in {"cv", "cv_mention"}
+                raw_gap = t * (1.0 - settings.cv_gap_discount) if exposure else t
                 status = "unassessed"
                 is_unmet = self.include_unassessed
             else:

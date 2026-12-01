@@ -15,7 +15,9 @@
         "MASTERY_GAP",
         "PREREQ_SATISFIED",
         "HIGH_RELEVANCE"
-      ]
+      ],
+      "why_now": "Foundation.",
+      "evidence_label": "machine_authored"
     },
     {
       "skill_id": "http://data.europa.eu/esco/skill/a2c67645-1234-4567-89ab-cdef01234567",
@@ -31,7 +33,9 @@
         "REQUIRED_BY_TARGET",
         "STEPPING_STONE",
         "PREREQ_SATISFIED"
-      ]
+      ],
+      "why_now": "Foundation.",
+      "evidence_label": "machine_authored"
     }
   ],
   "meta": {
@@ -39,6 +43,23 @@
     "unresolved_skills": [
       "quantum cooking"
     ],
-    "generated_at": "2026-09-27T08:30:00Z"
+    "generated_at": "2026-09-27T08:30:00Z",
+    "roadmap_stages": [
+      {
+        "label": "Confirm first",
+        "skill_ids": []
+      },
+      {
+        "label": "Core path",
+        "skill_ids": [
+          "http://data.europa.eu/esco/skill/0007833a-6ff5-4089-a292-6284693b4dd6",
+          "http://data.europa.eu/esco/skill/a2c67645-1234-4567-89ab-cdef01234567"
+        ]
+      },
+      {
+        "label": "Additional ESCO requirements",
+        "skill_ids": []
+      }
+    ]
   }
 }

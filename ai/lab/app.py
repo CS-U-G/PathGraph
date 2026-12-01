@@ -7,6 +7,7 @@ import logging
 import os
 import sys
 from html import escape
+from itertools import groupby
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
@@ -25,7 +26,7 @@ try:
     from starlette.responses import Response
     from starlette.types import ASGIApp, Receive, Scope, Send
 
-    from pathgraph_ai.benchmarks.personas import PERSONA_FRONTEND_TO_FULLSTACK as SAMPLE
+    from pathgraph_ai.domain.computing import AI_ENGINEER, FULL_STACK
     from lab.assessment import AssessmentState, submit_assessment
     from lab.evaluation import SUITES, evaluate
     from lab.graph_view import build_graph_view
@@ -68,7 +69,7 @@ MATCH_FIELDS = (
     ("ESCO competency", "preferred_label"), ("Status", "status"), ("Match confidence", "confidence"),
 )
 PATH_FIELDS = (
-    ("Step", "priority"), ("Competency", "label"), ("Gap", "gap"),
+    ("Step", "priority"), ("Competency", "label"), ("Stage", "stage"), ("Gap", "gap"),
     ("Prerequisites satisfied", "prerequisite_satisfied"), ("Relevance", "relevance"),
     ("Demand", "demand"), ("Reason", "reason"),
 )
@@ -159,10 +160,71 @@ def _summary(result: dict[str, Any]) -> str:
         next_step = "Your supplied levels meet the configured targets for this role."
     else:
         next_step = "This role has no requirements in the loaded dataset. Choose another role."
-    overview = (f"<p><b>Recognised skills</b> · {names([r['label'] for r in result['learner']]) or 'None'}</p>"
+    meta = result["recommendation"]["meta"]
+    checks = meta.get("quick_checks", [])
+    quick_checks = (
+        f"<p>Skills to confirm: {len(checks)}. Open the full plan to review them.</p>" if checks else ""
+    )
+    language_group = [edge for edge in options.get("prerequisite_edges", [])
+                      if edge.get("group_id") == "first-language-data-structures"]
+    language_choice = ""
+    if language_group:
+        selected = next(edge["prerequisite_label"] for edge in language_group if edge["selected"])
+        alternatives = [edge["prerequisite_label"] for edge in language_group if not edge["selected"]]
+        language_choice = f"<p><b>First language</b> · {escape(selected)}. Alternatives: {names(alternatives)}.</p>"
+    overview = (quick_checks + language_choice + f"<p><b>Recognised skills</b> · {names([r['label'] for r in result['learner']]) or 'None'}</p>"
                 f"<p><b>Skills to develop</b> · {names([r['preferred_label'] for r in result['gaps'] if r['is_unmet']]) or 'None'}</p>"
                 f"<div><b>Study now</b> · {next_step}</div>")
     return f'<div class="lab-result"><h3>{target}</h3><div class="lab-stats">{cards}</div>{overview}{warnings}</div>'
+
+
+def _roadmap_html(details: dict[str, Any], resources: dict[str, Any]) -> str:
+    recommendation = details.get("response", {})
+    steps = recommendation.get("learning_path", [])
+    if not steps:
+        return _notice("No steps were scheduled. Review the requirement gaps on the Create a learning plan screen.")
+
+    sections = {
+        uri: stage["label"] for stage in recommendation["meta"]["roadmap_stages"]
+        if stage["label"] != "Confirm first" for uri in stage["skill_ids"]
+    }
+    prerequisites = {}
+    edges = sorted(details.get("study_options", {}).get("prerequisite_edges", []),
+                   key=lambda edge: edge["prerequisite_skill_id"])
+    for edge in edges:
+        if edge["hard"] and (not edge["group_id"] or edge["selected"]):
+            prerequisites.setdefault(edge["target_skill_id"], edge["prerequisite_label"])
+    links = {}
+    for resource in (resources or {}).get("rows", []):
+        if resource["url"].startswith("https://"):
+            links[resource["skill_id"]] = (
+                f'<a href="{escape(resource["url"])}" target="_blank" rel="noopener noreferrer">'
+                f'{escape(resource["title"])}</a>'
+            )
+    evidence = {
+        "machine_authored": "Suggested order",
+        "author_reviewed": "Author reviewed",
+        "externally_reviewed": "Externally reviewed",
+    }
+    roadmap = []
+    for stage, rows in groupby(steps, key=lambda step: sections[step["skill_id"]]):
+        stage_steps = list(rows)
+        items = []
+        for step in stage_steps:
+            uri = step["skill_id"]
+            requirement = prerequisites.get(uri)
+            chip = f"Prerequisite: {requirement}" if requirement else "Foundation"
+            explanation = evidence[step["evidence_label"]]
+            if requirement:
+                explanation = f"{explanation} · {step['why_now']}"
+            items.append(
+                f'<li><strong>{escape(step["label"])}</strong>'
+                f'<span class="lab-prerequisite-chip">{escape(chip)}</span>'
+                f'<p>{escape(explanation)}</p>{links.get(uri, "")}</li>'
+            )
+        roadmap.append(f'<section><h3>{escape(stage)}</h3><ol class="lab-roadmap-path" start="{stage_steps[0]["priority"]}">'
+                       + "".join(items) + "</ol></section>")
+    return "".join(roadmap)
 
 
 def _extraction_outputs(result: dict[str, Any]) -> tuple[str, list[list[Any]], dict[str, Any]]:
@@ -234,6 +296,7 @@ def _view_graph(
         runtime = load_runtime(snapshot["include_inferred"])
         figure, details = build_graph_view(
             runtime.graph, snapshot["gaps"], snapshot["learner"], snapshot["paths"][sequence], scope=scope,
+            track=snapshot.get("track"),
         )
     except LabError as exc:
         return None, _notice(str(exc), error=True), {"error": exc.code}
@@ -252,12 +315,10 @@ def create_app(upload_dir: Path) -> gr.Blocks:
 
     def load_roles() -> tuple[Any, str]:
         try:
-            choices = occupation_choices()
+            choices = occupation_choices(featured=True)
         except LabError as exc:
             return gr.update(choices=[], interactive=False), _notice(str(exc), error=True)
-        default = next((uri for label, uri in choices if label.lower() == "data engineer"), None)
-        if default is None and choices:
-            default = choices[0][1]
+        default = choices[0][1] if choices else None
         return gr.update(choices=choices, value=default, interactive=bool(choices)), _notice(f"{len(choices)} career goals available")
 
     def extraction_ui(manual: str, upload: str | None, fuzzy: bool) -> tuple[Any, ...]:
@@ -275,7 +336,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
     def pipeline_ui(
         occupation: str | None, manual: str, upload: str | None, strategy: str, optional: int | None,
         limit: int | None, fuzzy: bool, semantic: bool, threshold: float, inferred: bool, scope: str,
-        assessment: AssessmentState | None, saved_cv: list[str],
+        assessment: AssessmentState | None, saved_cv: list[str], stack: str | None = None,
     ) -> dict[Any, Any]:
         try:
             cv = read_cv(upload, upload_dir)
@@ -288,7 +349,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                 max_path_length=limit, allow_fuzzy=fuzzy, semantic_review=semantic,
                 similarity_threshold=threshold, include_inferred=inferred,
                 learner_competencies_override=override,
-                remembered_cv_skill_ids=saved_cv,
+                remembered_cv_skill_ids=saved_cv, stack=stack,
             )
 
         recommendation = result.get("recommendation") or {}
@@ -315,6 +376,11 @@ def create_app(upload_dir: Path) -> gr.Blocks:
             snapshot = dict(
                 paths=paths, learner=learner, gaps=gaps, include_inferred=inferred,
                 occupation_id=occupation, next_step=next_steps[0] if next_steps else None,
+                quick_checks=recommendation["meta"]["quick_checks"],
+                manual_inputs=manual,
+                manual_claims={row["query"]: row["skill_uri"] for row in extraction_result.get("manual", [])},
+                track=("full-stack-django" if stack == "python-django" else "full-stack")
+                if occupation == FULL_STACK else ("ai" if occupation == AI_ENGINEER else None),
             )
         figure, graph_message, graph_report = _view_graph(snapshot, PRODUCTION_SEQUENCE, scope)
         trace = {key: result[key] for key in ("configuration", "stages", "warnings", "error") if key in result}
@@ -368,6 +434,11 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                         role = gr.Dropdown(label="Career goal", choices=[], interactive=False,
                             info="Choose the job you want this learning plan to prepare you for.")
                         role_status = gr.HTML(_notice("Loading career goals…"))
+                        technology_stack = gr.Dropdown(
+                            label="Technology stack",
+                            choices=[("JavaScript and Node.js", "javascript-node"), ("Python and Django", "python-django")],
+                            value="javascript-node", visible=False,
+                        )
                         example = gr.Button("Load example · sample goal and skills")
                     with gr.Column():
                         gr.Markdown("### 2. Add your current skills")
@@ -485,7 +556,16 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                 plan_start = gr.Button("Create a learning plan")
                 plan_hint = gr.Markdown("Generate a learning plan to see its steps and resources.")
                 with gr.Group(visible=False) as plan_body:
-                    sequence_html = gr.HTML()
+                    with gr.Group(visible=False) as quick_check_panel:
+                        gr.Markdown("### Confirm first")
+                        gr.Markdown("Confirm a skill with your current level. Skip removes the claim and keeps any lessons you still need.")
+                        with gr.Row():
+                            quick_check_skill = gr.Dropdown(label="Skill to review", choices=[], interactive=True)
+                            quick_check_level = gr.Number(label="Your current level (0 to 1)", minimum=0, maximum=1)
+                        with gr.Row():
+                            quick_check_confirm = gr.Button("Confirm skill", variant="primary")
+                            quick_check_skip = gr.Button("Skip skill")
+                    sequence_html = gr.HTML(label="Roadmap")
                     with gr.Accordion("Step scores and definitions", open=False):
                         gr.Markdown("Relevance reflects the goal’s requirement weight, discounted for prerequisite-only steps. Demand measures versatility across occupations.")
                         production_path = _table("Recommended steps", PATH_FIELDS)
@@ -542,7 +622,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
             api_name="inspect_competencies", api_visibility="undocumented", concurrency_id="inspection",
         )
         def sample_inputs():
-            return SAMPLE.target_occupation_uri, [[skill.label, str(skill.proficiency)] for skill in SAMPLE.current_skills]
+            return AI_ENGINEER, [["Python", "0.6"], ["Statistics", ""]]
 
         example.click(sample_inputs, outputs=[role, skills], api_visibility="private")
         def skill_text(rows):
@@ -626,30 +706,43 @@ def create_app(upload_dir: Path) -> gr.Blocks:
 
         def reveal(snapshot, details, resources):
             ready = bool(snapshot)
-            steps = (details or {}).get("response", {}).get("learning_path", [])
-            labels = {step["skill_id"]: step["label"] for step in steps}
-            blocked_by = (details or {}).get("study_options", {}).get("blocked_by", {})
-            links = {}
-            for resource in (resources or {}).get("rows", []):
-                if resource["url"].startswith("https://"):
-                    links.setdefault(resource["skill_id"], []).append(
-                        f'<a href="{escape(resource["url"])}" target="_blank" rel="noopener noreferrer">{escape(resource["title"])}</a>'
-                    )
-            items = []
-            for step in steps:
-                reading = " · ".join(links.get(step["skill_id"], []))
-                missing = blocked_by.get(step["skill_id"], [])
-                requirement = ", ".join(escape(labels.get(uri, uri)) for uri in missing)
-                items.append(f"<li><strong>{escape(step['label'])}</strong> · {escape(step.get('reason') or '')}"
-                             + (f"<br>Before starting, complete {requirement}." if requirement else "")
-                             + (f"<br>{reading}" if reading else "") + "</li>")
-            sequence = '<ol class="lab-sequence">' + "".join(items) + "</ol>" if items else _notice("No steps were scheduled. Review the requirement gaps on the Create a learning plan screen.")
+            checks = snapshot.get("quick_checks", [])
+            choices = [(check["label"], check["skill_id"]) for check in checks]
+            sequence = _roadmap_html(details, resources) if ready else ""
             return (gr.update(visible=ready), gr.update(visible=ready), gr.update(visible=not ready),
                     gr.update(visible=not ready), gr.update(visible=not ready), gr.update(interactive=ready),
-                    gr.update(visible=ready), sequence, gr.update(visible=False))
+                    gr.update(visible=ready), sequence, gr.update(visible=False),
+                    gr.update(visible=bool(choices)),
+                    gr.update(choices=choices, value=choices[0][1] if choices else None), None)
 
+        def update_quick_check(uri, level, rows, saved_cv, snapshot, *, confirm):
+            check = next((item for item in snapshot.get("quick_checks", []) if item["skill_id"] == uri), None)
+            if not check or skill_text(rows) != snapshot.get("manual_inputs"):
+                raise gr.Error("Generate a new plan before reviewing this skill.")
+            if confirm and (level is None or not 0 <= level <= 1):
+                raise gr.Error("Enter your own level from 0 to 1 before confirming.")
+            claims = snapshot["manual_claims"]
+            saved_cv = saved_cv or []
+            updated = [row for row in rows
+                       if claims.get(str(row[0] or "").strip()) != uri or (not confirm and row[1] not in (None, ""))]
+            if confirm:
+                updated.append([check["label"], str(level)])
+            else:
+                saved_cv = [skill for skill in saved_cv if skill != uri]
+            return updated, saved_cv, skill_text(updated)
+
+        def confirm_skill(uri, level, rows, saved_cv, snapshot):
+            return update_quick_check(uri, level, rows, saved_cv, snapshot, confirm=True)
+
+        def skip_skill(uri, level, rows, saved_cv, snapshot):
+            return update_quick_check(uri, level, rows, saved_cv, snapshot, confirm=False)
+
+        role.change(
+            lambda occupation: gr.update(visible=occupation == FULL_STACK),
+            role, technology_stack, api_visibility="private",
+        )
         generated = run.click(skill_text, skills, competencies, api_visibility="private").success(
-            pipeline_ui, inputs=plan_inputs, outputs=plan_outputs,
+            pipeline_ui, inputs=[*plan_inputs, technology_stack], outputs=plan_outputs,
             api_name="run_recommendation", api_visibility="undocumented", concurrency_id="inspection",
         )
         assessment_inputs = [role, skills, *plan_inputs[2:], graph_state]
@@ -673,25 +766,39 @@ def create_app(upload_dir: Path) -> gr.Blocks:
             ),
             role, assessment_status, api_visibility="private",
         )
-        for completed in (generated, submitted, reset):
+        review_inputs = [quick_check_skill, quick_check_level, skills, cv_state, graph_state]
+        review_outputs = [skills, cv_state, competencies]
+        refreshed = [
+            button.click(handler, inputs=review_inputs, outputs=review_outputs,
+                         api_visibility="private", concurrency_id="inspection").success(
+                pipeline_ui, inputs=[*plan_inputs, technology_stack], outputs=plan_outputs,
+                api_visibility="private", concurrency_id="inspection",
+            )
+            for button, handler in [(quick_check_confirm, confirm_skill), (quick_check_skip, skip_skill)]
+        ]
+        quick_check_skill.input(lambda: None, outputs=quick_check_level, api_visibility="private")
+        for completed in (generated, submitted, reset, *refreshed):
             completed.success(
                 reveal, [graph_state, production_details, resource_details],
-                [plan_summary, plan_body, plan_hint, plan_start, graph_start, graph_scope, graph_plot, sequence_html, stale],
+                [plan_summary, plan_body, plan_hint, plan_start, graph_start, graph_scope, graph_plot, sequence_html,
+                 stale, quick_check_panel, quick_check_skill, quick_check_level],
                 api_visibility="private",
             )
         for button, destination in [(open_plan, "learning"), (open_graph, "knowledge"), (plan_start, "create"), (graph_start, "create")]:
             button.click(lambda dest=destination: gr.update(selected=dest), outputs=tabs, api_visibility="private")
 
         def mark_previous(snapshot):
-            return gr.update(visible=bool(snapshot), value=_notice("Inputs changed. Plan results show the previous run. Select Generate learning plan to update them."))
+            return (gr.update(visible=bool(snapshot), value=_notice(
+                "Inputs changed. Plan results show the previous run. Select Generate learning plan to update them."
+            )), gr.update(visible=False))
         forget_cv.click(
-            lambda snapshot: ([], mark_previous(snapshot)), graph_state, [cv_state, stale],
+            lambda snapshot: ([], *mark_previous(snapshot)), graph_state, [cv_state, stale, quick_check_panel],
             api_visibility="private", concurrency_id="inspection",
         )
-        for field in [role, skills, strategy, optional, limit, fuzzy, semantic, threshold, inferred]:
-            field.input(mark_previous, graph_state, stale, api_visibility="private")
+        for field in [role, skills, strategy, optional, limit, fuzzy, semantic, threshold, inferred, technology_stack]:
+            field.input(mark_previous, graph_state, [stale, quick_check_panel], api_visibility="private")
         for event in (cv_upload.upload, cv_upload.clear, cv_upload.delete):
-            event(mark_previous, graph_state, stale, api_visibility="private")
+            event(mark_previous, graph_state, [stale, quick_check_panel], api_visibility="private")
         def inspection_changed(report):
             if report:
                 return _notice("Showing the previous matches. Select Find matching skills to check these inputs.")
@@ -705,7 +812,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
             return gr.skip()
         for field in (suite, repeats, eval_inferred):
             field.input(check_changed, eval_report, eval_status, api_visibility="private")
-        example.click(mark_previous, graph_state, stale, api_visibility="private")
+        example.click(mark_previous, graph_state, [stale, quick_check_panel], api_visibility="private")
         suite.change(lambda name: (explanations[name], gr.update(interactive=name != SUITES[3], value=1 if name == SUITES[3] else 2),
                      gr.update(interactive=name == SUITES[0])), suite, [suite_help, repeats, eval_inferred], api_visibility="private")
         for control in (graph_scope, graph_sequence):

@@ -1,0 +1,965 @@
+{
+  "provenance": "machine_authored; CV and job-posting style; frozen before Round 2 resolver work",
+  "cases": [
+    {
+      "text": "Python 3.11",
+      "canonical_id": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+    },
+    {
+      "text": "Python programming",
+      "canonical_id": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+    },
+    {
+      "text": "Python scripting",
+      "canonical_id": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+    },
+    {
+      "text": "Python 3.x",
+      "canonical_id": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+    },
+    {
+      "text": "JavaScript ES6",
+      "canonical_id": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+    },
+    {
+      "text": "vanilla JS",
+      "canonical_id": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+    },
+    {
+      "text": "client-side JavaScript",
+      "canonical_id": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+    },
+    {
+      "text": "JavaScript programming",
+      "canonical_id": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7"
+    },
+    {
+      "text": "TypeScript 5",
+      "canonical_id": "http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68"
+    },
+    {
+      "text": "TypeScript development",
+      "canonical_id": "http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68"
+    },
+    {
+      "text": "typed JS with TypeScript",
+      "canonical_id": "http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68"
+    },
+    {
+      "text": "TypeScript programming",
+      "canonical_id": "http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68"
+    },
+    {
+      "text": "ReactJS",
+      "canonical_id": "pg:skill/react"
+    },
+    {
+      "text": "React.js development",
+      "canonical_id": "pg:skill/react"
+    },
+    {
+      "text": "React 18",
+      "canonical_id": "pg:skill/react"
+    },
+    {
+      "text": "React frontend",
+      "canonical_id": "pg:skill/react"
+    },
+    {
+      "text": "Angular 17",
+      "canonical_id": "http://data.europa.eu/esco/skill/1ffac4ac-fda7-407d-8ed1-ca8f4a8dc146"
+    },
+    {
+      "text": "Angular development",
+      "canonical_id": "http://data.europa.eu/esco/skill/1ffac4ac-fda7-407d-8ed1-ca8f4a8dc146"
+    },
+    {
+      "text": "Angular web apps",
+      "canonical_id": "http://data.europa.eu/esco/skill/1ffac4ac-fda7-407d-8ed1-ca8f4a8dc146"
+    },
+    {
+      "text": "Angular framework",
+      "canonical_id": "http://data.europa.eu/esco/skill/1ffac4ac-fda7-407d-8ed1-ca8f4a8dc146"
+    },
+    {
+      "text": "Vue 3",
+      "canonical_id": "pg:skill/vue-js"
+    },
+    {
+      "text": "VueJS development",
+      "canonical_id": "pg:skill/vue-js"
+    },
+    {
+      "text": "Vue frontend",
+      "canonical_id": "pg:skill/vue-js"
+    },
+    {
+      "text": "Vue.js framework",
+      "canonical_id": "pg:skill/vue-js"
+    },
+    {
+      "text": "NodeJS 20",
+      "canonical_id": "pg:skill/node-js"
+    },
+    {
+      "text": "Node.js runtime",
+      "canonical_id": "pg:skill/node-js"
+    },
+    {
+      "text": "server-side Node.js",
+      "canonical_id": "pg:skill/node-js"
+    },
+    {
+      "text": "Node JS",
+      "canonical_id": "pg:skill/node-js"
+    },
+    {
+      "text": "C++17",
+      "canonical_id": "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+    },
+    {
+      "text": "modern C++",
+      "canonical_id": "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+    },
+    {
+      "text": "C++ programming",
+      "canonical_id": "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+    },
+    {
+      "text": "ISO C++",
+      "canonical_id": "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"
+    },
+    {
+      "text": "C# 12",
+      "canonical_id": "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+    },
+    {
+      "text": "C sharp development",
+      "canonical_id": "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+    },
+    {
+      "text": "C# programming",
+      "canonical_id": "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+    },
+    {
+      "text": "Microsoft C#",
+      "canonical_id": "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a"
+    },
+    {
+      "text": ".NET 8",
+      "canonical_id": "pg:skill/dotnet"
+    },
+    {
+      "text": ".NET development",
+      "canonical_id": "pg:skill/dotnet"
+    },
+    {
+      "text": "dotnet platform",
+      "canonical_id": "pg:skill/dotnet"
+    },
+    {
+      "text": ".NET runtime",
+      "canonical_id": "pg:skill/dotnet"
+    },
+    {
+      "text": "Golang 1.22",
+      "canonical_id": "pg:skill/go"
+    },
+    {
+      "text": "Go programming",
+      "canonical_id": "pg:skill/go"
+    },
+    {
+      "text": "Golang development",
+      "canonical_id": "pg:skill/go"
+    },
+    {
+      "text": "Go language",
+      "canonical_id": "pg:skill/go"
+    },
+    {
+      "text": "Rust programming",
+      "canonical_id": "pg:skill/rust"
+    },
+    {
+      "text": "Rust language",
+      "canonical_id": "pg:skill/rust"
+    },
+    {
+      "text": "Rust development",
+      "canonical_id": "pg:skill/rust"
+    },
+    {
+      "text": "systems programming in Rust",
+      "canonical_id": "pg:skill/rust"
+    },
+    {
+      "text": "HTML5",
+      "canonical_id": "pg:skill/html"
+    },
+    {
+      "text": "HTML markup",
+      "canonical_id": "pg:skill/html"
+    },
+    {
+      "text": "semantic HTML",
+      "canonical_id": "pg:skill/html"
+    },
+    {
+      "text": "HTML development",
+      "canonical_id": "pg:skill/html"
+    },
+    {
+      "text": "CSS3",
+      "canonical_id": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+    },
+    {
+      "text": "Cascading Style Sheets",
+      "canonical_id": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+    },
+    {
+      "text": "CSS styling",
+      "canonical_id": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+    },
+    {
+      "text": "CSS development",
+      "canonical_id": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777"
+    },
+    {
+      "text": "SQL querying",
+      "canonical_id": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+    },
+    {
+      "text": "SQL development",
+      "canonical_id": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+    },
+    {
+      "text": "relational SQL",
+      "canonical_id": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+    },
+    {
+      "text": "SQL programming",
+      "canonical_id": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+    },
+    {
+      "text": "Postgres 16",
+      "canonical_id": "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+    },
+    {
+      "text": "PostgreSQL databases",
+      "canonical_id": "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+    },
+    {
+      "text": "PostgreSQL 17",
+      "canonical_id": "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+    },
+    {
+      "text": "Postgres administration",
+      "canonical_id": "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+    },
+    {
+      "text": "MySQL 8",
+      "canonical_id": "http://data.europa.eu/esco/skill/4da171e5-779c-4983-a76f-91c16751e99f"
+    },
+    {
+      "text": "MySQL administration",
+      "canonical_id": "http://data.europa.eu/esco/skill/4da171e5-779c-4983-a76f-91c16751e99f"
+    },
+    {
+      "text": "MySQL database",
+      "canonical_id": "http://data.europa.eu/esco/skill/4da171e5-779c-4983-a76f-91c16751e99f"
+    },
+    {
+      "text": "MySQL development",
+      "canonical_id": "http://data.europa.eu/esco/skill/4da171e5-779c-4983-a76f-91c16751e99f"
+    },
+    {
+      "text": "MongoDB 7",
+      "canonical_id": "pg:skill/mongodb"
+    },
+    {
+      "text": "MongoDB databases",
+      "canonical_id": "pg:skill/mongodb"
+    },
+    {
+      "text": "MongoDB development",
+      "canonical_id": "pg:skill/mongodb"
+    },
+    {
+      "text": "MongoDB administration",
+      "canonical_id": "pg:skill/mongodb"
+    },
+    {
+      "text": "Redis caching",
+      "canonical_id": "pg:skill/redis"
+    },
+    {
+      "text": "Redis 7",
+      "canonical_id": "pg:skill/redis"
+    },
+    {
+      "text": "Redis cache",
+      "canonical_id": "pg:skill/redis"
+    },
+    {
+      "text": "Redis database",
+      "canonical_id": "pg:skill/redis"
+    },
+    {
+      "text": "Docker containers",
+      "canonical_id": "pg:skill/docker"
+    },
+    {
+      "text": "Docker 25",
+      "canonical_id": "pg:skill/docker"
+    },
+    {
+      "text": "Docker platform",
+      "canonical_id": "pg:skill/docker"
+    },
+    {
+      "text": "Docker workflows",
+      "canonical_id": "pg:skill/docker"
+    },
+    {
+      "text": "k8s",
+      "canonical_id": "pg:skill/kubernetes"
+    },
+    {
+      "text": "k8s clusters",
+      "canonical_id": "pg:skill/kubernetes"
+    },
+    {
+      "text": "Kubernetes 1.29",
+      "canonical_id": "pg:skill/kubernetes"
+    },
+    {
+      "text": "Kubernetes orchestration",
+      "canonical_id": "pg:skill/kubernetes"
+    },
+    {
+      "text": "Terraform 1.9",
+      "canonical_id": "pg:skill/terraform"
+    },
+    {
+      "text": "HashiCorp Terraform",
+      "canonical_id": "pg:skill/terraform"
+    },
+    {
+      "text": "Terraform IaC",
+      "canonical_id": "pg:skill/terraform"
+    },
+    {
+      "text": "Terraform modules",
+      "canonical_id": "pg:skill/terraform"
+    },
+    {
+      "text": "Linux administration",
+      "canonical_id": "pg:skill/linux"
+    },
+    {
+      "text": "GNU/Linux systems",
+      "canonical_id": "pg:skill/linux"
+    },
+    {
+      "text": "Linux OS",
+      "canonical_id": "pg:skill/linux"
+    },
+    {
+      "text": "Linux environments",
+      "canonical_id": "pg:skill/linux"
+    },
+    {
+      "text": "Bash scripting",
+      "canonical_id": "pg:skill/bash"
+    },
+    {
+      "text": "Bash shell",
+      "canonical_id": "pg:skill/bash"
+    },
+    {
+      "text": "Bash 5",
+      "canonical_id": "pg:skill/bash"
+    },
+    {
+      "text": "shell automation with Bash",
+      "canonical_id": "pg:skill/bash"
+    },
+    {
+      "text": "PowerShell 7",
+      "canonical_id": "pg:skill/powershell"
+    },
+    {
+      "text": "PowerShell scripting",
+      "canonical_id": "pg:skill/powershell"
+    },
+    {
+      "text": "Microsoft PowerShell",
+      "canonical_id": "pg:skill/powershell"
+    },
+    {
+      "text": "PowerShell automation",
+      "canonical_id": "pg:skill/powershell"
+    },
+    {
+      "text": "AWS cloud",
+      "canonical_id": "pg:skill/amazon-web-services"
+    },
+    {
+      "text": "Amazon AWS",
+      "canonical_id": "pg:skill/amazon-web-services"
+    },
+    {
+      "text": "Amazon Web Services",
+      "canonical_id": "pg:skill/amazon-web-services"
+    },
+    {
+      "text": "AWS platform",
+      "canonical_id": "pg:skill/amazon-web-services"
+    },
+    {
+      "text": "Microsoft Azure cloud",
+      "canonical_id": "pg:skill/microsoft-azure"
+    },
+    {
+      "text": "Azure platform",
+      "canonical_id": "pg:skill/microsoft-azure"
+    },
+    {
+      "text": "Azure cloud",
+      "canonical_id": "pg:skill/microsoft-azure"
+    },
+    {
+      "text": "MS Azure",
+      "canonical_id": "pg:skill/microsoft-azure"
+    },
+    {
+      "text": "GCP cloud",
+      "canonical_id": "pg:skill/google-cloud-platform"
+    },
+    {
+      "text": "Google Cloud Platform",
+      "canonical_id": "pg:skill/google-cloud-platform"
+    },
+    {
+      "text": "Google Cloud",
+      "canonical_id": "pg:skill/google-cloud-platform"
+    },
+    {
+      "text": "GCP platform",
+      "canonical_id": "pg:skill/google-cloud-platform"
+    },
+    {
+      "text": "Git source control",
+      "canonical_id": "pg:skill/git"
+    },
+    {
+      "text": "Git VCS",
+      "canonical_id": "pg:skill/git"
+    },
+    {
+      "text": "Git branching",
+      "canonical_id": "pg:skill/git"
+    },
+    {
+      "text": "Git repositories",
+      "canonical_id": "pg:skill/git"
+    },
+    {
+      "text": "GitHub repositories",
+      "canonical_id": "pg:skill/github"
+    },
+    {
+      "text": "GitHub platform",
+      "canonical_id": "pg:skill/github"
+    },
+    {
+      "text": "GitHub pull requests",
+      "canonical_id": "pg:skill/github"
+    },
+    {
+      "text": "GitHub workflows",
+      "canonical_id": "pg:skill/github"
+    },
+    {
+      "text": "CI/CD pipelines",
+      "canonical_id": "pg:skill/continuous-integration-and-delivery"
+    },
+    {
+      "text": "continuous integration and continuous delivery",
+      "canonical_id": "pg:skill/continuous-integration-and-delivery"
+    },
+    {
+      "text": "CI/CD automation",
+      "canonical_id": "pg:skill/continuous-integration-and-delivery"
+    },
+    {
+      "text": "continuous delivery pipelines",
+      "canonical_id": "pg:skill/continuous-integration-and-delivery"
+    },
+    {
+      "text": "automated unit tests",
+      "canonical_id": "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899"
+    },
+    {
+      "text": "writing unit tests",
+      "canonical_id": "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899"
+    },
+    {
+      "text": "unit-test coverage",
+      "canonical_id": "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899"
+    },
+    {
+      "text": "software unit testing",
+      "canonical_id": "http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899"
+    },
+    {
+      "text": "integration tests",
+      "canonical_id": "pg:skill/integration-testing"
+    },
+    {
+      "text": "automated integration testing",
+      "canonical_id": "pg:skill/integration-testing"
+    },
+    {
+      "text": "integration test suites",
+      "canonical_id": "pg:skill/integration-testing"
+    },
+    {
+      "text": "writing integration tests",
+      "canonical_id": "pg:skill/integration-testing"
+    },
+    {
+      "text": "REST APIs",
+      "canonical_id": "pg:skill/rest-api"
+    },
+    {
+      "text": "RESTful endpoints",
+      "canonical_id": "pg:skill/rest-api"
+    },
+    {
+      "text": "REST API development",
+      "canonical_id": "pg:skill/rest-api"
+    },
+    {
+      "text": "RESTful API design",
+      "canonical_id": "pg:skill/rest-api"
+    },
+    {
+      "text": "GraphQL APIs",
+      "canonical_id": "pg:skill/graphql"
+    },
+    {
+      "text": "GraphQL schemas",
+      "canonical_id": "pg:skill/graphql"
+    },
+    {
+      "text": "GraphQL development",
+      "canonical_id": "pg:skill/graphql"
+    },
+    {
+      "text": "GraphQL endpoints",
+      "canonical_id": "pg:skill/graphql"
+    },
+    {
+      "text": "OAuth2 flows",
+      "canonical_id": "pg:skill/oauth-2-0"
+    },
+    {
+      "text": "OAuth 2.0 integration",
+      "canonical_id": "pg:skill/oauth-2-0"
+    },
+    {
+      "text": "OAuth 2",
+      "canonical_id": "pg:skill/oauth-2-0"
+    },
+    {
+      "text": "OAuth2 authorization",
+      "canonical_id": "pg:skill/oauth-2-0"
+    },
+    {
+      "text": "TCP/IP networking",
+      "canonical_id": "pg:skill/tcp-ip"
+    },
+    {
+      "text": "TCP IP stack",
+      "canonical_id": "pg:skill/tcp-ip"
+    },
+    {
+      "text": "TCP/IP protocols",
+      "canonical_id": "pg:skill/tcp-ip"
+    },
+    {
+      "text": "TCP/IP fundamentals",
+      "canonical_id": "pg:skill/tcp-ip"
+    },
+    {
+      "text": "DNS administration",
+      "canonical_id": "pg:skill/dns"
+    },
+    {
+      "text": "DNS records",
+      "canonical_id": "pg:skill/dns"
+    },
+    {
+      "text": "DNS management",
+      "canonical_id": "pg:skill/dns"
+    },
+    {
+      "text": "Domain Name System",
+      "canonical_id": "pg:skill/dns"
+    },
+    {
+      "text": "Ansible playbooks",
+      "canonical_id": "http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed"
+    },
+    {
+      "text": "Ansible automation",
+      "canonical_id": "http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed"
+    },
+    {
+      "text": "Ansible configuration management",
+      "canonical_id": "http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed"
+    },
+    {
+      "text": "Red Hat Ansible",
+      "canonical_id": "http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed"
+    },
+    {
+      "text": "Prometheus monitoring",
+      "canonical_id": "pg:skill/prometheus"
+    },
+    {
+      "text": "Prometheus metrics",
+      "canonical_id": "pg:skill/prometheus"
+    },
+    {
+      "text": "Prometheus alerting",
+      "canonical_id": "pg:skill/prometheus"
+    },
+    {
+      "text": "Prometheus observability",
+      "canonical_id": "pg:skill/prometheus"
+    },
+    {
+      "text": "Kafka topics",
+      "canonical_id": "pg:skill/apache-kafka"
+    },
+    {
+      "text": "Apache Kafka streams",
+      "canonical_id": "pg:skill/apache-kafka"
+    },
+    {
+      "text": "Kafka messaging",
+      "canonical_id": "pg:skill/apache-kafka"
+    },
+    {
+      "text": "Kafka event streaming",
+      "canonical_id": "pg:skill/apache-kafka"
+    },
+    {
+      "text": "Spark 3.5",
+      "canonical_id": "pg:skill/apache-spark"
+    },
+    {
+      "text": "Apache Spark jobs",
+      "canonical_id": "pg:skill/apache-spark"
+    },
+    {
+      "text": "Spark data processing",
+      "canonical_id": "pg:skill/apache-spark"
+    },
+    {
+      "text": "Apache Spark pipelines",
+      "canonical_id": "pg:skill/apache-spark"
+    },
+    {
+      "text": "Airflow DAGs",
+      "canonical_id": "pg:skill/apache-airflow"
+    },
+    {
+      "text": "Airflow orchestration",
+      "canonical_id": "pg:skill/apache-airflow"
+    },
+    {
+      "text": "Apache Airflow 2",
+      "canonical_id": "pg:skill/apache-airflow"
+    },
+    {
+      "text": "Airflow pipelines",
+      "canonical_id": "pg:skill/apache-airflow"
+    },
+    {
+      "text": "Python pandas",
+      "canonical_id": "pg:skill/pandas"
+    },
+    {
+      "text": "pandas DataFrames",
+      "canonical_id": "pg:skill/pandas"
+    },
+    {
+      "text": "pandas data analysis",
+      "canonical_id": "pg:skill/pandas"
+    },
+    {
+      "text": "pandas 2",
+      "canonical_id": "pg:skill/pandas"
+    },
+    {
+      "text": "NumPy arrays",
+      "canonical_id": "pg:skill/numpy"
+    },
+    {
+      "text": "Python NumPy",
+      "canonical_id": "pg:skill/numpy"
+    },
+    {
+      "text": "NumPy 2",
+      "canonical_id": "pg:skill/numpy"
+    },
+    {
+      "text": "NumPy numerical computing",
+      "canonical_id": "pg:skill/numpy"
+    },
+    {
+      "text": "PyTorch 2.1",
+      "canonical_id": "pg:skill/pytorch"
+    },
+    {
+      "text": "PyTorch models",
+      "canonical_id": "pg:skill/pytorch"
+    },
+    {
+      "text": "PyTorch training",
+      "canonical_id": "pg:skill/pytorch"
+    },
+    {
+      "text": "Python PyTorch",
+      "canonical_id": "pg:skill/pytorch"
+    },
+    {
+      "text": "scikit learn pipelines",
+      "canonical_id": "pg:skill/scikit-learn"
+    },
+    {
+      "text": "sklearn models",
+      "canonical_id": "pg:skill/scikit-learn"
+    },
+    {
+      "text": "scikit-learn library",
+      "canonical_id": "pg:skill/scikit-learn"
+    },
+    {
+      "text": "Scikit Learn",
+      "canonical_id": "pg:skill/scikit-learn"
+    },
+    {
+      "text": "TensorFlow 2",
+      "canonical_id": "pg:skill/tensorflow"
+    },
+    {
+      "text": "TensorFlow models",
+      "canonical_id": "pg:skill/tensorflow"
+    },
+    {
+      "text": "TensorFlow training",
+      "canonical_id": "pg:skill/tensorflow"
+    },
+    {
+      "text": "TF 2.0",
+      "canonical_id": "pg:skill/tensorflow"
+    },
+    {
+      "text": "applied machine learning",
+      "canonical_id": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+    },
+    {
+      "text": "ML modelling",
+      "canonical_id": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+    },
+    {
+      "text": "machine-learning methods",
+      "canonical_id": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+    },
+    {
+      "text": "machine learning systems",
+      "canonical_id": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"
+    },
+    {
+      "text": "NLP workflows",
+      "canonical_id": "http://data.europa.eu/esco/skill/fff0e2cd-d0bd-4b02-9daf-158b79d9688a"
+    },
+    {
+      "text": "natural-language processing",
+      "canonical_id": "http://data.europa.eu/esco/skill/fff0e2cd-d0bd-4b02-9daf-158b79d9688a"
+    },
+    {
+      "text": "NLP tasks",
+      "canonical_id": "http://data.europa.eu/esco/skill/fff0e2cd-d0bd-4b02-9daf-158b79d9688a"
+    },
+    {
+      "text": "NLP pipelines",
+      "canonical_id": "http://data.europa.eu/esco/skill/fff0e2cd-d0bd-4b02-9daf-158b79d9688a"
+    },
+    {
+      "text": "contract catering",
+      "canonical_id": null
+    },
+    {
+      "text": "operating a forklift",
+      "canonical_id": null
+    },
+    {
+      "text": "grocery stock rotation",
+      "canonical_id": null
+    },
+    {
+      "text": "canine obedience training",
+      "canonical_id": null
+    },
+    {
+      "text": "garment alterations",
+      "canonical_id": null
+    },
+    {
+      "text": "coffee roasting",
+      "canonical_id": null
+    },
+    {
+      "text": "stone masonry",
+      "canonical_id": null
+    },
+    {
+      "text": "housekeeping duties",
+      "canonical_id": null
+    },
+    {
+      "text": "vineyard harvesting",
+      "canonical_id": null
+    },
+    {
+      "text": "dental radiography",
+      "canonical_id": null
+    },
+    {
+      "text": "oral history interviews",
+      "canonical_id": null
+    },
+    {
+      "text": "frozen fish inspection",
+      "canonical_id": null
+    },
+    {
+      "text": "boxing instruction",
+      "canonical_id": null
+    },
+    {
+      "text": "curatorial cataloguing",
+      "canonical_id": null
+    },
+    {
+      "text": "pet grooming",
+      "canonical_id": null
+    },
+    {
+      "text": "garden irrigation",
+      "canonical_id": null
+    },
+    {
+      "text": "grocery merchandising",
+      "canonical_id": null
+    },
+    {
+      "text": "sewing machine operation",
+      "canonical_id": null
+    },
+    {
+      "text": "pastry decoration",
+      "canonical_id": null
+    },
+    {
+      "text": "hand quilting",
+      "canonical_id": null
+    },
+    {
+      "text": "professional violin performance",
+      "canonical_id": null
+    },
+    {
+      "text": "visual merchandising",
+      "canonical_id": null
+    },
+    {
+      "text": "maritime navigation",
+      "canonical_id": null
+    },
+    {
+      "text": "waste sorting",
+      "canonical_id": null
+    },
+    {
+      "text": "marine turtle tagging",
+      "canonical_id": null
+    },
+    {
+      "text": "barista shifts",
+      "canonical_id": null
+    },
+    {
+      "text": "forage sampling",
+      "canonical_id": null
+    },
+    {
+      "text": "decluttering homes",
+      "canonical_id": null
+    },
+    {
+      "text": "wedding officiating",
+      "canonical_id": null
+    },
+    {
+      "text": "orchard pruning",
+      "canonical_id": null
+    },
+    {
+      "text": "silk painting",
+      "canonical_id": null
+    },
+    {
+      "text": "dance choreography",
+      "canonical_id": null
+    },
+    {
+      "text": "ceramic glazing",
+      "canonical_id": null
+    },
+    {
+      "text": "hotel housekeeping",
+      "canonical_id": null
+    },
+    {
+      "text": "bridal makeup",
+      "canonical_id": null
+    },
+    {
+      "text": "literary translation",
+      "canonical_id": null
+    },
+    {
+      "text": "plant watering",
+      "canonical_id": null
+    },
+    {
+      "text": "childcare scheduling",
+      "canonical_id": null
+    },
+    {
+      "text": "choir conducting",
+      "canonical_id": null
+    },
+    {
+      "text": "woodwind repair",
+      "canonical_id": null
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "provenance": "authored example",
+  "style": "mixed-language toolkit",
+  "text": "Tools: Docker, Node.js and OpenAPI. Based in Java, Indonesia.",
+  "expected_ids": [
+    "pg:skill/docker",
+    "pg:skill/node-js",
+    "pg:skill/openapi"
+  ]
+}

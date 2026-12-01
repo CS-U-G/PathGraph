@@ -1,0 +1,53 @@
+track,prerequisite_id,dependent_id,reason
+ai,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/probability,Probability is a foundation for statistical inference; the broad reverse direction is misleading.
+ai,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,http://data.europa.eu/esco/skill/8c4c49d4-9708-433f-8ca7-bf2c5211ee49,An ESCO vocabulary parent does not establish instructional order for creativity.
+ai,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/model-deployment,Deployment can use any runtime; the framework-independent step should not depend on Python.
+ai,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/model-monitoring,Production metric interpretation does not depend on a Python runtime.
+ai,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/model-serving,HTTP or packaged inference can be taught independently of Python.
+ai,http://data.europa.eu/esco/skill/03ff0d53-573a-47a0-a0ad-1995815a4339,http://data.europa.eu/esco/skill/fda917eb-0d6a-4371-8c93-2a10bf950966,A broad association with semantic integration does not establish a teaching prerequisite.
+ai,http://data.europa.eu/esco/skill/99207709-d076-4cce-ba38-e90d3bb28806,http://data.europa.eu/esco/skill/c7d24594-0c11-4b27-9039-fe0bb903da8e,LINQ is an independent query technology and can be learned without the RDF query language.
+ai,http://data.europa.eu/esco/skill/99207709-d076-4cce-ba38-e90d3bb28806,http://data.europa.eu/esco/skill/f597f772-24d3-4cec-813c-cf5a7027c794,N1QL queries JSON documents; it has no RDF prerequisite.
+ai,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/gradients,"Gradients are a mathematical foundation, not downstream of machine learning as a whole."
+ai,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,pg:skill/regression-analysis,Statistical regression analysis does not require prior machine learning.
+ai,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/arrays,Arrays are a data representation and do not require an algorithms course.
+ai,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/graphs,Graph data structures do not depend on algorithm study.
+ai,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/hash-tables,Hash tables can be introduced before a generic algorithms course.
+ai,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/linked-lists,Linked lists can be taught before a generic algorithms course.
+ai,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/queues,Queues can be taught before a generic algorithms course.
+ai,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,pg:skill/trees,Trees are a data structure and do not require prior generic algorithm study.
+ai,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/correlation,"Correlation is a foundational statistical concept, so a broad statistics-to-correlation dependency adds no useful prerequisite."
+ai,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/descriptive-statistics,Descriptive statistics is an entry point into statistics.
+ai,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,pg:skill/weights-biases,An experiment-tracking interface does not require studying general statistics first.
+ai,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/large-language-models,Understanding large language model concepts is independent of Python.
+ai,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/model-distillation,Model distillation is a method that does not intrinsically require Python.
+ai,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,pg:skill/model-fairness,Fairness concepts and metrics can be taught independently of Python.
+ai,pg:skill/data-structures,pg:skill/memory-management,"Memory management needs the runtime and storage model, not general data structures."
+ai,pg:skill/data-structures,pg:skill/memory-safety,"Memory safety needs the language's memory model, not a generic data structures course."
+ai,pg:skill/data-validation,pg:skill/data-governance,Data governance is an organizational discipline; data validation is one implementation control.
+ai,pg:skill/embeddings,pg:skill/information-retrieval,Information retrieval includes lexical search and does not require embeddings.
+ai,pg:skill/linear-algebra,pg:skill/confusion-matrix,A confusion matrix requires labeled outcomes and counts; linear algebra is unnecessary.
+ai,pg:skill/linear-algebra,pg:skill/tensorboard,TensorBoard visualization can be learned without linear algebra.
+ai,pg:skill/problem-decomposition,pg:skill/git,Git snapshots files; problem decomposition is not a prerequisite.
+full-stack,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/json,JSON is a language-independent data format; JavaScript is unnecessary to learn its structure.
+full-stack,pg:skill/html,pg:skill/rest-api,REST APIs can be consumed or designed without HTML.
+full-stack,http://data.europa.eu/esco/skill/85c11255-469f-41bd-a6d1-382bc4a87783,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,"Interpreting technical texts is a broad transversal ability, not an instructional prerequisite for programming."
+full-stack,http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97,http://data.europa.eu/esco/skill/925463a7-d51f-4d5b-9f79-4d28cf30acde,An editor or IDE can be introduced alongside a first program.
+full-stack,pg:skill/web-accessibility,http://data.europa.eu/esco/skill/71746a0b-e58d-4dc4-ad03-bd84082eae21,Accessibility work does not establish a prerequisite for collecting customer feedback.
+full-stack,http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7,pg:skill/server-sent-events,Server-sent events are an HTTP protocol capability independent of JavaScript.
+full-stack,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,http://data.europa.eu/esco/skill/c062bab3-3ea0-4291-9220-a2d8fef4bead,SQL Server installation and administration do not require SQL query proficiency.
+full-stack,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-normalization,"Relational normalization depends on dependencies and keys, not SQL syntax."
+full-stack,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/database-sharding,Sharding is a distribution design and does not require SQL.
+full-stack,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,pg:skill/sqlite,SQLite can be installed and introduced alongside SQL.
+full-stack,pg:skill/client-server-architecture,pg:skill/service-workers,Service workers execute in the browser; use browser lifecycle and caching concepts as prerequisites.
+full-stack,pg:skill/data-modeling,pg:skill/data-governance,Governance policy can be learned independently of logical data modeling.
+full-stack,pg:skill/data-structures,pg:skill/memory-management,"Memory management needs a runtime storage model, not general data structures."
+full-stack,pg:skill/data-structures,pg:skill/memory-safety,Memory safety depends on a language's memory model and does not require data structures first.
+full-stack,pg:skill/dom,pg:skill/browser-developer-tools,Browser developer tools can be introduced alongside the DOM and include unrelated panels.
+full-stack,pg:skill/html,pg:skill/core-web-vitals,Core Web Vitals can be introduced through performance measurement before HTML instruction.
+full-stack,pg:skill/html,pg:skill/web-storage,Web storage is a browser API independent of HTML syntax.
+full-stack,pg:skill/html,pg:skill/web-workers,Web workers are browser execution contexts and do not need HTML syntax.
+full-stack,pg:skill/html,pg:skill/websocket,WebSocket is a transport protocol independent of HTML.
+full-stack,pg:skill/http,pg:skill/curl,curl supports multiple protocols and its CLI can be introduced without HTTP.
+full-stack,pg:skill/version-control,pg:skill/git,Git is taught as a first hands-on foundation in Full-Stack. Introduce version-control concepts in the same lesson.
+full-stack,pg:skill/problem-decomposition,pg:skill/git,The Full-Stack introductory Git task can start with a sample file and needs no prior problem decomposition.
+ai,pg:skill/embeddings,pg:skill/vectors,Vectors are a mathematical foundation for embeddings.

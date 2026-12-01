@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
-from typing import Any
+from typing import Any, Literal
 
 import networkx as nx
 
@@ -19,6 +19,7 @@ from pathgraph_ai.adapters.skill_extractor import SkillExtractor
 from pathgraph_ai.api.schemas import LearnerProfile, LearnerSkill, RecommendationRequest, RecommendationTarget
 from pathgraph_ai.benchmarks.metrics import essential_curriculum_coverage
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
+from pathgraph_ai.domain.computing import RELEASE_CAREERS
 from pathgraph_ai.domain.prerequisites import PrerequisiteValidationError
 from pathgraph_ai.recommenders.candidate_generator import CandidatePathwayGenerator
 from pathgraph_ai.recommenders.gap_analyser import GapAnalyser, LearnerCompetency, SkillGap
@@ -29,9 +30,9 @@ from pathgraph_ai.recommenders.skill_gap import SkillGapAnalyzer
 from pathgraph_ai.settings import settings
 
 try:
-    from pathgraph_ai.recommenders.resource_catalog import RESOURCES as _RESOURCE_CATALOG
+    from pathgraph_ai.recommenders.resource_catalog import resources_for as _resources_for
 except ImportError:
-    _RESOURCE_CATALOG = None
+    _resources_for = None
 
 logger = logging.getLogger(__name__)
 _RUNTIME_LOCK = Lock()
@@ -76,8 +77,10 @@ def _build_runtime(
             prerequisites_csv_path=prerequisites,
             include_inferred_prerequisites=include_inferred,
             include_curriculum_prerequisites=include_curriculum,
+            computing_data_dir=settings.computing_data_dir,
         )
         resolver = LexicalResolver(graph.skills)
+        resolver.overlay_identifiers = graph.computing_aliases
     except PrerequisiteValidationError as exc:
         raise LabError("INVALID_PREREQUISITES", str(exc)) from exc
     except (OSError, ValueError, KeyError, TypeError) as exc:
@@ -97,8 +100,10 @@ def load_runtime(include_inferred: bool | None = None) -> Runtime:
         )
 
 
-def occupation_choices(include_inferred: bool | None = None) -> list[tuple[str, str]]:
+def occupation_choices(include_inferred: bool | None = None, *, featured: bool = False) -> list[tuple[str, str]]:
     graph = load_runtime(include_inferred).graph
+    if featured:
+        return [(label, uri) for label, uri in RELEASE_CAREERS.items() if uri in graph.occupations]
     return sorted(
         ((occupation.get("preferredLabel") or uri, uri) for uri, occupation in graph.occupations.items()),
         key=lambda option: (option[0].casefold(), option[1]),
@@ -187,18 +192,19 @@ def _extract(
             match = runtime.resolver.resolve(claim.label, allow_fuzzy=allow_fuzzy)
             proficiency = claim.proficiency if match.can_carry_proficiency else None
             confirmation_required = (
-                match.skill_uri is not None and claim.proficiency is not None and not match.can_carry_proficiency
+                match.skill_uri is not None and (claim.proficiency is None or not match.can_carry_proficiency)
             )
             result["manual"].append({
                 **_resolution_row(match, proficiency),
                 "confirmation_required": confirmation_required,
             })
-            if match.skill_uri:
+            if match.can_carry_proficiency:
                 sources[match.skill_uri] = "manual"
                 resolved.append(LearnerSkill(
                     skill_id=match.skill_uri, label=match.preferred_label or claim.label, proficiency=proficiency,
+                    source="declared",
                 ))
-            if match.skill_uri is None or confirmation_required:
+            if not match.can_carry_proficiency:
                 unresolved.append(claim.label)
 
     matched_cv_ids: dict[str, None] = {}
@@ -225,7 +231,7 @@ def _extract(
     for uri in matched_cv_ids:
         if uri not in sources:
             sources[uri] = "cv"
-            resolved.append(LearnerSkill(skill_id=uri, label=runtime.graph.skills[uri]["preferredLabel"]))
+            resolved.append(LearnerSkill(skill_id=uri, label=runtime.graph.skills[uri]["preferredLabel"], source="cv_mention"))
 
     result["cv_skill_ids"] = list(matched_cv_ids)
     manual_matches = sum(row["skill_uri"] is not None for row in result["manual"])
@@ -428,8 +434,8 @@ def _budget(value: int | None, minimum: int, maximum: int, name: str) -> int | N
     return int(value)
 
 
-def _learning_resources(skill_ids: Sequence[str]) -> dict[str, Any]:
-    if _RESOURCE_CATALOG is None:
+def _learning_resources(skill_ids: Sequence[str], *, verified_only: bool = False) -> dict[str, Any]:
+    if _resources_for is None:
         return {
             "status": "unavailable", "rows": [], "uncovered_skill_ids": [],
             "message": "This checkout has no curated PathGraph learning resource catalog.",
@@ -437,7 +443,7 @@ def _learning_resources(skill_ids: Sequence[str]) -> dict[str, Any]:
 
     rows, uncovered = [], []
     for uri in dict.fromkeys(skill_ids):
-        entry = _RESOURCE_CATALOG.get(uri)
+        entry = next(iter(_resources_for(uri, verified_only=verified_only)), None)
         if entry is None:
             uncovered.append(uri)
         else:
@@ -453,6 +459,7 @@ def run_pipeline(
     include_inferred: bool | None = None,
     learner_competencies_override: dict[str, LearnerCompetency] | None = None,
     remembered_cv_skill_ids: Sequence[str] = (),
+    stack: Literal["javascript-node", "python-django"] | None = None,
 ) -> dict[str, Any]:
     """Run the actual engine and return JSON-safe outputs with per-stage diagnostics."""
     if allow_fuzzy is None:
@@ -511,11 +518,11 @@ def run_pipeline(
             "ranking_embeddings": engine.next_step_policy == "hybrid-rrf-v1",
         })
         request = RecommendationRequest(learner=LearnerProfile(
-            skills=resolved, target=RecommendationTarget(occupation_id=occupation_id),
+            skills=resolved, target=RecommendationTarget(occupation_id=occupation_id, stack=stack),
         ))
         overrides = {
             uri: LearnerCompetency(
-                uri, evidence_source="cv", evidence_confidence=settings.assumed_evidence_confidence,
+                uri, evidence_source="cv_mention", evidence_confidence=settings.assumed_evidence_confidence,
             )
             for uri, source in sources.items() if source == "cv"
         }
@@ -556,7 +563,7 @@ def run_pipeline(
                 f"The step limit schedules {coverage['essential_covered']} of {coverage['essential_total']} "
                 "essential gaps. Increase the limit to see more of the curriculum."
             )
-        result["resources"] = _learning_resources(skill_ids)
+        result["resources"] = _learning_resources(skill_ids, verified_only=occupation_id in RELEASE_CAREERS.values())
         if skill_ids:
             try:
                 with trace.stage("Rank alternative orderings"):

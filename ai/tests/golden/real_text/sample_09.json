@@ -1,0 +1,9 @@
+{
+  "provenance": "authored example",
+  "style": "plain-text profile",
+  "text": "Databases:\nMongoDB\nRedis\n\nLearning: Apache Spark",
+  "expected_ids": [
+    "pg:skill/mongodb",
+    "pg:skill/redis"
+  ]
+}

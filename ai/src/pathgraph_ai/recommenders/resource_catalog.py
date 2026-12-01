@@ -1,4 +1,8 @@
-"""Small hand-selected catalog of publisher tutorials keyed to ESCO v1.2.1."""
+"""Packaged resource links and promoted official candidate rows."""
+from collections import defaultdict
+
+from pathgraph_ai.recommenders.resource_csv import load_resources
+from pathgraph_ai.settings import settings
 
 _ESCO_SKILL = "http://data.europa.eu/esco/skill/"
 
@@ -101,3 +105,31 @@ RESOURCES = {
         "ISO",
     ),
 }
+
+# These existing beginner resources cover the named overlay concepts directly.
+RESOURCES.update({
+    "pg:skill/cloud-computing": RESOURCES[_ESCO_SKILL + "bd14968e-e409-45af-b362-3495ed7b10e0"],
+    "pg:skill/html": RESOURCES[_ESCO_SKILL + "0af062de-eb43-41e9-9b96-249e2cd22d26"],
+    "pg:skill/relational-databases": RESOURCES[_ESCO_SKILL + "598de5b0-5b58-4ea7-8058-a4bc4d18c742"],
+    "pg:skill/sql-joins": RESOURCES[_ESCO_SKILL + "598de5b0-5b58-4ea7-8058-a4bc4d18c742"],
+    "pg:skill/sql-aggregations": RESOURCES[_ESCO_SKILL + "598de5b0-5b58-4ea7-8058-a4bc4d18c742"],
+    "pg:skill/variables": RESOURCES[_ESCO_SKILL + "ccd0a1d9-afda-43d9-b901-96344886e14d"],
+    "pg:skill/functions": RESOURCES[_ESCO_SKILL + "ccd0a1d9-afda-43d9-b901-96344886e14d"],
+    "pg:skill/control-flow": RESOURCES[_ESCO_SKILL + "ccd0a1d9-afda-43d9-b901-96344886e14d"],
+})
+
+
+_catalog = settings.resources_dir / "catalog.csv"
+VERIFIED_RESOURCES = defaultdict(list)
+if _catalog.is_file():
+    for row in load_resources(_catalog, "verified"):
+        VERIFIED_RESOURCES[row["skill_id"]].append((row["title"], row["url"], row["provider"]))
+    for uri, entries in VERIFIED_RESOURCES.items():
+        RESOURCES.setdefault(uri, entries[0])
+
+
+def resources_for(uri, *, verified_only=False):
+    if verified_only:
+        return list(VERIFIED_RESOURCES.get(uri, ()))
+    legacy = [RESOURCES[uri]] if uri in RESOURCES else []
+    return list({entry[1]: entry for entry in legacy + VERIFIED_RESOURCES.get(uri, [])}.values())

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from enum import Enum
-from typing import Annotated, Any, Optional
+from typing import Annotated, Any, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -69,6 +69,8 @@ class LearnerSkill(BaseModel):
         json_schema_extra={"example": 0.7},
     )
 
+    source: Literal["declared", "cv_mention"] = "declared"
+
     @field_validator("proficiency", mode="before")
     @classmethod
     def reject_boolean_proficiency(cls, v: Any) -> Any:
@@ -93,6 +95,9 @@ class RecommendationTarget(BaseModel):
         default=TargetType.OCCUPATION,
         description="Type of target goal. Defaults to 'occupation'. Reserved for future custom goal extensions.",
         json_schema_extra={"example": "occupation"},
+    )
+    stack: Literal["javascript-node", "python-django"] | None = Field(
+        default=None, description="Optional technology stack for Full-Stack Developer.",
     )
     custom_goal: Optional[str] = Field(
         default=None,
@@ -128,6 +133,17 @@ class RecommendationRequest(BaseModel):
         ...,
         description="Learner profile containing current skills and target career goal.",
     )
+
+
+Stage = Literal["Foundations", "Core", "Specialisation", "Professional practice", "Additional ESCO requirements"]
+
+
+EvidenceLabel = Literal["machine_authored", "author_reviewed", "externally_reviewed"]
+
+
+class RoadmapStage(BaseModel):
+    label: Literal["Confirm first", "Core path", "Additional ESCO requirements"]
+    skill_ids: list[str]
 
 
 class PathSkillRecommendation(BaseModel):
@@ -206,11 +222,35 @@ class PathSkillRecommendation(BaseModel):
             )
         },
     )
+    taxonomy: Literal["esco", "overlay"] = "esco"
+    stage: Stage | None = None
+    level: Literal["foundation", "core", "advanced", "practice"] | None = None
+    root_foundation: bool = False
+    extra: bool = False
+    why_now: str = Field(description="The hard prerequisite behind the order, or Foundation.")
+    evidence_label: EvidenceLabel
+    unlocks_skill_ids: list[str] = Field(default_factory=list)
+    estimated_effort_hours: float | None = Field(default=None, ge=0)
     reason_codes: list[ReasonCode] = Field(
         ...,
         min_length=1,
         description="Array of enumerated machine-readable tags for frontend badge/icon rendering.",
     )
+
+
+class LearnerQuickCheck(BaseModel):
+    skill_id: str
+    label: str
+    action: Literal["confirm_first", "verify_cv"]
+    instruction: str
+    dependent_skill_ids: list[str] = Field(default_factory=list)
+
+
+class SkillSuggestion(BaseModel):
+    input_label: str
+    skill_id: str
+    label: str
+    similarity: float
 
 
 class RecommendationMetadata(BaseModel):
@@ -231,6 +271,18 @@ class RecommendationMetadata(BaseModel):
         ),
         json_schema_extra={"example": ["quantum cooking"]},
     )
+    skill_suggestions: list[SkillSuggestion] = Field(
+        default_factory=list, description="Candidates for unresolved labels that require learner confirmation."
+    )
+    estimated_effort_hours: float | None = Field(default=None, ge=0)
+    quick_checks: list[LearnerQuickCheck] = Field(
+        default_factory=list, description="Evidence checks to present before the learning path."
+    )
+    roadmap_stages: list[RoadmapStage] = Field(
+        description="Display groups for quick checks, core steps and ESCO-only extras, in that order."
+    )
+    assumed_known_confirm: list[str] = Field(default_factory=list)
+    omitted_essential_skill_ids: list[str] = Field(default_factory=list)
     generated_at: datetime = Field(
         ...,
         description="ISO-8601 UTC timestamp when this recommendation plan was generated.",
@@ -272,6 +324,8 @@ class ErrorDetail(BaseModel):
 
 class ErrorResponse(BaseModel):
     """Standardized error response shape for all 4xx/5xx API responses."""
+
+    correlation_id: str | None = None
 
     model_config = ConfigDict(extra="forbid")
 
@@ -320,6 +374,7 @@ class SkillItem(BaseModel):
 class SkillExtractionRequest(BaseModel):
     """Request payload for extracting skills from free-form text."""
 
+    context: Literal["generic", "cv"] = "generic"
     text: str = Field(
         ..., min_length=1, max_length=settings.max_cv_chars,
         description="Decoded plain text from a CV or job description",
@@ -416,6 +471,8 @@ class ResourceRecommendationResponse(BaseModel):
 class NextStudyStep(BaseModel):
     skill_id: str
     label: str
+    stage: Stage | None = None
+    taxonomy: Literal["esco", "overlay"] = "esco"
     curriculum_priority: int
     reason: str
     evidence_source: str | None
@@ -424,12 +481,27 @@ class NextStudyStep(BaseModel):
     resource: SkillResource | None
 
 
+class PathPrerequisite(BaseModel):
+    prerequisite_skill_id: str
+    target_skill_id: str
+    edge_tier: Literal["T0", "T1", "T2", "T3"]
+    hard: bool
+    provenance: str | None = None
+    evidence_label: EvidenceLabel = "machine_authored"
+    rationale: str | None = Field(default=None, max_length=140)
+    group_id: str | None = None
+    prerequisite_label: str | None = None
+    selected: bool | None = None
+    group_satisfied: bool | None = None
+
+
 class RecommendationPlan(BaseModel):
     """Immediate options and the full ordered curriculum for the same learner."""
 
     policy: str
     curriculum: RecommendationResponse
     next_steps: list[NextStudyStep]
+    prerequisite_edges: list[PathPrerequisite] = Field(default_factory=list)
     blocked_by: dict[str, list[str]] = Field(
         description="Scheduled skill IDs mapped to currently unmet direct prerequisite IDs."
     )

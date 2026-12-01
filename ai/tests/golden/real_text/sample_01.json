@@ -1,0 +1,10 @@
+{
+  "provenance": "authored example",
+  "style": "web portfolio",
+  "text": "Skills: JavaScript, CSS and React. Built a small dashboard. Currently learning Kubernetes.",
+  "expected_ids": [
+    "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+    "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+    "pg:skill/react"
+  ]
+}

@@ -47,6 +47,7 @@ class Settings(BaseSettings):
     port: int = 8000
     log_level: str = "INFO"
     request_timeout_seconds: float = 5.0
+    max_request_bytes: int = Field(default=2_097_152, ge=1)
     max_skills_per_request: int = 50
     max_cv_chars: int = Field(default=100_000, ge=1, le=100_000)
 
@@ -56,6 +57,8 @@ class Settings(BaseSettings):
     processed_data_dir: Path = AI_DIR / "data" / "processed"
     artifacts_dir: Path = AI_DIR / "artifacts"
     seeds_dir: Path = REPO_ROOT / "knowledge" / "seeds"
+    computing_data_dir: Path = REPO_ROOT / "knowledge" / "computing"
+    resources_dir: Path = REPO_ROOT / "knowledge" / "resources"
     skills_embeddings_path: Path = AI_DIR / "data" / "processed" / "skills_embeddings.npz"
     occupations_embeddings_path: Path = AI_DIR / "data" / "processed" / "occupations_embeddings.npz"
 
@@ -65,9 +68,11 @@ class Settings(BaseSettings):
     graph_version: str = "1.2.0"
     include_curriculum_prerequisites: bool = True
     include_inferred_prerequisites: bool = False
+    edge_min_tier: Literal["T0", "T1"] = "T1"
     next_step_policy: Literal[
-        "serving-v1", "occupation-gap-v1", "occupation-text-gap-v1", "progression-v1", "hybrid-rrf-v1",
-    ] = "serving-v1"
+        "serving-v1", "curriculum-ready-v2", "competency-v2", "prerequisite-v2", "occupation-gap-v1", "occupation-text-gap-v1",
+        "progression-v1", "hybrid-rrf-v1",
+    ] = "prerequisite-v2"
 
     # Gap Analyser & Competency Target Thresholds (Configurable Project Conventions)
     # Target proficiencies on the contract's [0.0, 1.0] scale:
@@ -110,6 +115,9 @@ class Settings(BaseSettings):
     )
 
     # Evidence Confidence (q) by source
+    provisional_proficiency: float = Field(default=0.60, ge=0.0, le=1.0)
+    cv_gap_discount: float = Field(default=0.15, ge=0.0, le=0.25)
+
     assumed_evidence_confidence: float = Field(
         default=0.3,
         ge=0.0,
@@ -146,6 +154,8 @@ class Settings(BaseSettings):
         description="Lazily load embedding model on first retrieval request rather than at boot.",
     )
     model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
+    local_minilm_enabled: bool = False
+    local_model_revision: str = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
     model_revision: str = "e4ce9877abf3ed59ced85d2278e763d47d74e44a"
     embedding_dim: int = 384
     max_seq_length: int = 64
