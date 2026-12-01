@@ -1,5 +1,37 @@
 # PathGraph AI evaluation delta
 
+## Round 13.6 PR #8 remediation
+
+- The starting checkout at `3072f52` passed 599 tests. The final suite passed 615, including 79 passing tests in the focused review run. The CV comparison now applies serving's learner-claim filter. Both examples retain SQL alone in CV mode and both mentions in generic mode. The job-ad validation replay scored generic inflected F1 of 0.4089 and CV exact F1 of 0.3154 over 111 sentences. Job-ad labels do not measure CV attribution accuracy.
+- Reviewer replays export ordered canonical IDs. Top-five comparisons require all displayed candidates to be judged. Pooled nDCG uses the adjudicated panel as its ideal ranking and MRR@5 counts the first positive non-deferred item within five ranks. Full-ranking metrics require judgments for every exported rank. The validation export retained ranks beyond five in all 36 cases for each of two policies while keeping the panel blinded. A synthetic rank-six match changed full MRR from 0 to 0.1667 and nDCG@10 from 0 to 0.3562.
+- A scalar URI previously caused `TypeError`. The cache now validates URI shape, row count, metadata, and dimensions before reuse. Temporary caches verified controlled rebuilding and reuse. Lab target construction drops its unused stack argument. The API target still supports it.
+- Software Developer now scopes hard prerequisites to applicable corroborated foundations and retains the four introductory programming-language alternatives with machine-authored evidence. Relational databases is advisory for SQL. The beginner plan moved from 47 to 46 steps and from nine to eight hard checks while retaining SQL and all essentials.
+- The three-track sweep completed 90 profiles and 1,064 hard checks with zero violations or omitted essentials. The broader sweep scheduled all 11,800 essential steps in 485 plans and found zero cycles, violations, or stage reversals across 895 hard checks. FastAPI and Gradio passed live smoke with 14,636 skills and 96 ESCO occupations. `pip check` passed. The 12 historical journeys matched under seeds 1, 7 and 42. The legacy graph assertions passed, and the before/after legacy replay changed only the two Software Developer journeys. Held-out linking resolved 135/200, two-track lexical resolved 157/200, and combined MiniLM resolved 178/200. Each reported zero wrong IDs and false accepts.
+
+From the authoritative AI module:
+
+```powershell
+$env:PYTHONPATH = 'src;.'
+$env:GRADIO_ANALYTICS_ENABLED = 'False'
+$py = '.\.venv\Scripts\python.exe'
+& $py -m pytest -q -p no:cacheprovider tests lab/tests
+& $py scripts/smoke_services.py
+& $py scripts/evaluate_three_track.py
+& $py scripts/compare_baselines.py
+& $py -m pip check
+foreach ($seed in 1,7,42) {
+    $env:PYTHONHASHSEED = "$seed"
+    & $py -m tests.golden.two_track --write (Join-Path $env:TEMP "pathgraph-round136-golden-$seed.json") --expected tests/golden/two_track_snapshot.json
+}
+& $py -m tests.golden.check_round3 --output (Join-Path $env:TEMP 'pathgraph-round136-legacy.json')
+& $py -m tests.golden.run --write (Join-Path $env:TEMP 'pathgraph-round136-legacy-journeys.json')
+& $py -m tests.golden.link_quality held-out
+& $py -m tests.golden.link_quality two-track --compare-local --measure-serving
+& $py scripts/compare_external_skills.py references/archives/Skill-Extraction-benchmark-main.zip validation --context generic --match inflected
+& $py scripts/compare_external_skills.py references/archives/Skill-Extraction-benchmark-main.zip validation --context cv
+& $py scripts/evaluate_study_ranking.py three-track-validation --panel tests/fixtures/adaptive_study_relevance.tsv --policies prerequisite-v2 competency-v2 --repeats 2 --output (Join-Path $env:TEMP 'pathgraph-round136-replay.json') --review-output (Join-Path $env:TEMP 'pathgraph-round136-panel.csv')
+```
+
 ## Round 13.5 consolidation
 
 The authoritative checkout is D:\Center\Github_Profile\PathGraph. Local branch integrate/codex-ai is at 8d7e388, local main is at cae664d, and the available origin/main is at ac46029 (PR #6). There was no merge, rebase, staged change or unresolved index entry. The owner reports PR #7 merged. The local refs predate that merge. The remote tip and merge strategy remain unverified.

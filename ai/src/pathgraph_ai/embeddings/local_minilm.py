@@ -129,7 +129,6 @@ class ExperimentalSkillLinker:
             try:
                 artifact = load_embeddings_artifact(path)
                 if (artifact.uris == self.ids and artifact.dimension == encoder.dimension
-                        and isinstance(artifact.metadata, dict)
                         and all(artifact.metadata.get(key) == value for key, value in metadata.items())
                         and np.allclose(np.linalg.norm(artifact.embeddings, axis=1), 1.0, atol=1e-5)):
                     return artifact.embeddings

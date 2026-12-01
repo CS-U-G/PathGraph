@@ -111,7 +111,7 @@ def diagnostics(resolver):
     return cases
 
 
-def ranking_metrics(ids, relevant):
+def ranking_metrics(ids, relevant, cutoffs=(3, 5, 10)):
     if relevant is None:
         return {}
     def discounted_gain(grades):
@@ -124,8 +124,8 @@ def ranking_metrics(ids, relevant):
         return ndcg_at_k(ids, relevant, k)
 
     return {
-        **{f"precision@{k}": precision_at_k(ids, set(relevant), k) for k in (3, 5, 10)},
-        **{f"ndcg@{k}": ndcg(k) for k in (3, 5, 10)},
+        **{f"precision@{k}": precision_at_k(ids, set(relevant), k) for k in cutoffs},
+        **{f"ndcg@{k}": ndcg(k) for k in cutoffs},
         "mrr": next((1 / rank for rank, uri in enumerate(ids, 1) if uri in relevant), 0),
     }
 
@@ -203,6 +203,7 @@ def measure(plan, request, relevant, engine, samples, rank_call, *, detailed, in
             "blocked": {label(uri): sorted(map(label, items - known))
                         for uri, items in study_prerequisites.items() if items - known},
             "confirm": plan["curriculum"]["meta"]["quick_checks"],
+            "ranked_skill_ids": full_ranking,
             "ranked_top_ten": [label(uri) for uri in full_ranking[:10]],
             "judged_candidates": [{"skill": label(uri), "grade": grade, "eligible": uri in candidate_pool,
                                     "rank": full_ranking.index(uri) + 1 if uri in candidate_pool else None,

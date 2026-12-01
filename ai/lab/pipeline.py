@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
-from typing import Any, Literal
+from typing import Any
 
 import networkx as nx
 
@@ -460,7 +460,6 @@ def run_pipeline(
     include_inferred: bool | None = None,
     learner_competencies_override: dict[str, LearnerCompetency] | None = None,
     remembered_cv_skill_ids: Sequence[str] = (),
-    stack: Literal["javascript-node", "python-django"] | None = None,
 ) -> dict[str, Any]:
     """Run the actual engine and return JSON-safe outputs with per-stage diagnostics."""
     if allow_fuzzy is None:
@@ -521,7 +520,7 @@ def run_pipeline(
             "ranking_embeddings": engine.next_step_policy == "hybrid-rrf-v1",
         })
         request = RecommendationRequest(learner=LearnerProfile(
-            skills=resolved, target=RecommendationTarget(occupation_id=occupation_id, stack=stack),
+            skills=resolved, target=RecommendationTarget(occupation_id=occupation_id),
         ))
         overrides = {
             uri: LearnerCompetency(

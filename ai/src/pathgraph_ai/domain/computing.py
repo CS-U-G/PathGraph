@@ -26,7 +26,7 @@ RELEASE_CAREERS = {label: uri for uri, (label, _, _) in SPECIALIZATIONS.items()}
 RELEASE_TRACKS = {track for _, _, track in SPECIALIZATIONS.values()}
 HISTORICAL_CAREERS = {"AI Engineer": AI_ENGINEER, "Full-Stack Developer": FULL_STACK}
 HISTORICAL_TRACKS = {"full-stack", "full-stack-django"}
-SCOPED_TRACKS = {"ai", "mobile"} | HISTORICAL_TRACKS
+SCOPED_TRACKS = RELEASE_TRACKS | HISTORICAL_TRACKS
 RETIRED_CAREER_MESSAGE = "Full-Stack Developer has been retired. Select AI Engineer, Mobile Application Developer, or Software Developer."
 
 

@@ -1,4 +1,11 @@
-"""Recalculate Study Now scores using separately submitted human ratings."""
+"""Recalculate Study Now scores using separately submitted human ratings.
+
+Top-five scores require judgments at every displayed rank. Pooled nDCG uses an
+ideal ordering of the adjudicated candidates for the case, and MRR@5 records
+the first positive non-deferred candidate within five ranks (zero if absent).
+Full-ranking scores require the ordered replay IDs and a judgment for every
+ranked candidate. Both comparisons report means over common qualifying cases.
+"""
 
 from __future__ import annotations
 
@@ -62,35 +69,56 @@ def agreement(first, second):
             "quadratic_weighted_kappa": 1 - observed / expected if len(pairs) > 1 and expected else None}
 
 
+def replay_ranking(details, displayed):
+    ranked = details.get("ranked_skill_ids")
+    if ranked is not None and (
+        not isinstance(ranked, list) or ranked[:5] != displayed or len(set(ranked)) != len(ranked)
+        or ("candidate_pool" in details and set(ranked) != set(details["candidate_pool"]))
+    ):
+        raise ValueError("Ordered ranking IDs must match the displayed prefix and eligible candidate pool")
+    return ranked
+
+
 def recalculate(replay, decisions):
     by_case = defaultdict(dict)
     for (case, skill), rating in decisions.items():
         by_case[case][skill] = rating
-    output, cases_by_policy = {}, {}
+    output, top_five_by_policy, full_by_policy = {}, {}, {}
     for policy, data in replay.items():
-        scores = {}
+        scores = top_five_by_policy[policy] = {}
+        full_scores = full_by_policy[policy] = {}
         evaluated = suggested = deferred = 0
         for case, details in data["cases"].items():
             case_id = sha256(case.encode()).hexdigest()[:12]
             labels = by_case.get(case_id, {})
-            ranked = [row["skill_id"] for row in details["next_steps"]]
-            suggested += len(ranked)
-            evaluated += sum(uri in labels for uri in ranked)
-            # An unjudged top-five list is excluded from model comparison.
-            if not ranked or not all(uri in labels for uri in ranked):
+            displayed = [row["skill_id"] for row in details["next_steps"][:5]]
+            ranked = replay_ranking(details, displayed)
+            suggested += len(displayed)
+            evaluated += sum(uri in labels for uri in displayed)
+            if not displayed or not labels.keys() >= set(displayed):
                 continue
-            deferred += sum(labels[uri].defer for uri in ranked)
+            deferred += sum(labels[uri].defer for uri in displayed)
             grades = {uri: rating.grade for uri, rating in labels.items() if not rating.defer and rating.grade}
-            scores[case] = ranking_metrics(ranked, grades)
-        cases_by_policy[policy] = scores
+            top = ranking_metrics(displayed, grades, cutoffs=(3, 5))
+            scores[case] = {"precision@3": top["precision@3"], "precision@5": top["precision@5"],
+                            "pooled_ndcg@3": top["ndcg@3"], "pooled_ndcg@5": top["ndcg@5"], "mrr@5": top["mrr"]}
+            if ranked and labels.keys() >= set(ranked):
+                full_scores[case] = ranking_metrics(ranked, grades)
         output[policy] = {"judged_suggestions": evaluated, "suggestions": suggested,
                           "complete_top_five_cases": len(scores), "deferred_in_complete_cases": deferred,
-                          "means_on_complete_cases": score_means(scores.values())}
+                          "means_on_complete_cases": score_means(scores.values()),
+                          "complete_full_ranking_cases": len(full_scores),
+                          "means_on_complete_full_ranking_cases": score_means(full_scores.values())}
+    add_common_means(output, top_five_by_policy, "common_complete_cases", "means_on_common_cases")
+    add_common_means(output, full_by_policy, "common_full_ranking_cases", "means_on_common_full_ranking_cases")
+    return output
+
+
+def add_common_means(output, cases_by_policy, count_key, means_key):
     common = set.intersection(*(set(scores) for scores in cases_by_policy.values()))
     for policy, scores in cases_by_policy.items():
-        output[policy]["common_complete_cases"] = len(common)
-        output[policy]["means_on_common_cases"] = score_means(scores[case] for case in sorted(common))
-    return output
+        output[policy][count_key] = len(common)
+        output[policy][means_key] = score_means(scores[case] for case in sorted(common))
 
 
 def score_means(scores):

@@ -1,8 +1,10 @@
 import json
 
 import numpy as np
+import pytest
 
 from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
+from pathgraph_ai.embeddings.artifact import load_embeddings_artifact
 from pathgraph_ai.embeddings.local_minilm import ExperimentalSkillLinker, LocalMiniLM, load_local_minilm
 from pathgraph_ai.settings import settings
 
@@ -69,7 +71,37 @@ def test_index_reuses_embeddings_and_invalidates_changed_labels(tmp_path):
     assert calls == [["Vue"], ["Postgres"]]
     np.testing.assert_array_equal(renewed.embeddings, [[0.0, 1.0]])
 
-    np.savez(cache, embeddings=[[1.0, 0.0]], uris=["ui"], metadata="[]")
-    recovered = ExperimentalSkillLinker(renamed, encoder)
-    assert calls == [["Vue"], ["Postgres"], ["Postgres"]]
-    np.testing.assert_array_equal(recovered.embeddings, renewed.embeddings)
+
+@pytest.mark.parametrize(("overrides", "error"), [
+    ({"uris": "ui"}, "one-dimensional"),
+    ({"uris": [["ui"]]}, "one-dimensional"),
+    ({"uris": ["ui", "extra"]}, "embeddings rows"),
+    ({"metadata": "[]"}, "JSON object"),
+    ({"metadata": ["{}"]}, "scalar JSON object"),
+    ({"embeddings": [1.0, 0.0]}, "invalid ndim"),
+    ({"embeddings": [[1.0]]}, None),
+])
+def test_index_rebuilds_malformed_cache_and_reuses_replacement(tmp_path, overrides, error):
+    cache = tmp_path / "computing_embeddings.npz"
+    encoder = object.__new__(LocalMiniLM)
+    encoder.index_cache = (cache, "pinned-configuration")
+    encoder.dimension = 2
+    lexical = LexicalResolver({"ui": {"preferredLabel": "Vue", "computing_terms": ["Vue"]}})
+    encoder.encode = FakeEncoder().encode
+    ExperimentalSkillLinker(lexical, encoder)
+    with np.load(cache, allow_pickle=False) as archive:
+        metadata = archive["metadata"]
+    np.savez(cache, **{"embeddings": [[0.0, 1.0]], "uris": ["ui"], "metadata": metadata, **overrides})
+    if error:
+        with pytest.raises(ValueError, match=error):
+            load_embeddings_artifact(cache)
+
+    rebuilt = ExperimentalSkillLinker(lexical, encoder)
+    np.testing.assert_array_equal(rebuilt.embeddings, [[1.0, 0.0]])
+
+    def unexpected_encode(_):
+        pytest.fail("The replacement cache should be reused without encoding")
+
+    encoder.encode = unexpected_encode
+    reused = ExperimentalSkillLinker(lexical, encoder)
+    np.testing.assert_array_equal(reused.embeddings, rebuilt.embeddings)

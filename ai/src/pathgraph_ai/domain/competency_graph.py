@@ -17,6 +17,7 @@ from pathgraph_ai.domain.computing import (
     WEB_DEVELOPER, advisory_only_relationship,
     load_rows, merge_computing_skills, product_prerequisite,
 )
+from pathgraph_ai.domain.prerequisite_review import apply_reviews, has_independent_signals, load_hard_edge_signals
 from pathgraph_ai.domain.prerequisites import (
     PrerequisiteValidationError,
     parse_prerequisites_csv,
@@ -588,10 +589,6 @@ class CompetencyGraph:
 
         from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
 
-        from pathgraph_ai.domain.prerequisite_review import (
-            apply_reviews, has_independent_signals, load_hard_edge_signals,
-        )
-
         load_hard_edge_signals(self, directory / "hard-edge-signals.csv")
         source = directory / "two_track_prerequisites.csv"
         if source.is_file():
@@ -677,6 +674,8 @@ class CompetencyGraph:
         for u, v in pairs:
             self.hard_edge_signals[track, u, v] = self.hard_edge_signals["ai", u, v]
         self.first_language_defaults[track] = self.computing_aliases["pg:skill/java"]
+
+        self._load_software_prerequisites()
         for occupation in (MOBILE_DEVELOPER, SOFTWARE_DEVELOPER):
             _, _, active_track = SPECIALIZATIONS[occupation]
             relevant = self.source_track_skills[active_track] | self.computing_profiles[occupation].keys()
@@ -700,6 +699,25 @@ class CompetencyGraph:
             )
             if not nx.is_directed_acyclic_graph(topology):
                 raise PrerequisiteValidationError(f"Scoped prerequisites introduce a cycle: {track}")
+
+    def _load_software_prerequisites(self) -> None:
+        track = SPECIALIZATIONS[SOFTWARE_DEVELOPER][2]
+        load_hard_edge_signals(self, PACKAGE_DIR / "data" / "software_hard_edge_signals.csv", allowed_tracks={track})
+        relevant = self.source_track_skills[track] | self.computing_profiles[SOFTWARE_DEVELOPER].keys()
+        hard = self.scoped_prerequisites.setdefault(track, nx.DiGraph())
+        advisory = self.scoped_advisory.setdefault(track, nx.DiGraph())
+        demoted = self.scoped_demotions.setdefault(track, set())
+        for u, v, edge in self.prerequisite_graph.edges(data=True):
+            signals = self.hard_edge_signals.get(("full-stack", u, v), ())
+            # Reuse corroborated generic foundations shared by both curricula.
+            if (u in relevant and v in relevant and u in self.hard_predecessors(v, "full-stack")
+                    and has_independent_signals(signals) and not product_prerequisite(self.skills[u])
+                    and not advisory_only_relationship(self.skills[u], self.skills[v])):
+                hard.add_edge(u, v, **edge)
+                self.hard_edge_signals[track, u, v] = signals
+            else:
+                demoted.add((u, v))
+                advisory.add_edge(u, v, **{**edge, "edge_tier": "T2"})
 
     @staticmethod
     def _scope(track: str) -> str:
@@ -733,8 +751,6 @@ class CompetencyGraph:
             members = {uri: evidence for uri, evidence in members.items()
                        if uri != self.computing_aliases.get("pg:skill/c-sharp")}
         if track in SCOPED_TRACKS:
-            from pathgraph_ai.domain.prerequisite_review import has_independent_signals
-
             scope = self._scope(track)
             if any(product_prerequisite(self.skills[uri])
                    or not has_independent_signals(self.hard_edge_signals.get((scope, uri, target), ()))

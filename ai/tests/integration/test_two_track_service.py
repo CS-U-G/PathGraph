@@ -69,10 +69,11 @@ def test_study_now_uses_different_ready_work_for_frontend_and_backend_learners(m
 
 
 def test_featured_hard_prerequisites_require_evidence_and_exclude_products():
-    from pathgraph_ai.domain.computing import SCOPED_TRACKS, product_prerequisite
+    from pathgraph_ai.domain.computing import RELEASE_TRACKS, SCOPED_TRACKS, product_prerequisite
     from pathgraph_ai.domain.prerequisite_review import has_independent_signals
     from tests.golden.two_track import hard_edge_signals
 
+    assert RELEASE_TRACKS <= SCOPED_TRACKS
     with TestClient(service.create_app()) as client:
         graph = client.app.state.graph
         for track in SCOPED_TRACKS:

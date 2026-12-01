@@ -166,6 +166,28 @@ def test_switching_to_mobile_keeps_distinct_platform_skills(client):
     assert sql not in transfer["blocked_by"].get(persistence, [])
 
 
+def test_software_only_blocks_study_on_scoped_prerequisites(client):
+    graph = client.app.state.graph
+    sql = graph.computing_aliases["pg:skill/sql"]
+    programming = graph.computing_aliases["pg:skill/computer-programming"]
+    testing = graph.computing_aliases["pg:skill/unit-testing"]
+    relational = "pg:skill/relational-databases"
+    response = client.post("/v1/recommendation-plan", json={"learner": {
+        "target": {"occupation_id": SOFTWARE_DEVELOPER},
+        "skills": [{"label": "C#", "proficiency": 0.9}],
+    }})
+    response.raise_for_status()
+    plan = response.json()
+    assert sql in {step["skill_id"] for step in plan["curriculum"]["learning_path"]}
+    assert relational not in plan["blocked_by"].get(sql, [])
+    assert graph.advisory_predecessors(sql, "software")[relational]["edge_tier"] == "T2"
+    assert programming in plan["blocked_by"][testing]
+    selected, = [edge for edge in plan["prerequisite_edges"]
+                 if edge["group_id"] == "first-language-data-structures" and edge["selected"]]
+    assert selected["prerequisite_label"] == "C#"
+    assert selected["hard"] and selected["group_satisfied"]
+
+
 @pytest.mark.parametrize(("occupation", "earlier", "later"), [
     (MOBILE_DEVELOPER, "pg:skill/http", "pg:skill/api-security"),
     (SOFTWARE_DEVELOPER, "pg:skill/unit-testing", "pg:skill/integration-testing"),
