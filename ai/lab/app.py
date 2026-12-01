@@ -26,7 +26,7 @@ try:
     from starlette.responses import Response
     from starlette.types import ASGIApp, Receive, Scope, Send
 
-    from pathgraph_ai.domain.computing import AI_ENGINEER, SPECIALIZATIONS
+    from pathgraph_ai.domain.computing import AI_ENGINEER
     from lab.assessment import AssessmentState, submit_assessment
     from lab.evaluation import SUITES, evaluate
     from lab.graph_view import build_graph_view
@@ -299,7 +299,7 @@ def _view_graph(
         runtime = load_runtime(snapshot["include_inferred"])
         figure, details = build_graph_view(
             runtime.graph, snapshot["gaps"], snapshot["learner"], snapshot["paths"][sequence], scope=scope,
-            track=snapshot.get("track"),
+            track=runtime.graph.occupation_tracks.get(snapshot["occupation_id"], ""),
         )
     except LabError as exc:
         return None, _notice(str(exc), error=True), {"error": exc.code}
@@ -382,7 +382,6 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                 quick_checks=recommendation["meta"]["quick_checks"],
                 manual_inputs=manual,
                 manual_claims={row["query"]: row["skill_uri"] for row in extraction_result.get("manual", [])},
-                track=SPECIALIZATIONS[occupation][2] if occupation in SPECIALIZATIONS else None,
             )
         figure, graph_message, graph_report = _view_graph(snapshot, PRODUCTION_SEQUENCE, scope)
         trace = {key: result[key] for key in ("configuration", "stages", "warnings", "error") if key in result}

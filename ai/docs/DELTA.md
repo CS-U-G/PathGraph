@@ -1,5 +1,29 @@
 # PathGraph AI evaluation delta
 
+## Round 13.7 Lab prerequisite consistency
+
+- The Lab now validates and ranks sequences using the selected career's effective hard prerequisites and the planner's alternative selection. It follows the curriculum's learner evidence rules for provisional and disputed levels. Beginner checks changed from 2 to 25 for AI Engineer, 6 to 3 for Mobile, and 7 to 8 for Software. Software's false Relational databases → SQL violation fell from one to zero. Regression tests detect genuinely absent and late requirements on all three tracks.
+- The pinned ESCO v1.2.1 raw occupations and processed occupations agree on the exact Mobile and Software concept IDs. Five serving dataset checksums matched. Both plan requests returned HTTP 200 and echoed the exact IDs with zero outbound connection attempts under a DNS and socket audit. The IDs are lookup keys and data fields. The published namespace is documented by [the European Commission](https://esco.ec.europa.eu/en/use-esco/use-esco-services-api/esco-web-service-api).
+- The full suite passed 620 tests, including 32 passing tests in the focused Lab run. Both service smokes passed with 14,636 skills and 96 ESCO occupations. The three-track sweep ran 90 profiles and 1,064 hard checks with zero violations or omissions. The broader comparator scheduled all 11,800 essential steps over 485 plans with zero violations or cycles. All 12 historical journeys matched at seeds 1, 7 and 42, and the legacy ordering assertions and `pip check` passed.
+
+From the authoritative AI module:
+
+```powershell
+$env:PYTHONPATH = 'src;.'
+$env:GRADIO_ANALYTICS_ENABLED = 'False'
+$py = '.\.venv\Scripts\python.exe'
+& $py -m pytest -q -p no:cacheprovider tests lab/tests
+& $py scripts/smoke_services.py
+& $py scripts/evaluate_three_track.py
+& $py scripts/compare_baselines.py
+& $py -m pip check
+foreach ($seed in 1,7,42) {
+    $env:PYTHONHASHSEED = "$seed"
+    & $py -m tests.golden.two_track --write (Join-Path $env:TEMP "pathgraph-round137-golden-$seed.json") --expected tests/golden/two_track_snapshot.json
+}
+& $py -m tests.golden.check_round3 --output (Join-Path $env:TEMP 'pathgraph-round137-legacy.json')
+```
+
 ## Round 13.6 PR #8 remediation
 
 - The starting checkout at `3072f52` passed 599 tests. The final suite passed 615, including 79 passing tests in the focused review run. The CV comparison now applies serving's learner-claim filter. Both examples retain SQL alone in CV mode and both mentions in generic mode. The job-ad validation replay scored generic inflected F1 of 0.4089 and CV exact F1 of 0.3154 over 111 sentences. Job-ad labels do not measure CV attribution accuracy.
