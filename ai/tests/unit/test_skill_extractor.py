@@ -4,6 +4,41 @@ import pytest
 
 from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
 from pathgraph_ai.adapters.skill_extractor import SkillExtractor
+from pathgraph_ai.settings import AI_DIR
+
+
+SQL_URI = "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+CV_CLAIMS = (
+    "My teammate built Java while I used SQL.",
+    "I watched a tutorial on Python, and I used SQL.",
+)
+
+
+@pytest.fixture
+def claim_resolver():
+    return LexicalResolver({
+        SQL_URI: {"preferredLabel": "SQL"},
+        "pg:skill/java": {"preferredLabel": "Java"},
+        "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d": {"preferredLabel": "Python"},
+    })
+
+
+@pytest.mark.parametrize("text", CV_CLAIMS, ids=("teammate-contrast", "tutorial-first-person-reset"))
+def test_extracts_only_the_first_person_skill_claim(claim_resolver, text):
+    extractor = SkillExtractor(claim_resolver, learner_claims=True)
+    assert [result.skill_uri for result in extractor.extract(text)] == [SQL_URI]
+
+
+def test_external_comparison_applies_claim_filter_only_to_cv_candidate(claim_resolver, monkeypatch):
+    monkeypatch.syspath_prepend(str(AI_DIR / "scripts"))
+    from compare_external_skills import observations
+
+    rows = [{"sentence": text, "label": "SQL"} for text in CV_CLAIMS]
+    generic, generic_nil = observations(rows, claim_resolver, claim_resolver, context="generic")
+    cv, cv_nil = observations(rows, claim_resolver, claim_resolver, context="cv")
+    assert generic == [(1, 3, 1, 3)] * len(rows)
+    assert cv == [(1, 3, 1, 2)] * len(rows)
+    assert cv_nil == generic_nil
 
 
 @pytest.fixture
@@ -73,6 +108,19 @@ def test_skills_heading_does_not_turn_an_initial_into_a_language(extractor) -> N
 
 def test_does_not_assemble_phrases_across_boundaries(extractor) -> None:
     assert extractor.extract("I interviewed a user.\nExperience in marketing.") == []
+
+
+def test_inflected_job_text_mentions_require_a_unique_multiword_match() -> None:
+    resolver = LexicalResolver({
+        "risk": {"preferredLabel": "assess risk factors"},
+        "other": {"preferredLabel": "approve release plans"},
+        "duplicate": {"preferredLabel": "approving release plan"},
+    })
+    extractor = SkillExtractor(resolver, inflected_terms=True)
+    result, = extractor.extract("Assessing risk factors and approving release plans are part of the job.")
+    assert result.skill_uri == "risk" and not result.can_carry_proficiency
+    assert extractor.extract("Assessing risk. Factors include cost.") == []
+    assert extractor.extract("No experience assessing risk factors.") == []
 
 
 @pytest.mark.parametrize(

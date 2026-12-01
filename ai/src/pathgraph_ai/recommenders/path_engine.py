@@ -25,7 +25,10 @@ from pathgraph_ai.api.schemas import (
     TargetType,
 )
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
-from pathgraph_ai.domain.computing import AI_ENGINEER, LEVELS, RELEASE_TRACKS
+from pathgraph_ai.domain.computing import (
+    AI_ENGINEER, FULL_STACK, LEVELS, MOBILE_DEVELOPER, RETIRED_CAREER_MESSAGE, SCOPED_TRACKS,
+    SOFTWARE_DEVELOPER, SPECIALIZATIONS,
+)
 from pathgraph_ai.domain.prerequisite_review import evidence_label_for
 from pathgraph_ai.explain.reasoning import generate_skill_explanation
 from pathgraph_ai.recommenders.gap_analyser import GapAnalyser, LearnerCompetency
@@ -48,6 +51,10 @@ class OrderingStrategy(str, Enum):
 
 class InvalidTargetOccupationError(ValueError):
     """Raised when the requested target occupation does not exist in Tier 1 computing graph."""
+
+
+class RetiredTargetOccupationError(InvalidTargetOccupationError):
+    """Raised when a saved target points to a retired specialization."""
 
 
 class PrerequisiteCycleError(RuntimeError):
@@ -98,6 +105,7 @@ class PathEngine:
         essential_first: bool | None = None,
         next_step_policy: str = "serving-v1",
         ranking_signals: RankingSignals | None = None,
+        allow_retired: bool = False,
     ) -> None:
         self.graph = graph
         self.gap_analyser = gap_analyser or GapAnalyser(graph)
@@ -108,6 +116,7 @@ class PathEngine:
         self.max_depth = max_depth
         self.enable_soft_fallback = enable_soft_fallback
         self.next_step_policy = next_step_policy
+        self.allow_retired = allow_retired
         if next_step_policy == "hybrid-rrf-v1":
             similarity = load_career_similarity(settings.skills_embeddings_path, settings.occupations_embeddings_path)
             esco_occupations = {uri for uri, row in graph.occupations.items() if row.get("taxonomy") != "overlay"}
@@ -171,6 +180,8 @@ class PathEngine:
             )
 
         occ_uri = target.occupation_id.strip()
+        if occ_uri == FULL_STACK and not self.allow_retired:
+            raise RetiredTargetOccupationError(RETIRED_CAREER_MESSAGE)
         if occ_uri not in self.graph.occupations:
             raise InvalidTargetOccupationError(
                 f"Target occupation '{occ_uri}' is not a valid Tier 1 core computing occupation."
@@ -190,6 +201,7 @@ class PathEngine:
 
         # 2. Parse Learner Competencies
         learner_competencies: dict[str, LearnerCompetency] = {}
+        conflicting_claims: set[str] = set()
         if learner_competencies_override is not None:
             for uri, competency in learner_competencies_override.items():
                 if uri not in self.graph.skills or uri != competency.skill_uri:
@@ -216,6 +228,18 @@ class PathEngine:
             proficiency = settings.provisional_proficiency if provisional else s.proficiency
             if previous is not None and previous.proficiency is not None:
                 previous_provisional = previous.evidence_source == "assumed_known_confirm"
+                if not provisional and previous.evidence_source == "self_reported":
+                    low, high = sorted((previous.proficiency, proficiency))
+                    readiness_conflict = low < self.prereq_satisfaction_threshold <= high
+                    requirement = self.graph.requirement_graph.get_edge_data(occ_uri, uri)
+                    target_conflict = False
+                    if requirement and occ_uri in SPECIALIZATIONS:
+                        target_level = (requirement["target_proficiency"] if requirement.get("computing_profile")
+                                        else self.gap_analyser.essential_target if requirement["relation_type"] == "essential"
+                                        else self.gap_analyser.optional_target)
+                        target_conflict = low + 1e-4 < target_level <= high + 1e-4
+                    if readiness_conflict or target_conflict:
+                        conflicting_claims.add(uri)
                 if provisional or (not previous_provisional and previous.proficiency <= proficiency):
                     continue
             learner_competencies[uri] = LearnerCompetency(
@@ -225,7 +249,8 @@ class PathEngine:
         satisfied_skill_uris = {
             uri
             for uri, skill in learner_competencies.items()
-            if skill.proficiency is not None and skill.proficiency >= self.prereq_satisfaction_threshold
+            if (skill.proficiency is not None and skill.proficiency >= self.prereq_satisfaction_threshold
+                and uri not in conflicting_claims)
         }
 
         # 3. Gap Analysis
@@ -304,16 +329,17 @@ class PathEngine:
 
         extras = {
             uri for uri in unmet_essential_uris
-            if occ_uri == AI_ENGINEER and uri not in ranks and not self.graph.skills[uri].get("computing_type")
+            if occ_uri in {AI_ENGINEER, MOBILE_DEVELOPER} and uri not in ranks
+            and not self.graph.skills[uri].get("computing_type")
         }
         for target_skill in needed_skills - extras:
             # A hard predecessor belongs with the core step it unlocks.
             extras.difference_update(nx.ancestors(induced_subgraph, target_skill))
+        track_order = self.graph.curriculum_order.get(track, set())
         if ranks and active_strategy == OrderingStrategy.GAP_FIRST:
             # Taxonomy order guides teaching without treating a broader label as a hard dependency.
-            track_order = self.graph.curriculum_order.get(track, set())
             preferred_order = track_order | self.graph.taxonomy_order
-            if track in RELEASE_TRACKS:
+            if track in SCOPED_TRACKS:
                 taxonomy = self.graph.taxonomy_graph
                 preferred_order |= {
                     (parent, child) for child in needed_skills if child in taxonomy
@@ -323,7 +349,7 @@ class PathEngine:
                 (u, v) for u, v in preferred_order
                 if u in needed_skills and v in needed_skills
                 # A planned refresher can satisfy eligibility and still precede its related lesson.
-                and (u not in satisfied_skill_uris or (track in RELEASE_TRACKS and (u, v) in track_order))
+                and (u not in satisfied_skill_uris or (track in SCOPED_TRACKS and (u, v) in track_order))
                 and (u not in extras or v in extras)
             }
             for u, v in sorted(local_order):
@@ -477,6 +503,9 @@ class PathEngine:
         # 7. Build Output PathSkillRecommendation list
         recommendation_items: list[PathSkillRecommendation] = []
         already_scheduled: set[str] = set(satisfied_skill_uris)
+        confirmed_skill_uris = {uri for uri in satisfied_skill_uris
+                                if learner_competencies[uri].evidence_source not in CONFIRMATION_SOURCES}
+        sql_id = self.graph.computing_aliases.get("pg:skill/sql")
         prerequisites: dict[str, set[str]] = {}
         blocked_by: dict[str, list[str]] = {}
         effective = {v: self.graph.effective_prerequisites(v, satisfied_skill_uris, track) for v in scheduled_sequence}
@@ -549,6 +578,24 @@ class PathEngine:
             hard_predecessors = self.graph.hard_predecessors(s_uri, track)
             explanation_evidence = hard_predecessors.get(first_requirement, {})
             advisory = self.graph.advisory_predecessors(s_uri, track)
+            if occ_uri in {MOBILE_DEVELOPER, SOFTWARE_DEVELOPER} and first_requirement is None:
+                requirement = self.graph.requirement_graph.get_edge_data(occ_uri, s_uri, {})
+                earlier = next((u for u in sorted(advisory) if (u, s_uri) in track_order
+                                and u in already_scheduled), None)
+                if earlier:
+                    label = self.graph.skills[earlier]["preferredLabel"]
+                    why_now = (f"Builds on your reported {label}." if earlier in confirmed_skill_uris
+                               else f"Suggested after {label}.")
+                    explanation_evidence = advisory[earlier]
+                elif requirement.get("esco_relation") == "essential":
+                    why_now = f"ESCO lists this as essential for {SPECIALIZATIONS[occ_uri][0].lower()}s."
+                elif s_uri in ranks:
+                    why_now = f"Included in the {SPECIALIZATIONS[occ_uri][0]} curriculum."
+            if (occ_uri == MOBILE_DEVELOPER and s_uri == "pg:skill/mobile-app-persistence"
+                    and sql_id in confirmed_skill_uris):
+                # SQL applies to structured local storage. Device lifecycle and
+                # storage choices remain a separate competency (Android Room).
+                why_now += " Apply your SQL knowledge to storing structured data on a device."
             for predecessors, hard in ((hard_predecessors, True), (advisory, False)):
                 for u, evidence in sorted(predecessors.items()):
                     if not hard and u in hard_predecessors:
@@ -608,7 +655,10 @@ class PathEngine:
 
         checks = []
         for uri, competency in sorted(learner_competencies.items()):
-            if competency.evidence_source == "assumed_known_confirm":
+            if uri in conflicting_claims:
+                action = "confirm_first"
+                text = "You entered conflicting levels for this skill. Confirm your current level to revise the plan."
+            elif competency.evidence_source == "assumed_known_confirm":
                 action = "confirm_first"
                 text = "Confirm your current level before following the dependent steps."
             elif competency.evidence_source in {"cv", "cv_mention"}:
@@ -645,10 +695,9 @@ class PathEngine:
         confirmed = satisfied_skill_uris
         if self.next_step_policy in STUDY_POLICIES:
             # The roadmap can be conditional on a level-free claim. Study Now requires evidence.
-            unconfirmed = {uri for uri in satisfied_skill_uris
-                           if learner_competencies[uri].evidence_source in CONFIRMATION_SOURCES}
+            unconfirmed = satisfied_skill_uris - confirmed_skill_uris
             if unconfirmed:
-                confirmed = satisfied_skill_uris - unconfirmed
+                confirmed = confirmed_skill_uris
                 study_prerequisites = {
                     uri: self.graph.effective_prerequisites(uri, confirmed, track) if required & unconfirmed else required
                     for uri, required in prerequisites.items()
@@ -663,6 +712,7 @@ class PathEngine:
                 self.graph, occ_uri, recommendation_items, study_prerequisites, study_blockers,
                 essential_needed, learner_competencies, self.next_step_policy, self.ranking_signals,
                 study_weights=self.study_ranking_weights, profile=ranks, track=track, confirmed=confirmed,
+                pending_confirmation=frozenset(conflicting_claims) if occ_uri in SPECIALIZATIONS else frozenset(),
             ),
             blocked_by=blocked_by,
             prerequisite_edges=edges,

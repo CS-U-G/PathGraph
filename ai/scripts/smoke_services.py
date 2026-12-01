@@ -17,17 +17,21 @@ from typing import Iterator
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
-from pathgraph_ai.settings import settings
+from pathgraph_ai.domain.computing import RELEASE_CAREERS
+from pathgraph_ai.settings import PACKAGE_DIR, settings
 
 AI_DIR = Path(__file__).resolve().parents[1]
-OCCUPATION = "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1"
 
 
 def _check_dataset(health: dict) -> None:
     manifest = json.loads((settings.processed_data_dir / "dataset_manifest.json").read_bytes())
-    concepts = (settings.computing_data_dir / "concepts.csv").read_bytes()
-    rows = csv.DictReader(StringIO(concepts.decode("utf-8"), newline=""))
-    overlay_ids = {row["id"] for row in rows if row["match_type"] != "exact"}
+    sources = (settings.computing_data_dir / "concepts.csv", PACKAGE_DIR / "data" / "mobile_concepts.csv")
+    overlay_ids = set()
+    for source in sources:
+        concepts = source.read_bytes()
+        rows = csv.DictReader(StringIO(concepts.decode("utf-8"), newline=""))
+        overlay_ids.update(row["id"] for row in rows if row["match_type"] != "exact")
+        assert health["graph_input_sha256"][source.name] == sha256(concepts).hexdigest(), source
     assert overlay_ids, "The computing overlay must add skills to the ESCO catalogue."
 
     counts = manifest["counts"]
@@ -39,7 +43,6 @@ def _check_dataset(health: dict) -> None:
     inputs = health["graph_input_sha256"]
     for filename in ("skills.json", "occupations.json", "occupation_skill_edges.json"):
         assert inputs[filename] == manifest["checksums"][filename], f"Wrong ESCO artifact: {filename}"
-    assert inputs["concepts.csv"] == sha256(concepts).hexdigest(), "Wrong computing overlay"
 
 
 def _port() -> int:
@@ -107,24 +110,21 @@ def smoke_api() -> None:
         extracted = json.loads(extraction)
         assert status == 200 and extracted["total_extracted"] == 2, extracted
 
-        status, recommendation = _request(
-            f"{base}/v1/recommendations",
-            {"learner": {"skills": [], "target": {"occupation_id": OCCUPATION}}},
-        )
-        response = json.loads(recommendation)
-        assert status == 200 and response["learning_path"], response
+        assert health["featured_careers"] == [{"id": uri, "label": label} for label, uri in RELEASE_CAREERS.items()]
+        for occupation in RELEASE_CAREERS.values():
+            target = {"learner": {"skills": [], "target": {"occupation_id": occupation}}}
+            status, recommendation = _request(f"{base}/v1/recommendations", target)
+            response = json.loads(recommendation)
+            assert status == 200 and response["learning_path"], response
 
-        status, payload = _request(
-            f"{base}/v1/recommendation-plan",
-            {"learner": {"skills": [], "target": {"occupation_id": OCCUPATION}}},
-        )
-        plan = json.loads(payload)
-        assert status == 200 and plan["next_steps"], plan
-        assert plan["curriculum"]["learning_path"] == response["learning_path"]
-        assert not {step["skill_id"] for step in plan["next_steps"]}.intersection(plan["blocked_by"])
-        configured_policy = os.environ.get("PATHGRAPH_AI_NEXT_STEP_POLICY")
-        if configured_policy:
-            assert plan["policy"] == configured_policy, plan
+            status, payload = _request(f"{base}/v1/recommendation-plan", target)
+            plan = json.loads(payload)
+            assert status == 200 and plan["next_steps"], plan
+            assert plan["curriculum"]["learning_path"] == response["learning_path"]
+            assert not {step["skill_id"] for step in plan["next_steps"]}.intersection(plan["blocked_by"])
+            configured_policy = os.environ.get("PATHGRAPH_AI_NEXT_STEP_POLICY")
+            if configured_policy:
+                assert plan["policy"] == configured_policy, plan
     print(
         f"FastAPI localhost smoke passed: dataset manifest ({health['skills_count']} skills, "
         f"{health['occupations_count']} ESCO occupations), extraction, curriculum, next steps"

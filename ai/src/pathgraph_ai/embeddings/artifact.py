@@ -228,16 +228,20 @@ def load_embeddings_artifact(artifact_path: str | Path) -> EmbeddingArtifact:
             raise ValueError(f"Corrupted artifact '{target}': missing 'uris' array.")
 
         embeddings = data["embeddings"].astype(np.float32, copy=False)
-        uris = [str(u) for u in data["uris"]]
+        uri_array = data["uris"]
+        if uri_array.ndim != 1:
+            raise ValueError(f"Corrupted artifact '{target}': URIs must be a one-dimensional array.")
+        uris = [str(u) for u in uri_array]
         expected_digest = str(data["content_sha256"]) if "content_sha256" in data else None
 
         metadata: dict[str, Any] = {}
         if "metadata" in data:
-            meta_raw = str(data["metadata"])
-            try:
-                metadata = json.loads(meta_raw)
-            except json.JSONDecodeError:
-                metadata = {"raw": meta_raw}
+            meta_raw = data["metadata"]
+            if meta_raw.ndim != 0:
+                raise ValueError(f"Corrupted artifact '{target}': metadata must be a scalar JSON object.")
+            metadata = json.loads(str(meta_raw))
+            if not isinstance(metadata, dict):
+                raise ValueError(f"Corrupted artifact '{target}': metadata must be a JSON object.")
 
     if embeddings.ndim != 2:
         raise ValueError(
@@ -249,6 +253,8 @@ def load_embeddings_artifact(artifact_path: str | Path) -> EmbeddingArtifact:
             f"Corrupted artifact '{target}': embeddings rows ({embeddings.shape[0]}) "
             f"!= URIs length ({len(uris)})."
         )
+    if not all(embeddings.shape):
+        raise ValueError(f"Corrupted artifact '{target}': embeddings matrix cannot be empty.")
 
     if expected_digest is not None and _content_digest(embeddings, uris) != expected_digest:
         raise ValueError(f"Corrupted artifact '{target}': content checksum mismatch.")

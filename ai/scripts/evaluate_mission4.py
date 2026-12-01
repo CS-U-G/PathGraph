@@ -16,7 +16,7 @@ from time import perf_counter
 import numpy as np
 from fastapi.testclient import TestClient
 
-from evaluate_next_steps import AI_DIR, load_cases, measure, percentile, reported_proficiencies
+from scripts.evaluate_next_steps import AI_DIR, load_cases, measure, percentile, reported_proficiencies
 from pathgraph_ai.api.schemas import RecommendationPlan, RecommendationRequest
 from pathgraph_ai.api.service import create_app
 from pathgraph_ai.benchmarks.metrics import ndcg_at_k, precision_at_k, recall_at_k

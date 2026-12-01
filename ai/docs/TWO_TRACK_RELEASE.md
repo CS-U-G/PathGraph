@@ -1,20 +1,23 @@
-# PathGraph two-track v1
+# PathGraph three-track release
 
-The learner chooses **AI Engineer** or **Full-Stack Developer** in the Gradio workbench. FastAPI advertises the same featured careers at `/health`. Existing canonical ESCO occupations remain loadable by ID.
+Gradio lists the three career goals below. FastAPI advertises the same ordered list at `/health`. Clients can still request compatible ESCO occupations by canonical ID.
 
-| Career | Target ID | Curriculum |
+| Active career | Official ESCO v1.2.1 label | Canonical target ID |
 | --- | --- | --- |
-| AI Engineer | `http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8` | Python, linear algebra, probability, statistics, data handling, machine learning, evaluation, deep learning, serving and deployment |
-| Full-Stack Developer | `pg:career/full-stack-developer` | Front end, server-side development, databases, testing and deployment. `target.stack` accepts `javascript-node` or `python-django`. The default is JavaScript and Node.js. |
+| AI Engineer | artificial intelligence engineer | `http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8` |
+| Mobile Application Developer | mobile application developer | `http://data.europa.eu/esco/occupation/2ed56c3f-61d6-4f7e-9ef8-8849eb102e4c` |
+| Software Developer | software developer | `http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1` |
 
-The two source records contribute a union of 157 canonical concepts alongside the existing computing overlay. Web Developer supplies source links for the full-stack profile. The profile defines which competencies are essential. The base ESCO occupation and its relations remain available.
+Saved Full-Stack Developer targets (`pg:career/full-stack-developer`) now return HTTP 400 with `INVALID_TARGET_OCCUPATION` and a message to select a new career. Existing clients can still submit the legacy `target.stack` field. The archived curriculum and its prerequisites remain available to historical evaluations.
 
-The planner keeps ESCO requirements, skill associations and instructional prerequisites distinct. Hard edges constrain eligibility. Advisory edges carry provenance and a rationale. Hard edges need two distinct evidence bases and a language- or concept-level prerequisite. Internal bases are labeled machine-authored. A citation counts only after an explicit dependency has been verified and the fetch timestamp, HTTP status and page title have been recorded. Programming fundamentals gate Data structures and Object-oriented programming. The first-language group presents Python, JavaScript, and Java as practice choices. The target and stack supply the default, and confirmed learner evidence can select a different option.
+The registry ties each product label to its ESCO record and curriculum. `scripts/build_dataset.py` regenerates the ESCO records and relationships from the raw inputs. The graph validates each label and requires source relationships for each featured career. It retains the original ESCO relation even when a curriculum gives an optional ESCO skill more weight.
 
-The roadmap display groups are Confirm first, Core path and Additional ESCO requirements. Each step names a hard prerequisite when one is present. The Gradio interface describes machine-authored evidence as Suggested order. Confirm supplies the learner’s proficiency, and Skip removes the claim from the plan inputs. A confirmed skill can remove a gap or unlock its dependents. The graph shows selected hard prerequisites for the chosen stack alongside the ordered plan.
+Mobile Application Developer begins with programming and moves into mobile operating systems, interface design, lifecycle, state, navigation, storage, testing and release. The supplemental competencies are machine-authored. Programming precedes Data structures and Object-oriented programming where the graph admits corroborated hard edges. Advice about lifecycle, state and persistence is drawn from Android architecture guidance and can affect the plan order. The optional Flutter sequence introduces Dart first.
 
-Paths for which optional recommendation suggestions are enabled use MiniLM from local files. Place the ONNX weights and tokenizer at the paths in `ai/models/all-MiniLM-L6-v2/pathgraph-model.json`, then set `PATHGRAPH_AI_LOCAL_MINILM_ENABLED=true`. The model revision and file hashes are pinned. When the files are absent, the API uses lexical matching. Suggested IDs require confirmation and never carry the submitted proficiency. The default API configuration is lexical.
+AI Engineer keeps its established curriculum and uses an Additional ESCO requirements stage for unmapped essentials. Software Developer keeps its programming, algorithms, testing and software design sequence, including alternative first languages. Study Now filters for readiness based on confirmed learner evidence. The full curriculum can show the prerequisites a learner must work through first.
 
-The offline resource candidates are in `knowledge/resources/candidates.csv`. Featured plans only serve verified catalogue rows. `python scripts/verify_catalog.py --fetch` records successful HTTPS HTTP 200 HTML page titles in the serving catalogue. Candidate rows remain unverified until that check succeeds.
+Gradio displays confirmation prompts for ungraded and CV-derived claims and for conflicting ratings that affect prerequisites. The mobile plan links to verified Android and Flutter guides. The optional MiniLM experiment uses the paths and pinned digests in `ai/models/all-MiniLM-L6-v2/pathgraph-model.json` and builds a local index keyed to the model and current catalogue. The regular path uses lexical matching and confirmation.
 
-The [evaluation delta](DELTA.md) records the branch baseline, the ordering changes and the measured results. The readable review sheet lists every hard pair first, then the R6A demotions and other advisory pairs. It lists applicable tracks and combines shared pairs. The workbook gives the hard and demoted pairs a check hint and keeps verdicts blank. Author verdicts are attributed to the author. The separate course-signal audit records evidence without changing edge tiers. The AI roadmap puts ESCO-only essential items in an Additional ESCO requirements stage after the core path.
+To restore the optional local model, obtain the ONNX and tokenizer files from the model repository and exact revision named in `pathgraph-model.json`. Verify their SHA-256 digests before putting them at the relative paths recorded in that manifest. Install the serving extras and set `PATHGRAPH_AI_LOCAL_MINILM_ENABLED=true` for the optional service path. On first start the linker builds `computing_embeddings.npz` from the current catalogue. A valid existing cache can be reused.
+
+See [DELTA.md](DELTA.md) for runtime results and reproduction commands and [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for release limitations.

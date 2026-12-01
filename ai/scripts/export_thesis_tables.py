@@ -7,7 +7,7 @@ from collections import Counter
 from fastapi.testclient import TestClient
 
 from pathgraph_ai.api.service import create_app
-from pathgraph_ai.domain.computing import RELEASE_CAREERS
+from pathgraph_ai.domain.computing import HISTORICAL_CAREERS
 from pathgraph_ai.domain.prerequisite_review import evidence_label_for
 from pathgraph_ai.settings import settings
 from scripts.audit_hard_edge_signals import hard_pairs
@@ -48,7 +48,7 @@ def live_tables(client):
     tiers = {}
     provenance_rows, attribution_rows, coverage_rows = [], [], []
     labels = ("machine_authored", "author_reviewed", "externally_reviewed")
-    for career, occupation in RELEASE_CAREERS.items():
+    for career, occupation in HISTORICAL_CAREERS.items():
         track = graph.occupation_tracks[occupation]
         edges = effective_edges(graph, track)
         attribution = Counter(map(evidence_label_for, hard_pairs(graph, track).values()))

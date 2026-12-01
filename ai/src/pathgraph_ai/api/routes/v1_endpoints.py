@@ -22,6 +22,8 @@ from pathgraph_ai.api.schemas import (
     SkillResource,
 )
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
+from pathgraph_ai.domain.computing import FULL_STACK, RETIRED_CAREER_MESSAGE
+from pathgraph_ai.recommenders.path_engine import RetiredTargetOccupationError
 from pathgraph_ai.recommenders.resource_catalog import resources_for
 from pathgraph_ai.recommenders.skill_gap import SkillGapAnalyzer
 
@@ -95,6 +97,8 @@ def analyze_skill_gap(
     graph: CompetencyGraph = request.app.state.graph
     occ_uri = payload.target_occupation_uri.strip()
 
+    if occ_uri == FULL_STACK:
+        raise RetiredTargetOccupationError(RETIRED_CAREER_MESSAGE)
     if occ_uri not in graph.occupations:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -183,6 +187,8 @@ def generate_learning_path(
     graph: CompetencyGraph = request.app.state.graph
     occ_uri = payload.target_occupation_uri.strip()
 
+    if occ_uri == FULL_STACK:
+        raise RetiredTargetOccupationError(RETIRED_CAREER_MESSAGE)
     if occ_uri not in graph.occupations:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

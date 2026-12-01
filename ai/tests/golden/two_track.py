@@ -13,11 +13,12 @@ from fastapi.testclient import TestClient
 import networkx as nx
 
 from pathgraph_ai.api.service import create_app
-from pathgraph_ai.domain.computing import AI_ENGINEER, FULL_STACK, RELEASE_CAREERS, advisory_only_relationship
+from pathgraph_ai.domain.computing import AI_ENGINEER, FULL_STACK, HISTORICAL_CAREERS, RELEASE_CAREERS, advisory_only_relationship
 from pathgraph_ai.domain.prerequisite_review import CITATION_FIELDS, has_independent_signals
 from pathgraph_ai.recommenders.resource_csv import load_resources
 from pathgraph_ai.settings import settings
 from tests.golden.check_round3 import LOW_VALUE
+from tests.golden.run import request_plan
 
 PROFILES = {
     AI_ENGINEER: ("Python", "statistics", "linear algebra"),
@@ -29,10 +30,7 @@ LANGUAGES = {"Python (computer programming)", "JavaScript", "Java"}
 
 
 def plan(client, uri, claims=(), stack=None):
-    target = {"occupation_id": uri, "stack": stack}
-    response = client.post("/v1/recommendation-plan", json={"learner": {"target": target, "skills": list(claims)}})
-    response.raise_for_status()
-    return response.json()
+    return request_plan(client, uri, list(claims), stack=stack)
 
 
 def claims_for_cv(client, uri):
@@ -114,10 +112,10 @@ def audited_edges(graph, uri, plan_body):
 def collect(client):
     graph = client.app.state.graph
     result, metrics, sheet, timings = {}, {}, [], []
-    assert len(set.union(*graph.source_track_skills.values())) == 157
+    assert len(graph.source_track_skills["ai"] | graph.source_track_skills["full-stack"]) == 157
     health = client.get("/health").json()
     assert [(row["label"], row["id"]) for row in health["featured_careers"]] == list(RELEASE_CAREERS.items())
-    for title, uri in RELEASE_CAREERS.items():
+    for title, uri in HISTORICAL_CAREERS.items():
         cv = claims_for_cv(client, uri)
         assert cv
         scenarios = {
@@ -287,7 +285,7 @@ def ordering_checks(graph, journeys):
 def hard_edge_signals(client):
     graph = client.app.state.graph
     records = []
-    for uri in RELEASE_CAREERS.values():
+    for uri in HISTORICAL_CAREERS.values():
         track = graph.occupation_tracks[uri]
         for edge in plan(client, uri)["prerequisite_edges"]:
             if not edge["hard"] or edge["group_id"] and not edge["selected"]:

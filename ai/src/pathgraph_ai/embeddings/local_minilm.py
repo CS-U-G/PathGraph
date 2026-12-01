@@ -2,15 +2,17 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 import json
 import logging
 from pathlib import Path
 from typing import Callable, Protocol
+from zipfile import BadZipFile
 
 import numpy as np
 
 from pathgraph_ai.adapters.lexical_resolver import LexicalResolver, ResolutionResult
+from pathgraph_ai.embeddings.artifact import load_embeddings_artifact, save_embeddings_artifact
 from pathgraph_ai.settings import AI_DIR, settings
 
 logger = logging.getLogger(__name__)
@@ -21,6 +23,8 @@ class Encoder(Protocol):
 
 
 class LocalMiniLM:
+    index_cache: tuple[Path, str] | None = None
+
     def __init__(self, model: Path, tokenizer: Path, max_tokens: int, dimension: int):
         from onnxruntime import InferenceSession
         from tokenizers import Tokenizer
@@ -64,7 +68,8 @@ def load_local_minilm(
     config = directory / "pathgraph-model.json"
     if not config.is_file():
         return None
-    settings_file = json.loads(config.read_bytes())
+    configuration = config.read_bytes()
+    settings_file = json.loads(configuration)
     if (settings_file["model"], settings_file["revision"]) != (
         "sentence-transformers/all-MiniLM-L6-v2", settings.local_model_revision,
     ):
@@ -80,7 +85,10 @@ def load_local_minilm(
                     logger.warning("Local MiniLM %s checksum mismatch; using lexical resolution.", key)
                     return None
     try:
-        return factory(model, tokenizer, settings_file["max_tokens"], settings_file["dimension"])
+        encoder = factory(model, tokenizer, settings_file["max_tokens"], settings_file["dimension"])
+        if isinstance(encoder, LocalMiniLM) and checksums.keys() >= {"onnx", "tokenizer"}:
+            encoder.index_cache = (directory / "computing_embeddings.npz", sha256(configuration).hexdigest())
+        return encoder
     except ImportError:
         logger.info("MiniLM runtime dependencies unavailable; using lexical resolution.")
         return None
@@ -103,9 +111,41 @@ class ExperimentalSkillLinker:
         self.labels = [lexical.skills[uri]["preferredLabel"] for uri in self.ids]
         self.embeddings = None
         if encoder is not None and self.labels:
-            batches = [encoder.encode(self.labels[i:i+64]) for i in range(0, len(self.labels), 64)]
-            vectors = np.vstack(batches)
-            self.embeddings = vectors / np.linalg.norm(vectors, axis=1, keepdims=True).clip(min=1e-9)
+            self.embeddings = self._load_index(encoder)
+
+    def _load_index(self, encoder: Encoder) -> np.ndarray:
+        cache = encoder.index_cache if isinstance(encoder, LocalMiniLM) else None
+        if cache is not None:
+            path, model_fingerprint = cache
+            catalogue = [(uri, label, self.lexical.skills[uri].get("computing_tracks", ()),
+                          self.lexical.skills[uri].get("taxonomy", "esco"))
+                         for uri, label in zip(self.ids, self.labels, strict=True)]
+            metadata = {
+                "entity_type": "skill", "esco_version": settings.esco_version,
+                "model_name": "sentence-transformers/all-MiniLM-L6-v2", "model_revision": settings.local_model_revision,
+                "model_fingerprint": model_fingerprint, "serializer": "preferred-label-v1",
+                "catalogue_sha256": sha256(json.dumps(catalogue, ensure_ascii=False).encode("utf-8")).hexdigest(),
+            }
+            try:
+                artifact = load_embeddings_artifact(path)
+                if (artifact.uris == self.ids and artifact.dimension == encoder.dimension
+                        and all(artifact.metadata.get(key) == value for key, value in metadata.items())
+                        and np.allclose(np.linalg.norm(artifact.embeddings, axis=1), 1.0, atol=1e-5)):
+                    return artifact.embeddings
+            except FileNotFoundError:
+                pass
+            except (OSError, ValueError, BadZipFile):
+                logger.warning("Could not read the local MiniLM index. Rebuilding it from the current catalogue.")
+
+        batches = [encoder.encode(self.labels[start:start + 64]) for start in range(0, len(self.labels), 64)]
+        vectors = np.vstack(batches)
+        index = vectors / np.linalg.norm(vectors, axis=1, keepdims=True).clip(min=1e-9)
+        if cache is not None:
+            try:
+                save_embeddings_artifact(path, index, self.ids, metadata, save_metadata_json=False)
+            except OSError:
+                logger.warning("Could not persist the local MiniLM index. Using the in-memory index.")
+        return index
 
     def resolve(
         self, query: str, *, minimum_score: float = 0.82, minimum_margin: float = 0.08,
@@ -116,19 +156,32 @@ class ExperimentalSkillLinker:
     def suggest(
         self, query: str, lexical: ResolutionResult, *, minimum_score: float = 0.82, minimum_margin: float = 0.08,
     ) -> DenseCandidate | None:
-        if (
-            lexical.can_carry_proficiency or lexical.status == "AMBIGUOUS"
-            or self.encoder is None or self.embeddings is None or not query.strip()
-        ):
+        if lexical.can_carry_proficiency or lexical.status == "AMBIGUOUS":
             return None
+        ranked = self.retrieve(query, limit=2)
+        return self.select(ranked, minimum_score=minimum_score, minimum_margin=minimum_margin)
+
+    @staticmethod
+    def select(
+        ranked: list[DenseCandidate], *, minimum_score: float = 0.82, minimum_margin: float = 0.08,
+    ) -> DenseCandidate | None:
+        """Abstain when the highest similarity or its lead is too small."""
+        if not ranked or ranked[0].score < minimum_score:
+            return None
+        if len(ranked) > 1 and ranked[0].score - ranked[1].score < minimum_margin:
+            return None
+        return ranked[0]
+
+    def retrieve(self, query: str, *, limit: int = 5, track: str | None = None) -> list[DenseCandidate]:
+        """Rank computing candidates independently of confirmation thresholds."""
+        if self.encoder is None or self.embeddings is None or not query.strip() or limit <= 0:
+            return []
         vector = self.encoder.encode([query])[0]
         norm = np.linalg.norm(vector)
         if not norm:
-            return None
+            return []
         scores = self.embeddings @ (vector / norm)
-        ordered = sorted(range(len(scores)), key=lambda i: (-float(scores[i]), self.ids[i]))
-        idx = ordered[0]
-        score = float(scores[idx])
-        if score < minimum_score or (len(ordered) > 1 and score - scores[ordered[1]] < minimum_margin):
-            return None
-        return DenseCandidate(self.ids[idx], self.labels[idx], score)
+        candidates = (i for i, uri in enumerate(self.ids)
+                      if track is None or track in self.lexical.skills[uri].get("computing_tracks", ()))
+        ordered = sorted(candidates, key=lambda i: (-float(scores[i]), self.ids[i]))
+        return [DenseCandidate(self.ids[i], self.labels[i], float(scores[i])) for i in ordered[:limit]]

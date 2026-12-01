@@ -3,12 +3,14 @@ from pathlib import Path
 import pytest
 
 from lab import pipeline
+from lab.graph_view import build_graph_view
 from pathgraph_ai.api.schemas import (
     LearnerProfile,
     LearnerSkill,
     RecommendationRequest,
     RecommendationTarget,
 )
+from pathgraph_ai.domain.computing import AI_ENGINEER, MOBILE_DEVELOPER, SOFTWARE_DEVELOPER
 from pathgraph_ai.recommenders.path_engine import PathEngine
 from pathgraph_ai.settings import settings
 
@@ -55,6 +57,55 @@ def test_ranked_candidates_respect_the_graph(runtime: pipeline.Runtime) -> None:
             "time_budget_fit", "category_continuity", "composite_score",
         }
     assert pipeline.run_pipeline(target, include_inferred=True)["candidates"] == result["candidates"]
+
+
+@pytest.mark.parametrize(("occupation", "before", "after"), [
+    (AI_ENGINEER, "pg:skill/data-validation", "pg:skill/feature-engineering"),
+    (MOBILE_DEVELOPER, "pg:skill/computer-programming", "pg:skill/data-structures"),
+    (SOFTWARE_DEVELOPER, "pg:skill/python", "pg:skill/data-structures"),
+], ids=["ai", "mobile", "software"])
+def test_featured_lab_metrics_follow_planner_prerequisites(runtime, occupation, before, after):
+    graph = runtime.graph
+    track = graph.occupation_tracks[occupation]
+    before, after = (graph.computing_aliases[uri] for uri in (before, after))
+    result = pipeline.run_pipeline(occupation)
+    assert result["error"] is None
+    metrics = result["path_metrics"]
+    assert metrics["prerequisite_checks"] == result["study_options"]["prerequisite_edges_checked"] > 0
+    assert metrics["prerequisite_violations"] == []
+    assert result["candidates"]
+    assert all(candidate["prerequisite_checks"] == metrics["prerequisite_checks"]
+               and not candidate["prerequisite_violations"] for candidate in result["candidates"])
+
+    for sequence, reason in (([after], "absent"), ([after, before], "late")):
+        violations = pipeline.check_sequence_prerequisites(graph, sequence, set(), track)
+        assert {"step": 1, "prerequisite": before, "dependent": after, "reason": reason} in violations
+        _, report = build_graph_view(graph, [], [], sequence, track=track)
+        assert report["sequence_prerequisite_violations"] == violations
+    if occupation == SOFTWARE_DEVELOPER:
+        sql = graph.computing_aliases["pg:skill/sql"]
+        assert "pg:skill/relational-databases" in graph.advisory_predecessors(sql, track)
+        assert pipeline.check_sequence_prerequisites(graph, [sql], set(), track) == []
+
+
+def test_software_diagnostics_honor_a_confirmed_language_alternative(runtime):
+    result = pipeline.run_pipeline(SOFTWARE_DEVELOPER, "C#|0.9")
+    assert result["error"] is None
+    confirmed, = result["learner"]
+    assert confirmed["prerequisite_satisfied"] is True
+    graph = runtime.graph
+    _, report = build_graph_view(graph, [], [confirmed], ["pg:skill/data-structures"], track="software")
+    edge, = report["edges"]
+    assert edge["prerequisite_id"] == graph.computing_aliases["pg:skill/c-sharp"]
+    assert report["sequence_prerequisite_violations"] == []
+
+
+def test_disputed_level_above_prerequisite_threshold_remains_unconfirmed(runtime):
+    result = pipeline.run_pipeline(MOBILE_DEVELOPER, "computer programming|0.9\ncomputer programming|0.6")
+    assert result["error"] is None
+    learner, = result["learner"]
+    assert learner["prerequisite_satisfied"] is False
+    assert learner["skill_id"] in result["study_options"]["blocked_by"]["pg:skill/data-structures"]
 
 
 def test_cv_extracts_mentions_without_retaining_document(runtime: pipeline.Runtime) -> None:

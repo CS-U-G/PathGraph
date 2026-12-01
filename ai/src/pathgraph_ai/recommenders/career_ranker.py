@@ -110,10 +110,12 @@ class CareerRanker:
         target_uris: list[str] | None = None,
     ) -> list[CareerMatchResult]:
         """Evaluates and ranks occupations by match score descending, then coverage descending."""
-        candidates = target_uris if target_uris is not None else list(self.graph.occupations.keys())
+        candidates = target_uris if target_uris is not None else self.graph.occupations
         results: list[CareerMatchResult] = []
 
         for uri in candidates:
+            if self.graph.occupations.get(uri, {}).get("retired"):
+                continue
             res = self.evaluate_target(uri, learner_skills)
             results.append(res)
 

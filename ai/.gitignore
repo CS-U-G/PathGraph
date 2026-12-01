@@ -26,3 +26,4 @@ artifacts/onnx/*.onnx
 
 /models/all-MiniLM-L6-v2/onnx/
 /models/all-MiniLM-L6-v2/tokenizer.json
+/models/all-MiniLM-L6-v2/computing_embeddings.npz

@@ -11,6 +11,7 @@ import plotly.graph_objects as go
 
 from lab.pipeline import check_sequence_prerequisites
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
+from pathgraph_ai.settings import settings
 
 
 def build_graph_view(
@@ -23,6 +24,7 @@ def build_graph_view(
     track: str | None = None,
 ) -> tuple[go.Figure, dict[str, Any]]:
     """Show recorded strict edges around the learner, requirements, and chosen order."""
+    track = track or ""
     gap_by_id = {row["skill_uri"]: row for row in gaps}
     learner_by_id = {row["skill_id"]: row for row in learner}
     satisfied = {uri for uri, row in learner_by_id.items() if row["prerequisite_satisfied"]}
@@ -35,36 +37,26 @@ def build_graph_view(
     active = set(path_steps) | {uri for uri in requirements if gap_by_id[uri]["is_unmet"]}
     missing_by_skill = {}
     for uri in sorted(active):
-        unmet = graph.get_unmet_prerequisites(uri, satisfied, track or "")
+        unmet = graph.get_unmet_prerequisites(uri, satisfied, track)
         if unmet:
             missing_by_skill[uri] = sorted(unmet)
     missing = {uri for prerequisites in missing_by_skill.values() for uri in prerequisites}
     relevant_dependents = active | missing
-    if track is None:
-        direct = {uri: graph.get_prerequisites(uri) for uri in relevant_dependents}
-    else:
-        direct = {uri: graph.effective_prerequisites(uri, satisfied, track) for uri in relevant_dependents}
+    direct = {uri: graph.effective_prerequisites(uri, satisfied, track) for uri in relevant_dependents}
     prerequisites = {uri for predecessors in direct.values() for uri in predecessors}
 
     # Preserve the graph's real edges between visible competencies, including satisfied context.
     visible = nx.DiGraph()
     visible.add_nodes_from(sorted(focus | prerequisites | learner_by_id.keys()))
-    if track is None:
-        visible.add_edges_from(graph.prerequisite_graph.subgraph(visible.nodes).edges(data=True))
-    else:
-        visible.add_edges_from(
-            (source, target, data) for target in visible
-            for source, data in graph.hard_predecessors(target, track).items() if source in visible
-        )
-
-    if track is not None:
-        for target, predecessors in sorted(direct.items()):
-            for source in sorted(predecessors):
-                if source in visible and target in visible and not visible.has_edge(source, target):
-                    evidence = graph.scoped_predecessors(target, track).get(source)
-                    if evidence is None:
-                        evidence = next(row for _, member, row in graph.select_alternatives(target, satisfied, track)
-                                        if member == source)
+    visible.add_edges_from(
+        (source, target, data) for target in visible
+        for source, data in graph.hard_predecessors(target, track).items() if source in visible
+    )
+    for target in sorted(direct):
+        if target in visible:
+            for _, source, evidence in graph.select_alternatives(target, satisfied, track):
+                if (evidence["edge_tier"] <= settings.edge_min_tier and source in visible
+                        and not visible.has_edge(source, target)):
                     visible.add_edge(source, target, **evidence)
 
     strict_is_dag, cycle_components = graph.check_prerequisite_acyclicity()
@@ -102,16 +94,7 @@ def build_graph_view(
 
     labels = {row["skill_id"]: row["label"] for row in rows}
     checked_steps = sum(bool(direct[uri]) for uri in selected_path)
-    if track is None:
-        violations = check_sequence_prerequisites(graph, selected_path, satisfied)
-    else:
-        violations = []
-        learned = set(satisfied)
-        for step, target in enumerate(selected_path, 1):
-            violations.extend({"step": step, "prerequisite": source, "dependent": target,
-                               "reason": "late" if source in path_steps else "absent"}
-                              for source in sorted(direct[target] - learned))
-            learned.add(target)
+    violations = check_sequence_prerequisites(graph, selected_path, satisfied, track)
     report = {
         "scope": scope,
         "strict_graph_edges": strict_edges,

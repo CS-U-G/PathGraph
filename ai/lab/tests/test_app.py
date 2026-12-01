@@ -15,7 +15,7 @@ from starlette.routing import Route
 from starlette.testclient import TestClient
 
 from lab.app import MAX_UPLOAD_BYTES, _DisableFileDownloads, create_app, read_cv
-from pathgraph_ai.domain.computing import AI_ENGINEER, FULL_STACK
+from pathgraph_ai.domain.computing import AI_ENGINEER, MOBILE_DEVELOPER
 from pathgraph_ai.learner.assessment import DEMO_ASSESSMENT_ITEMS, SOFTWARE_DEVELOPER_OCCUPATION_URI
 from pathgraph_ai.settings import settings
 
@@ -70,8 +70,8 @@ def test_native_gradio_recommendation_renders_candidate_and_prerequisites(tmp_pa
     monkeypatch.setattr(settings, "next_step_policy", "occupation-gap-v1")
     app = create_app(tmp_path)
     event = next(event for event in app.fns.values() if event.api_name == "run_recommendation")
-    args = [FULL_STACK, "", None, "gap_first",
-            None, None, True, False, 0.85, True, "sequence", None, None, "javascript-node"]
+    args = [MOBILE_DEVELOPER, "", None, "gap_first",
+            None, None, True, False, 0.85, True, "sequence", None, None]
     state = SessionState(app)
     load_roles = next(event for event in app.fns.values() if event.name == "load_roles")
 
@@ -87,8 +87,8 @@ def test_native_gradio_recommendation_renders_candidate_and_prerequisites(tmp_pa
     assert options["prerequisite_edges_checked"] > 0
     graph_index = next(i for i, output in enumerate(event.outputs) if output.label == "Graph diagnostics")
     edges = result["data"][graph_index].root["edges"]
-    assert any(edge["prerequisite_label"] == "Server-side development" and
-               edge["dependent_label"] == "Authentication" for edge in edges)
+    assert any(edge["prerequisite_label"] == "computer programming" and
+               edge["dependent_label"] == "Data structures" for edge in edges)
     assert options["blocked_by"]
     assert options["next_steps"][0]["label"] in result["data"][0]
     assert "Study now" in result["data"][0]
@@ -104,7 +104,7 @@ def test_beginner_ai_engineer_roadmap_and_provisional_skill_controls(tmp_path: P
 
     def run(manual="", cv=()):
         result = plan.fn(AI_ENGINEER, manual, None, "gap_first", None, None, True,
-                         False, 0.85, True, "sequence", None, list(cv), None)
+                         False, 0.85, True, "sequence", None, list(cv))
         snapshot, details, resources = [result[component] for component in reveal.inputs]
         updates = reveal.fn(snapshot, details, resources)
         return snapshot, details["response"], dict(zip(reveal.outputs, updates, strict=True))

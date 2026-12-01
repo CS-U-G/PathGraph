@@ -127,10 +127,14 @@ def test_resubmitting_goal_and_evidence_recalculates_readiness(app_client):
 def test_default_graph_checks_cold_start_paths_across_all_occupations(app_client):
     graph = app_client.app.state.graph
     roles_with_checks = 0
-    for occupation in graph.occupations:
+    for occupation, row in graph.occupations.items():
         response = app_client.post("/v1/recommendation-plan", json={"learner": {
             "target": {"occupation_id": occupation},
         }})
+        if row.get("retired"):
+            assert response.status_code == 400, occupation
+            assert response.json()["code"] == "INVALID_TARGET_OCCUPATION"
+            continue
         assert response.status_code == 200, occupation
         plan = response.json()
         roles_with_checks += bool(plan["prerequisite_edges_checked"])

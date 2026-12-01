@@ -10,7 +10,7 @@ from tempfile import NamedTemporaryFile, TemporaryDirectory
 from fastapi.testclient import TestClient
 
 from pathgraph_ai.api.service import create_app
-from pathgraph_ai.domain.computing import RELEASE_CAREERS
+from pathgraph_ai.domain.computing import HISTORICAL_CAREERS
 from pathgraph_ai.domain.prerequisite_review import REVIEW_FIELDS, TRACKS, VERDICTS
 from pathgraph_ai.settings import settings
 from scripts.compare_baselines import check_plan_dependencies
@@ -155,7 +155,7 @@ def build_review_rows(client):
 
     graph = client.app.state.graph
     pairs = {}
-    for occupation in RELEASE_CAREERS.values():
+    for occupation in HISTORICAL_CAREERS.values():
         track = graph.occupation_tracks[occupation]
         curated, _, _ = audited_edges(graph, occupation, plan(client, occupation))
         for u, v, _, _, _ in curated:
@@ -236,6 +236,8 @@ def generate(path):
 
 def validate_and_resolve(source):
     """Check tier/cycle validity at startup, then check affected plans against independent blockers."""
+    from tests.golden.run import request_plan
+
     previous = settings.computing_data_dir
     previous_tier = settings.edge_min_tier
     settings.computing_data_dir = source
@@ -243,7 +245,7 @@ def validate_and_resolve(source):
     try:
         with TestClient(create_app()) as client:
             graph = client.app.state.graph
-            for occupation in RELEASE_CAREERS.values():
+            for occupation in HISTORICAL_CAREERS.values():
                 track = graph.occupation_tracks[occupation]
                 requirements = graph.get_occupation_requirements(occupation)
                 essentials = {r.skill_uri for r in requirements if r.relation_type == "essential"}
@@ -254,11 +256,7 @@ def validate_and_resolve(source):
                     ([{"label": uri, "skill_id": uri, "proficiency": 0.1} for uri in first], set(), set()),
                 )
                 for claims, satisfied, mastered in profiles:
-                    response = client.post("/v1/recommendation-plan", json={"learner": {
-                        "skills": claims, "target": {"occupation_id": occupation},
-                    }})
-                    response.raise_for_status()
-                    plan = response.json()
+                    plan = request_plan(client, occupation, claims)
                     steps = plan["curriculum"]["learning_path"]
                     positions = {step["skill_id"]: i for i, step in enumerate(steps)}
                     counts = check_plan_dependencies(graph, track, positions, satisfied, plan["blocked_by"])

@@ -1,0 +1,7 @@
+earlier,later,rationale,source
+http://data.europa.eu/esco/skill/976455eb-5bbe-4493-ae64-ed16c3b009ea,pg:skill/mobile-app-lifecycle,Study how the operating system manages a running app before handling its lifecycle.,https://developer.android.com/topic/architecture
+pg:skill/mobile-app-lifecycle,pg:skill/mobile-app-state,Study component recreation before deciding which state the app should retain.,https://developer.android.com/topic/architecture
+pg:skill/mobile-app-state,pg:skill/mobile-app-persistence,Identify transient UI state and durable data before choosing what to persist.,https://developer.android.com/topic/architecture
+pg:skill/dart,pg:skill/flutter,Learn enough Dart to read and write the code in a Flutter lesson.,https://docs.flutter.dev/learn
+pg:skill/software-testing,pg:skill/mobile-app-release,Test the release build under realistic conditions before distributing it.,https://developer.android.com/studio/publish/preparing
+pg:skill/http,pg:skill/api-security,Understand app requests and responses before applying HTTPS and transport settings.,https://developer.android.com/privacy-and-security/security-config

@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
-from typing import Any, Literal
+from typing import Any
 
 import networkx as nx
 
@@ -19,7 +19,7 @@ from pathgraph_ai.adapters.skill_extractor import SkillExtractor
 from pathgraph_ai.api.schemas import LearnerProfile, LearnerSkill, RecommendationRequest, RecommendationTarget
 from pathgraph_ai.benchmarks.metrics import essential_curriculum_coverage
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
-from pathgraph_ai.domain.computing import RELEASE_CAREERS
+from pathgraph_ai.domain.computing import FULL_STACK, RELEASE_CAREERS, RETIRED_CAREER_MESSAGE
 from pathgraph_ai.domain.prerequisites import PrerequisiteValidationError
 from pathgraph_ai.recommenders.candidate_generator import CandidatePathwayGenerator
 from pathgraph_ai.recommenders.gap_analyser import GapAnalyser, LearnerCompetency, SkillGap
@@ -87,7 +87,7 @@ def _build_runtime(
         raise LabError("DATASET_INVALID", f"Could not load the processed ESCO dataset from {processed}.") from exc
     if not graph.occupations or not graph.skills:
         raise LabError("DATASET_INVALID", f"The processed ESCO dataset at {processed} has no occupations or skills.")
-    return Runtime(graph, resolver, SkillExtractor(resolver, max_cv_chars), prerequisites, include_inferred)
+    return Runtime(graph, resolver, SkillExtractor(resolver, max_cv_chars, learner_claims=True), prerequisites, include_inferred)
 
 
 def load_runtime(include_inferred: bool | None = None) -> Runtime:
@@ -105,7 +105,8 @@ def occupation_choices(include_inferred: bool | None = None, *, featured: bool =
     if featured:
         return [(label, uri) for label, uri in RELEASE_CAREERS.items() if uri in graph.occupations]
     return sorted(
-        ((occupation.get("preferredLabel") or uri, uri) for uri, occupation in graph.occupations.items()),
+        ((occupation.get("preferredLabel") or uri, uri) for uri, occupation in graph.occupations.items()
+         if uri != FULL_STACK),
         key=lambda option: (option[0].casefold(), option[1]),
     )
 
@@ -297,9 +298,9 @@ class _ObservedGapAnalyser(GapAnalyser):
 
 
 def check_sequence_prerequisites(
-    graph: CompetencyGraph, skill_ids: Sequence[str], satisfied: set[str],
+    graph: CompetencyGraph, skill_ids: Sequence[str], satisfied: set[str], track: str = "",
 ) -> list[dict[str, Any]]:
-    """Check documented direct edges against prior steps and learner evidence."""
+    """Check the planner's effective prerequisites against prior steps and learner evidence."""
     scheduled = set(skill_ids)
     learned = satisfied.copy()
     violations = []
@@ -307,7 +308,7 @@ def check_sequence_prerequisites(
         violations.extend(
             {"step": step, "prerequisite": prerequisite, "dependent": uri,
              "reason": "late" if prerequisite in scheduled else "absent"}
-            for prerequisite in sorted(graph.get_prerequisites(uri) - learned)
+            for prerequisite in sorted(graph.effective_prerequisites(uri, satisfied, track) - learned)
         )
         learned.add(uri)
     return violations
@@ -315,6 +316,7 @@ def check_sequence_prerequisites(
 
 def _path_metrics(
     graph: CompetencyGraph, skill_ids: Sequence[str], gaps: Sequence[SkillGap], satisfied: set[str],
+    track: str,
 ) -> dict[str, Any]:
     unmet = {gap.skill_uri for gap in gaps if gap.is_unmet}
     unmet_essential = {gap.skill_uri for gap in gaps if gap.is_unmet and gap.relation_type == "essential"}
@@ -328,18 +330,24 @@ def _path_metrics(
             "essential_total": len(unmet_essential),
             "essential_fraction": essential_curriculum_coverage(skill_ids, unmet_essential) if unmet_essential else None,
         },
-        "prerequisite_checks": sum(len(graph.get_prerequisites(uri)) for uri in skill_ids),
-        "prerequisite_violations": check_sequence_prerequisites(graph, skill_ids, satisfied),
+        "prerequisite_checks": sum(len(graph.effective_prerequisites(uri, satisfied, track)) for uri in skill_ids),
+        "prerequisite_violations": check_sequence_prerequisites(graph, skill_ids, satisfied, track),
     }
 
 
 def _rank_candidates(
     graph: CompetencyGraph, target: str, skill_ids: list[str], gaps: list[SkillGap], satisfied: set[str],
+    track: str,
 ) -> list[dict[str, Any]]:
     # The alternative ordering experiment holds the production curriculum fixed.
     # A prerequisite already satisfied by the learner does not constrain order.
-    subgraph = graph.prerequisite_graph.subgraph(skill_ids).copy()
-    subgraph.remove_edges_from([(start, end) for start, end in subgraph.edges if start in satisfied])
+    subgraph = nx.DiGraph()
+    subgraph.add_nodes_from(skill_ids)
+    pending = set(skill_ids) - satisfied
+    subgraph.add_edges_from(
+        (source, target_uri) for target_uri in skill_ids
+        for source in sorted(graph.effective_prerequisites(target_uri, satisfied, track) & pending)
+    )
     generator = CandidatePathwayGenerator(subgraph, target, graph, gaps)
     scorer = MultiObjectivePathScorer(subgraph, target, graph, gaps)
     optimizer = ParetoOptimizer()
@@ -370,7 +378,7 @@ def _rank_candidates(
             "selected": row is best,
             "frontier": row in frontier,
             "tradeoffs": tradeoffs[row.strategy],
-            **_path_metrics(graph, row.skill_ids, gaps, satisfied),
+            **_path_metrics(graph, row.skill_ids, gaps, satisfied, track),
         }
         for rank, row in enumerate(ordered, start=1)
     ]
@@ -459,7 +467,6 @@ def run_pipeline(
     include_inferred: bool | None = None,
     learner_competencies_override: dict[str, LearnerCompetency] | None = None,
     remembered_cv_skill_ids: Sequence[str] = (),
-    stack: Literal["javascript-node", "python-django"] | None = None,
 ) -> dict[str, Any]:
     """Run the actual engine and return JSON-safe outputs with per-stage diagnostics."""
     if allow_fuzzy is None:
@@ -479,6 +486,8 @@ def run_pipeline(
             result["configuration"] = _matching_configuration(runtime, allow_fuzzy)
         with trace.stage("Validate scenario"):
             graph = runtime.graph
+            if occupation_id == FULL_STACK:
+                raise LabError("INVALID_TARGET", RETIRED_CAREER_MESSAGE)
             target = graph.get_occupation(occupation_id) if isinstance(occupation_id, str) else None
             if target is None:
                 raise LabError("INVALID_TARGET", "Select a target occupation from the available ESCO catalog.")
@@ -518,7 +527,7 @@ def run_pipeline(
             "ranking_embeddings": engine.next_step_policy == "hybrid-rrf-v1",
         })
         request = RecommendationRequest(learner=LearnerProfile(
-            skills=resolved, target=RecommendationTarget(occupation_id=occupation_id, stack=stack),
+            skills=resolved, target=RecommendationTarget(occupation_id=occupation_id),
         ))
         overrides = {
             uri: LearnerCompetency(
@@ -536,6 +545,10 @@ def run_pipeline(
             )
 
         recommendation = plan.curriculum
+        track = graph.occupation_tracks.get(occupation_id, "")
+        # The roadmap can use provisional levels, while disputed levels are excluded.
+        disputed = {check.skill_id for check in recommendation.meta.quick_checks if check.action == "confirm_first"}
+        disputed.difference_update(recommendation.meta.assumed_known_confirm)
         result["gaps"] = [asdict(gap) for gap in analyser.gaps]
         result["recommendation"] = recommendation.model_dump(mode="json")
         result["study_options"] = plan.model_dump(mode="json", exclude={"curriculum"})
@@ -549,13 +562,16 @@ def run_pipeline(
                 "proficiency": claim.proficiency,
                 "source": claim.evidence_source if claim.evidence_source == "assessment" else sources.get(uri, claim.evidence_source),
                 "evidence_confidence": claim.evidence_confidence,
-                "prerequisite_satisfied": claim.proficiency is not None and claim.proficiency >= engine.prereq_satisfaction_threshold,
+                "prerequisite_satisfied": (
+                    uri not in disputed and claim.proficiency is not None
+                    and claim.proficiency >= engine.prereq_satisfaction_threshold
+                ),
             }
             for uri, claim in analyser.learner.items()
         ]
         satisfied = {row["skill_id"] for row in result["learner"] if row["prerequisite_satisfied"]}
         skill_ids = [step.skill_id for step in recommendation.learning_path]
-        result["path_metrics"] = _path_metrics(graph, skill_ids, analyser.gaps, satisfied)
+        result["path_metrics"] = _path_metrics(graph, skill_ids, analyser.gaps, satisfied, track)
         coverage = result["path_metrics"]["coverage"]
         if (max_path_length is not None and len(skill_ids) == max_path_length
                 and coverage["essential_covered"] < coverage["essential_total"]):
@@ -567,7 +583,7 @@ def run_pipeline(
         if skill_ids:
             try:
                 with trace.stage("Rank alternative orderings"):
-                    result["candidates"] = _rank_candidates(graph, occupation_id, skill_ids, analyser.gaps, satisfied)
+                    result["candidates"] = _rank_candidates(graph, occupation_id, skill_ids, analyser.gaps, satisfied, track)
             except Exception as exc:
                 warnings.append(f"Alternative ordering diagnostics are unavailable ({type(exc).__name__}).")
                 trace.failed_stage = None

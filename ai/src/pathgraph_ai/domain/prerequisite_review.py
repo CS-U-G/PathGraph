@@ -45,7 +45,7 @@ def citation_is_verified(row) -> bool:
     return fetched_at.tzinfo is not None and url.scheme == "https" and bool(url.hostname)
 
 
-def load_hard_edge_signals(graph: CompetencyGraph, path: Path) -> None:
+def load_hard_edge_signals(graph: CompetencyGraph, path: Path, *, allowed_tracks=TRACKS) -> None:
     if not path.is_file():
         return
     seen = set()
@@ -58,7 +58,7 @@ def load_hard_edge_signals(graph: CompetencyGraph, path: Path) -> None:
             provenance = tuple(row[key] for key in CITATION_FIELDS)
             url = urlsplit(citation)
             valid = (
-                set(tracks) <= TRACKS and len(tracks) == len(set(tracks))
+                set(tracks) <= allowed_tracks and len(tracks) == len(set(tracks))
                 and u in graph.skills and v in graph.skills and u != v
                 and basis in NON_CITATION_BASES | {CITATION_BASIS}
                 and rationale.strip() and verified in {"true", "false"}

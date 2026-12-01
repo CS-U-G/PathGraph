@@ -232,6 +232,17 @@ class LexicalResolver:
                 return self._exact_result(query, base, options, preferred=False)
         return None
 
+    def _specific_computing_alias(self, term: str, aliases: set[str]) -> set[str]:
+        """Recover a curated specialization hidden by an alias of a broader ESCO skill."""
+        if len(aliases) != 1 or " " not in term:
+            return aliases
+        broad = normalize_text(self._label(next(iter(aliases))))
+        if not broad or not term.endswith(" " + broad):
+            return aliases
+        plural = term + "s"
+        specific = self.computing_terms.get(plural, set()) & self.norm_pref_index.get(plural, set())
+        return specific if len(specific) == 1 else aliases
+
     def resolve(
         self, query: str, skill_id: str | None = None, *, allow_fuzzy: bool = True
     ) -> ResolutionResult:
@@ -248,7 +259,8 @@ class LexicalResolver:
         if term in self.norm_pref_index:
             return self._exact_result(query, term, self.norm_pref_index[term], preferred=True)
         if term in self.norm_alt_index:
-            return self._exact_result(query, term, self.norm_alt_index[term], preferred=False)
+            aliases = self._specific_computing_alias(term, self.norm_alt_index[term])
+            return self._exact_result(query, term, aliases, preferred=False)
         if allow_fuzzy:
             qualified = self._resolve_computing_variant(query, term)
             if qualified is not None:
