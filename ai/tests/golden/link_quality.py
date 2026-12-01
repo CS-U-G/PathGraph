@@ -89,15 +89,37 @@ def score_two_track(client, compare_local):
         encoder = load_local_minilm()
         dense = ExperimentalSkillLinker(resolver, encoder) if encoder is not None else None
     cases = json.loads((ROOT / "two_track_held_out.json").read_bytes())["cases"]
-    lexical_counts, dense_counts, times = Counter(), Counter(), []
+    lexical_counts, dense_counts, hybrid_counts, times = Counter(), Counter(), Counter(), []
+    retrieval = {kind: Counter() for kind in ("lexical", "dense", "hybrid", "career_conditioned")}
+    scope_misses = 0
+    label_statuses = Counter()
     for row in cases:
         query, expected = row["text"], row["canonical_id"]
         start = perf_counter()
-        match, proposed = dense.resolve(query) if dense else (resolver.resolve(query), None)
+        match = resolver.resolve(query)
+        raw = dense.retrieve(query, limit=len(dense.ids)) if dense else []
+        proposed = dense.select(raw) if dense else None
         times.append(1000 * (perf_counter() - start))
         predicted = match.skill_uri if match.can_carry_proficiency else None
-        candidates = (predicted, proposed.uri if proposed else predicted)
-        for actual, counts in zip(candidates, (lexical_counts, dense_counts), strict=True):
+        label_statuses[match.status] += 1
+        dense_id = proposed.uri if proposed else None
+        hybrid_id = predicted if predicted is not None or match.status == "AMBIGUOUS" else dense_id
+        candidates = (predicted, dense_id, hybrid_id)
+        if expected is not None:
+            lexical_ids = list(dict.fromkeys(uri for uri in (
+                [match.skill_uri] + [option[0] for option in match.candidates or []]
+            ) if uri is not None))
+            dense_ids = [item.uri for item in raw]
+            scoped_ids = [uri for uri in dense_ids if row.get("track") in resolver.skills[uri].get("computing_tracks", ())]
+            scope_misses += expected not in dense_ids if dense else 0
+            for kind, ids in zip(retrieval, (lexical_ids, dense_ids, list(dict.fromkeys(lexical_ids + dense_ids)),
+                                               scoped_ids), strict=True):
+                if expected in ids[:5]:
+                    rank = ids.index(expected) + 1
+                    retrieval[kind]["recall@1_hits"] += rank == 1
+                    retrieval[kind]["recall@5_hits"] += 1
+                    retrieval[kind]["reciprocal_rank_sum"] += 1 / rank
+        for actual, counts in zip(candidates, (lexical_counts, dense_counts, hybrid_counts), strict=True):
             if expected is None:
                 counts["negatives"] += 1
                 counts["false_accepts"] += actual is not None
@@ -105,13 +127,27 @@ def score_two_track(client, compare_local):
                 counts["positives"] += 1
                 counts["correct"] += actual == expected
                 counts["wrong_ids"] += actual is not None and actual != expected
-    for counts in (lexical_counts, dense_counts):
+    for counts in (lexical_counts, dense_counts, hybrid_counts):
         assert (counts["positives"], counts["negatives"]) == (200, 40)
+
+    def assignment(counts):
+        accepted = counts["correct"] + counts["wrong_ids"] + counts["false_accepts"]
+        return {**counts, "recall": counts["correct"] / 200,
+                "abstention_rate": 1 - accepted / 240, "selective_accuracy": counts["correct"] / max(1, accepted)}
+
     return {
-        "lexical": {**lexical_counts, "recall": lexical_counts["correct"] / 200},
-        "dense_candidate": {**dense_counts, "recall": dense_counts["correct"] / 200,
+        "lexical": assignment(lexical_counts),
+        "lexical_statuses": dict(label_statuses),
+        "dense_only": assignment(dense_counts) if dense is not None else None,
+        "dense_candidate": {**assignment(hybrid_counts),
                             "warm_p95_ms": round(sorted(times)[ceil(0.95 * len(times)) - 1], 3)}
         if dense is not None else None,
+        "candidate_retrieval": {kind: {"recall@1": counts["recall@1_hits"] / 200,
+                                         "recall@5": counts["recall@5_hits"] / 200,
+                                         "mrr@5": counts["reciprocal_rank_sum"] / 200}
+                                for kind, counts in retrieval.items() if dense is not None or kind == "lexical"},
+        "dense_scope_misses": scope_misses if dense is not None else None,
+        "dense_matrix_bytes": dense.embeddings.nbytes if dense is not None and dense.embeddings is not None else None,
         "excerpts": excerpt_scores(client),
     }
 

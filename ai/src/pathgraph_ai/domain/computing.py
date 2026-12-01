@@ -8,13 +8,26 @@ from hashlib import sha256
 from pathlib import Path
 
 from pathgraph_ai.adapters.lexical_resolver import normalize_text
+from pathgraph_ai.settings import PACKAGE_DIR
 
 
 AI_ENGINEER = "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8"
+MOBILE_DEVELOPER = "http://data.europa.eu/esco/occupation/2ed56c3f-61d6-4f7e-9ef8-8849eb102e4c"
+SOFTWARE_DEVELOPER = "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1"
 FULL_STACK = "pg:career/full-stack-developer"
 WEB_DEVELOPER = "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d"
-RELEASE_CAREERS = {"AI Engineer": AI_ENGINEER, "Full-Stack Developer": FULL_STACK}
-RELEASE_TRACKS = {"ai", "full-stack", "full-stack-django"}
+# Canonical ESCO URI maps to the product label, ESCO preferred label, and curriculum track.
+SPECIALIZATIONS = {
+    AI_ENGINEER: ("AI Engineer", "artificial intelligence engineer", "ai"),
+    MOBILE_DEVELOPER: ("Mobile Application Developer", "mobile application developer", "mobile"),
+    SOFTWARE_DEVELOPER: ("Software Developer", "software developer", "software"),
+}
+RELEASE_CAREERS = {label: uri for uri, (label, _, _) in SPECIALIZATIONS.items()}
+RELEASE_TRACKS = {track for _, _, track in SPECIALIZATIONS.values()}
+HISTORICAL_CAREERS = {"AI Engineer": AI_ENGINEER, "Full-Stack Developer": FULL_STACK}
+HISTORICAL_TRACKS = {"full-stack", "full-stack-django"}
+SCOPED_TRACKS = {"ai", "mobile"} | HISTORICAL_TRACKS
+RETIRED_CAREER_MESSAGE = "Full-Stack Developer has been retired. Select AI Engineer, Mobile Application Developer, or Software Developer."
 
 
 LEVELS = {"foundation": 0, "core": 1, "advanced": 2}
@@ -33,7 +46,9 @@ def merge_computing_skills(
     current = {row["conceptUri"]: row for row in rows}
     aliases: dict[str, str] = {}
     canonical: set[str] = set()
-    for concept in load_rows(directory / "concepts.csv", checksums):
+    concepts = load_rows(directory / "concepts.csv", checksums)
+    concepts.extend(load_rows(PACKAGE_DIR / "data" / "mobile_concepts.csv", checksums))
+    for concept in concepts:
         overlay_id = concept["id"]
         esco_id = concept["esco_uri"]
         if (

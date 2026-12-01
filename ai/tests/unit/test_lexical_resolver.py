@@ -87,6 +87,17 @@ class TestLexicalResolver:
         assert result.skill_uri is None
         assert [c[0] for c in result.candidates] == ["a", "b"]
 
+    def test_specific_curated_label_overrides_a_broad_esco_alias(self) -> None:
+        skills = {
+            "database": {"preferredLabel": "database", "altLabels": "relational database\nspatial database"},
+            "relational": {"preferredLabel": "Relational databases", "computing_terms": ["Relational databases"]},
+            "spatial": {"preferredLabel": "spatial databases"},
+        }
+        resolver = LexicalResolver(skills)
+        assert resolver.resolve("relational database", allow_fuzzy=False).skill_uri == "relational"
+        assert resolver.resolve("spatial database", allow_fuzzy=False).skill_uri == "database"
+        assert resolver.resolve("database", allow_fuzzy=False).skill_uri == "database"
+
     def test_fuzzy_ambiguity_is_ranked_by_distinct_concepts(self) -> None:
         skills = {
             "network": {"preferredLabel": "network analysis", "altLabels": ["network analysix"]},

@@ -75,6 +75,19 @@ def test_does_not_assemble_phrases_across_boundaries(extractor) -> None:
     assert extractor.extract("I interviewed a user.\nExperience in marketing.") == []
 
 
+def test_inflected_job_text_mentions_require_a_unique_multiword_match() -> None:
+    resolver = LexicalResolver({
+        "risk": {"preferredLabel": "assess risk factors"},
+        "other": {"preferredLabel": "approve release plans"},
+        "duplicate": {"preferredLabel": "approving release plan"},
+    })
+    extractor = SkillExtractor(resolver, inflected_terms=True)
+    result, = extractor.extract("Assessing risk factors and approving release plans are part of the job.")
+    assert result.skill_uri == "risk" and not result.can_carry_proficiency
+    assert extractor.extract("Assessing risk. Factors include cost.") == []
+    assert extractor.extract("No experience assessing risk factors.") == []
+
+
 @pytest.mark.parametrize(
     "text", ["", "   ", "Python\x00", "x" * 100_001],
     ids=["empty", "blank", "null-byte", "oversize"],

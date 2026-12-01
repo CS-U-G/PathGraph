@@ -19,7 +19,7 @@ from pathgraph_ai.adapters.skill_extractor import SkillExtractor
 from pathgraph_ai.api.schemas import LearnerProfile, LearnerSkill, RecommendationRequest, RecommendationTarget
 from pathgraph_ai.benchmarks.metrics import essential_curriculum_coverage
 from pathgraph_ai.domain.competency_graph import CompetencyGraph
-from pathgraph_ai.domain.computing import RELEASE_CAREERS
+from pathgraph_ai.domain.computing import FULL_STACK, RELEASE_CAREERS, RETIRED_CAREER_MESSAGE
 from pathgraph_ai.domain.prerequisites import PrerequisiteValidationError
 from pathgraph_ai.recommenders.candidate_generator import CandidatePathwayGenerator
 from pathgraph_ai.recommenders.gap_analyser import GapAnalyser, LearnerCompetency, SkillGap
@@ -87,7 +87,7 @@ def _build_runtime(
         raise LabError("DATASET_INVALID", f"Could not load the processed ESCO dataset from {processed}.") from exc
     if not graph.occupations or not graph.skills:
         raise LabError("DATASET_INVALID", f"The processed ESCO dataset at {processed} has no occupations or skills.")
-    return Runtime(graph, resolver, SkillExtractor(resolver, max_cv_chars), prerequisites, include_inferred)
+    return Runtime(graph, resolver, SkillExtractor(resolver, max_cv_chars, learner_claims=True), prerequisites, include_inferred)
 
 
 def load_runtime(include_inferred: bool | None = None) -> Runtime:
@@ -105,7 +105,8 @@ def occupation_choices(include_inferred: bool | None = None, *, featured: bool =
     if featured:
         return [(label, uri) for label, uri in RELEASE_CAREERS.items() if uri in graph.occupations]
     return sorted(
-        ((occupation.get("preferredLabel") or uri, uri) for uri, occupation in graph.occupations.items()),
+        ((occupation.get("preferredLabel") or uri, uri) for uri, occupation in graph.occupations.items()
+         if uri != FULL_STACK),
         key=lambda option: (option[0].casefold(), option[1]),
     )
 
@@ -479,6 +480,8 @@ def run_pipeline(
             result["configuration"] = _matching_configuration(runtime, allow_fuzzy)
         with trace.stage("Validate scenario"):
             graph = runtime.graph
+            if occupation_id == FULL_STACK:
+                raise LabError("INVALID_TARGET", RETIRED_CAREER_MESSAGE)
             target = graph.get_occupation(occupation_id) if isinstance(occupation_id, str) else None
             if target is None:
                 raise LabError("INVALID_TARGET", "Select a target occupation from the available ESCO catalog.")

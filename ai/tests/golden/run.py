@@ -6,10 +6,12 @@ import json
 from pathlib import Path
 from statistics import quantiles
 from time import perf_counter
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
 from pathgraph_ai.api.service import create_app
+from pathgraph_ai.domain.computing import FULL_STACK
 from pathgraph_ai.recommenders.resource_catalog import RESOURCES
 
 TRACKS = {
@@ -25,10 +27,10 @@ CVS = {
 }
 
 
-def request_plan(client, occupation_id, claims):
-    response = client.post("/v1/recommendation-plan", json={"learner": {
-        "target": {"occupation_id": occupation_id}, "skills": claims,
-    }})
+def request_plan(client, occupation_id, claims, *, stack=None):
+    target = {"occupation_id": occupation_id, "stack": stack}
+    with patch.object(client.app.state.path_engine, "allow_retired", occupation_id == FULL_STACK):
+        response = client.post("/v1/recommendation-plan", json={"learner": {"target": target, "skills": claims}})
     response.raise_for_status()
     return response.json()
 

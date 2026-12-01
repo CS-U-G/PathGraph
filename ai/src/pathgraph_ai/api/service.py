@@ -27,6 +27,7 @@ from pathgraph_ai.recommenders.path_engine import (
     InvalidTargetOccupationError,
     PathEngine,
     PrerequisiteCycleError,
+    RetiredTargetOccupationError,
     UnsupportedTargetTypeError,
 )
 from pathgraph_ai.api.request_limits import RequestLimits
@@ -89,8 +90,9 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
         logger.warning("MiniLM artifacts or runtime unavailable. Skill suggestions are using lexical resolution.")
     app.state.skill_suggester = ExperimentalSkillLinker(resolver, encoder) if encoder is not None else None
     generic_resolver = LexicalResolver(esco_extraction_view(graph.skills))
-    app.state.skill_extractor = SkillExtractor(generic_resolver, max_text_length=settings.max_cv_chars)
-    app.state.cv_skill_extractor = SkillExtractor(resolver, max_text_length=settings.max_cv_chars)
+    app.state.skill_extractor = SkillExtractor(generic_resolver, max_text_length=settings.max_cv_chars,
+                                              inflected_terms=True)
+    app.state.cv_skill_extractor = SkillExtractor(resolver, max_text_length=settings.max_cv_chars, learner_claims=True)
     app.state.path_engine = path_engine
 
     logger.info(
@@ -161,7 +163,7 @@ def create_app() -> FastAPI:
         logger.warning("request_rejected id=%s", correlation_id, exc_info=exc)
         err_payload = ErrorResponse(
             code="INVALID_TARGET_OCCUPATION",
-            message="The target occupation is unavailable.",
+            message=str(exc) if isinstance(exc, RetiredTargetOccupationError) else "The target occupation is unavailable.",
             correlation_id=correlation_id,
             details=None,
             timestamp=_utc_now(),

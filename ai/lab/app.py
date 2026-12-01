@@ -26,7 +26,7 @@ try:
     from starlette.responses import Response
     from starlette.types import ASGIApp, Receive, Scope, Send
 
-    from pathgraph_ai.domain.computing import AI_ENGINEER, FULL_STACK
+    from pathgraph_ai.domain.computing import AI_ENGINEER, SPECIALIZATIONS
     from lab.assessment import AssessmentState, submit_assessment
     from lab.evaluation import SUITES, evaluate
     from lab.graph_view import build_graph_view
@@ -144,6 +144,7 @@ def _summary(result: dict[str, Any]) -> str:
         return ", ".join(escape(item) for item in items[:6]) + (" …" if len(items) > 6 else "")
 
     options = result["study_options"]
+    checks = result["recommendation"]["meta"].get("quick_checks", [])
     if options["next_steps"]:
         items = []
         for step in options["next_steps"]:
@@ -154,14 +155,16 @@ def _summary(result: dict[str, Any]) -> str:
                            f'{escape(resource["title"])}</a>')
             items.append(f"<li><strong>{escape(step['label'])}</strong> · {escape(step['reason'])}<br>{reading}</li>")
         next_step = '<ol class="lab-sequence">' + "".join(items) + "</ol>"
+    elif checks:
+        next_step = "Review Confirm first in the full plan to see which study options are ready after you confirm your skills."
+    elif stats[3][1]:
+        next_step = "Open the full plan to see the skills and prerequisites still to complete."
     elif stats[2][1]:
         next_step = "No steps were scheduled. Review the remaining gaps and the optional skill budget."
     elif stats[1][1]:
         next_step = "Your supplied levels meet the configured targets for this role."
     else:
         next_step = "This role has no requirements in the loaded dataset. Choose another role."
-    meta = result["recommendation"]["meta"]
-    checks = meta.get("quick_checks", [])
     quick_checks = (
         f"<p>Skills to confirm: {len(checks)}. Open the full plan to review them.</p>" if checks else ""
     )
@@ -336,7 +339,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
     def pipeline_ui(
         occupation: str | None, manual: str, upload: str | None, strategy: str, optional: int | None,
         limit: int | None, fuzzy: bool, semantic: bool, threshold: float, inferred: bool, scope: str,
-        assessment: AssessmentState | None, saved_cv: list[str], stack: str | None = None,
+        assessment: AssessmentState | None, saved_cv: list[str],
     ) -> dict[Any, Any]:
         try:
             cv = read_cv(upload, upload_dir)
@@ -349,7 +352,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                 max_path_length=limit, allow_fuzzy=fuzzy, semantic_review=semantic,
                 similarity_threshold=threshold, include_inferred=inferred,
                 learner_competencies_override=override,
-                remembered_cv_skill_ids=saved_cv, stack=stack,
+                remembered_cv_skill_ids=saved_cv,
             )
 
         recommendation = result.get("recommendation") or {}
@@ -379,8 +382,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                 quick_checks=recommendation["meta"]["quick_checks"],
                 manual_inputs=manual,
                 manual_claims={row["query"]: row["skill_uri"] for row in extraction_result.get("manual", [])},
-                track=("full-stack-django" if stack == "python-django" else "full-stack")
-                if occupation == FULL_STACK else ("ai" if occupation == AI_ENGINEER else None),
+                track=SPECIALIZATIONS[occupation][2] if occupation in SPECIALIZATIONS else None,
             )
         figure, graph_message, graph_report = _view_graph(snapshot, PRODUCTION_SEQUENCE, scope)
         trace = {key: result[key] for key in ("configuration", "stages", "warnings", "error") if key in result}
@@ -434,11 +436,6 @@ def create_app(upload_dir: Path) -> gr.Blocks:
                         role = gr.Dropdown(label="Career goal", choices=[], interactive=False,
                             info="Choose the job you want this learning plan to prepare you for.")
                         role_status = gr.HTML(_notice("Loading career goals…"))
-                        technology_stack = gr.Dropdown(
-                            label="Technology stack",
-                            choices=[("JavaScript and Node.js", "javascript-node"), ("Python and Django", "python-django")],
-                            value="javascript-node", visible=False,
-                        )
                         example = gr.Button("Load example · sample goal and skills")
                     with gr.Column():
                         gr.Markdown("### 2. Add your current skills")
@@ -737,12 +734,8 @@ def create_app(upload_dir: Path) -> gr.Blocks:
         def skip_skill(uri, level, rows, saved_cv, snapshot):
             return update_quick_check(uri, level, rows, saved_cv, snapshot, confirm=False)
 
-        role.change(
-            lambda occupation: gr.update(visible=occupation == FULL_STACK),
-            role, technology_stack, api_visibility="private",
-        )
         generated = run.click(skill_text, skills, competencies, api_visibility="private").success(
-            pipeline_ui, inputs=[*plan_inputs, technology_stack], outputs=plan_outputs,
+            pipeline_ui, inputs=plan_inputs, outputs=plan_outputs,
             api_name="run_recommendation", api_visibility="undocumented", concurrency_id="inspection",
         )
         assessment_inputs = [role, skills, *plan_inputs[2:], graph_state]
@@ -771,7 +764,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
         refreshed = [
             button.click(handler, inputs=review_inputs, outputs=review_outputs,
                          api_visibility="private", concurrency_id="inspection").success(
-                pipeline_ui, inputs=[*plan_inputs, technology_stack], outputs=plan_outputs,
+                pipeline_ui, inputs=plan_inputs, outputs=plan_outputs,
                 api_visibility="private", concurrency_id="inspection",
             )
             for button, handler in [(quick_check_confirm, confirm_skill), (quick_check_skip, skip_skill)]
@@ -795,7 +788,7 @@ def create_app(upload_dir: Path) -> gr.Blocks:
             lambda snapshot: ([], *mark_previous(snapshot)), graph_state, [cv_state, stale, quick_check_panel],
             api_visibility="private", concurrency_id="inspection",
         )
-        for field in [role, skills, strategy, optional, limit, fuzzy, semantic, threshold, inferred, technology_stack]:
+        for field in [role, skills, strategy, optional, limit, fuzzy, semantic, threshold, inferred]:
             field.input(mark_previous, graph_state, [stale, quick_check_panel], api_visibility="private")
         for event in (cv_upload.upload, cv_upload.clear, cv_upload.delete):
             event(mark_previous, graph_state, [stale, quick_check_panel], api_visibility="private")

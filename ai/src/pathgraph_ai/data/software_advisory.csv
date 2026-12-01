@@ -1,0 +1,2 @@
+earlier,later,rationale,source
+pg:skill/unit-testing,pg:skill/integration-testing,Use isolated tests to distinguish local logic defects from failures between components.,https://martinfowler.com/articles/practical-test-pyramid.html

@@ -12,7 +12,11 @@ from typing import Any
 
 import networkx as nx
 
-from pathgraph_ai.domain.computing import AI_ENGINEER, FULL_STACK, RELEASE_TRACKS, WEB_DEVELOPER, advisory_only_relationship, load_rows, merge_computing_skills, product_prerequisite
+from pathgraph_ai.domain.computing import (
+    FULL_STACK, HISTORICAL_TRACKS, MOBILE_DEVELOPER, SCOPED_TRACKS, SOFTWARE_DEVELOPER, SPECIALIZATIONS,
+    WEB_DEVELOPER, advisory_only_relationship,
+    load_rows, merge_computing_skills, product_prerequisite,
+)
 from pathgraph_ai.domain.prerequisites import (
     PrerequisiteValidationError,
     parse_prerequisites_csv,
@@ -130,7 +134,7 @@ class CompetencyGraph:
         occupations = read_json(occs_file)
         if computing_data_dir is not None:
             occupations.append({"conceptUri": FULL_STACK, "preferredLabel": "Full-Stack Developer",
-                                "iscoGroup": "2513", "taxonomy": "overlay"})
+                                "iscoGroup": "2513", "taxonomy": "overlay", "retired": True})
         for occ in occupations:
             uri = register_entity(occ, "occupation")
             graph.occupations[uri] = occ
@@ -214,13 +218,24 @@ class CompetencyGraph:
                 occ_uri,
                 skill_uri,
                 relation_type=rel_type,
+                esco_relation=rel_type,
                 target_proficiency=target_p,
                 requirement_weight=weight,
             )
 
         if computing_data_dir is not None:
-            for track, target, source in (("ai", AI_ENGINEER, AI_ENGINEER), ("full-stack", FULL_STACK, WEB_DEVELOPER)):
+            for uri, (_, esco_label, _) in SPECIALIZATIONS.items():
+                if graph.occupations.get(uri, {}).get("preferredLabel") != esco_label:
+                    raise ValueError(f"Missing or mismatched ESCO specialization: {uri} ({esco_label})")
+            profiles = load_rows(computing_data_dir / "career_profiles.csv", graph.input_sha256)
+            mobile = load_rows(PACKAGE_DIR / "data" / "mobile_curriculum.csv", graph.input_sha256)
+            for track, target, source in (
+                *((track, uri, uri) for uri, (_, _, track) in SPECIALIZATIONS.items()),
+                ("full-stack", FULL_STACK, WEB_DEVELOPER),
+            ):
                 source_edges = graph.requirement_graph[source]
+                if not source_edges:
+                    raise ValueError(f"Missing ESCO requirements for curriculum source: {source}")
                 graph.source_track_skills[track] = set(source_edges)
                 if target != source:
                     for skill, evidence in source_edges.items():
@@ -231,15 +246,19 @@ class CompetencyGraph:
                                              "source_occupation": source, "source_relation": evidence["relation_type"]},
                         )
 
-            for profile in load_rows(computing_data_dir / "career_profiles.csv", graph.input_sha256):
+            profiles = [profile for profile in profiles if profile["occupation_id"] != MOBILE_DEVELOPER]
+            profiles.extend({**row, "occupation_id": MOBILE_DEVELOPER, "track": "mobile"} for row in mobile)
+            for profile in profiles:
                 occupation = profile["occupation_id"]
-                skill = graph.computing_aliases[profile["skill_id"]]
+                skill = graph.computing_aliases.get(profile["skill_id"], profile["skill_id"])
                 relation = profile["relation"]
                 rank = int(profile["rank"])
                 level = float(profile["target_level"])
                 if (
-                    occupation not in graph.occupations or relation not in {"essential", "optional"}
+                    occupation not in graph.occupations or skill not in graph.skills
+                    or relation not in {"essential", "optional"}
                     or rank < 1 or not 0 < level <= 1 or profile["provenance"] != "machine_authored"
+                    or (occupation in SPECIALIZATIONS and profile["track"] != SPECIALIZATIONS[occupation][2])
                 ):
                     raise ValueError(f"Invalid computing profile for {occupation} and {skill}")
                 if graph.occupation_tracks.setdefault(occupation, profile["track"]) != profile["track"]:
@@ -256,6 +275,9 @@ class CompetencyGraph:
                                             else settings.optional_requirement_weight),
                         computing_profile=True,
                     )
+            for uri, (_, _, track) in SPECIALIZATIONS.items():
+                if graph.occupation_tracks.get(uri) != track:
+                    raise ValueError(f"Missing curriculum for ESCO specialization: {uri}")
 
         # 4. Layer 2: Taxonomy Hierarchy (G_tax)
         tax_file = processed_dir / "skill_hierarchy.json"
@@ -548,7 +570,7 @@ class CompetencyGraph:
                     raise PrerequisiteValidationError(f"Invalid R6A demotion: {row}")
                 self.r6a_demotions[pair] = tracks, row["reason"]
         shared_order = self.curriculum_order.pop("featured", set()) | self.r6a_demotions.keys()
-        for track in RELEASE_TRACKS:
+        for track in {"ai"} | HISTORICAL_TRACKS:
             self.curriculum_order.setdefault(track, set()).update(shared_order)
         full_stack_order = self.curriculum_order.get("full-stack", set())
         self.curriculum_order["full-stack-django"] = full_stack_order | self.curriculum_order.get("full-stack-django", set())
@@ -634,6 +656,38 @@ class CompetencyGraph:
                     if (u, v) not in audited_exclusions:
                         advisory.add_edge(u, v, **{**evidence, "edge_tier": "T2"})
         apply_reviews(self, directory / "review_verdicts.csv")
+        # Reuse generic edges corroborated in both reviewed curricula. Other shared
+        # edges remain advice until their applicability to these pathways is verified.
+        reviewed = {
+            (u, v) for scope, u, v in self.hard_edge_signals if scope == "ai"
+            and u in self.hard_predecessors(v, "ai") and u in self.hard_predecessors(v, "full-stack")
+            and not product_prerequisite(self.skills[u])
+            and not advisory_only_relationship(self.skills[u], self.skills[v])
+        }
+        track = SPECIALIZATIONS[MOBILE_DEVELOPER][2]
+        relevant = self.source_track_skills[track] | self.computing_profiles[MOBILE_DEVELOPER].keys()
+        pairs = {(u, v) for u, v in reviewed if u in relevant and v in relevant}
+        scoped = self.scoped_prerequisites.setdefault(track, nx.DiGraph())
+        scoped.add_edges_from((u, v, self.hard_predecessors(v, "ai")[u]) for u, v in sorted(pairs))
+        demoted = set(self.prerequisite_graph.edges()) - pairs
+        self.scoped_demotions[track] = demoted
+        advisory = self.scoped_advisory.setdefault(track, nx.DiGraph())
+        advisory.add_edges_from((u, v, {**self.prerequisite_graph[u][v], "edge_tier": "T2"})
+                                for u, v in sorted(demoted))
+        for u, v in pairs:
+            self.hard_edge_signals[track, u, v] = self.hard_edge_signals["ai", u, v]
+        self.first_language_defaults[track] = self.computing_aliases["pg:skill/java"]
+        for occupation in (MOBILE_DEVELOPER, SOFTWARE_DEVELOPER):
+            _, _, active_track = SPECIALIZATIONS[occupation]
+            relevant = self.source_track_skills[active_track] | self.computing_profiles[occupation].keys()
+            advisory = self.scoped_advisory.setdefault(active_track, nx.DiGraph())
+            for row in load_rows(PACKAGE_DIR / "data" / f"{active_track}_advisory.csv", self.input_sha256):
+                u, v = (self.computing_aliases.get(row[key], row[key]) for key in ("earlier", "later"))
+                if u not in relevant or v not in relevant or u == v or not row["rationale"]:
+                    raise PrerequisiteValidationError(f"Invalid {active_track} recommendation: {row}")
+                advisory.add_edge(u, v, edge_tier="T2", provenance="machine_authored",
+                                  evidence_source=row["source"], notes=row["rationale"])
+                self.curriculum_order.setdefault(active_track, set()).add((u, v))
         for track in sorted(self.scoped_prerequisites.keys() | self.scoped_exclusions.keys()):
             topology = nx.DiGraph()
             topology.add_edges_from(
@@ -675,10 +729,10 @@ class CompetencyGraph:
 
     def alternative_members(self, target: str, group: str, track: str) -> dict[str, dict[str, Any]]:
         members = self.alternative_prerequisites[target][group]
-        if track in RELEASE_TRACKS and group.startswith("first-language-"):
+        if track in ({"ai"} | HISTORICAL_TRACKS) and group.startswith("first-language-"):
             members = {uri: evidence for uri, evidence in members.items()
                        if uri != self.computing_aliases.get("pg:skill/c-sharp")}
-        if track in RELEASE_TRACKS:
+        if track in SCOPED_TRACKS:
             from pathgraph_ai.domain.prerequisite_review import has_independent_signals
 
             scope = self._scope(track)

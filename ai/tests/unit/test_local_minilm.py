@@ -3,7 +3,7 @@ import json
 import numpy as np
 
 from pathgraph_ai.adapters.lexical_resolver import LexicalResolver
-from pathgraph_ai.embeddings.local_minilm import ExperimentalSkillLinker, load_local_minilm
+from pathgraph_ai.embeddings.local_minilm import ExperimentalSkillLinker, LocalMiniLM, load_local_minilm
 from pathgraph_ai.settings import settings
 
 
@@ -44,3 +44,32 @@ def test_pinned_loader_and_lexical_fallback(tmp_path):
     assert candidate is not None and candidate.uri == "ui"
     assert experimental.resolve("uncertain")[1] is None
     assert experimental.resolve("Vue")[1] is None
+
+
+def test_index_reuses_embeddings_and_invalidates_changed_labels(tmp_path):
+    encoder = object.__new__(LocalMiniLM)
+    cache = tmp_path / "computing_embeddings.npz"
+    encoder.index_cache = (cache, "pinned-configuration")
+    encoder.dimension = 2
+    calls = []
+
+    def encode(texts):
+        calls.append(list(texts))
+        return FakeEncoder().encode(texts)
+
+    encoder.encode = encode
+    lexical = LexicalResolver({"ui": {"preferredLabel": "Vue", "computing_terms": ["Vue"]}})
+    cold = ExperimentalSkillLinker(lexical, encoder)
+    warm = ExperimentalSkillLinker(lexical, encoder)
+    assert cache.is_file() and calls == [["Vue"]]
+    np.testing.assert_array_equal(cold.embeddings, warm.embeddings)
+
+    renamed = LexicalResolver({"ui": {"preferredLabel": "Postgres", "computing_terms": ["Postgres"]}})
+    renewed = ExperimentalSkillLinker(renamed, encoder)
+    assert calls == [["Vue"], ["Postgres"]]
+    np.testing.assert_array_equal(renewed.embeddings, [[0.0, 1.0]])
+
+    np.savez(cache, embeddings=[[1.0, 0.0]], uris=["ui"], metadata="[]")
+    recovered = ExperimentalSkillLinker(renamed, encoder)
+    assert calls == [["Vue"], ["Postgres"], ["Postgres"]]
+    np.testing.assert_array_equal(recovered.embeddings, renewed.embeddings)

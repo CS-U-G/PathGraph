@@ -2,7 +2,7 @@
 from collections import defaultdict
 
 from pathgraph_ai.recommenders.resource_csv import load_resources
-from pathgraph_ai.settings import settings
+from pathgraph_ai.settings import PACKAGE_DIR, settings
 
 _ESCO_SKILL = "http://data.europa.eu/esco/skill/"
 
@@ -119,13 +119,16 @@ RESOURCES.update({
 })
 
 
-_catalog = settings.resources_dir / "catalog.csv"
 VERIFIED_RESOURCES = defaultdict(list)
-if _catalog.is_file():
-    for row in load_resources(_catalog, "verified"):
-        VERIFIED_RESOURCES[row["skill_id"]].append((row["title"], row["url"], row["provider"]))
-    for uri, entries in VERIFIED_RESOURCES.items():
-        RESOURCES.setdefault(uri, entries[0])
+for catalog in (settings.resources_dir / "catalog.csv", PACKAGE_DIR / "data" / "mobile_resources.csv",
+                PACKAGE_DIR / "data" / "computing_resources.csv"):
+    if catalog.is_file():
+        for row in load_resources(catalog, "verified"):
+            entries = VERIFIED_RESOURCES[row["skill_id"]]
+            if not any(entry[1] == row["url"] for entry in entries):
+                entries.append((row["title"], row["url"], row["provider"]))
+for uri, entries in VERIFIED_RESOURCES.items():
+    RESOURCES.setdefault(uri, entries[0])
 
 
 def resources_for(uri, *, verified_only=False):

@@ -1,0 +1,8 @@
+id,label,aliases,type,tracks,level,esco_uri,match_type,provenance
+pg:skill/mobile-app-lifecycle,Mobile app lifecycle,activity lifecycle|application lifecycle,concept,mobile,core,,,machine_authored
+pg:skill/mobile-app-state,Mobile app state management,app state|state management,concept,mobile,core,,,machine_authored
+pg:skill/mobile-app-navigation,Mobile app navigation,screen navigation,concept,mobile,core,,,machine_authored
+pg:skill/mobile-app-persistence,Mobile app data persistence,local storage|offline storage,concept,mobile,core,,,machine_authored
+pg:skill/mobile-app-release,Mobile app release,app store deployment|app distribution,practice,mobile,advanced,,,machine_authored
+pg:skill/flutter,Flutter,Flutter SDK,framework,mobile,core,,,machine_authored
+pg:skill/react-native,React Native,React-Native,framework,mobile,core,,,machine_authored

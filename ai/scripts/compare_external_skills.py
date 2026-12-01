@@ -17,7 +17,7 @@ from pathgraph_ai.domain.computing import esco_extraction_view, merge_computing_
 from pathgraph_ai.settings import REPO_ROOT, settings
 
 
-def observations(rows, baseline, candidate):
+def observations(rows, baseline, candidate, *, inflected_terms=False, flexible_phrases=False):
     expected = defaultdict(set)
     span_to_labels = defaultdict(set)
     nil_spans = set()
@@ -39,7 +39,7 @@ def observations(rows, baseline, candidate):
             span_to_labels[sentence, span].add(uri)
 
     baseline_extractor = SkillExtractor(baseline)
-    candidate_extractor = SkillExtractor(candidate)
+    candidate_extractor = SkillExtractor(candidate, inflected_terms=inflected_terms, flexible_phrases=flexible_phrases)
     counts = []
     for sentence in sorted(expected.keys() - unmapped_sentences):
         try:
@@ -91,6 +91,7 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("partition", choices=tuple(FILES))
     parser.add_argument("--context", choices=("generic", "cv"), default="generic")
+    parser.add_argument("--match", choices=("exact", "inflected", "flexible"), default="exact")
     args = parser.parse_args()
     data = (settings.processed_data_dir / "skills.json").read_bytes()
     baseline = LexicalResolver({row["conceptUri"]: row for row in json.loads(data)})
@@ -104,7 +105,8 @@ def main():
         for subset in FILES[args.partition]:
             if args.partition == "test":
                 verify_test_members(archive, subset)
-            counts, nil = observations(load_rows(archive, subset), baseline, candidate)
+            counts, nil = observations(load_rows(archive, subset), baseline, candidate,
+                                       inflected_terms=args.match != "exact", flexible_phrases=args.match == "flexible")
             aggregate.extend(counts)
             results[subset] = {**estimate(counts), "nil_exact_accepts_before_after": nil}
     overall = estimate(aggregate)

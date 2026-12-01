@@ -1,0 +1,6 @@
+skill_id,url,title,provider,level,type,cost,language,verified_at,status
+pg:skill/pandas,https://pandas.pydata.org/docs/getting_started/,Getting started with pandas,pandas,foundation,guide,free,en,2026-12-01,verified
+pg:skill/train-validation-test-split,https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets,Datasets: Dividing the original dataset,Google for Developers,foundation,tutorial,free,en,2026-12-01,verified
+pg:skill/git,https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control,About Version Control,Pro Git,foundation,guide,free,en,2026-12-01,verified
+http://data.europa.eu/esco/skill/7961413f-61d0-4722-9cd9-20a050a29899,https://docs.python.org/3/library/unittest.html,Python unittest reference,Python Software Foundation,core,reference,free,en,2026-12-01,verified
+pg:skill/mobile-app-release,https://developer.android.com/studio/publish/preparing,Prepare your app for release,Android Developers,advanced,guide,free,en,2026-12-01,verified
